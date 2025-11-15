@@ -1,0 +1,1 @@
+/home/wayne/Documents/GitHub/amethyst-website/AGENTS.md
