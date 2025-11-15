@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, RotateCcw } from 'lucide-react';
 import SkyGradient from './SkyGradient';
+import Navbar from './Navbar';
 
 export default function HeroSection({ onExploreClick }) {
   const urlParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('state') : null;
@@ -130,42 +131,14 @@ export default function HeroSection({ onExploreClick }) {
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0 z-20 w-full h-full p-6 sm:p-8 md:p-12 lg:p-14 flex flex-col justify-between pointer-events-auto"
             >
-              {/* 1. TOP NAVIGATION BAR */}
+              {/* 1. TOP MORPHING NAVIGATION BAR (Centered, Morphing Pill-to-Card) */}
               <motion.header
                 initial={isDirectOpen ? false : { y: -16, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full flex items-center justify-between"
+                className="w-full flex items-center justify-center relative z-50"
               >
-                {/* Brand & Logo */}
-                <div className="flex items-center gap-3">
-                  <img src="/logo.svg" alt="Amethyst Logo" className="w-7 h-7 sm:w-8 sm:h-8 object-contain filter drop-shadow" />
-                  <span className="font-heading font-medium text-lg sm:text-xl tracking-tight text-white drop-shadow-sm">
-                    Amethyst
-                  </span>
-                </div>
-
-                {/* Nav Capsule: Light pill with dark buttons matching reference */}
-                <nav className="flex items-center gap-1 sm:gap-2 bg-[#ECEEEA] text-[#181F2F] rounded-full p-1 sm:p-1.5 shadow-md">
-                  <a
-                    href="#overview"
-                    className="px-3 sm:px-4 py-1 text-[11px] sm:text-xs font-mono tracking-wider uppercase text-[#181F2F]/80 hover:text-[#181F2F] transition-colors"
-                  >
-                    Company
-                  </a>
-                  <a
-                    href="#architecture"
-                    className="hidden sm:inline-block px-3 sm:px-4 py-1 text-[11px] sm:text-xs font-mono tracking-wider uppercase text-[#181F2F]/80 hover:text-[#181F2F] transition-colors"
-                  >
-                    Newsroom
-                  </a>
-                  <a
-                    href="#overview"
-                    className="px-4 sm:px-5 py-1.5 text-[11px] sm:text-xs font-mono tracking-wider uppercase bg-[#18202F] text-white hover:bg-[#0E131F] rounded-full shadow-sm transition-all active:scale-[0.97]"
-                  >
-                    Work With Us
-                  </a>
-                </nav>
+                <Navbar />
               </motion.header>
 
               {/* 2. MAIN EDITORIAL HEADLINE (Montserrat, 2 lines max) */}

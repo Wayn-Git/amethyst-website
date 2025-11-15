@@ -1,5 +1,6 @@
-import { useRef } from 'react';
+import { useRef, useEffect } from 'react';
 import HeroSection from './components/HeroSection';
+import AboutSection from './components/AboutSection';
 import ShowcaseShimmer from './components/ShowcaseShimmer';
 import { ArrowUpRight, Shield, Zap, Sparkles } from 'lucide-react';
 
@@ -15,54 +16,75 @@ export default function App() {
   const exploreRef = useRef(null);
 
   const handleScrollToExplore = () => {
-    exploreRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const aboutEl = document.getElementById('about');
+    if (aboutEl) {
+      aboutEl.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      exploreRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('section') === 'about' || window.location.hash.includes('about')) {
+      const aboutEl = document.getElementById('about');
+      if (aboutEl) {
+        aboutEl.scrollIntoView({ behavior: 'instant' });
+      }
+    }
+  }, []);
+
   return (
-    <main className="w-full min-h-screen bg-[#0E131F] text-white selection:bg-[#873FFF] selection:text-white overflow-x-hidden font-body flex flex-col">
-      {/* 1. HERO SECTION WITH 3-PHASE TRANSITION */}
+    <main className="w-full min-h-screen bg-[#F7F7F5] text-[#181F2F] selection:bg-[#873FFF] selection:text-white overflow-x-hidden font-body flex flex-col">
+      {/* 1. HERO SECTION WITH INTEGRATEDBIO CLIP-PATH BLOOM TRANSITION */}
       <HeroSection onExploreClick={handleScrollToExplore} />
 
       {/* Anchor for Smooth Scrolling */}
       <div ref={exploreRef} />
 
-      {/* 2. SHOWCASE & SHIMMER PREVIEW SECTION */}
-      <ShowcaseShimmer />
+      {/* 2. ABOUT & FEATURE SHOWCASE WITH DESKTOP PINNING & MOBILE BENTO */}
+      <AboutSection />
 
-      {/* 3. ARCHITECTURE VALUE STRIP */}
-      <section id="architecture" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/10">
+      {/* 3. SHOWCASE & SHIMMER PREVIEW SECTION */}
+      <div className="px-2 sm:px-2.5 md:px-3 pb-3">
+        <ShowcaseShimmer />
+      </div>
+
+      {/* 4. ARCHITECTURE VALUE STRIP */}
+      <section id="architecture" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-black/[0.08]">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-[#873FFF] shrink-0">
               <Shield className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-heading font-semibold text-white text-base mb-1">Local-First Vault</h4>
-              <p className="font-body text-xs text-white/60 leading-relaxed">
+              <h4 className="font-heading font-semibold text-[#181F2F] text-base mb-1">Local-First Vault</h4>
+              <p className="font-body text-xs text-[#181F2F]/65 leading-relaxed">
                 Zero telemetry, zero forced cloud accounts. Your SQLite database, markdown files, and vector indices never leave localhost.
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 shrink-0">
               <Zap className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-heading font-semibold text-white text-base mb-1">Streaming Agent Loop</h4>
-              <p className="font-body text-xs text-white/60 leading-relaxed">
+              <h4 className="font-heading font-semibold text-[#181F2F] text-base mb-1">Streaming Agent Loop</h4>
+              <p className="font-body text-xs text-[#181F2F]/65 leading-relaxed">
                 Watch the AI reason in real time with interactive tool approvals before any script or write action executes.
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-heading font-semibold text-white text-base mb-1">Extensible Connectors</h4>
-              <p className="font-body text-xs text-white/60 leading-relaxed">
+              <h4 className="font-heading font-semibold text-[#181F2F] text-base mb-1">Extensible Connectors</h4>
+              <p className="font-body text-xs text-[#181F2F]/65 leading-relaxed">
                 Plug in calendars, tasks, mail, notes, and native shell commands with sandboxed Python and MCP agents.
               </p>
             </div>
@@ -70,21 +92,21 @@ export default function App() {
         </div>
       </section>
 
-      {/* 4. FOOTER */}
-      <footer className="w-full border-t border-white/10 bg-[#0B0E17]/80 mt-auto py-10 px-4 sm:px-6 lg:px-8">
+      {/* 5. FOOTER */}
+      <footer className="w-full border-t border-black/[0.08] bg-[#EDEDEA]/80 mt-auto py-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <img src="/logo.svg" alt="Amethyst Logo" className="w-6 h-6 object-contain" />
-            <span className="font-heading font-semibold text-sm text-white tracking-tight">Amethyst</span>
-            <span className="text-white/40 text-xs">· Personal AI Operating System</span>
+            <span className="font-heading font-semibold text-sm text-[#181F2F] tracking-tight">Amethyst</span>
+            <span className="text-neutral-500 text-xs">· Personal AI Operating System</span>
           </div>
 
-          <div className="flex items-center gap-6 text-xs font-mono text-white/60">
+          <div className="flex items-center gap-6 text-xs font-mono text-neutral-600">
             <a
               href="https://github.com/Wayn-Git/Amethyst"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 hover:text-[#181F2F] transition-colors"
             >
               <GitHubIcon className="w-4 h-4" />
               <span>Wayn-Git/Amethyst</span>
