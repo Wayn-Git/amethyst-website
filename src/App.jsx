@@ -32,6 +32,10 @@ export default function App() {
   }, []);
 
   const handleScrollToExplore = () => {
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      document.getElementById('mobile-about')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     const el = document.getElementById('hero-experience');
     if (el) {
       const target = el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.22;
