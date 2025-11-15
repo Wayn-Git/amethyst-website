@@ -52,6 +52,36 @@ export default function Navbar() {
 
   const isPreOpened = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('nav') === 'open';
 
+  const handleNavClick = (item, e) => {
+    setIsOpen(false);
+    if (item.href.startsWith('http')) return;
+
+    e.preventDefault();
+    const heroEl = document.getElementById('hero-experience');
+
+    if (item.label === 'Technology' || item.label === 'Platform') {
+      if (heroEl) {
+        const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.24;
+        window.scrollTo({ top: target, behavior: 'smooth' });
+      }
+    } else if (item.label === 'Intelligence') {
+      if (heroEl) {
+        const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.56;
+        window.scrollTo({ top: target, behavior: 'smooth' });
+      }
+    } else if (item.label === 'Security') {
+      if (heroEl) {
+        const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.72;
+        window.scrollTo({ top: target, behavior: 'smooth' });
+      }
+    } else if (item.label === 'Architecture') {
+      const archEl = document.getElementById('architecture');
+      if (archEl) {
+        archEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
   return (
     <>
       {/* Dimmed Backdrop when menu is open */}
@@ -62,8 +92,8 @@ export default function Navbar() {
         onClick={() => setIsOpen(false)}
       />
 
-      {/* Centered Morphing Navigation Bar / Card */}
-      <div className="w-full flex justify-center pointer-events-none relative z-50">
+      {/* Centered Morphing Navigation Bar / Card (Floating Fixed Island) */}
+      <div className="fixed top-6 sm:top-8 inset-x-0 z-50 flex justify-center pointer-events-none">
         <motion.nav
           initial={
             isPreOpened
@@ -76,22 +106,21 @@ export default function Navbar() {
           }}
           transition={{
             type: 'spring',
-            stiffness: 300,
-            damping: 26,
-            mass: 0.9,
+            stiffness: 320,
+            damping: 28,
+            mass: 0.8,
           }}
-          className="pointer-events-auto bg-white rounded-[20px] border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.15)] overflow-hidden"
+          className="pointer-events-auto bg-white/95 backdrop-blur-md rounded-[20px] border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.15)] overflow-hidden"
         >
           {/* TOP BAR ROW: Logo, Product Name, Hamburger / Close Button */}
           <div className="w-full h-[60px] px-5 sm:px-6 flex items-center justify-between select-none">
-            {/* Left: Official Amethyst Logo with smooth rotation */}
+            {/* Left: Official Amethyst Logo with smooth rotation & scroll to top */}
             <a
               href="#"
               onClick={(e) => {
-                if (isOpen) {
-                  e.preventDefault();
-                  setIsOpen(false);
-                }
+                e.preventDefault();
+                setIsOpen(false);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="flex h-[60px] w-[60px] -ml-2 items-center justify-center cursor-pointer group"
               title="Amethyst Home"
@@ -174,7 +203,7 @@ export default function Navbar() {
                   <a
                     key={item.label}
                     href={item.href}
-                    onClick={() => setIsOpen(false)}
+                    onClick={(e) => handleNavClick(item, e)}
                     className="font-heading font-medium text-lg sm:text-[19px] tracking-tight text-[#181F2F] hover:text-[#873FFF] hover:translate-x-1 transition-all duration-150 inline-block cursor-pointer"
                   >
                     {item.label}

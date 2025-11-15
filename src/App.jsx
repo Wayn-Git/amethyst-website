@@ -1,6 +1,6 @@
-import { useRef, useEffect } from 'react';
-import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
+import { useEffect } from 'react';
+import Navbar from './components/Navbar';
+import HeroAboutExperience from './components/HeroAboutExperience';
 import ShowcaseShimmer from './components/ShowcaseShimmer';
 import { ArrowUpRight, Shield, Zap, Sparkles } from 'lucide-react';
 
@@ -13,38 +13,38 @@ function GitHubIcon({ className = 'w-4 h-4' }) {
 }
 
 export default function App() {
-  const exploreRef = useRef(null);
-
   const handleScrollToExplore = () => {
-    const aboutEl = document.getElementById('about');
-    if (aboutEl) {
-      aboutEl.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      exploreRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById('hero-experience');
+    if (el) {
+      const target = el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.22;
+      window.scrollTo({ top: target, behavior: 'smooth' });
     }
   };
 
+  // Always start at the top on load / refresh like an actual website
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('section') === 'about' || window.location.hash.includes('about')) {
-      const aboutEl = document.getElementById('about');
-      if (aboutEl) {
-        aboutEl.scrollIntoView({ behavior: 'instant' });
+    if (typeof window !== 'undefined') {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
       }
+      if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      const frameId = requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+      });
+      return () => cancelAnimationFrame(frameId);
     }
   }, []);
 
   return (
-    <main className="w-full min-h-screen bg-[#F7F7F5] text-[#181F2F] selection:bg-[#873FFF] selection:text-white overflow-x-hidden font-body flex flex-col">
-      {/* 1. HERO SECTION WITH INTEGRATEDBIO CLIP-PATH BLOOM TRANSITION */}
-      <HeroSection onExploreClick={handleScrollToExplore} />
+    <main className="w-full min-h-screen bg-[#F7F7F5] text-[#181F2F] selection:bg-[#873FFF] selection:text-white overflow-x-clip font-body flex flex-col">
+      {/* FIXED APPLE NOTCH NAVBAR WITH AUTO-HIDE & INTERACTIVE EXPANSION */}
+      <Navbar />
 
-      {/* Anchor for Smooth Scrolling */}
-      <div ref={exploreRef} />
-
-      {/* 2. ABOUT & FEATURE SHOWCASE WITH DESKTOP PINNING & MOBILE BENTO */}
-      <AboutSection />
+      {/* 1 & 2. UNIFIED HERO HALVING & PINNED ABOUT TABS EXPERIENCE */}
+      <HeroAboutExperience onExploreClick={handleScrollToExplore} />
 
       {/* 3. SHOWCASE & SHIMMER PREVIEW SECTION */}
       <div className="px-2 sm:px-2.5 md:px-3 pb-3">
