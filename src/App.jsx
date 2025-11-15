@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import HeroAboutExperience from './components/HeroAboutExperience';
-import ShowcaseShimmer from './components/ShowcaseShimmer';
-import { ArrowUpRight, Shield, Zap, Sparkles } from 'lucide-react';
+import BuildInProduction from './components/BuildInProduction';
+import NotFound from './components/NotFound';
+import { ArrowUpRight } from 'lucide-react';
 
 function GitHubIcon({ className = 'w-4 h-4' }) {
   return (
@@ -19,6 +20,12 @@ export default function App() {
       new URLSearchParams(window.location.search).get('state') === '3');
 
   const [bootComplete, setBootComplete] = useState(isDirectOpen);
+  const [isNotFound, setIsNotFound] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const path = window.location.pathname;
+    const search = new URLSearchParams(window.location.search);
+    return (path !== '/' && path !== '') || search.get('page') === '404' || search.get('state') === '404';
+  });
 
   const handleBootComplete = useCallback(() => {
     setBootComplete(true);
@@ -32,8 +39,20 @@ export default function App() {
     }
   };
 
+  // Route & popstate listener for custom 404 page
+  useEffect(() => {
+    const checkRoute = () => {
+      const path = window.location.pathname;
+      const search = new URLSearchParams(window.location.search);
+      setIsNotFound((path !== '/' && path !== '') || search.get('page') === '404' || search.get('state') === '404');
+    };
+    window.addEventListener('popstate', checkRoute);
+    return () => window.removeEventListener('popstate', checkRoute);
+  }, []);
+
   // Always start at the top on load / refresh like an actual website
   useEffect(() => {
+    if (isNotFound) return;
     if (typeof window !== 'undefined') {
       if ('scrollRestoration' in window.history) {
         window.history.scrollRestoration = 'manual';
@@ -47,7 +66,12 @@ export default function App() {
       });
       return () => cancelAnimationFrame(frameId);
     }
-  }, []);
+  }, [isNotFound]);
+
+  // If visiting /404 or any unknown path, render custom 404 error page
+  if (isNotFound) {
+    return <NotFound onNavigateHome={() => setIsNotFound(false)} />;
+  }
 
   return (
     <main className="w-full min-h-screen bg-[#F7F7F5] text-[#181F2F] selection:bg-[#873FFF] selection:text-white overflow-x-clip font-body flex flex-col">
@@ -60,51 +84,8 @@ export default function App() {
         onBootComplete={handleBootComplete}
       />
 
-      {/* 3. SHOWCASE & SHIMMER PREVIEW SECTION */}
-      <div className="px-2 sm:px-2.5 md:px-3 pb-3">
-        <ShowcaseShimmer />
-      </div>
-
-      {/* 4. ARCHITECTURE VALUE STRIP */}
-      <section id="architecture" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-black/[0.08]">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-[#873FFF] shrink-0">
-              <Shield className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="font-heading font-semibold text-[#181F2F] text-base mb-1">Local-First Vault</h4>
-              <p className="font-body text-xs text-[#181F2F]/65 leading-relaxed">
-                Zero telemetry, zero forced cloud accounts. Your SQLite database, markdown files, and vector indices never leave localhost.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 shrink-0">
-              <Zap className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="font-heading font-semibold text-[#181F2F] text-base mb-1">Streaming Agent Loop</h4>
-              <p className="font-body text-xs text-[#181F2F]/65 leading-relaxed">
-                Watch the AI reason in real time with interactive tool approvals before any script or write action executes.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 shrink-0">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="font-heading font-semibold text-[#181F2F] text-base mb-1">Extensible Connectors</h4>
-              <p className="font-body text-xs text-[#181F2F]/65 leading-relaxed">
-                Plug in calendars, tasks, mail, notes, and native shell commands with sandboxed Python and MCP agents.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 3. REPLACED BOTTOM SECTION: BUILD IN PRODUCTION */}
+      <BuildInProduction />
 
       {/* 5. FOOTER */}
       <footer className="w-full border-t border-black/[0.08] bg-[#EDEDEA]/80 mt-auto py-10 px-4 sm:px-6 lg:px-8">
