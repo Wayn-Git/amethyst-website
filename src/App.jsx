@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import HeroAboutExperience from './components/HeroAboutExperience';
 import ShowcaseShimmer from './components/ShowcaseShimmer';
@@ -13,6 +13,17 @@ function GitHubIcon({ className = 'w-4 h-4' }) {
 }
 
 export default function App() {
+  const isDirectOpen =
+    typeof window !== 'undefined' &&
+    (new URLSearchParams(window.location.search).get('state') === 'open' ||
+      new URLSearchParams(window.location.search).get('state') === '3');
+
+  const [bootComplete, setBootComplete] = useState(isDirectOpen);
+
+  const handleBootComplete = useCallback(() => {
+    setBootComplete(true);
+  }, []);
+
   const handleScrollToExplore = () => {
     const el = document.getElementById('hero-experience');
     if (el) {
@@ -40,11 +51,14 @@ export default function App() {
 
   return (
     <main className="w-full min-h-screen bg-[#F7F7F5] text-[#181F2F] selection:bg-[#873FFF] selection:text-white overflow-x-clip font-body flex flex-col">
-      {/* FIXED APPLE NOTCH NAVBAR WITH AUTO-HIDE & INTERACTIVE EXPANSION */}
-      <Navbar />
+      {/* FIXED MORPHING NAVBAR WITH LOGO-FIRST ENTER ANIMATION */}
+      <Navbar bootComplete={bootComplete} />
 
       {/* 1 & 2. UNIFIED HERO HALVING & PINNED ABOUT TABS EXPERIENCE */}
-      <HeroAboutExperience onExploreClick={handleScrollToExplore} />
+      <HeroAboutExperience
+        onExploreClick={handleScrollToExplore}
+        onBootComplete={handleBootComplete}
+      />
 
       {/* 3. SHOWCASE & SHIMMER PREVIEW SECTION */}
       <div className="px-2 sm:px-2.5 md:px-3 pb-3">

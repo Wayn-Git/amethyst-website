@@ -2,14 +2,42 @@ import { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { Play } from 'lucide-react';
 
-export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return new URLSearchParams(window.location.search).get('nav') === 'open';
-  });
+export default function Navbar({ bootComplete = false }) {
+  const isDirectOpen =
+    typeof window !== 'undefined' &&
+    (new URLSearchParams(window.location.search).get('state') === 'open' ||
+      new URLSearchParams(window.location.search).get('state') === '3');
+  const isPreOpened =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('nav') === 'open';
+
+  const [isOpen, setIsOpen] = useState(isPreOpened);
+  const [enterPhase, setEnterPhase] = useState(() => (isDirectOpen ? 'expanded' : 'hidden'));
 
   const contentRef = useRef(null);
   const [contentHeight, setContentHeight] = useState(380);
+
+  // Synchronize enter animation: Logo drops in first, then expands to full bar
+  useEffect(() => {
+    if (isDirectOpen) {
+      setEnterPhase('expanded');
+      return;
+    }
+    if (!bootComplete) {
+      setEnterPhase('hidden');
+      return;
+    }
+
+    // Step 1: Logo capsule drops in
+    setEnterPhase('logo');
+
+    // Step 2: Expands horizontally into the full floating island bar
+    const expandTimer = setTimeout(() => {
+      setEnterPhase('expanded');
+    }, 450);
+
+    return () => clearTimeout(expandTimer);
+  }, [bootComplete, isDirectOpen]);
 
   // Measure content height dynamically to support responsive layout and avoid layout projection bugs
   useEffect(() => {
@@ -49,8 +77,6 @@ export default function Navbar() {
     { label: 'Security', href: '#about' },
     { label: 'Open Source', href: 'https://github.com/Wayn-Git/Amethyst' },
   ];
-
-  const isPreOpened = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('nav') === 'open';
 
   const handleNavClick = (item, e) => {
     setIsOpen(false);
@@ -96,25 +122,39 @@ export default function Navbar() {
       <div className="fixed top-6 sm:top-8 inset-x-0 z-50 flex justify-center pointer-events-none">
         <motion.nav
           initial={
-            isPreOpened
-              ? { width: 'min(720px, calc(100vw - 32px))', height: contentHeight + 60 }
-              : { width: '330px', height: 60 }
+            isDirectOpen
+              ? { width: '330px', height: 60, opacity: 1, y: 0, scale: 1 }
+              : { width: 60, height: 60, opacity: 0, y: -24, scale: 0.8 }
           }
           animate={{
-            width: isOpen ? 'min(720px, calc(100vw - 32px))' : '330px',
+            width:
+              enterPhase === 'logo' || enterPhase === 'hidden'
+                ? 60
+                : isOpen
+                ? 'min(720px, calc(100vw - 32px))'
+                : 330,
             height: isOpen ? contentHeight + 60 : 60,
+            opacity: enterPhase === 'hidden' ? 0 : 1,
+            y: enterPhase === 'hidden' ? -24 : 0,
+            scale: enterPhase === 'hidden' ? 0.8 : 1,
           }}
           transition={{
             type: 'spring',
-            stiffness: 320,
-            damping: 28,
-            mass: 0.8,
+            stiffness: 280,
+            damping: 24,
+            mass: 0.85,
           }}
           className="pointer-events-auto bg-white/95 backdrop-blur-md rounded-[20px] border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.15)] overflow-hidden"
         >
           {/* TOP BAR ROW: Logo, Product Name, Hamburger / Close Button */}
-          <div className="w-full h-[60px] px-5 sm:px-6 flex items-center justify-between select-none">
-            {/* Left: Official Amethyst Logo with smooth rotation & scroll to top */}
+          <div
+            className={`w-full h-[60px] flex items-center select-none transition-all duration-300 relative ${
+              enterPhase === 'logo'
+                ? 'justify-center px-0'
+                : 'justify-between px-5 sm:px-6'
+            }`}
+          >
+            {/* Left / Center: Official Amethyst Logo with smooth rotation & scroll to top */}
             <a
               href="#"
               onClick={(e) => {
@@ -122,13 +162,18 @@ export default function Navbar() {
                 setIsOpen(false);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex h-[60px] w-[60px] -ml-2 items-center justify-center cursor-pointer group"
+              className={`flex h-[60px] w-[60px] items-center justify-center cursor-pointer group transition-all duration-300 ${
+                enterPhase === 'logo' ? 'mx-auto' : '-ml-2'
+              }`}
               title="Amethyst Home"
             >
               <motion.div
                 initial={isPreOpened ? { rotate: -180 } : { rotate: 0 }}
-                animate={{ rotate: isOpen ? -180 : 0 }}
-                transition={{ type: 'spring', stiffness: 220, damping: 24, mass: 0.9 }}
+                animate={{
+                  rotate: isOpen ? -180 : 0,
+                  scale: enterPhase === 'logo' ? [0.6, 1.15, 1] : 1,
+                }}
+                transition={{ type: 'spring', stiffness: 260, damping: 20 }}
                 whileHover={{ rotate: 180, scale: 0.95 }}
                 className="flex items-center justify-center"
               >
@@ -141,12 +186,30 @@ export default function Navbar() {
             </a>
 
             {/* Center: Brand Name (Montserrat bold uppercase tracking) */}
-            <span className="font-heading font-extrabold text-[15px] sm:text-base tracking-[0.18em] uppercase text-[#181F2F]">
+            <motion.span
+              animate={{
+                opacity: enterPhase === 'expanded' ? 1 : 0,
+                scale: enterPhase === 'expanded' ? 1 : 0.8,
+                x: enterPhase === 'expanded' ? 0 : -10,
+              }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className={`font-heading font-extrabold text-[15px] sm:text-base tracking-[0.18em] uppercase text-[#181F2F] whitespace-nowrap ${
+                enterPhase === 'logo' ? 'hidden' : 'inline-block'
+              }`}
+            >
               AMETHYST
-            </span>
+            </motion.span>
 
             {/* Right: Morphing Hamburger into exact ✕ Close Button */}
-            <div className="flex items-center">
+            <motion.div
+              animate={{
+                opacity: enterPhase === 'expanded' ? 1 : 0,
+                scale: enterPhase === 'expanded' ? 1 : 0.8,
+                x: enterPhase === 'expanded' ? 0 : 10,
+              }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className={`items-center ${enterPhase === 'logo' ? 'hidden' : 'flex'}`}
+            >
               <button
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
@@ -176,7 +239,7 @@ export default function Navbar() {
                   className="absolute h-[1.8px] w-[19px] rounded-full bg-[#181F2F]"
                 />
               </button>
-            </div>
+            </motion.div>
           </div>
 
           {/* EXPANDED CONTENT: Navigation List, Featured Story Card, Footer Strip */}

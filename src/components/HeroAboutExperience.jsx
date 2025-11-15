@@ -6,7 +6,7 @@ import {
   useTransform,
   useMotionValueEvent,
 } from 'motion/react';
-import { RotateCcw, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import SkyGradient from './SkyGradient';
 import {
   AutomationStage,
@@ -15,11 +15,28 @@ import {
   SecurityStage,
   aboutTabs,
 } from './AboutSection';
+import TextAnimate from './ui/TextAnimate';
+import OrganicButton from './ui/OrganicButton';
+
+function GitHubIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+      />
+    </svg>
+  );
+}
 
 // Easing tokens from transitions.dev
 const EASE_SMOOTH_OUT = [0.22, 1, 0.36, 1];
 
-export default function HeroAboutExperience({ onExploreClick }) {
+export default function HeroAboutExperience({
+  onExploreClick,
+  onBootComplete,
+}) {
   const containerRef = useRef(null);
   const isClickingTab = useRef(false);
 
@@ -34,7 +51,13 @@ export default function HeroAboutExperience({ onExploreClick }) {
   const initialPhase = isDirectOpen ? 'open' : isDirectPill ? 'pill' : 'blank';
   const [phase, setPhase] = useState(initialPhase);
   const [showContent, setShowContent] = useState(isDirectOpen);
-  const [replayKey, setReplayKey] = useState(0);
+
+  const onBootCompleteRef = useRef(onBootComplete);
+  useEffect(() => {
+    onBootCompleteRef.current = onBootComplete;
+  }, [onBootComplete]);
+
+  const hasBootedRef = useRef(false);
 
   // 2. Responsive detection
   const [isDesktop, setIsDesktop] = useState(() => {
@@ -52,9 +75,15 @@ export default function HeroAboutExperience({ onExploreClick }) {
     return () => window.removeEventListener('resize', checkDesktop);
   }, []);
 
-  // 3. Phased Hero boot-up sequence on initial mount / replay
+  // 3. Phased Hero boot-up sequence on initial mount (runs strictly ONCE)
   useEffect(() => {
-    if (isDirectOpen || isDirectPill) return;
+    if (isDirectOpen) {
+      onBootCompleteRef.current?.();
+      return;
+    }
+    if (isDirectPill) return;
+
+    if (hasBootedRef.current) return;
 
     const pillTimer = setTimeout(() => {
       setPhase('pill');
@@ -65,7 +94,9 @@ export default function HeroAboutExperience({ onExploreClick }) {
     }, 1050);
 
     const contentTimer = setTimeout(() => {
+      hasBootedRef.current = true;
       setShowContent(true);
+      onBootCompleteRef.current?.();
     }, 2200);
 
     return () => {
@@ -73,7 +104,7 @@ export default function HeroAboutExperience({ onExploreClick }) {
       clearTimeout(openTimer);
       clearTimeout(contentTimer);
     };
-  }, [replayKey, isDirectOpen, isDirectPill]);
+  }, [isDirectOpen, isDirectPill]);
 
   // 4. Framer Motion useScroll on unified runway
   const { scrollYProgress } = useScroll({
@@ -120,21 +151,6 @@ export default function HeroAboutExperience({ onExploreClick }) {
     setTimeout(() => {
       isClickingTab.current = false;
     }, 650);
-  };
-
-  // Handle "Discover Amethyst" CTA click
-  const handleDiscoverClick = () => {
-    if (!containerRef.current) {
-      onExploreClick?.();
-      return;
-    }
-    const containerTop = containerRef.current.offsetTop;
-    const containerHeight = containerRef.current.offsetHeight;
-    const scrollableRunway = containerHeight - window.innerHeight;
-    window.scrollTo({
-      top: containerTop + 0.24 * scrollableRunway,
-      behavior: 'smooth',
-    });
   };
 
   // Touch Swipe for Mobile
@@ -223,23 +239,6 @@ export default function HeroAboutExperience({ onExploreClick }) {
         isDesktop ? 'h-[450vh]' : 'flex flex-col'
       }`}
     >
-      {/* Subtle Replay Trigger in top-right corner */}
-      <button
-        type="button"
-        onClick={() => {
-          if (urlParam) {
-            window.history.replaceState({}, '', window.location.pathname);
-          }
-          setPhase('blank');
-          setShowContent(false);
-          setReplayKey((k) => k + 1);
-        }}
-        title="Replay boot up animation"
-        className="fixed top-4 right-4 z-40 w-7 h-7 rounded-full bg-black/10 hover:bg-black/25 backdrop-blur-md border border-black/10 text-[#181F2F]/70 hover:text-[#181F2F] flex items-center justify-center transition-all active:scale-95 cursor-pointer shadow-sm"
-      >
-        <RotateCcw className="w-3.5 h-3.5" />
-      </button>
-
       {/* ===================================================================
           DESKTOP VIEWPORT: PINNED STAGE (>= 1024px)
           Firmly pinned to viewport top: 0 with sticky top-0
@@ -265,7 +264,6 @@ export default function HeroAboutExperience({ onExploreClick }) {
           >
             {/* Animated Canvas with hardware-accelerated clipPath blooming */}
             <motion.div
-              key={replayKey}
               initial={
                 isDirectOpen
                   ? false
@@ -324,7 +322,7 @@ export default function HeroAboutExperience({ onExploreClick }) {
                   transition={{ duration: 0.65, ease: EASE_SMOOTH_OUT }}
                   className="absolute inset-0 z-20 w-full h-full p-6 sm:p-8 md:p-12 flex flex-col justify-between pointer-events-auto"
                 >
-                  {/* Main Editorial Headline with Split Typography Dissolution */}
+                  {/* Main Editorial Headline with Staggered Character TextAnimate & Split 3D Exit */}
                   <div className="my-auto text-center mx-auto will-change-transform max-w-5xl pt-10">
                     <h1 className="font-heading font-medium text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] leading-[1.06] text-white drop-shadow-md tracking-[-0.035em] flex flex-col items-center">
                       <motion.span
@@ -337,7 +335,14 @@ export default function HeroAboutExperience({ onExploreClick }) {
                         }}
                         className="inline-block will-change-transform"
                       >
-                        Engineering the future
+                        <TextAnimate
+                          text="Engineering the future"
+                          type="calmInUp"
+                          delay={0}
+                          splitBy="characters"
+                          as="span"
+                          className="font-heading font-medium text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] leading-[1.06] text-white drop-shadow-md tracking-[-0.035em]"
+                        />
                       </motion.span>
                       <motion.span
                         style={{
@@ -349,12 +354,19 @@ export default function HeroAboutExperience({ onExploreClick }) {
                         }}
                         className="font-light opacity-95 inline-block will-change-transform mt-1"
                       >
-                        of personal intelligence.
+                        <TextAnimate
+                          text="of personal intelligence."
+                          type="calmInUp"
+                          delay={0.25}
+                          splitBy="characters"
+                          as="span"
+                          className="font-heading font-light opacity-95 text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] leading-[1.06] text-white drop-shadow-md tracking-[-0.035em]"
+                        />
                       </motion.span>
                     </h1>
                   </div>
 
-                  {/* Bottom Row in Full Hero: Subtext on Left + CTA on Right (Fades out when halved) */}
+                  {/* Bottom Row in Full Hero: Subtext on Left + Cult UI OrganicButton on Right */}
                   <motion.div
                     style={{
                       opacity: heroBottomOpacity,
@@ -364,28 +376,27 @@ export default function HeroAboutExperience({ onExploreClick }) {
                   >
                     {/* Left: Editorial Subtext */}
                     <div className="max-w-md">
-                      <p className="font-body text-white/90 text-sm sm:text-[15px] leading-relaxed tracking-normal font-normal drop-shadow">
-                        Multimodal intelligence datasets and AI-driven local runtime for personal operating systems.
-                      </p>
+                      <TextAnimate
+                        text="Multimodal intelligence datasets and AI-driven local runtime for personal operating systems."
+                        type="shiftInUp"
+                        delay={0.55}
+                        splitBy="words"
+                        as="p"
+                        className="font-body text-white/90 text-sm sm:text-[15px] leading-relaxed tracking-normal font-normal drop-shadow"
+                      />
                     </div>
 
-                    {/* Right: Dark Pill CTA + Lime Circle Arrow Button */}
-                    <div className="self-end md:self-auto flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={handleDiscoverClick}
-                        className="bg-[#18202F] hover:bg-[#121622] text-white text-[11px] sm:text-xs font-mono tracking-widest uppercase px-6 py-3 rounded-full shadow-lg transition-all duration-200 active:scale-[0.97] cursor-pointer"
-                      >
-                        Discover Amethyst
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleDiscoverClick}
-                        aria-label="Explore details"
-                        className="w-10 h-10 rounded-full bg-[#D5F278] hover:bg-[#c6e667] text-[#18202F] flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-md cursor-pointer"
-                      >
-                        <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.4]" />
-                      </button>
+                    {/* Right: Cult UI OrganicButton themed to Amethyst SVG icon */}
+                    <div className="self-end md:self-auto flex items-center">
+                      <OrganicButton
+                        href="https://github.com/Wayn-Git/Amethyst"
+                        label="Explore on GitHub"
+                        variantColor="amethyst"
+                        size="md"
+                        icon={
+                          <GitHubIcon className="w-4 h-4 text-white group-hover/organic:rotate-12 transition-transform duration-200" />
+                        }
+                      />
                     </div>
                   </motion.div>
                 </motion.div>
@@ -489,13 +500,15 @@ export default function HeroAboutExperience({ onExploreClick }) {
                     exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.2, ease: EASE_SMOOTH_OUT }}
                   >
-                    <button
-                      type="button"
-                      className="bg-[#181F2F] hover:bg-[#121622] text-white px-6 py-3 rounded-xl font-heading text-xs font-semibold tracking-wide flex items-center gap-2 shadow-xs transition-all active:scale-95 cursor-pointer"
-                    >
-                      <span>{aboutTabs[activeTab].cta}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-white/70" />
-                    </button>
+                    <OrganicButton
+                      href="https://github.com/Wayn-Git/Amethyst"
+                      label={aboutTabs[activeTab].cta}
+                      variantColor="amethyst"
+                      size="sm"
+                      icon={
+                        <ArrowRight className="organic-icon stroke-[2] transition-transform duration-200 group-hover/organic:translate-x-1" />
+                      }
+                    />
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -573,18 +586,43 @@ export default function HeroAboutExperience({ onExploreClick }) {
                 </div>
 
                 <div className="my-auto">
-                  <h1 className="font-heading text-white font-normal text-4xl sm:text-5xl leading-[1.08] tracking-tight drop-shadow">
-                    Engineering the future <br />
-                    <span className="font-light opacity-95">
-                      of personal intelligence.
-                    </span>
+                  <h1 className="font-heading text-white font-normal text-3xl sm:text-5xl leading-[1.08] tracking-tight drop-shadow flex flex-col">
+                    <TextAnimate
+                      text="Engineering the future"
+                      type="calmInUp"
+                      delay={0}
+                      splitBy="characters"
+                      as="span"
+                      className="font-heading font-normal text-3xl sm:text-5xl"
+                    />
+                    <TextAnimate
+                      text="of personal intelligence."
+                      type="calmInUp"
+                      delay={0.25}
+                      splitBy="characters"
+                      as="span"
+                      className="font-heading font-light opacity-95 text-3xl sm:text-5xl mt-1"
+                    />
                   </h1>
-                  <p className="font-body text-white/90 text-xs sm:text-sm mt-4 leading-relaxed max-w-sm">
-                    Multimodal intelligence datasets and AI-driven local runtime for personal operating systems.
-                  </p>
+                  <TextAnimate
+                    text="Multimodal intelligence datasets and AI-driven local runtime for personal operating systems."
+                    type="shiftInUp"
+                    delay={0.5}
+                    splitBy="words"
+                    as="p"
+                    className="font-body text-white/90 text-xs sm:text-sm mt-4 leading-relaxed max-w-sm"
+                  />
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 pt-2">
+                  <OrganicButton
+                    href="https://github.com/Wayn-Git/Amethyst"
+                    label="Explore on GitHub"
+                    variantColor="amethyst"
+                    size="sm"
+                    className="flex-1"
+                    icon={<GitHubIcon className="w-3.5 h-3.5 text-white" />}
+                  />
                   <button
                     type="button"
                     onClick={() => {
@@ -592,18 +630,8 @@ export default function HeroAboutExperience({ onExploreClick }) {
                         .getElementById('mobile-about')
                         ?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="flex-1 bg-[#18202F] text-white text-[11px] font-mono tracking-widest uppercase py-3 rounded-full text-center"
-                  >
-                    Discover Amethyst
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      document
-                        .getElementById('mobile-about')
-                        ?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className="w-10 h-10 rounded-full bg-[#D5F278] text-[#181F2F] flex items-center justify-center shrink-0"
+                    className="w-9 h-9 rounded-full bg-[#D5F278] text-[#181F2F] flex items-center justify-center shrink-0 cursor-pointer shadow-md"
+                    title="Explore about section"
                   >
                     <ArrowUpRight className="w-4 h-4 stroke-[2.4]" />
                   </button>
