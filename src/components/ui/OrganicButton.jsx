@@ -21,9 +21,9 @@ const organicButtonVariants = cva("flex w-fit flex-col select-none", {
       secondary:
         "text-[var(--organic-fg)] [--organic-fg:#181F2F] [--organic-surface:#ECEEEA] [--organic-left-surface:#ECEEEA] [--organic-left-fg:#181F2F] [--organic-right-surface:#DFE2DC] [--organic-right-fg:#181F2F] hover:[--organic-left-surface:#DFE2DC] hover:[--organic-right-surface:#ECEEEA]",
       lime:
-        "text-[var(--organic-fg)] [--organic-fg:#181F2F] [--organic-surface:#D5F278] [--organic-left-surface:#D5F278] [--organic-left-fg:#181F2F] [--organic-right-surface:#C7E760] [--organic-right-fg:#181F2F] hover:[--organic-left-surface:#C7E760] hover:[--organic-right-surface:#D5F278]",
+        "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#873FFF] [--organic-left-surface:#873FFF] [--organic-left-fg:#ffffff] [--organic-right-surface:#9B56FF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#9B56FF] hover:[--organic-right-surface:#873FFF] drop-shadow-[0_10px_24px_rgba(135,63,255,0.3)]",
       integrated:
-        "[--organic-surface:#18202F] [--organic-fg:#ffffff] [--organic-left-surface:#18202F] [--organic-left-fg:#ffffff] [--organic-right-surface:#D5F278] [--organic-right-fg:#18202F] hover:[--organic-left-surface:#D5F278] hover:[--organic-left-fg:#18202F] hover:[--organic-right-surface:#18202F] hover:[--organic-right-fg:#ffffff]",
+        "[--organic-surface:#18202F] [--organic-fg:#ffffff] [--organic-left-surface:#18202F] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#873FFF] hover:[--organic-left-fg:#ffffff] hover:[--organic-right-surface:#18202F] hover:[--organic-right-fg:#ffffff]",
     },
     size: {
       sm: "h-9 min-h-9 [&_.organic-icon]:w-3.5 [&_.organic-icon]:h-3.5 [&_.organic-label]:text-xs",

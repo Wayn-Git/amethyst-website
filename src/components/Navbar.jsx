@@ -76,43 +76,22 @@ export default function Navbar({
   }, []);
 
   const navLinks = [
-    { label: 'Knowledge', href: '#about' },
-    { label: 'Providers', href: '#about' },
+    { label: 'Home', section: 'home' },
     { label: 'How It Works', href: '#how-it-works' },
     { label: 'Production', href: '#production' },
     { label: 'Meet The Team', section: 'team' },
-    { label: 'Automation', href: '#about' },
     { label: 'Open Source', href: 'https://github.com/Wayn-Git/Amethyst' },
   ];
 
   const scrollToAnchor = (label) => {
-    const heroEl = document.getElementById('hero-experience');
-    if (label === 'Technology' || label === 'Knowledge' || label === 'Knowledge Base') {
-      if (heroEl) {
-        const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.24;
-        window.scrollTo({ top: target, behavior: 'smooth' });
-      }
-    } else if (label === 'Providers') {
-      if (heroEl) {
-        const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.56;
-        window.scrollTo({ top: target, behavior: 'smooth' });
-      }
+    if (label === 'Home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (label === 'How It Works') {
       const el = document.getElementById('how-it-works');
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
       }
-    } else if (label === 'Automation') {
-      if (heroEl) {
-        const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.72;
-        window.scrollTo({ top: target, behavior: 'smooth' });
-      }
-    } else if (label === 'Security') {
-      if (heroEl) {
-        const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.24;
-        window.scrollTo({ top: target, behavior: 'smooth' });
-      }
-    } else if (label === 'Architecture' || label === 'Production') {
+    } else if (label === 'Production') {
       const prodEl = document.getElementById('production');
       if (prodEl) {
         prodEl.scrollIntoView({ behavior: 'smooth' });
