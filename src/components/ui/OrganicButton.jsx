@@ -22,6 +22,8 @@ const organicButtonVariants = cva("flex w-fit flex-col select-none", {
         "text-[var(--organic-fg)] [--organic-fg:#181F2F] [--organic-surface:#ECEEEA] hover:[--organic-surface:#DFE2DC]",
       lime:
         "text-[var(--organic-fg)] [--organic-fg:#181F2F] [--organic-surface:#D5F278] hover:[--organic-surface:#C7E760]",
+      integrated:
+        "[--organic-surface:#18202F] [--organic-left-surface:#18202F] [--organic-left-fg:#ffffff] [--organic-right-surface:#D5F278] [--organic-right-fg:#18202F] hover:[--organic-left-surface:#D5F278] hover:[--organic-left-fg:#18202F] hover:[--organic-right-surface:#18202F] hover:[--organic-right-fg:#ffffff]",
     },
     size: {
       sm: "h-9 min-h-9 [&_.organic-icon]:w-3.5 [&_.organic-icon]:h-3.5 [&_.organic-label]:text-xs",
@@ -73,7 +75,7 @@ export const OrganicButton = forwardRef(
     },
     ref
   ) => {
-    const Comp = asChild ? Slot : "a";
+    const Comp = asChild ? Slot : href ? "a" : "button";
 
     const minWBySize = {
       sm: "min-w-[9rem]",
@@ -82,9 +84,8 @@ export const OrganicButton = forwardRef(
     };
     const minW = minWBySize[size ?? "md"];
 
-    const resolvedTarget = target ?? (isExternalHref(href) ? "_blank" : "_self");
-    const resolvedRel =
-      rel ?? (isExternalHref(href) ? "noopener noreferrer" : undefined);
+    const resolvedTarget = href ? (target ?? (isExternalHref(href) ? "_blank" : "_self")) : undefined;
+    const resolvedRel = href ? (rel ?? (isExternalHref(href) ? "noopener noreferrer" : undefined)) : undefined;
 
     return (
       <div
@@ -103,6 +104,7 @@ export const OrganicButton = forwardRef(
             className
           )}
           href={href}
+          type={Comp === "button" ? (props.type || "button") : undefined}
           ref={ref}
           rel={resolvedRel}
           target={resolvedTarget}
@@ -110,16 +112,16 @@ export const OrganicButton = forwardRef(
         >
           <div className="flex h-full min-h-0 min-w-0 flex-1 flex-row items-stretch">
             {/* Left Portion: Left Cap + Label + Descending Wall */}
-            <div className="flex h-full min-h-0 min-w-0 flex-1 items-stretch">
+            <div className="flex h-full min-h-0 min-w-0 flex-1 items-stretch [--organic-surface:var(--organic-left-surface,var(--organic-surface))] text-[var(--organic-left-fg,var(--organic-fg))]">
               <RoundedFlatRight />
 
               <div
                 className={cn(
-                  "flex h-full min-h-0 min-w-0 flex-1 items-center justify-start overflow-visible whitespace-nowrap bg-[var(--organic-surface)] pr-2 text-[var(--organic-fg)] transition-colors duration-300"
+                  "flex h-full min-h-0 min-w-0 flex-1 items-center justify-start overflow-visible whitespace-nowrap bg-[var(--organic-surface)] pr-2 transition-colors duration-300"
                 )}
               >
                 <span className="flex items-center justify-start pl-2 transition-[padding] duration-[var(--organic-duration,400ms)] ease-in-out">
-                  <span className="organic-label shrink-0 font-heading font-medium tracking-tight leading-none">
+                  <span className="organic-label shrink-0 font-heading font-medium tracking-tight leading-none uppercase">
                     {label}
                   </span>
                 </span>
@@ -129,11 +131,11 @@ export const OrganicButton = forwardRef(
             </div>
 
             {/* Right Portion: Ascending Wall + Icon + Right Cap */}
-            <div className="-ml-px flex h-full min-h-0 w-max shrink-0 items-stretch">
+            <div className="-ml-px flex h-full min-h-0 w-max shrink-0 items-stretch [--organic-surface:var(--organic-right-surface,var(--organic-surface))] text-[var(--organic-right-fg,var(--organic-fg))]">
               <AscendingWall />
               <div
                 className={cn(
-                  "flex h-full shrink-0 items-center justify-center overflow-visible whitespace-nowrap bg-[var(--organic-surface)] text-[var(--organic-fg)] transition-colors duration-300"
+                  "flex h-full shrink-0 items-center justify-center overflow-visible whitespace-nowrap bg-[var(--organic-surface)] transition-colors duration-300"
                 )}
               >
                 <span className="flex items-center px-1 transition-[padding] duration-[var(--organic-duration,400ms)] ease-in-out group-hover/organic:px-2.5">

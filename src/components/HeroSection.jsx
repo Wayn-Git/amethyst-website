@@ -68,7 +68,7 @@ export default function HeroSection({ onExploreClick }) {
           - Mobile: inset 8px, border-radius 20px
           - Transparent background and overflow: hidden so only the 12px canvas gap shows */}
       <div className="absolute inset-2 sm:inset-2.5 md:inset-3 rounded-[20px] overflow-hidden">
-        
+
         {/* Animated Visual Canvas with hardware-accelerated clipPath blooming */}
         <motion.div
           key={replayKey}
@@ -76,50 +76,50 @@ export default function HeroSection({ onExploreClick }) {
             isDirectOpen
               ? false
               : {
-                  clipPath: 'inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)',
-                  opacity: 0,
-                }
+                clipPath: 'inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)',
+                opacity: 0,
+              }
           }
           animate={
             phase === 'blank'
               ? {
-                  clipPath: 'inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)',
-                  opacity: 0,
-                }
+                clipPath: 'inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)',
+                opacity: 0,
+              }
               : phase === 'pill'
                 ? {
-                    clipPath: 'inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)',
-                    opacity: 1,
-                  }
+                  clipPath: 'inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)',
+                  opacity: 1,
+                }
                 : {
-                    // phase === 'open': smoothly blooms clipPath from centered pill (200px round) to 20px docked frame
-                    clipPath: 'inset(calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) round 20px)',
-                    opacity: 1,
-                  }
+                  // phase === 'open': smoothly blooms clipPath from centered pill (200px round) to 20px docked frame
+                  clipPath: 'inset(calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) round 20px)',
+                  opacity: 1,
+                }
           }
           transition={
             isDirectOpen
               ? { duration: 0 }
               : phase === 'pill'
                 ? {
-                    opacity: { duration: 0.45, ease: 'easeOut' },
-                  }
+                  opacity: { duration: 0.45, ease: 'easeOut' },
+                }
                 : phase === 'open'
                   ? {
-                      clipPath: { duration: 2.0, ease: [0.85, 0, 0.15, 1] },
-                    }
+                    clipPath: { duration: 2.0, ease: [0.85, 0, 0.15, 1] },
+                  }
                   : { duration: 0 }
           }
           className="relative w-full h-full overflow-hidden"
         >
-            {/* Live WebGL Shader Background (stable 100% canvas, zero buffer reallocation jank) */}
-            <div className="absolute inset-0 pointer-events-none">
-              <SkyGradient speed={phase === 'open' ? 90 : 120} />
-            </div>
+          {/* Live WebGL Shader Background (stable 100% canvas, zero buffer reallocation jank) */}
+          <div className="absolute inset-0 pointer-events-none">
+            <SkyGradient speed={phase === 'open' ? 90 : 120} />
+          </div>
 
-            {/* Cinematic Vignette */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/25 pointer-events-none" />
-          </motion.div>
+          {/* Cinematic Vignette */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/25 pointer-events-none" />
+        </motion.div>
 
         {/* Hero Content: Top Nav, Headline, Subtitle, CTA */}
         <AnimatePresence>
@@ -149,8 +149,8 @@ export default function HeroSection({ onExploreClick }) {
                   transition={{ duration: 0.8, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
                   className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] tracking-[-0.035em] text-white leading-[1.04] drop-shadow-md"
                 >
-                  Engineering the future <br />
-                  <span className="font-light opacity-95">of personal intelligence.</span>
+                  One mind for your <br />
+                  <span className="font-light opacity-95">digital life.</span>
                 </motion.h1>
               </div>
 
