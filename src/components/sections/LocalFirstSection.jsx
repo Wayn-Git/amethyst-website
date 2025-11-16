@@ -33,7 +33,7 @@ export default function LocalFirstSection() {
   return (
     <section
       id="local-first"
-      className="w-full bg-[#07090E] text-white py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative"
+      className="w-full bg-[#F7F7F5] text-[#181F2F] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative"
     >
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
@@ -44,16 +44,16 @@ export default function LocalFirstSection() {
           transition={enter(0.7)}
           className="mb-14 sm:mb-18"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono tracking-widest uppercase mb-4 text-[#D5F278]">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#D5F278]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/5 border border-black/10 text-xs font-mono tracking-widest uppercase mb-4 text-[#181F2F]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#873FFF]" />
             <span>SECURITY ARCHITECTURE</span>
           </div>
 
-          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-white mb-4">
+          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F] mb-4">
             Local-first
           </h2>
 
-          <p className="font-body text-sm sm:text-base text-white/60 max-w-2xl leading-relaxed">
+          <p className="font-body text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
             Your data in SQLite, secrets in the keychain, a gate on every write. Built from day one for developers who refuse to pipe proprietary code through third-party cloud proxies.
           </p>
         </motion.div>
@@ -66,23 +66,23 @@ export default function LocalFirstSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={SCROLL_VIEWPORT}
             transition={enter(0.75, 0.1)}
-            className="p-6 rounded-2xl bg-[#0B0F18] border border-white/10 flex flex-col justify-between"
+            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-sm flex flex-col justify-between hover:border-black/20 hover:shadow-md transition-all group"
           >
             <div>
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-5 text-amber-400">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-5 text-amber-600">
                 <Database className="w-5 h-5" />
               </div>
-              <h3 className="font-heading font-semibold text-lg text-white mb-2 tracking-tight">
+              <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-2 tracking-tight">
                 Your data in SQLite
               </h3>
-              <p className="font-body text-xs sm:text-[13px] text-white/60 leading-relaxed mb-4">
+              <p className="font-body text-xs sm:text-[13px] text-neutral-600 leading-relaxed mb-4">
                 Full conversation history, vector embeddings, file indexes, and state machines live in single, inspectable SQLite files on your SSD.
               </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-black/60 border border-white/10 font-mono text-[11px] text-white/70 space-y-1">
+            <div className="p-3 rounded-xl bg-[#18202F] border border-black/10 font-mono text-[11px] text-white/80 space-y-1">
               <div className="text-[#D5F278]">~/.amethyst/store.sqlite</div>
-              <div className="text-[10px] text-white/40">WAL Mode · Strict Enclave</div>
+              <div className="text-[10px] text-white/50">WAL Mode · Strict Enclave</div>
             </div>
           </motion.div>
 
@@ -92,23 +92,23 @@ export default function LocalFirstSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={SCROLL_VIEWPORT}
             transition={enter(0.75, 0.2)}
-            className="p-6 rounded-2xl bg-[#0B0F18] border border-white/10 flex flex-col justify-between"
+            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-sm flex flex-col justify-between hover:border-black/20 hover:shadow-md transition-all group"
           >
             <div>
-              <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-5 text-sky-400">
+              <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-5 text-sky-600">
                 <KeyRound className="w-5 h-5" />
               </div>
-              <h3 className="font-heading font-semibold text-lg text-white mb-2 tracking-tight">
+              <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-2 tracking-tight">
                 Secrets in the Keychain
               </h3>
-              <p className="font-body text-xs sm:text-[13px] text-white/60 leading-relaxed mb-4">
+              <p className="font-body text-xs sm:text-[13px] text-neutral-600 leading-relaxed mb-4">
                 API keys and database credentials are stored directly in your OS hardware security enclave. Never written to plaintext disk or config files.
               </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-black/60 border border-white/10 font-mono text-[11px] text-white/70 space-y-1">
+            <div className="p-3 rounded-xl bg-[#18202F] border border-black/10 font-mono text-[11px] text-white/80 space-y-1">
               <div className="text-sky-300">Apple Keychain / Secret Service</div>
-              <div className="text-[10px] text-white/40">Hardware Touch ID protected</div>
+              <div className="text-[10px] text-white/50">Hardware Touch ID protected</div>
             </div>
           </motion.div>
 
@@ -118,23 +118,23 @@ export default function LocalFirstSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={SCROLL_VIEWPORT}
             transition={enter(0.75, 0.3)}
-            className="p-6 rounded-2xl bg-[#0B0F18] border border-white/10 flex flex-col justify-between"
+            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-sm flex flex-col justify-between hover:border-black/20 hover:shadow-md transition-all group"
           >
             <div>
-              <div className="w-10 h-10 rounded-xl bg-[#D5F278]/10 border border-[#D5F278]/20 flex items-center justify-center mb-5 text-[#D5F278]">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-5 text-emerald-600">
                 <ShieldAlert className="w-5 h-5" />
               </div>
-              <h3 className="font-heading font-semibold text-lg text-white mb-2 tracking-tight">
+              <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-2 tracking-tight">
                 A gate on every write
               </h3>
-              <p className="font-body text-xs sm:text-[13px] text-white/60 leading-relaxed mb-4">
+              <p className="font-body text-xs sm:text-[13px] text-neutral-600 leading-relaxed mb-4">
                 Read-only analysis happens instantaneously. Every file modification, git commit, or command execution pauses for your explicit confirmation.
               </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-black/60 border border-white/10 font-mono text-[11px] text-white/70 space-y-1">
+            <div className="p-3 rounded-xl bg-[#18202F] border border-black/10 font-mono text-[11px] text-white/80 space-y-1">
               <div className="text-emerald-300">Deterministic Write Gate</div>
-              <div className="text-[10px] text-white/40">Zero unauthorized mutations</div>
+              <div className="text-[10px] text-white/50">Zero unauthorized mutations</div>
             </div>
           </motion.div>
         </div>

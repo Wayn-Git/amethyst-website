@@ -38,13 +38,13 @@ export default function InstallSection() {
   return (
     <section
       id="install"
-      className="w-full bg-[#07090E] text-white py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative overflow-hidden"
+      className="w-full bg-[#F7F7F5] text-[#181F2F] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative overflow-hidden"
     >
       {/* Halftone / Dot Grid pattern fading in on the right edge */}
       <div
-        className="absolute right-0 top-0 bottom-0 w-1/3 opacity-25 pointer-events-none"
+        className="absolute right-0 top-0 bottom-0 w-1/3 opacity-20 pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(rgba(0,0,0,0.2) 1px, transparent 1px)',
           backgroundSize: '16px 16px',
           maskImage: 'linear-gradient(to right, transparent, black)',
           WebkitMaskImage: 'linear-gradient(to right, transparent, black)',
@@ -60,13 +60,13 @@ export default function InstallSection() {
           transition={enter(0.7)}
           className="mb-14 sm:mb-18"
         >
-          <div className="font-mono text-xs uppercase tracking-widest text-white/50 mb-3">
+          <div className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-3">
             INSTALL
           </div>
-          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-white mb-3">
+          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F] mb-3">
             Install once.
           </h2>
-          <p className="font-body text-sm sm:text-base text-white/60 max-w-xl leading-relaxed">
+          <p className="font-body text-sm sm:text-base text-neutral-600 max-w-xl leading-relaxed">
             Put Amethyst on the computer your agents run on, then pair your phone from it.
           </p>
         </motion.div>
@@ -79,26 +79,26 @@ export default function InstallSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={SCROLL_VIEWPORT}
             transition={enter(0.7, 0.05)}
-            className="p-6 rounded-2xl bg-[#121622] border border-white/10 flex flex-col justify-between hover:border-white/20 transition-colors group"
+            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-sm flex flex-col justify-between hover:border-black/20 hover:shadow-md transition-all group"
           >
             <div>
-              <div className="w-8 h-8 flex items-center justify-center text-white mb-4">
+              <div className="w-8 h-8 flex items-center justify-center text-[#181F2F] mb-4">
                 <Apple className="w-6 h-6" />
               </div>
-              <h3 className="font-heading font-semibold text-lg text-white mb-2">
+              <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-2">
                 Mac
               </h3>
-              <p className="font-body text-xs text-white/60 leading-relaxed mb-4">
+              <p className="font-body text-xs text-neutral-600 leading-relaxed mb-4">
                 Open Amethyst and it starts the host itself. Or install with Homebrew:
               </p>
 
               {/* Code Box with Copy */}
-              <div className="flex items-center justify-between p-2.5 rounded-xl bg-black/60 border border-white/10 font-mono text-[11px] text-white/80 mb-6">
+              <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#18202F] border border-black/10 font-mono text-[11px] text-white/90 mb-6">
                 <span className="truncate mr-2">brew install --cask amethyst</span>
                 <button
                   type="button"
                   onClick={() => handleCopy('brew install --cask amethyst', setCopiedMac)}
-                  className="text-white/40 hover:text-white transition-colors cursor-pointer shrink-0"
+                  className="text-white/50 hover:text-white transition-colors cursor-pointer shrink-0"
                   title="Copy command"
                 >
                   {copiedMac ? (
@@ -113,7 +113,7 @@ export default function InstallSection() {
             <button
               type="button"
               onClick={() => alert('Downloading Amethyst for macOS (Apple Silicon & Intel)...')}
-              className="w-full py-2.5 px-4 rounded-full bg-white hover:bg-neutral-100 text-[#121622] font-heading font-semibold text-xs tracking-tight flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer shadow-md"
+              className="w-full py-2.5 px-4 rounded-full bg-[#18202F] hover:bg-[#121622] text-white font-heading font-semibold text-xs tracking-tight flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer shadow-md"
             >
               <Apple className="w-3.5 h-3.5" />
               <span>Download for Mac</span>
@@ -126,16 +126,16 @@ export default function InstallSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={SCROLL_VIEWPORT}
             transition={enter(0.7, 0.1)}
-            className="p-6 rounded-2xl bg-[#121622] border border-white/10 flex flex-col justify-between hover:border-white/20 transition-colors group"
+            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-sm flex flex-col justify-between hover:border-black/20 hover:shadow-md transition-all group"
           >
             <div>
-              <div className="w-8 h-8 flex items-center justify-center text-white mb-4">
+              <div className="w-8 h-8 flex items-center justify-center text-[#181F2F] mb-4">
                 <WindowsIcon className="w-5 h-5" />
               </div>
-              <h3 className="font-heading font-semibold text-lg text-white mb-2">
+              <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-2">
                 Windows
               </h3>
-              <p className="font-body text-xs text-white/60 leading-relaxed mb-6">
+              <p className="font-body text-xs text-neutral-600 leading-relaxed mb-6">
                 Run the Installer and Amethyst starts the host itself. The Installer isn't signed yet, so Windows asks you to confirm it once.
               </p>
             </div>
@@ -143,7 +143,7 @@ export default function InstallSection() {
             <button
               type="button"
               onClick={() => alert('Downloading Amethyst Installer for Windows (x64 / ARM64)...')}
-              className="w-full py-2.5 px-4 rounded-full bg-white hover:bg-neutral-100 text-[#121622] font-heading font-semibold text-xs tracking-tight flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer shadow-md"
+              className="w-full py-2.5 px-4 rounded-full bg-[#18202F] hover:bg-[#121622] text-white font-heading font-semibold text-xs tracking-tight flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer shadow-md"
             >
               <WindowsIcon className="w-3.5 h-3.5" />
               <span>Download for PC</span>
@@ -156,28 +156,28 @@ export default function InstallSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={SCROLL_VIEWPORT}
             transition={enter(0.7, 0.15)}
-            className="p-6 rounded-2xl bg-[#121622] border border-white/10 flex flex-col justify-between hover:border-white/20 transition-colors group"
+            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-sm flex flex-col justify-between hover:border-black/20 hover:shadow-md transition-all group"
           >
             <div>
-              <div className="w-8 h-8 flex items-center justify-center text-white mb-4">
+              <div className="w-8 h-8 flex items-center justify-center text-[#181F2F] mb-4">
                 <LinuxTuxIcon className="w-6 h-6" />
               </div>
-              <h3 className="font-heading font-semibold text-lg text-white mb-2">
+              <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-2">
                 Linux and servers
               </h3>
-              <p className="font-body text-xs text-white/60 leading-relaxed mb-4">
-                The host, plus the desktop app when there is a display. Then run <code className="text-[#D5F278] font-mono text-[11px]">amethyst-host install</code>.
+              <p className="font-body text-xs text-neutral-600 leading-relaxed mb-4">
+                The host, plus the desktop app when there is a display. Then run <code className="text-[#873FFF] font-mono text-[11px]">amethyst-host install</code>.
               </p>
 
               {/* Code Box with Copy */}
-              <div className="flex items-center justify-between p-2.5 rounded-xl bg-black/60 border border-white/10 font-mono text-[11px] text-white/80 mb-6">
+              <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#18202F] border border-black/10 font-mono text-[11px] text-white/90 mb-6">
                 <span className="truncate mr-2">curl -fsSL https://get.amethyst.app | sh</span>
                 <button
                   type="button"
                   onClick={() =>
                     handleCopy('curl -fsSL https://get.amethyst.app | sh', setCopiedLinux)
                   }
-                  className="text-white/40 hover:text-white transition-colors cursor-pointer shrink-0"
+                  className="text-white/50 hover:text-white transition-colors cursor-pointer shrink-0"
                   title="Copy curl script"
                 >
                   {copiedLinux ? (
@@ -192,9 +192,9 @@ export default function InstallSection() {
             <button
               type="button"
               onClick={() => alert('Linux Package: .deb, .rpm, and AppImage available on GitHub Releases.')}
-              className="w-full py-2.5 px-4 rounded-full bg-white/10 hover:bg-white/15 text-white font-heading font-semibold text-xs tracking-tight flex items-center justify-center gap-2 border border-white/15 transition-transform active:scale-95 cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-full bg-black/5 hover:bg-black/10 text-[#181F2F] font-heading font-semibold text-xs tracking-tight flex items-center justify-center gap-2 border border-black/10 transition-transform active:scale-95 cursor-pointer"
             >
-              <Terminal className="w-3.5 h-3.5 text-[#D5F278]" />
+              <Terminal className="w-3.5 h-3.5 text-[#873FFF]" />
               <span>Server Docs & CLI</span>
             </button>
           </motion.div>
@@ -205,17 +205,17 @@ export default function InstallSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={SCROLL_VIEWPORT}
             transition={enter(0.7, 0.2)}
-            className="p-6 rounded-2xl bg-[#121622] border border-white/10 flex flex-col justify-between hover:border-white/20 transition-colors group"
+            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-sm flex flex-col justify-between hover:border-black/20 hover:shadow-md transition-all group"
           >
             <div>
-              <div className="w-8 h-8 flex items-center justify-center text-white mb-4">
+              <div className="w-8 h-8 flex items-center justify-center text-[#181F2F] mb-4">
                 <Smartphone className="w-6 h-6" />
               </div>
-              <h3 className="font-heading font-semibold text-lg text-white mb-2">
+              <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-2">
                 iPhone
               </h3>
-              <p className="font-body text-xs text-white/60 leading-relaxed mb-6">
-                Get the app, then scan the code from <span className="text-white/80">Pair iPhone...</span> in the Mac menu bar, the Windows or Linux app, or <code className="text-[#D5F278] font-mono text-[11px]">amethyst-host pair</code>.
+              <p className="font-body text-xs text-neutral-600 leading-relaxed mb-6">
+                Get the app, then scan the code from <span className="text-neutral-800 font-medium">Pair iPhone...</span> in the Mac menu bar, the Windows or Linux app, or <code className="text-[#873FFF] font-mono text-[11px]">amethyst-host pair</code>.
               </p>
             </div>
 
@@ -224,11 +224,11 @@ export default function InstallSection() {
               href="https://apps.apple.com"
               target="_blank"
               rel="noreferrer"
-              className="w-full py-2.5 px-4 rounded-xl bg-black hover:bg-black/80 text-white border border-white/20 font-body text-xs flex items-center justify-center gap-2.5 transition-transform active:scale-95 shadow-sm"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#18202F] hover:bg-black text-white border border-black/10 font-body text-xs flex items-center justify-center gap-2.5 transition-transform active:scale-95 shadow-sm"
             >
               <Apple className="w-4 h-4 fill-white" />
               <div className="text-left leading-none">
-                <div className="text-[9px] uppercase tracking-wider text-white/50">Download on the</div>
+                <div className="text-[9px] uppercase tracking-wider text-white/60">Download on the</div>
                 <div className="font-heading font-semibold text-xs text-white">App Store</div>
               </div>
             </a>

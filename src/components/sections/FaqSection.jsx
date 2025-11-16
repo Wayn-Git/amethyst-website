@@ -63,7 +63,7 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="w-full bg-[#07090E] text-white py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative"
+      className="w-full bg-[#F7F7F5] text-[#181F2F] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative"
     >
       <div className="max-w-4xl mx-auto">
         {/* Section Heading */}
@@ -74,13 +74,16 @@ export default function FaqSection() {
           transition={enter(0.7)}
           className="mb-14 sm:mb-18"
         >
-          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-white">
+          <div className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-3">
+            FREQUENTLY ASKED
+          </div>
+          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F]">
             A few things to know before you start.
           </h2>
         </motion.div>
 
         {/* Accordion List */}
-        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08] mb-14">
+        <div className="divide-y divide-black/[0.08] border-y border-black/[0.08] mb-14">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
 
@@ -97,11 +100,11 @@ export default function FaqSection() {
                     <motion.span
                       animate={{ rotate: isOpen ? 90 : 0 }}
                       transition={{ duration: 0.2, ease: 'easeInOut' }}
-                      className="text-white/40 group-hover:text-white transition-colors text-xs font-mono shrink-0 select-none"
+                      className="text-[#873FFF] group-hover:text-[#6a24dc] transition-colors text-xs font-mono shrink-0 select-none"
                     >
                       ▶
                     </motion.span>
-                    <span className="font-heading font-normal text-sm sm:text-base text-white/90 group-hover:text-white transition-colors tracking-tight">
+                    <span className="font-heading font-normal text-sm sm:text-base text-[#181F2F] group-hover:text-[#873FFF] transition-colors tracking-tight">
                       {item.question}
                     </span>
                   </div>
@@ -120,7 +123,7 @@ export default function FaqSection() {
                       }}
                       className="overflow-hidden"
                     >
-                      <div className="pl-6 sm:pl-7 pt-3 pb-2 text-xs sm:text-[13px] font-body text-white/60 leading-relaxed max-w-2xl">
+                      <div className="pl-6 sm:pl-7 pt-3 pb-2 text-xs sm:text-[13px] font-body text-neutral-600 leading-relaxed max-w-2xl">
                         {item.answer}
                       </div>
                     </motion.div>
@@ -137,13 +140,13 @@ export default function FaqSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={enter(0.7, 0.2)}
-          className="flex flex-wrap items-center gap-6 sm:gap-8 text-xs font-mono text-white/70"
+          className="flex flex-wrap items-center gap-6 sm:gap-8 text-xs font-mono text-neutral-600"
         >
           <a
             href="https://github.com/Wayn-Git/Amethyst#installation"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
+            className="hover:text-[#181F2F] underline underline-offset-4 decoration-black/20 hover:decoration-black transition-colors"
           >
             Installation help
           </a>
@@ -151,7 +154,7 @@ export default function FaqSection() {
             href="https://discord.gg"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
+            className="hover:text-[#181F2F] underline underline-offset-4 decoration-black/20 hover:decoration-black transition-colors"
           >
             Discord support
           </a>
@@ -159,7 +162,7 @@ export default function FaqSection() {
             href="https://github.com/Wayn-Git/Amethyst/issues"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
+            className="hover:text-[#181F2F] underline underline-offset-4 decoration-black/20 hover:decoration-black transition-colors"
           >
             Report an issue
           </a>

@@ -98,7 +98,7 @@ export default function WhatItDoesSection() {
   return (
     <section
       id="what-it-does"
-      className="w-full bg-[#07090E] text-white py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative"
+      className="w-full bg-[#F7F7F5] text-[#181F2F] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative"
     >
       <div className="max-w-6xl mx-auto">
         {/* Section Heading */}
@@ -109,15 +109,16 @@ export default function WhatItDoesSection() {
           transition={enter(0.7)}
           className="mb-14 sm:mb-18"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono tracking-widest uppercase mb-4 text-[#D5F278]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/5 border border-black/10 text-xs font-mono tracking-widest uppercase mb-4 text-[#181F2F]">
+            <span className="w-2 h-2 rounded-full bg-[#873FFF] shadow-[0_0_8px_#873FFF]" />
             <span>CAPABILITIES</span>
           </div>
 
-          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-white mb-4">
+          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F] mb-4">
             What it does
           </h2>
 
-          <p className="font-body text-sm sm:text-base text-white/60 max-w-2xl leading-relaxed">
+          <p className="font-body text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
             Agent loop, library, connectors, skills, daily briefing, memory. Everything an engineer needs to turn terminal CLIs into an autonomous companion.
           </p>
         </motion.div>
@@ -136,39 +137,39 @@ export default function WhatItDoesSection() {
                 viewport={SCROLL_VIEWPORT}
                 transition={enter(0.75, enterAt(idx, 0.08))}
                 onClick={() => setSelectedCap(cap.id)}
-                className={`p-6 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between group ${
+                className={`p-6 sm:p-7 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between group ${
                   isSelected
-                    ? 'bg-[#121826] border-white/25 shadow-[0_12px_36px_rgba(0,0,0,0.5)]'
-                    : 'bg-[#0B0F18] border-white/10 hover:border-white/20 hover:bg-[#0E1422]'
+                    ? 'bg-white border-[#873FFF] shadow-[0_12px_36px_rgba(135,63,255,0.12)] ring-1 ring-[#873FFF]/20'
+                    : 'bg-white border-black/[0.08] hover:border-black/20 hover:shadow-md'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div
-                      className="w-10 h-10 rounded-xl flex items-center justify-center border border-white/10"
+                      className="w-10 h-10 rounded-xl flex items-center justify-center border border-black/[0.06]"
                       style={{ backgroundColor: `${cap.accent}15` }}
                     >
                       <Icon className="w-5 h-5" style={{ color: cap.accent }} />
                     </div>
 
-                    <span className="font-mono text-[10px] tracking-wider uppercase px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/60">
+                    <span className="font-mono text-[10px] tracking-wider uppercase px-2 py-0.5 rounded-full bg-black/5 border border-black/[0.06] text-neutral-600">
                       {cap.badge}
                     </span>
                   </div>
 
-                  <h3 className="font-heading font-semibold text-lg text-white mb-2 tracking-tight group-hover:text-[#D5F278] transition-colors">
+                  <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-2 tracking-tight group-hover:text-[#873FFF] transition-colors">
                     {cap.title}
                   </h3>
 
-                  <p className="font-body text-xs sm:text-[13px] text-white/60 leading-relaxed mb-4">
+                  <p className="font-body text-xs sm:text-[13px] text-neutral-600 leading-relaxed mb-4">
                     {cap.description}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/10 space-y-1.5">
+                <div className="pt-4 border-t border-black/[0.06] space-y-1.5">
                   {cap.details.map((detail, dIdx) => (
-                    <div key={dIdx} className="flex items-start gap-2 text-[11px] font-body text-white/70">
-                      <span className="w-1 h-1 rounded-full bg-[#D5F278] mt-1.5 shrink-0" />
+                    <div key={dIdx} className="flex items-start gap-2 text-[11px] font-body text-neutral-700">
+                      <span className="w-1 h-1 rounded-full bg-[#873FFF] mt-1.5 shrink-0" />
                       <span>{detail}</span>
                     </div>
                   ))}

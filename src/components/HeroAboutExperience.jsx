@@ -6,7 +6,7 @@ import {
   useTransform,
   useMotionValueEvent,
 } from 'motion/react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, RotateCcw } from 'lucide-react';
 import SkyGradient from './SkyGradient';
 import {
   KnowledgeStage,
@@ -36,7 +36,6 @@ const EASE_SMOOTH_OUT = [0.22, 1, 0.36, 1];
 export default function HeroAboutExperience({
   onExploreClick,
   onBootComplete,
-  hasBooted = false,
 }) {
   const containerRef = useRef(null);
   const isClickingTab = useRef(false);
@@ -46,19 +45,18 @@ export default function HeroAboutExperience({
     typeof window !== 'undefined'
       ? new URLSearchParams(window.location.search).get('state')
       : null;
-  const isDirectOpen = urlParam === 'open' || urlParam === '3' || hasBooted;
+  const isDirectOpen = urlParam === 'open' || urlParam === '3';
   const isDirectPill = urlParam === 'pill' || urlParam === '1';
 
   const initialPhase = isDirectOpen ? 'open' : isDirectPill ? 'pill' : 'blank';
   const [phase, setPhase] = useState(initialPhase);
   const [showContent, setShowContent] = useState(isDirectOpen);
+  const [replayKey, setReplayKey] = useState(0);
 
   const onBootCompleteRef = useRef(onBootComplete);
   useEffect(() => {
     onBootCompleteRef.current = onBootComplete;
   }, [onBootComplete]);
-
-  const hasBootedRef = useRef(false);
 
   // 2. Responsive detection
   const [isDesktop, setIsDesktop] = useState(() => {
@@ -76,15 +74,13 @@ export default function HeroAboutExperience({
     return () => window.removeEventListener('resize', checkDesktop);
   }, []);
 
-  // 3. Phased Hero boot-up sequence on initial mount (runs strictly ONCE)
+  // 3. Phased Hero boot-up sequence on initial mount and on replay
   useEffect(() => {
     if (isDirectOpen) {
       onBootCompleteRef.current?.();
       return;
     }
     if (isDirectPill) return;
-
-    if (hasBootedRef.current) return;
 
     const pillTimer = setTimeout(() => {
       setPhase('pill');
@@ -95,7 +91,6 @@ export default function HeroAboutExperience({
     }, 1050);
 
     const contentTimer = setTimeout(() => {
-      hasBootedRef.current = true;
       setShowContent(true);
       onBootCompleteRef.current?.();
     }, 2200);
@@ -105,7 +100,7 @@ export default function HeroAboutExperience({
       clearTimeout(openTimer);
       clearTimeout(contentTimer);
     };
-  }, [isDirectOpen, isDirectPill]);
+  }, [replayKey, isDirectOpen, isDirectPill]);
 
   // 4. Framer Motion useScroll on unified runway
   const { scrollYProgress } = useScroll({
@@ -235,7 +230,7 @@ export default function HeroAboutExperience({
 
   return (
     <section
-      id="hero-experience"
+      id="about"
       ref={containerRef}
       className={`relative w-full bg-[#F7F7F5] ${
         isDesktop ? 'h-[450vh]' : 'flex flex-col'
@@ -247,7 +242,6 @@ export default function HeroAboutExperience({
          =================================================================== */}
       {isDesktop ? (
         <div className="sticky top-0 h-screen w-full p-2 sm:p-2.5 md:p-3 relative overflow-hidden select-none [perspective:1400px]">
-          
           {/* ==============================================================
               TOP CARD: HERO SECTION -> HALVED HERO BANNER
               Starts 100% full screen (calc(100vh - 24px)), shrinks on scroll
@@ -264,8 +258,26 @@ export default function HeroAboutExperience({
             }}
             className="w-full overflow-hidden relative border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.08)] will-change-[height,transform]"
           >
+            {/* Subtle Replay Trigger in top-right corner of Hero card */}
+            <button
+              type="button"
+              onClick={() => {
+                if (urlParam) {
+                  window.history.replaceState({}, '', window.location.pathname);
+                }
+                setPhase('blank');
+                setShowContent(false);
+                setReplayKey((k) => k + 1);
+              }}
+              title="Replay boot up animation"
+              className="absolute top-4 right-4 z-40 w-7 h-7 rounded-full bg-black/20 hover:bg-black/40 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer shadow-md"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+            </button>
+
             {/* Animated Canvas with hardware-accelerated clipPath blooming */}
             <motion.div
+              key={replayKey}
               initial={
                 isDirectOpen
                   ? false
@@ -388,8 +400,8 @@ export default function HeroAboutExperience({
                       />
                     </div>
 
-                    {/* Right: Cult UI OrganicButton themed to Amethyst SVG icon */}
-                    <div className="self-end md:self-auto flex items-center">
+                    {/* Right: Cult UI OrganicButton themed to Amethyst SVG icon + Explore Arrow */}
+                    <div className="self-end md:self-auto flex items-center gap-3">
                       <OrganicButton
                         href="https://github.com/Wayn-Git/Amethyst"
                         label="Explore on GitHub"
@@ -399,6 +411,14 @@ export default function HeroAboutExperience({
                           <GitHubIcon className="w-4 h-4 text-white group-hover/organic:rotate-12 transition-transform duration-200" />
                         }
                       />
+                      <button
+                        type="button"
+                        onClick={onExploreClick}
+                        className="w-11 h-11 rounded-full bg-[#D5F278] hover:bg-[#c8e962] text-[#181F2F] flex items-center justify-center cursor-pointer shadow-md active:scale-95 transition-all group"
+                        title="Scroll to explore features"
+                      >
+                        <ArrowUpRight className="w-5 h-5 stroke-[2.4] group-hover:rotate-45 transition-transform duration-200" />
+                      </button>
                     </div>
                   </motion.div>
                 </motion.div>
