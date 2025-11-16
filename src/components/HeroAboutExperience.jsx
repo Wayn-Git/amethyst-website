@@ -9,10 +9,10 @@ import {
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import SkyGradient from './SkyGradient';
 import {
+  KnowledgeStage,
   AutomationStage,
   IntegrationsStage,
   ProvidersStage,
-  SecurityStage,
   aboutTabs,
 } from './AboutSection';
 import TextAnimate from './ui/TextAnimate';
@@ -121,13 +121,13 @@ export default function HeroAboutExperience({
     if (latest < 0.16) {
       setActiveTab(0);
     } else if (latest < 0.32) {
-      setActiveTab(0); // Automation
+      setActiveTab(0); // Knowledge Base
     } else if (latest < 0.48) {
       setActiveTab(1); // Integrations
     } else if (latest < 0.64) {
       setActiveTab(2); // Intelligence
     } else {
-      setActiveTab(3); // Security
+      setActiveTab(3); // Automation
     }
   });
 
@@ -549,10 +549,10 @@ export default function HeroAboutExperience({
                   className="relative z-10 w-full max-w-[420px] flex items-center justify-center mb-4 will-change-transform"
                 >
                   <AnimatePresence mode="wait" initial={false}>
-                    {activeTab === 0 && <AutomationStage key="automation" />}
+                    {activeTab === 0 && <KnowledgeStage key="knowledge" />}
                     {activeTab === 1 && <IntegrationsStage key="integrations" />}
                     {activeTab === 2 && <ProvidersStage key="providers" />}
-                    {activeTab === 3 && <SecurityStage key="security" />}
+                    {activeTab === 3 && <AutomationStage key="automation" />}
                   </AnimatePresence>
                 </motion.div>
               </motion.div>
@@ -742,7 +742,7 @@ export default function HeroAboutExperience({
                 <div className="relative z-10 w-full max-w-[340px] flex items-center justify-center">
                   <AnimatePresence mode="wait" initial={false}>
                     {activeTab === 0 && (
-                      <AutomationStage key="automation-m" isMobile />
+                      <KnowledgeStage key="knowledge-m" isMobile />
                     )}
                     {activeTab === 1 && (
                       <IntegrationsStage key="integrations-m" isMobile />
@@ -751,7 +751,7 @@ export default function HeroAboutExperience({
                       <ProvidersStage key="providers-m" isMobile />
                     )}
                     {activeTab === 3 && (
-                      <SecurityStage key="security-m" isMobile />
+                      <AutomationStage key="automation-m" isMobile />
                     )}
                   </AnimatePresence>
                 </div>
