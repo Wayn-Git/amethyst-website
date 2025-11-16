@@ -18,6 +18,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import OrganicButton from './ui/OrganicButton';
+import { InViewTitle } from './ui/InViewTitle';
 
 function GitHubIcon({ className = 'w-4 h-4' }) {
   return (
@@ -108,21 +109,33 @@ export default function BuildInProduction() {
       {/* Editorial Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
         <div>
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 font-mono text-xs font-semibold tracking-wider uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 font-mono text-xs font-semibold tracking-wider uppercase mb-3">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            Infrastructure Ready
-          </span>
-          <h2 className="font-heading font-medium text-3xl sm:text-5xl lg:text-6xl text-[#181F2F] tracking-tight">
-            Build in Production.
-          </h2>
+            <InViewTitle text="Infrastructure Ready" variant="tracking" as="span" />
+          </div>
+          <InViewTitle
+            text="Build in Production."
+            variant="wipe"
+            as="h2"
+            className="font-heading font-medium text-3xl sm:text-5xl lg:text-6xl text-[#181F2F] tracking-tight"
+          />
         </div>
-        <p className="font-body text-[#181F2F]/70 text-sm sm:text-base max-w-md leading-relaxed">
-          Engineered for mission-critical offline operations, bare-metal deployment, and sandboxed AI agency with zero cloud dependencies.
-        </p>
+        <InViewTitle
+          text="Engineered for mission-critical offline operations, bare-metal deployment, and sandboxed AI agency with zero cloud dependencies."
+          variant="blur"
+          as="p"
+          className="font-body text-[#181F2F]/70 text-sm sm:text-base max-w-md leading-relaxed"
+        />
       </div>
 
       {/* Production Deployment Stage / Terminal */}
-      <div className="rounded-3xl bg-[#131722] border border-black/[0.08] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.14)] p-5 sm:p-8 mb-8 overflow-hidden relative group text-white">
+      <motion.div
+        initial={{ opacity: 0, y: 32 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+        className="rounded-3xl bg-[#131722] border border-black/[0.08] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.14)] p-5 sm:p-8 mb-8 overflow-hidden relative group text-white"
+      >
         {/* Ambient Top Glow */}
         <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#873FFF]/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -202,12 +215,18 @@ export default function BuildInProduction() {
             <span className="text-white font-medium">Ollama / vLLM / GGUF</span>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Production Architecture Bento Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
         {/* Pillar 1 */}
-        <div className="rounded-3xl bg-white border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-7 flex flex-col justify-between">
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.8, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          className="rounded-3xl bg-white border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-7 flex flex-col justify-between"
+        >
           <div>
             <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-[#873FFF] mb-4">
               <Lock className="w-5 h-5" />
@@ -223,10 +242,16 @@ export default function BuildInProduction() {
             <span>Storage Engine</span>
             <span className="text-[#873FFF] font-medium">SQLite-Vec + WAL</span>
           </div>
-        </div>
+        </motion.div>
 
         {/* Pillar 2 */}
-        <div className="rounded-3xl bg-white border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-7 flex flex-col justify-between">
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="rounded-3xl bg-white border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-7 flex flex-col justify-between"
+        >
           <div>
             <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 mb-4">
               <Boxes className="w-5 h-5" />
@@ -242,10 +267,16 @@ export default function BuildInProduction() {
             <span>Policy Enforcer</span>
             <span className="text-blue-600 font-medium">Zero-Trust Local</span>
           </div>
-        </div>
+        </motion.div>
 
         {/* Pillar 3 */}
-        <div className="rounded-3xl bg-white border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-7 flex flex-col justify-between">
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="rounded-3xl bg-white border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-7 flex flex-col justify-between"
+        >
           <div>
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 mb-4">
               <Activity className="w-5 h-5" />
@@ -261,11 +292,17 @@ export default function BuildInProduction() {
             <span>Logging Protocol</span>
             <span className="text-emerald-600 font-medium">OTel / JSON-Lines</span>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Production Call-to-Action Strip */}
-      <div className="rounded-3xl bg-[#18202F] p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-white shadow-xl relative overflow-hidden">
+      <motion.div
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="rounded-3xl bg-[#18202F] p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-white shadow-xl relative overflow-hidden"
+      >
         <div className="absolute -left-20 -bottom-20 w-64 h-64 bg-[#873FFF]/25 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10">
@@ -286,7 +323,7 @@ export default function BuildInProduction() {
             icon={<GitHubIcon className="w-4 h-4 text-white group-hover/organic:rotate-12 transition-transform duration-200" />}
           />
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

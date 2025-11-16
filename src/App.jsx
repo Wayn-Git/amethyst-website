@@ -30,7 +30,6 @@ export default function App() {
       : 'home';
 
   const [activeSection, setActiveSection] = useState(initialSection);
-  const [transitionTrigger, setTransitionTrigger] = useState(null);
   const [hasBootedHero, setHasBootedHero] = useState(false);
 
   const [bootComplete, setBootComplete] = useState(
@@ -63,29 +62,16 @@ export default function App() {
   // Section Switch Navigation Trigger
   const handleNavigate = useCallback(
     (targetSection, callback) => {
-      if (targetSection === activeSection || transitionTrigger !== null) {
+      if (targetSection === activeSection) {
         callback?.();
         return;
       }
 
-      setTransitionTrigger({
-        from: activeSection,
-        to: targetSection,
-        id: Date.now(),
-        onComplete: callback,
-      });
+      setHasBootedHero(true);
+      setActiveSection(targetSection);
+      callback?.();
     },
-    [activeSection, transitionTrigger]
-  );
-
-  const handleTransitionEnd = useCallback(
-    (newSection) => {
-      setActiveSection(newSection);
-      const cb = transitionTrigger?.onComplete;
-      setTransitionTrigger(null);
-      cb?.();
-    },
-    [transitionTrigger]
+    [activeSection]
   );
 
   // Sync section hash in browser URL
@@ -194,8 +180,6 @@ export default function App() {
       <SectionTransition
         currentSection={activeSection}
         renderSection={renderSection}
-        transitionTrigger={transitionTrigger}
-        onTransitionEnd={handleTransitionEnd}
       />
     </main>
   );

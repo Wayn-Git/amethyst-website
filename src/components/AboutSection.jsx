@@ -360,17 +360,19 @@ export function KnowledgeStage({ isMobile = false }) {
           </span>
         </div>
 
-        {/* Quick Search / Retrieval Input Mockup */}
-        <div className="flex items-center gap-2 bg-neutral-50 rounded-xl px-2.5 py-1.5 border border-black/[0.04]">
-          <Search className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-neutral-400 shrink-0" />
-          <span className="font-body text-[10px] sm:text-[11px] text-neutral-600 truncate">
-            "Find notes about me & Twitter links from yesterday's chat..."
-          </span>
-        </div>
+        {/* Quick Search / Retrieval Input Mockup (Desktop) */}
+        {!isMobile && (
+          <div className="flex items-center gap-2 bg-neutral-50 rounded-xl px-2.5 py-1.5 border border-black/[0.04]">
+            <Search className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+            <span className="font-body text-[11px] text-neutral-600 truncate">
+              "Find notes about me & Twitter links from yesterday's chat..."
+            </span>
+          </div>
+        )}
 
         {/* Knowledge & Data Items Stack */}
         <div className="flex flex-col gap-1.5 w-full">
-          {knowledgeItems.map((item, i) => {
+          {(isMobile ? knowledgeItems.slice(0, 2) : knowledgeItems).map((item, i) => {
             const Icon = item.icon;
             return (
               <motion.div

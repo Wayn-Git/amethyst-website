@@ -1,0 +1,71 @@
+.reveal {
+  margin: 0;
+  overflow: visible;
+  color: inherit;
+  text-wrap: balance;
+}
+
+.line {
+  display: block;
+}
+
+/* The clip hides the rise below the line through a feathered bottom edge, so a blurred word surfaces softly instead of being cut by a hard line.
+   Padding with matching negative margins leaves room for descenders and the blur without changing layout. */
+.clip {
+  display: inline-block;
+  vertical-align: top;
+  padding: 0.1em 0.16em 0.24em;
+  margin: -0.1em -0.16em -0.24em;
+  mask-image: linear-gradient(#000 calc(100% - 0.18em), transparent);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 0.18em), transparent);
+}
+
+/* Three tracks: rise settles longest, fade finishes first, blur clears between them. */
+.word {
+  display: inline-block;
+  animation:
+    rise 1.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s) backwards,
+    fade 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) backwards,
+    focus 1.4s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s) backwards;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  user-select: none;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0.62em);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes focus {
+  from {
+    filter: blur(var(--reveal-blur, 4px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .word {
+    animation: fade 0.16s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
