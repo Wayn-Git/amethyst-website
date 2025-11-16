@@ -6,6 +6,7 @@ export default function Navbar({
   bootComplete = false,
   currentSection = 'home',
   onNavigate,
+  onOpenContents,
 }) {
   const isDirectOpen =
     typeof window !== 'undefined' &&
@@ -77,6 +78,7 @@ export default function Navbar({
 
   const navLinks = [
     { label: 'Home', section: 'home' },
+    { label: 'Contents', action: 'contents' },
     { label: 'Meet The Team', section: 'team' },
     { label: 'Open Source', href: 'https://github.com/Wayn-Git/Amethyst' },
   ];
@@ -87,6 +89,17 @@ export default function Navbar({
     if (item.href && item.href.startsWith('http')) return;
 
     e?.preventDefault();
+
+    if (item.action === 'contents') {
+      if (currentSection !== 'home') {
+        onNavigate?.('home', () => {
+          setTimeout(() => onOpenContents?.(), 300);
+        });
+      } else {
+        onOpenContents?.();
+      }
+      return;
+    }
 
     if (item.section) {
       if (item.section !== currentSection) {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowUpRight, RotateCcw } from 'lucide-react';
+
 import SkyGradient from './SkyGradient';
 
 export default function HeroSection({ onExploreClick, onBootComplete }) {
@@ -53,30 +53,12 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
   return (
     <section
       id="about"
-      className="relative w-full h-screen bg-[#07090E] flex items-center justify-center select-none overflow-hidden p-0 m-0"
+      className="relative w-full h-screen bg-[#F7F7F5] flex items-center justify-center select-none overflow-hidden p-0 m-0"
     >
-      {/* Replay Trigger in top-right corner */}
-      <button
-        type="button"
-        onClick={() => {
-          if (urlParam) {
-            window.history.replaceState({}, '', window.location.pathname);
-          }
-          setPhase('blank');
-          setShowContent(false);
-          setReplayKey((k) => k + 1);
-        }}
-        title="Replay boot up animation"
-        className="absolute top-5 right-5 sm:top-6 sm:right-6 z-40 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer shadow-lg"
-      >
-        <RotateCcw className="w-4 h-4" />
-      </button>
 
-      {/* IntegratedBio-accurate Stage Frame:
-          - Desktop: inset 12px, border-radius 20px
-          - Mobile: inset 8px, border-radius 20px
-          - Framed with subtle border matching dark theme */}
-      <div className="absolute inset-2 sm:inset-2.5 md:inset-3 rounded-[20px] overflow-hidden border border-white/10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)]">
+
+      {/* IntegratedBio-accurate Stage Frame */}
+      <div className="absolute inset-2 sm:inset-2.5 md:inset-3 rounded-[20px] overflow-hidden pointer-events-none">
         {/* Animated Visual Canvas with hardware-accelerated clipPath blooming */}
         <motion.div
           key={replayKey}
@@ -198,14 +180,6 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                     className="bg-[#18202F] hover:bg-[#121622] text-white text-[11px] sm:text-xs font-mono tracking-widest uppercase px-6 py-3.5 rounded-full shadow-lg border border-white/10 transition-all duration-200 active:scale-[0.97] cursor-pointer"
                   >
                     Discover Amethyst
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onExploreClick}
-                    aria-label="Explore details"
-                    className="w-11 h-11 rounded-full bg-[#D5F278] hover:bg-[#c6e667] text-[#18202F] flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-md cursor-pointer"
-                  >
-                    <ArrowUpRight className="w-5 h-5 stroke-[2.4]" />
                   </button>
                 </motion.div>
               </div>

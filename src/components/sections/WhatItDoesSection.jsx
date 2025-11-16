@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import {
   RotateCcw,
   BookOpen,
@@ -7,15 +7,18 @@ import {
   Sparkles,
   Sun,
   Database,
+  CheckCircle2,
 } from 'lucide-react';
 import { enter, enterAt, SCROLL_VIEWPORT } from '../../lib/reveal';
+import MorphText from '../ui/MorphText';
+import AnimatedShinyText from '../ui/AnimatedShinyText';
 
 const CAPABILITIES = [
   {
     id: 'agent-loop',
     title: 'Agent Loop',
     badge: 'Core Engine',
-    description: 'The autonomous plan-act-verify heartbeat that executes complex multi-step workflows without derailment.',
+    description: 'The autonomous plan-act-verify heartbeat that executes complex multi-step refactors without losing context.',
     icon: RotateCcw,
     accent: '#873FFF',
     details: [
@@ -52,7 +55,7 @@ const CAPABILITIES = [
   },
   {
     id: 'skills',
-    title: 'Skills & Cheatsheets',
+    title: 'Skills & Rules',
     badge: 'Extensible',
     description: 'Hot-reloading markdown instruction files that teach agents your exact repository protocols, conventions, and style guides.',
     icon: Sparkles,
@@ -66,7 +69,7 @@ const CAPABILITIES = [
   {
     id: 'daily-briefing',
     title: 'Daily Briefing',
-    badge: 'Proactive Intelligence',
+    badge: 'Proactive Intel',
     description: 'Automated morning synthesis summarizing overnight commits, pull request discussions, test suites, and priority schedule items.',
     icon: Sun,
     accent: '#F59E0B',
@@ -93,12 +96,11 @@ const CAPABILITIES = [
 
 export default function WhatItDoesSection() {
   const [selectedCap, setSelectedCap] = useState(CAPABILITIES[0].id);
-  const activeCap = CAPABILITIES.find((c) => c.id === selectedCap) || CAPABILITIES[0];
 
   return (
     <section
       id="what-it-does"
-      className="w-full bg-[#F7F7F5] text-[#181F2F] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative"
+      className="w-full bg-[#EDEDEA] text-[#181F2F] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative"
     >
       <div className="max-w-6xl mx-auto">
         {/* Section Heading */}
@@ -107,19 +109,21 @@ export default function WhatItDoesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={enter(0.7)}
-          className="mb-14 sm:mb-18"
+          className="mb-14 sm:mb-18 text-center max-w-3xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/5 border border-black/10 text-xs font-mono tracking-widest uppercase mb-4 text-[#181F2F]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-black/10 text-xs font-mono tracking-widest uppercase mb-4 shadow-xs">
             <span className="w-2 h-2 rounded-full bg-[#873FFF] shadow-[0_0_8px_#873FFF]" />
-            <span>CAPABILITIES</span>
+            <AnimatedShinyText className="text-xs uppercase tracking-wider">
+              CAPABILITIES ARCHITECTURE
+            </AnimatedShinyText>
           </div>
 
-          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F] mb-4">
-            What it does
+          <h2 className="font-heading font-medium text-3xl sm:text-5xl tracking-tight text-[#181F2F] mb-4">
+            Engineered for <MorphText words={['AUTONOMOUS CODING', 'LOCAL PRIVACY', 'DEEP RESEARCH', 'MCP CONNECTIVITY']} className="inline-flex ml-2" />
           </h2>
 
-          <p className="font-body text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
-            Agent loop, library, connectors, skills, daily briefing, memory. Everything an engineer needs to turn terminal CLIs into an autonomous companion.
+          <p className="font-body text-base text-neutral-600 leading-relaxed">
+            Everything an engineer needs to turn terminal CLIs and local files into an autonomous pair programming powerhouse.
           </p>
         </motion.div>
 
@@ -139,20 +143,20 @@ export default function WhatItDoesSection() {
                 onClick={() => setSelectedCap(cap.id)}
                 className={`p-6 sm:p-7 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between group ${
                   isSelected
-                    ? 'bg-white border-[#873FFF] shadow-[0_12px_36px_rgba(135,63,255,0.12)] ring-1 ring-[#873FFF]/20'
-                    : 'bg-white border-black/[0.08] hover:border-black/20 hover:shadow-md'
+                    ? 'bg-white border-[#873FFF] shadow-[0_16px_48px_-10px_rgba(135,63,255,0.22)] ring-1 ring-[#873FFF]/30'
+                    : 'bg-white/80 hover:bg-white border-black/[0.08] hover:border-[#873FFF]/30 hover:shadow-lg'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div
-                      className="w-10 h-10 rounded-xl flex items-center justify-center border border-black/[0.06]"
+                      className="w-11 h-11 rounded-xl flex items-center justify-center border border-black/[0.06] transition-transform group-hover:scale-105"
                       style={{ backgroundColor: `${cap.accent}15` }}
                     >
                       <Icon className="w-5 h-5" style={{ color: cap.accent }} />
                     </div>
 
-                    <span className="font-mono text-[10px] tracking-wider uppercase px-2 py-0.5 rounded-full bg-black/5 border border-black/[0.06] text-neutral-600">
+                    <span className="font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/5 border border-black/[0.06] text-neutral-600 font-semibold">
                       {cap.badge}
                     </span>
                   </div>
@@ -161,15 +165,15 @@ export default function WhatItDoesSection() {
                     {cap.title}
                   </h3>
 
-                  <p className="font-body text-xs sm:text-[13px] text-neutral-600 leading-relaxed mb-4">
+                  <p className="font-body text-xs sm:text-[13px] text-neutral-600 leading-relaxed mb-5">
                     {cap.description}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-black/[0.06] space-y-1.5">
+                <div className="pt-4 border-t border-black/[0.06] space-y-2">
                   {cap.details.map((detail, dIdx) => (
                     <div key={dIdx} className="flex items-start gap-2 text-[11px] font-body text-neutral-700">
-                      <span className="w-1 h-1 rounded-full bg-[#873FFF] mt-1.5 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#873FFF] shrink-0 mt-0.5" />
                       <span>{detail}</span>
                     </div>
                   ))}

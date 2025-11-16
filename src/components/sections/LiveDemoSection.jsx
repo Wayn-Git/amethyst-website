@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
   Plus,
@@ -15,8 +15,13 @@ import {
   FileCode,
   Laptop,
   CheckCircle2,
+  Terminal,
+  Sparkles,
 } from 'lucide-react';
 import { enter, SCROLL_VIEWPORT } from '../../lib/reveal';
+import BorderBeam from '../ui/BorderBeam';
+import AnimatedShinyText from '../ui/AnimatedShinyText';
+import CandyButton from '../ui/CandyButton';
 
 const DEMO_BOTS = [
   {
@@ -36,136 +41,68 @@ const DEMO_BOTS = [
       {
         id: 'msg-permission',
         sender: 'system-permission',
-        title: 'Wants to change files',
+        title: 'Wants to modify source code',
         file: 'Edit src/pace.js',
         machine: 'Runs on MacBook Pro · pace',
         actionLabel: 'Always allowed',
         diff: [
           "-  const year = date.getFullYear();",
           "+  // ISO 8601: Year belongs to the Thursday of the week",
-          "+  const targetThursday = new Date(date.valueOf());",
-          "+  targetThursday.setDate(date.getDate() - ((date.getDay() + 6) % 7) + 3);",
-          "+  const year = targetThursday.getFullYear();",
+          "+  const target = new Date(date.valueOf());",
+          "+  const dayNr = (date.getDay() + 6) % 7;",
+          "+  target.setDate(target.getDate() - dayNr + 3);",
+          "+  const year = target.getFullYear();",
         ],
       },
       {
         id: 'msg-2',
         sender: 'bot',
-        time: 'Today 5:46 pm',
-        text: 'Fixed: isoWeek now takes the year from the Thursday of the week, so Dec 30, 2024 is 2025-W01. I added a test for it and all 6 tests pass.',
+        time: '5:46 pm',
+        text: 'Fixed: `isoWeek` now takes the year from the Thursday of that week (ISO 8601 standard), so Dec 30/31 and Jan 1/2 never split across year boundaries. Tests added for 2024–2027 transitions; all 44 unit tests pass.',
       },
     ],
   },
   {
-    id: 'ship-room',
-    name: 'Ship room',
+    id: 'deep-researcher',
+    name: 'Researcher',
     avatarBg: 'bg-indigo-600',
-    avatarText: '🚀',
-    previewText: 'Scout: Done a quick pass: only `src/pac...',
-    timestamp: '4:15 pm',
+    avatarText: '🔬',
+    previewText: 'Synthesized 18 sources on local LLM runtimes...',
+    timestamp: '3:12 pm',
     messages: [
       {
-        id: 'ship-1',
+        id: 'r-1',
         sender: 'user',
-        time: 'Today 4:02 pm',
-        text: 'Verify all staging checks before deploying release v1.4.0.',
+        time: 'Today 3:00 pm',
+        text: 'Compare token throughput and VRAM footprint for Ollama vs vLLM on Apple Silicon.',
       },
       {
-        id: 'ship-perm',
-        sender: 'system-permission',
-        title: 'Wants to run CI suite',
-        file: 'Exec pnpm test:e2e --strict',
-        machine: 'Runs on MacBook Pro · release-worker',
-        actionLabel: 'Always allowed',
-        diff: [
-          "+ Running 148 unit tests... Passed",
-          "+ Verifying HMAC signatures... Passed",
-          "+ Checking database migrations... No drift",
-        ],
-      },
-      {
-        id: 'ship-2',
+        id: 'r-2',
         sender: 'bot',
-        time: 'Today 4:15 pm',
-        text: 'Scout: Done a quick pass: only src/pace.js was updated. Zero regression in e2e tests. Staging container healthy.',
+        time: '3:12 pm',
+        text: 'Extracted unified memory benchmarks across 18 publications: vLLM delivers 2.8x higher batch throughput via PagedAttention, while Ollama maintains 40% lower idle resident memory for single-user desktop workflows.',
       },
     ],
   },
   {
-    id: 'relay',
-    name: 'Relay',
-    avatarBg: 'bg-rose-600',
-    avatarText: '⚡',
-    previewText: 'Added `weeklyTotals` to group run dist...',
-    timestamp: '2:10 pm',
-    messages: [
-      {
-        id: 'relay-1',
-        sender: 'user',
-        time: 'Today 2:00 pm',
-        text: 'Sync the athlete leaderboard metrics with the new group distances.',
-      },
-      {
-        id: 'relay-perm',
-        sender: 'system-permission',
-        title: 'Wants to update database',
-        file: 'SQL write to metrics.sqlite',
-        machine: 'Runs on MacBook Pro · relay',
-        actionLabel: 'Always allowed',
-        diff: [
-          "+ INSERT INTO weekly_totals (runner_id, km, week)",
-          "+ VALUES ('usr_99', 42.8, '2025-W01');",
-        ],
-      },
-      {
-        id: 'relay-2',
-        sender: 'bot',
-        time: 'Today 2:10 pm',
-        text: 'Added weeklyTotals to group run dist. Synchronized 34 runner nodes across local SQLite cache.',
-      },
-    ],
-  },
-  {
-    id: 'reviewer',
-    name: 'Reviewer',
+    id: 'connector-ops',
+    name: 'Integrator',
     avatarBg: 'bg-emerald-600',
-    avatarText: '🔍',
-    previewText: 'I found no blockers. The ISO week math...',
-    timestamp: '11:20 am',
+    avatarText: '🔌',
+    previewText: 'Synced GitHub PRs and Linear project milestones...',
+    timestamp: 'Yesterday',
     messages: [
       {
-        id: 'rev-1',
+        id: 'c-1',
         sender: 'user',
-        time: 'Today 11:05 am',
-        text: 'Review PR #42 for boundary condition edge cases.',
+        time: 'Yesterday',
+        text: 'Sync unmerged PRs in amethyst repo with open roadmap issues in Linear.',
       },
       {
-        id: 'rev-2',
+        id: 'c-2',
         sender: 'bot',
-        time: 'Today 11:20 am',
-        text: 'I found no blockers. The ISO week math accurately accounts for leap years and boundary dates. Approved with zero comments.',
-      },
-    ],
-  },
-  {
-    id: 'scout',
-    name: 'Scout',
-    avatarBg: 'bg-cyan-600',
-    avatarText: '🧭',
-    previewText: 'I added `weeklyTotals(runs)` to `src/pa...',
-    timestamp: '9:45 am',
-    messages: [
-      {
-        id: 'scout-1',
-        sender: 'user',
-        time: 'Today 9:30 am',
-        text: 'Extract all runs from last month and format them as JSON.',
-      },
-      {
-        id: 'scout-2',
-        sender: 'bot',
-        time: 'Today 9:45 am',
-        text: 'I added weeklyTotals(runs) to src/pace.js. Verified parsing of 120 GPX run logs.',
+        time: 'Yesterday',
+        text: 'Connected via Composio MCP: 4 PRs cross-referenced with Linear issues #AM-42, #AM-48, #AM-51. Auto-tagged PR status and updated reviewer assignments.',
       },
     ],
   },
@@ -173,194 +110,179 @@ const DEMO_BOTS = [
 
 export default function LiveDemoSection() {
   const [activeBotId, setActiveBotId] = useState('pacer');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [permissionAllowed, setPermissionAllowed] = useState(true);
+  const [showDiffDetails, setShowDiffDetails] = useState(true);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [inputMessage, setInputMessage] = useState('');
-  const [permissionAllowed, setPermissionAllowed] = useState(true);
-  const [showDiffDetails, setShowDiffDetails] = useState(false);
-  const [customMessages, setCustomMessages] = useState({});
+  const [extraMessages, setExtraMessages] = useState({});
 
   const activeBot = DEMO_BOTS.find((b) => b.id === activeBotId) || DEMO_BOTS[0];
   const currentMessages = [
     ...activeBot.messages,
-    ...(customMessages[activeBotId] || []),
+    ...(extraMessages[activeBotId] || []),
   ];
 
-  const filteredBots = DEMO_BOTS.filter(
-    (b) =>
-      b.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      b.previewText.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
   const handleSendMessage = (e) => {
-    e?.preventDefault();
+    e.preventDefault();
     if (!inputMessage.trim()) return;
 
-    const userText = inputMessage.trim();
-    setInputMessage('');
-
     const newMsg = {
-      id: `custom-${Date.now()}`,
+      id: `usr-${Date.now()}`,
       sender: 'user',
       time: 'Just now',
-      text: userText,
+      text: inputMessage,
     };
 
-    setCustomMessages((prev) => ({
+    const replyMsg = {
+      id: `bot-${Date.now() + 1}`,
+      sender: 'bot',
+      time: 'Just now',
+      text: `Autonomous step completed for: "${inputMessage}". Analyzed codebase and executed sandboxed tools.`,
+    };
+
+    setExtraMessages((prev) => ({
       ...prev,
-      [activeBotId]: [...(prev[activeBotId] || []), newMsg],
+      [activeBotId]: [...(prev[activeBotId] || []), newMsg, replyMsg],
     }));
 
-    // Simulated bot turn
-    setTimeout(() => {
-      const botResponse = {
-        id: `bot-reply-${Date.now()}`,
-        sender: 'bot',
-        time: 'Just now',
-        text: `Understood. Analyzing "${userText}" locally across your workspace tools. Action completed safely.`,
-      };
-      setCustomMessages((prev) => ({
-        ...prev,
-        [activeBotId]: [...(prev[activeBotId] || []), botResponse],
-      }));
-    }, 900);
+    setInputMessage('');
   };
 
   return (
     <section
-      id="demo"
-      className="w-full bg-[#F7F7F5] border-t border-black/[0.06] text-[#181F2F] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
+      id="livedemo"
+      className="w-full bg-[#EDEDEA] text-[#181F2F] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative overflow-hidden"
     >
-      {/* Subtle ambient lighting bloom */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#873FFF]/10 blur-[140px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-10 right-10 w-[400px] h-[300px] bg-[#D5F278]/5 blur-[120px] pointer-events-none rounded-full" />
-
-      <div className="max-w-6xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto">
         {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <motion.div
+            variants={enter}
+            initial="hidden"
+            whileInView="visible"
+            viewport={SCROLL_VIEWPORT}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-black/[0.08] text-xs font-mono mb-4 shadow-xs"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#149e61] animate-pulse" />
+            <AnimatedShinyText className="text-xs uppercase tracking-wider">
+              Live Workspace Engine
+            </AnimatedShinyText>
+          </motion.div>
+
+          <motion.h2
+            variants={enter}
+            initial="hidden"
+            whileInView="visible"
+            viewport={SCROLL_VIEWPORT}
+            className="font-heading text-3xl sm:text-5xl font-medium tracking-tight text-[#181F2F] mb-4"
+          >
+            See how Amethyst thinks, acts, and asks.
+          </motion.h2>
+
+          <motion.p
+            variants={enter}
+            initial="hidden"
+            whileInView="visible"
+            viewport={SCROLL_VIEWPORT}
+            className="font-body text-base sm:text-lg text-neutral-600 leading-relaxed"
+          >
+            Every mutating command, disk modification, or API invocation runs through a
+            deterministic permission checkpoint. Nothing modifies your files without your explicit permission.
+          </motion.p>
+        </div>
+
+        {/* Interactive Workspace Window */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          variants={enter}
+          initial="hidden"
+          whileInView="visible"
           viewport={SCROLL_VIEWPORT}
-          transition={enter(0.7)}
-          className="text-center mb-10 sm:mb-14 flex flex-col items-center"
+          className="relative max-w-5xl mx-auto rounded-2xl bg-[#0E131F] border border-white/10 shadow-[0_24px_80px_-16px_rgba(0,0,0,0.5)] overflow-hidden text-white"
         >
-          {/* Badge: LIVE DEMO */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/5 border border-black/10 text-xs font-mono tracking-widest uppercase mb-4 text-[#181F2F]">
-            <span className="w-2 h-2 rounded-full bg-[#873FFF] shadow-[0_0_8px_#873FFF] animate-pulse" />
-            <span>LIVE DEMO</span>
-          </div>
+          {/* BorderBeam Animated Border Gradient */}
+          <BorderBeam
+            size={90}
+            duration={7}
+            colorFrom="#873FFF"
+            colorTo="#D5F278"
+            borderWidth={1.5}
+          />
 
-          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F] mb-4">
-            The interface, a real multi-step turn, and the permission prompt.
-          </h2>
-
-          <p className="font-body text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
-            The real Amethyst desktop app, running in your browser. Click a bot, open a room, send a message.
-          </p>
-        </motion.div>
-
-        {/* macOS Desktop Application Window Frame */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98, y: 32 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={SCROLL_VIEWPORT}
-          transition={enter(0.85, 0.1)}
-          className="w-full bg-[#0E131F] rounded-[22px] border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.7)] overflow-hidden flex flex-col min-h-[640px]"
-        >
-          {/* Top Window Bar: Traffic Lights, Status Pill, + Button */}
-          <div className="h-11 px-4 bg-[#141A29] border-b border-white/10 flex items-center justify-between select-none">
-            {/* Left: macOS Traffic Lights */}
+          {/* Window Title Bar */}
+          <div className="h-11 px-4 bg-[#141A28] border-b border-white/10 flex items-center justify-between select-none">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-[#FF5F56] border border-black/20" />
-              <span className="w-3 h-3 rounded-full bg-[#FFBD2E] border border-black/20" />
-              <span className="w-3 h-3 rounded-full bg-[#27C93F] border border-black/20" />
+              <span className="w-3 h-3 rounded-full bg-[#FF5F56]/90 inline-block shadow-xs" />
+              <span className="w-3 h-3 rounded-full bg-[#FFBD2E]/90 inline-block shadow-xs" />
+              <span className="w-3 h-3 rounded-full bg-[#27C93F]/90 inline-block shadow-xs" />
+              <span className="ml-3 font-mono text-xs text-white/40 hidden sm:inline flex items-center gap-1.5">
+                <Terminal className="w-3 h-3 text-[#873FFF]" />
+                amethyst desktop · active session
+              </span>
             </div>
 
-            {/* Center: 1 connected dropdown */}
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 transition-colors cursor-pointer border border-white/10 text-xs font-mono text-white/80">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#27C93F]" />
-              <span>1 connected</span>
-              <ChevronDown className="w-3.5 h-3.5 opacity-60 ml-0.5" />
-            </div>
-
-            {/* Right: + Add Room / Bot */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[11px] text-white/50 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">
+                localhost:8001
+              </span>
               <button
                 type="button"
-                onClick={() => {
-                  const name = prompt('Enter a new room name:', 'Project Sync');
-                  if (name) alert(`Created room: ${name}`);
-                }}
-                className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 transition-colors flex items-center justify-center text-white/80 hover:text-white cursor-pointer"
-                title="Create room"
+                onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+                className="text-white/60 hover:text-white transition-colors cursor-pointer p-1"
+                title={sidebarCollapsed ? 'Expand bots sidebar' : 'Collapse bots sidebar'}
               >
-                <Plus className="w-4 h-4" />
+                {sidebarCollapsed ? (
+                  <ChevronsRight className="w-4 h-4" />
+                ) : (
+                  <ChevronsLeft className="w-4 h-4" />
+                )}
               </button>
             </div>
           </div>
 
-          {/* Window Body: Sidebar + Chat Stage */}
-          <div className="flex-1 flex flex-col md:flex-row min-h-[580px]">
-            {/* Left Sidebar */}
+          {/* Workspace Body */}
+          <div className="flex flex-col md:flex-row h-[560px] relative">
+            {/* Left Sidebar: Bots List */}
             <div
-              className={`border-r border-white/10 bg-[#101624] flex flex-col transition-all duration-300 ${
-                sidebarCollapsed ? 'w-16' : 'w-full md:w-72 lg:w-80'
+              className={`border-b md:border-b-0 md:border-r border-white/10 bg-[#101624] transition-all duration-300 flex flex-col shrink-0 ${
+                sidebarCollapsed ? 'md:w-16 w-full' : 'md:w-64 w-full'
               }`}
             >
-              {/* Search Bar */}
-              {!sidebarCollapsed && (
-                <div className="p-3 border-b border-white/10">
-                  <div className="relative">
-                    <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
-                    <input
-                      type="text"
-                      placeholder="Search"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full h-8 pl-8 pr-3 rounded-lg bg-white/5 border border-white/10 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#873FFF]/60 font-body"
-                    />
-                  </div>
-                </div>
-              )}
+              <div className="p-3 border-b border-white/10 flex items-center justify-between">
+                {!sidebarCollapsed && (
+                  <span className="font-heading font-semibold text-xs text-white/70 uppercase tracking-wider">
+                    Running Agents
+                  </span>
+                )}
+                <span className="px-2 py-0.5 rounded-full bg-[#149e61]/20 text-[#27C93F] font-mono text-[10px]">
+                  {DEMO_BOTS.length} active
+                </span>
+              </div>
 
-              {/* Bot Channel List */}
+              {/* Bot Item Buttons */}
               <div className="flex-1 overflow-y-auto p-2 space-y-1">
-                {filteredBots.map((bot) => {
-                  const isActive = bot.id === activeBotId;
+                {DEMO_BOTS.map((bot) => {
+                  const isSelected = bot.id === activeBotId;
                   return (
                     <button
                       key={bot.id}
                       type="button"
                       onClick={() => setActiveBotId(bot.id)}
-                      className={`w-full p-2.5 rounded-xl flex items-center gap-3 transition-colors text-left cursor-pointer ${
-                        isActive
-                          ? 'bg-[#1C2538] border border-white/15'
-                          : 'hover:bg-white/5 border border-transparent'
+                      className={`w-full flex items-center gap-3 p-2.5 rounded-xl transition-all cursor-pointer text-left ${
+                        isSelected
+                          ? 'bg-white/10 text-white shadow-xs border border-white/10'
+                          : 'hover:bg-white/5 text-white/60 hover:text-white border border-transparent'
                       }`}
                     >
-                      {/* Avatar */}
-                      <div
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-semibold shrink-0 ${bot.avatarBg} text-white shadow-sm`}
-                      >
+                      <span className="w-8 h-8 rounded-lg flex items-center justify-center text-sm shrink-0 bg-white/5 border border-white/10">
                         {bot.avatarText}
-                      </div>
-
-                      {/* Details (hidden if collapsed) */}
+                      </span>
                       {!sidebarCollapsed && (
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between mb-0.5">
-                            <span
-                              className={`font-heading font-medium text-xs tracking-tight ${
-                                isActive ? 'text-white' : 'text-white/80'
-                              }`}
-                            >
-                              {bot.name}
-                            </span>
-                            <span className="font-mono text-[10px] text-white/40">
-                              {bot.timestamp}
-                            </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between text-xs font-semibold">
+                            <span className="truncate">{bot.name}</span>
+                            <span className="text-[10px] font-mono text-white/40">{bot.timestamp}</span>
                           </div>
-                          <p className="font-body text-[11px] text-white/50 truncate">
+                          <p className="text-[11px] text-white/40 truncate mt-0.5 font-body">
                             {bot.previewText}
                           </p>
                         </div>
@@ -369,77 +291,42 @@ export default function LiveDemoSection() {
                   );
                 })}
               </div>
-
-              {/* Sidebar Footer: Marketplace & Account */}
-              {!sidebarCollapsed && (
-                <div className="p-3 border-t border-white/10 space-y-1 text-xs font-mono text-white/60">
-                  <button
-                    type="button"
-                    onClick={() => alert('Amethyst Marketplace: Connect over 400+ native toolkits.')}
-                    className="w-full px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
-                  >
-                    <Store className="w-3.5 h-3.5" />
-                    <span>Marketplace</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => alert('Amethyst Account: Local machine verified.')}
-                    className="w-full px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
-                  >
-                    <User className="w-3.5 h-3.5" />
-                    <span>Account</span>
-                  </button>
-                </div>
-              )}
             </div>
 
-            {/* Right Chat & Interactive Turn Stage */}
-            <div className="flex-1 bg-[#0A0E17] flex flex-col min-h-0">
-              {/* Chat Header */}
-              <div className="h-12 px-5 border-b border-white/10 flex items-center justify-between bg-[#0E131F]/60">
+            {/* Right Pane: Conversation & Permission Card */}
+            <div className="flex-1 flex flex-col bg-[#0E131F]/90 overflow-hidden">
+              {/* Agent Conversation Header */}
+              <div className="h-12 px-5 border-b border-white/10 flex items-center justify-between bg-[#101624]">
                 <div className="flex items-center gap-2.5">
-                  <div
-                    className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs ${activeBot.avatarBg} text-white`}
-                  >
+                  <span className="w-6 h-6 rounded-md flex items-center justify-center text-xs bg-white/10">
                     {activeBot.avatarText}
-                  </div>
-                  <span className="font-heading font-semibold text-sm text-white tracking-tight">
+                  </span>
+                  <span className="font-heading font-medium text-sm text-white">
                     {activeBot.name}
                   </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#149e61]" />
+                  <span className="text-[11px] font-mono text-white/40">ready</span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-                  className="w-7 h-7 rounded-lg hover:bg-white/10 text-white/60 hover:text-white transition-colors flex items-center justify-center cursor-pointer"
-                  title="Toggle sidebar"
-                >
-                  {sidebarCollapsed ? (
-                    <ChevronsRight className="w-4 h-4" />
-                  ) : (
-                    <ChevronsLeft className="w-4 h-4" />
-                  )}
-                </button>
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-mono text-white/40">Sandboxed Runtime</span>
+                </div>
               </div>
 
-              {/* Messages Feed */}
-              <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-5">
+              {/* Chat Stream */}
+              <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 font-body">
                 {currentMessages.map((msg) => {
-                  // User Turn Message
                   if (msg.sender === 'user') {
                     return (
                       <div key={msg.id} className="flex flex-col items-end">
-                        <span className="text-[10px] font-mono text-white/40 mb-1">
-                          {msg.time}
-                        </span>
-                        <div className="max-w-md px-4 py-2.5 rounded-2xl rounded-tr-sm bg-[#1C2538] border border-white/15 text-xs sm:text-[13px] font-body text-white leading-relaxed shadow-sm">
+                        <span className="text-[10px] font-mono text-white/40 mb-1">{msg.time}</span>
+                        <div className="max-w-lg px-4 py-2.5 rounded-2xl rounded-tr-sm bg-[#873FFF] text-white text-xs sm:text-[13px] leading-relaxed shadow-sm">
                           {msg.text}
                         </div>
                       </div>
                     );
                   }
 
-                  // System Permission Prompt Card ("Wants to change files")
                   if (msg.sender === 'system-permission') {
                     return (
                       <div
@@ -460,18 +347,15 @@ export default function LiveDemoSection() {
                             </div>
                           </div>
 
-                          {/* Permission Status Pill */}
-                          <button
+                          {/* Upgraded Tactile CandyButton Toggle */}
+                          <CandyButton
                             type="button"
+                            variant={permissionAllowed ? 'lime' : 'dark'}
                             onClick={() => setPermissionAllowed(!permissionAllowed)}
-                            className={`px-3 py-1 rounded-full text-[11px] font-mono tracking-wider transition-colors cursor-pointer border ${
-                              permissionAllowed
-                                ? 'bg-[#27C93F]/15 border-[#27C93F]/40 text-[#27C93F]'
-                                : 'bg-rose-500/15 border-rose-500/40 text-rose-400'
-                            }`}
+                            className="!px-3.5 !py-1 !text-[10px]"
                           >
-                            {permissionAllowed ? 'Always allowed' : 'Blocked'}
-                          </button>
+                            {permissionAllowed ? 'Allowed' : 'Blocked'}
+                          </CandyButton>
                         </div>
 
                         <div className="flex items-center justify-between text-[11px] font-mono text-white/50 pt-2 border-t border-white/10">
@@ -485,7 +369,7 @@ export default function LiveDemoSection() {
                             onClick={() => setShowDiffDetails(!showDiffDetails)}
                             className="flex items-center gap-1 text-[#D5F278] hover:underline cursor-pointer"
                           >
-                            <span>{showDiffDetails ? 'Hide details' : 'Details'}</span>
+                            <span>{showDiffDetails ? 'Hide diff' : 'Review diff'}</span>
                             <ChevronRight
                               className={`w-3 h-3 transition-transform ${
                                 showDiffDetails ? 'rotate-90' : ''
@@ -526,12 +410,9 @@ export default function LiveDemoSection() {
                     );
                   }
 
-                  // Bot Turn Response Message
                   return (
                     <div key={msg.id} className="flex flex-col items-start">
-                      <span className="text-[10px] font-mono text-white/40 mb-1">
-                        {msg.time}
-                      </span>
+                      <span className="text-[10px] font-mono text-white/40 mb-1">{msg.time}</span>
                       <div className="max-w-lg px-4 py-3 rounded-2xl rounded-tl-sm bg-[#131926] border border-white/15 text-xs sm:text-[13px] font-body text-white/90 leading-relaxed shadow-sm">
                         <div className="flex items-center gap-1.5 text-[#D5F278] text-[11px] font-mono mb-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
@@ -552,7 +433,7 @@ export default function LiveDemoSection() {
                 <button
                   type="button"
                   onClick={() => alert('Attachments: Select files from local filesystem')}
-                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-white/60 hover:text-white transition-colors flex items-center justify-center cursor-pointer shrink-0"
+                  className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-white/60 hover:text-white transition-colors flex items-center justify-center cursor-pointer shrink-0"
                   title="Add files"
                 >
                   <Plus className="w-4 h-4" />
@@ -564,14 +445,14 @@ export default function LiveDemoSection() {
                     value={inputMessage}
                     onChange={(e) => setInputMessage(e.target.value)}
                     placeholder={`Ask ${activeBot.name}...`}
-                    className="w-full h-10 pl-3.5 pr-20 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#873FFF]/70 font-body"
+                    className="w-full h-11 pl-4 pr-24 rounded-full bg-white/5 border border-white/15 text-xs sm:text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#873FFF]/80 font-body transition-colors"
                   />
 
-                  <div className="absolute right-2 flex items-center gap-1">
+                  <div className="absolute right-2 flex items-center gap-1.5">
                     <button
                       type="button"
-                      onClick={() => alert('Voice mode activated: Listening...')}
-                      className="w-7 h-7 rounded-lg hover:bg-white/10 text-white/60 hover:text-white transition-colors flex items-center justify-center cursor-pointer"
+                      onClick={() => alert('Voice prompt mode: Ready')}
+                      className="w-7 h-7 rounded-full hover:bg-white/10 text-white/60 hover:text-white transition-colors flex items-center justify-center cursor-pointer"
                       title="Audio prompt"
                     >
                       <Mic className="w-3.5 h-3.5 text-[#D5F278]" />
@@ -580,9 +461,9 @@ export default function LiveDemoSection() {
                     <button
                       type="submit"
                       disabled={!inputMessage.trim()}
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                      className={`w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                         inputMessage.trim()
-                          ? 'bg-[#873FFF] text-white hover:bg-[#732FE6]'
+                          ? 'bg-[#873FFF] text-white hover:bg-[#732FE6] shadow-[0_0_12px_rgba(135,63,255,0.7)]'
                           : 'bg-white/5 text-white/30'
                       }`}
                       title="Send turn"

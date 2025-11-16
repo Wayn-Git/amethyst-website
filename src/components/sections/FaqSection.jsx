@@ -1,6 +1,8 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, HelpCircle, MessageSquare, BookOpen, Bug } from 'lucide-react';
 import { enter, SCROLL_VIEWPORT } from '../../lib/reveal';
+import { AnimatedShinyText } from '../ui/AnimatedShinyText';
+import { FaqAccordion } from '../ui/FaqAccordion';
 
 const FAQ_ITEMS = [
   {
@@ -54,12 +56,6 @@ const FAQ_ITEMS = [
 ];
 
 export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState(null);
-
-  const toggleItem = (idx) => {
-    setOpenIndex((prev) => (prev === idx ? null : idx));
-  };
-
   return (
     <section
       id="faq"
@@ -72,100 +68,87 @@ export default function FaqSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={enter(0.7)}
-          className="mb-14 sm:mb-18"
+          className="mb-12 sm:mb-16"
         >
-          <div className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-3">
-            FREQUENTLY ASKED
+          {/* Animated Shiny Badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] shadow-xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#873FFF] animate-pulse" />
+            <AnimatedShinyText className="text-[11px] font-mono tracking-widest uppercase text-neutral-600">
+              FREQUENTLY ASKED QUESTIONS
+            </AnimatedShinyText>
           </div>
-          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F]">
+
+          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F] mb-3">
             A few things to know before you start.
           </h2>
+          <p className="font-body text-sm sm:text-base text-neutral-600 max-w-xl leading-relaxed">
+            Everything you need to know about Amethyst architecture, security model, and local execution guarantees.
+          </p>
         </motion.div>
 
-        {/* Accordion List */}
-        <div className="divide-y divide-black/[0.08] border-y border-black/[0.08] mb-14">
-          {FAQ_ITEMS.map((item, idx) => {
-            const isOpen = openIndex === idx;
+        {/* Enhanced Accordion List */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={SCROLL_VIEWPORT}
+          transition={enter(0.75, 0.1)}
+          className="mb-14"
+        >
+          <FaqAccordion items={FAQ_ITEMS} />
+        </motion.div>
 
-            return (
-              <div key={item.id} className="py-4 sm:py-5">
-                <button
-                  type="button"
-                  onClick={() => toggleItem(idx)}
-                  className="w-full flex items-center justify-between text-left group cursor-pointer select-none"
-                  aria-expanded={isOpen}
-                >
-                  <div className="flex items-center gap-3">
-                    {/* Caret Triangle matching screenshot */}
-                    <motion.span
-                      animate={{ rotate: isOpen ? 90 : 0 }}
-                      transition={{ duration: 0.2, ease: 'easeInOut' }}
-                      className="text-[#873FFF] group-hover:text-[#6a24dc] transition-colors text-xs font-mono shrink-0 select-none"
-                    >
-                      ▶
-                    </motion.span>
-                    <span className="font-heading font-normal text-sm sm:text-base text-[#181F2F] group-hover:text-[#873FFF] transition-colors tracking-tight">
-                      {item.question}
-                    </span>
-                  </div>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{
-                        type: 'spring',
-                        stiffness: 340,
-                        damping: 30,
-                      }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pl-6 sm:pl-7 pt-3 pb-2 text-xs sm:text-[13px] font-body text-neutral-600 leading-relaxed max-w-2xl">
-                        {item.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Support Links Footer matching screenshot */}
+        {/* Support Links Footer */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={enter(0.7, 0.2)}
-          className="flex flex-wrap items-center gap-6 sm:gap-8 text-xs font-mono text-neutral-600"
+          className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-xs flex flex-wrap items-center justify-between gap-4"
         >
-          <a
-            href="https://github.com/Wayn-Git/Amethyst#installation"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-[#181F2F] underline underline-offset-4 decoration-black/20 hover:decoration-black transition-colors"
-          >
-            Installation help
-          </a>
-          <a
-            href="https://discord.gg"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-[#181F2F] underline underline-offset-4 decoration-black/20 hover:decoration-black transition-colors"
-          >
-            Discord support
-          </a>
-          <a
-            href="https://github.com/Wayn-Git/Amethyst/issues"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-[#181F2F] underline underline-offset-4 decoration-black/20 hover:decoration-black transition-colors"
-          >
-            Report an issue
-          </a>
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-[#873FFF]/10 text-[#873FFF] flex items-center justify-center">
+              <HelpCircle className="w-4 h-4" />
+            </div>
+            <div>
+              <p className="font-heading font-semibold text-xs text-[#181F2F]">Still have questions?</p>
+              <p className="font-body text-[11px] text-neutral-500">Reach the community or inspect the documentation</p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-mono">
+            <a
+              href="https://github.com/Wayn-Git/Amethyst#installation"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/[0.04] hover:bg-[#873FFF] text-neutral-700 hover:text-white border border-black/[0.06] hover:border-transparent transition-all duration-200 cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Installation Docs</span>
+              <ArrowUpRight className="w-3 h-3 opacity-60" />
+            </a>
+
+            <a
+              href="https://discord.gg"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/[0.04] hover:bg-[#5865F2] text-neutral-700 hover:text-white border border-black/[0.06] hover:border-transparent transition-all duration-200 cursor-pointer"
+            >
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span>Discord Community</span>
+              <ArrowUpRight className="w-3 h-3 opacity-60" />
+            </a>
+
+            <a
+              href="https://github.com/Wayn-Git/Amethyst/issues"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/[0.04] hover:bg-[#181F2F] text-neutral-700 hover:text-white border border-black/[0.06] hover:border-transparent transition-all duration-200 cursor-pointer"
+            >
+              <Bug className="w-3.5 h-3.5" />
+              <span>File Issue</span>
+              <ArrowUpRight className="w-3 h-3 opacity-60" />
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>

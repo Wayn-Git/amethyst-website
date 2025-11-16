@@ -1,8 +1,8 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import Navbar from './components/Navbar';
+import SectionTransition from './components/SectionTransition';
 import HeroAboutExperience from './components/HeroAboutExperience';
 import MeetTheTeam from './components/MeetTheTeam';
-import SectionTransition from './components/SectionTransition';
 import NotFound from './components/NotFound';
 import LiveDemoSection from './components/sections/LiveDemoSection';
 import HowItWorksSection from './components/sections/HowItWorksSection';
@@ -12,7 +12,9 @@ import InstallSection from './components/sections/InstallSection';
 import FaqSection from './components/sections/FaqSection';
 import MeetYourFirstBotSection from './components/sections/MeetYourFirstBotSection';
 import ContentsPopover from './components/contents/ContentsPopover';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck, Terminal, Cpu } from 'lucide-react';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 
 function GitHubIcon({ className = 'w-4 h-4' }) {
   return (
@@ -27,6 +29,8 @@ function GitHubIcon({ className = 'w-4 h-4' }) {
 }
 
 export default function App() {
+  const lenisRef = useRef(null);
+
   const isDirectOpen =
     typeof window !== 'undefined' &&
     (new URLSearchParams(window.location.search).get('state') === 'open' ||
@@ -56,6 +60,32 @@ export default function App() {
     );
   });
 
+  // Initialize Lenis smooth scroll engine
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.4,
+    });
+    lenisRef.current = lenis;
+
+    let frameId;
+    function raf(time) {
+      lenis.raf(time);
+      frameId = requestAnimationFrame(raf);
+    }
+    frameId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
   const handleBootComplete = useCallback(() => {
     setBootComplete(true);
   }, []);
@@ -67,8 +97,12 @@ export default function App() {
     }
     const el = document.getElementById('about');
     if (el) {
-      const target = el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.22;
-      window.scrollTo({ top: target, behavior: 'smooth' });
+      const target = el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.15;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, { duration: 1.4 });
+      } else {
+        window.scrollTo({ top: target, behavior: 'smooth' });
+      }
     }
   };
 
@@ -126,9 +160,17 @@ export default function App() {
       if (window.location.hash && window.location.hash !== '#team') {
         window.history.replaceState(null, '', window.location.pathname);
       }
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      const scrollParam = new URLSearchParams(window.location.search).get('scroll');
+      const targetScroll = scrollParam ? parseInt(scrollParam, 10) : 0;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(targetScroll, { immediate: true });
+      }
+      window.scrollTo({ top: targetScroll, left: 0, behavior: 'instant' });
       const frameId = requestAnimationFrame(() => {
-        window.scrollTo(0, 0);
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(targetScroll, { immediate: true });
+        }
+        window.scrollTo(0, targetScroll);
       });
       return () => cancelAnimationFrame(frameId);
     }
@@ -140,34 +182,70 @@ export default function App() {
   }
 
   const renderFooter = () => (
-    <footer className="w-full border-t border-black/[0.08] bg-[#EDEDEA]/80 mt-auto py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-3">
-          <img
-            src="/logo.svg"
-            alt="Amethyst Logo"
-            className="w-6 h-6 object-contain"
-          />
-          <span className="font-heading font-semibold text-sm text-[#181F2F] tracking-tight">
-            Amethyst
-          </span>
-          <span className="text-neutral-500 text-xs">
-            · Personal AI Operating System
+    <footer className="w-full border-t border-black/[0.08] bg-[#EDEDEA]/90 backdrop-blur-md mt-auto py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      {/* Top Hairline Accent */}
+      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#873FFF]/30 to-transparent pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+        {/* Brand & Tagline */}
+        <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo.svg"
+              alt="Amethyst Logo"
+              className="w-7 h-7 object-contain drop-shadow-xs"
+            />
+            <span className="font-heading font-semibold text-base text-[#181F2F] tracking-tight">
+              Amethyst
+            </span>
+          </div>
+          <span className="hidden sm:inline text-neutral-300">|</span>
+          <span className="text-neutral-600 font-body text-xs">
+            Personal AI Operating System · Autonomous, Local-First, Zero-Telemetry
           </span>
         </div>
 
-        <div className="flex items-center gap-6 text-xs font-mono text-neutral-600">
+        {/* Quick Nav Anchors */}
+        <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-mono text-neutral-600">
+          <a href="#demo" className="hover:text-[#873FFF] transition-colors">
+            Demo
+          </a>
+          <a href="#how-it-works" className="hover:text-[#873FFF] transition-colors">
+            Architecture
+          </a>
+          <a href="#features" className="hover:text-[#873FFF] transition-colors">
+            Capabilities
+          </a>
+          <a href="#local-first" className="hover:text-[#873FFF] transition-colors">
+            Security
+          </a>
+          <a href="#install" className="hover:text-[#873FFF] transition-colors">
+            Install
+          </a>
+          <a href="#faq" className="hover:text-[#873FFF] transition-colors">
+            FAQ
+          </a>
+        </div>
+
+        {/* Meta & GitHub */}
+        <div className="flex items-center gap-4 text-xs font-mono">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 text-[11px]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>v0.9.4 Core</span>
+          </div>
+
           <a
             href="https://github.com/Wayn-Git/Amethyst"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1.5 hover:text-[#181F2F] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#18202F] text-white hover:bg-black transition-colors"
           >
-            <GitHubIcon className="w-4 h-4" />
-            <span>Wayn-Git/Amethyst</span>
+            <GitHubIcon className="w-3.5 h-3.5" />
+            <span>GitHub</span>
             <ArrowUpRight className="w-3 h-3 opacity-60" />
           </a>
-          <span>MIT License</span>
+
+          <span className="text-neutral-500 text-[11px]">MIT</span>
         </div>
       </div>
     </footer>
@@ -196,12 +274,13 @@ export default function App() {
   };
 
   return (
-    <main className="w-full min-h-screen bg-[#F7F7F5] text-[#181F2F] selection:bg-[#873FFF] selection:text-white overflow-x-clip font-body flex flex-col">
+    <main className="w-full min-h-screen bg-[#F7F7F5] text-[#181F2F] selection:bg-[#873FFF] selection:text-white font-body flex flex-col">
       {/* FIXED MORPHING NAVBAR WITH LOGO-FIRST ENTER ANIMATION */}
       <Navbar
         bootComplete={bootComplete}
         currentSection={activeSection}
         onNavigate={handleNavigate}
+        onOpenContents={() => setIsContentsOpen(true)}
       />
 
       {/* PHYSICAL DECK SLIDE TRANSITION */}
