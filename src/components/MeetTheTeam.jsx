@@ -19,6 +19,7 @@ import { OrganicButton } from './ui/OrganicButton';
 import { InViewTitle } from './ui/InViewTitle';
 import { TextReveal } from './ui/TextReveal';
 import { PartnerLogo, PartnerVisual } from './InvestorVisuals';
+import { enter, enterAt, ENTER_EASE, PACE, SCROLL_VIEWPORT } from '../lib/reveal';
 
 
 // Leadership Team data with authentic photos
@@ -322,7 +323,7 @@ export default function MeetTheTeam({ onBackHome }) {
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            transition={enter(1.1)}
             style={{ transformOrigin: 'left' }}
             className="w-full border-t border-black/[0.08]"
           />
@@ -330,7 +331,7 @@ export default function MeetTheTeam({ onBackHome }) {
           <motion.div
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            transition={enter(0.8, 0.1)}
             className="pt-6 sm:pt-8 mb-8 sm:mb-12 flex items-center justify-between"
           >
             <div className="flex items-center gap-2.5">
@@ -348,7 +349,7 @@ export default function MeetTheTeam({ onBackHome }) {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.0, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            transition={enter(1.0, 0.15)}
             className="pb-8 sm:pb-12"
           >
             <h1 className="font-heading text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-normal tracking-[-0.035em] leading-[1.02] text-[#181F2F]">
@@ -365,7 +366,7 @@ export default function MeetTheTeam({ onBackHome }) {
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 1.1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={enter(1.1, 0.25)}
             style={{ transformOrigin: 'left' }}
             className="w-full border-t border-black/[0.08] my-8 sm:my-10"
           />
@@ -373,7 +374,7 @@ export default function MeetTheTeam({ onBackHome }) {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            transition={enter(0.9, 0.3)}
             className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 mb-8 sm:mb-10"
           >
             <motion.button
@@ -396,6 +397,7 @@ export default function MeetTheTeam({ onBackHome }) {
               text="At Amethyst, we're engineering the personal AI operating system — uniting frontier neural models, deterministic kernels, and ambient human experience."
               variant="blur"
               as="p"
+              duration={1.8}
               className="font-body text-base sm:text-lg text-[#181F2F]/75 max-w-xl leading-relaxed text-left sm:text-right"
             />
           </motion.div>
@@ -404,7 +406,7 @@ export default function MeetTheTeam({ onBackHome }) {
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            transition={enter(1.2, 0.35)}
             whileHover={{ scale: 1.006, transition: { duration: 0.4 } }}
             style={{
               clipPath: 'inset(0% 0% 0% 0% round 20px)',
@@ -438,8 +440,8 @@ export default function MeetTheTeam({ onBackHome }) {
               <motion.div
                 initial={{ opacity: 0, x: -24 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                viewport={SCROLL_VIEWPORT}
+                transition={enter(0.85)}
                 className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.06] text-[#181F2F] text-xs font-mono uppercase tracking-wider shadow-2xs"
               >
                 <span
@@ -454,6 +456,7 @@ export default function MeetTheTeam({ onBackHome }) {
               <InViewTitle
                 text="At Amethyst, we build software where your information stays on your machine and an agent can actually do something with it — searchable, inspectable, and never locked behind someone else's server."
                 variant="line"
+                duration={1.8}
                 lines={[
                   "At Amethyst, we build software where your information",
                   "stays on your machine and an agent can actually do something with it —",
@@ -467,8 +470,8 @@ export default function MeetTheTeam({ onBackHome }) {
               <motion.div
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+                viewport={SCROLL_VIEWPORT}
+                transition={enter(1.1)}
                 style={{ transformOrigin: 'left' }}
                 className="w-full border-t border-black/[0.08]"
               />
@@ -478,16 +481,16 @@ export default function MeetTheTeam({ onBackHome }) {
                   <motion.p
                     initial={{ opacity: 0, y: 24, filter: 'blur(3px)' }}
                     whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                    viewport={SCROLL_VIEWPORT}
+                    transition={enter(0.9)}
                   >
                     Amethyst is a personal knowledge base that runs on your own machine. Your notes, links, files and conversations live in one place you can read, edit and back up — and one agent works from that same place, using your tools and asking before it touches anything it shouldn't.
                   </motion.p>
                   <motion.p
                     initial={{ opacity: 0, y: 24, filter: 'blur(3px)' }}
                     whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                    viewport={SCROLL_VIEWPORT}
+                    transition={enter(0.9, 0.15)}
                   >
                     We build it in the open so anyone can see exactly where their information goes. No hosted account, no upload, no vendor deciding what your memory is worth. If it works for you, you keep it. If it doesn't, you walk away with your files.
                   </motion.p>
@@ -496,8 +499,8 @@ export default function MeetTheTeam({ onBackHome }) {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.92, y: 16 }}
                   whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  viewport={SCROLL_VIEWPORT}
+                  transition={enter(0.85, 0.2)}
                   className="md:col-span-4 flex items-start md:justify-end"
                 >
                   <OrganicButton
@@ -526,8 +529,8 @@ export default function MeetTheTeam({ onBackHome }) {
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              viewport={SCROLL_VIEWPORT}
+              transition={enter(0.95)}
               className="lg:col-span-4 lg:sticky lg:top-36"
             >
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.06] text-[#181F2F] text-xs font-mono uppercase tracking-wider shadow-2xs mb-6">
@@ -540,6 +543,7 @@ export default function MeetTheTeam({ onBackHome }) {
               <InViewTitle
                 text="The four of us divide the system the way it's built: knowledge base and library, agent and tooling, interface and motion, backend and integrations. Each of us owns that layer from schema to screen."
                 variant="word"
+                duration={1.8}
                 as="h2"
                 className="font-heading font-medium text-2xl sm:text-3xl lg:text-[2.2rem] text-[#181F2F] leading-[1.2] tracking-tight mb-6"
               />
@@ -547,8 +551,8 @@ export default function MeetTheTeam({ onBackHome }) {
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                viewport={SCROLL_VIEWPORT}
+                transition={enter(0.85, 0.15)}
                 className="font-body text-sm sm:text-[15px] text-[#181F2F]/65 leading-relaxed"
               >
                 Built in the open, end to end. Every line runs on your machine, and the source is there for you to read.
@@ -562,8 +566,8 @@ export default function MeetTheTeam({ onBackHome }) {
                   key={member.id}
                   initial={{ opacity: 0, y: 36, scale: 0.96 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.85, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  viewport={{ once: true, margin: '0px 0px -60px 0px', amount: 0.15 }}
+                  transition={enter(0.95, enterAt(idx, 0.12))}
                   whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
                   className="h-full"
                 >
@@ -632,8 +636,8 @@ export default function MeetTheTeam({ onBackHome }) {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          viewport={SCROLL_VIEWPORT}
+          transition={enter(0.85)}
           className="w-full max-w-[1524px] mx-auto px-4 sm:px-8 lg:px-12 mb-10 flex items-center justify-between"
         >
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.06] text-[#181F2F] text-xs font-mono uppercase tracking-wider shadow-2xs">
@@ -654,8 +658,8 @@ export default function MeetTheTeam({ onBackHome }) {
                 key={advisor.id}
                 initial={{ opacity: 0, x: -28 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.75, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                viewport={{ once: true, margin: '0px 0px -50px 0px', amount: 0.15 }}
+                transition={enter(0.9, enterAt(idx, 0.12))}
                 onMouseEnter={() => setHoveredAdvisorId(advisor.id)}
                 onClick={() => setSelectedTeammate(advisor)}
                 className="w-full relative cursor-pointer select-none group/advisor transition-colors duration-150"
@@ -740,8 +744,8 @@ export default function MeetTheTeam({ onBackHome }) {
       <motion.section
         initial={{ opacity: 0, y: 36 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.08 }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        viewport={{ once: true, amount: 0.08, margin: '0px 0px -80px 0px' }}
+        transition={enter(1.05)}
         className="w-full bg-gradient-to-br from-[#1a1035] via-[#241547] to-[#0E131F] text-white rounded-t-[32px] sm:rounded-t-[48px] rounded-b-[28px] sm:rounded-b-[44px] -mb-20 sm:-mb-24 md:-mb-28 relative z-20 shadow-[0_30px_80px_rgba(0,0,0,0.6)] border-t border-white/10 px-6 sm:px-12 lg:px-20 pt-12 sm:pt-16 pb-12 sm:pb-16 mt-16 sm:mt-24"
       >
         <div className="w-full max-w-[1600px] mx-auto">
@@ -749,8 +753,8 @@ export default function MeetTheTeam({ onBackHome }) {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            viewport={SCROLL_VIEWPORT}
+            transition={enter(0.7)}
             className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/10 text-white text-xs font-mono uppercase tracking-wider backdrop-blur-md mb-8"
           >
             <span
@@ -763,8 +767,8 @@ export default function MeetTheTeam({ onBackHome }) {
           <motion.div
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+            viewport={SCROLL_VIEWPORT}
+            transition={enter(1.1)}
             style={{ transformOrigin: 'left' }}
             className="w-full border-t border-white/10 mb-8 sm:mb-10"
           />
@@ -872,8 +876,8 @@ export default function MeetTheTeam({ onBackHome }) {
                   onMouseLeave={() => setHoveredInspirationId(null)}
                   initial={{ opacity: 0, scale: 0.92, y: 22 }}
                   whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{ duration: 0.6, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                  viewport={{ once: true, margin: '0px 0px -50px 0px', amount: 0.1 }}
+                  transition={enter(0.75, enterAt(index, 0.04))}
                   whileHover={{ y: -4, scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   className={`relative p-5 sm:p-7 rounded-2xl cursor-pointer transition-colors duration-300 flex flex-col items-center justify-center text-center select-none min-h-[140px] sm:min-h-[155px] group/item ${
@@ -983,7 +987,7 @@ export default function MeetTheTeam({ onBackHome }) {
                 text="We are building the personal AI operating system for human agency."
                 variant="word"
                 as="h2"
-                duration={1.6}
+                duration={1.8}
                 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-[54px] font-normal tracking-tight max-w-2xl leading-[1.08] text-white"
               />
 
@@ -991,8 +995,8 @@ export default function MeetTheTeam({ onBackHome }) {
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                viewport={SCROLL_VIEWPORT}
+                transition={enter(0.9, 0.2)}
                 className="mt-8 sm:mt-10 flex items-center gap-3"
               >
                 <motion.a
@@ -1024,8 +1028,8 @@ export default function MeetTheTeam({ onBackHome }) {
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                viewport={SCROLL_VIEWPORT}
+                transition={enter(0.85, 0.15)}
               >
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase text-white/50 tracking-widest block mb-4">
                   NAVIGATE
@@ -1062,8 +1066,8 @@ export default function MeetTheTeam({ onBackHome }) {
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                viewport={SCROLL_VIEWPORT}
+                transition={enter(0.85, 0.25)}
               >
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase text-white/50 tracking-widest block mb-4">
                   CONNECT
@@ -1106,8 +1110,8 @@ export default function MeetTheTeam({ onBackHome }) {
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
+                viewport={SCROLL_VIEWPORT}
+                transition={enter(0.8, 0.3)}
               >
                 <motion.button
                   whileHover={{ scale: 1.15, y: -4, borderColor: 'rgba(135,63,255,0.6)', backgroundColor: 'rgba(255,255,255,0.2)' }}
@@ -1128,13 +1132,13 @@ export default function MeetTheTeam({ onBackHome }) {
             <motion.h1
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.15, margin: '0px 0px -60px 0px' }}
               variants={{
                 hidden: {},
                 visible: {
                   transition: {
-                    staggerChildren: 0.05,
-                    delayChildren: 0.1,
+                    staggerChildren: 0.06 * PACE,
+                    delayChildren: 0.1 * PACE,
                   },
                 },
               }}
@@ -1150,8 +1154,8 @@ export default function MeetTheTeam({ onBackHome }) {
                       opacity: 1,
                       filter: 'blur(0px)',
                       transition: {
-                        duration: 1.0,
-                        ease: [0.16, 1, 0.3, 1],
+                        duration: 1.15 * PACE,
+                        ease: ENTER_EASE,
                       },
                     },
                   }}
@@ -1171,8 +1175,8 @@ export default function MeetTheTeam({ onBackHome }) {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.5 }}
+              viewport={SCROLL_VIEWPORT}
+              transition={enter(0.8, 0.4)}
               className="pt-10 sm:pt-14 pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[10px] sm:text-xs font-mono text-white/50 tracking-wider border-t border-white/10 mt-6"
             >
               <span>© 2026 AMETHYST AI. ALL RIGHTS RESERVED.</span>

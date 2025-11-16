@@ -1,22 +1,26 @@
 import React, { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 import { motionTokens } from './motion-tokens';
+import { useLanded } from '../SectionTransition';
+import { PACE, ENTER_EASE, SCROLL_VIEWPORT } from '../../lib/reveal';
 import styles from './in-view-title.module.css';
 
 const subscribeHydration = () => () => {};
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
 
-const FALLBACK_MS = 2400;
-const lateBoot = typeof window !== 'undefined' && performance.now() > FALLBACK_MS;
-const enter = [...motionTokens.ease.enter];
+const enter = ENTER_EASE;
 const standard = [...motionTokens.ease.standard];
 const TRACK_EM = 0.06;
 
 function reveal(instant, visible, delay, settle = 1.6) {
   if (instant) return { duration: 0 };
   if (!visible) return { duration: motionTokens.duration.exit, ease: standard };
-  const track = (duration, ease = enter) => ({ duration, delay, ease });
+  const track = (d, ease = enter) => ({
+    duration: d * PACE,
+    delay: delay * PACE,
+    ease,
+  });
   return {
     y: track(settle),
     x: track(settle),
@@ -38,7 +42,8 @@ export function InViewTitle({
   initialInView = false,
 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once, amount: 0.1 });
+  const landed = useLanded();
+  const inView = useInView(ref, SCROLL_VIEWPORT);
   const [passed, setPassed] = useState(initialInView);
 
   useEffect(() => {
@@ -49,27 +54,23 @@ export function InViewTitle({
     const checkVisibility = () => {
       if (!ref.current) return;
       const rect = ref.current.getBoundingClientRect();
-      if (rect.top < (window.innerHeight || document.documentElement.clientHeight) && rect.bottom > 0) {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.top < vh - 60 && rect.bottom > 60) {
         setPassed(true);
       }
     };
     checkVisibility();
     window.addEventListener('scroll', checkVisibility, { passive: true });
-    // Safety fallback so text is never permanently hidden
-    const timer = setTimeout(() => setPassed(true), 1200);
     return () => {
       window.removeEventListener('scroll', checkVisibility);
-      clearTimeout(timer);
     };
   }, [initialInView]);
 
   const prefersReduced = useReducedMotion();
   const hydrated = useSyncExternalStore(subscribeHydration, clientSnapshot, serverSnapshot);
-  const [serverRendered] = useState(!hydrated);
   const reduced = hydrated && prefersReduced;
-  const late = hydrated && serverRendered && lateBoot;
-  const visible = reduced || late || inView || passed;
-  const instant = Boolean(reduced || late);
+  const visible = reduced || (landed && (inView || passed));
+  const instant = Boolean(reduced);
   const Tag = as;
   const wrapperClass = [styles.wrap, hydrated ? '' : styles.pending, className].filter(Boolean).join(' ');
   const words = text ? text.split(/\s+/).filter(Boolean) : [];
