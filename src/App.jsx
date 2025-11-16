@@ -6,6 +6,14 @@ import BuildInProduction from './components/BuildInProduction';
 import MeetTheTeam from './components/MeetTheTeam';
 import SectionTransition from './components/SectionTransition';
 import NotFound from './components/NotFound';
+import LiveDemoSection from './components/sections/LiveDemoSection';
+import HowItWorksSection from './components/sections/HowItWorksSection';
+import WhatItDoesSection from './components/sections/WhatItDoesSection';
+import LocalFirstSection from './components/sections/LocalFirstSection';
+import InstallSection from './components/sections/InstallSection';
+import FaqSection from './components/sections/FaqSection';
+import MeetYourFirstBotSection from './components/sections/MeetYourFirstBotSection';
+import ContentsPopover from './components/contents/ContentsPopover';
 import { ArrowUpRight } from 'lucide-react';
 
 function GitHubIcon({ className = 'w-4 h-4' }) {
@@ -31,6 +39,7 @@ export default function App() {
 
   const [activeSection, setActiveSection] = useState(initialSection);
   const [hasBootedHero, setHasBootedHero] = useState(false);
+  const [isContentsOpen, setIsContentsOpen] = useState(false);
 
   const [bootComplete, setBootComplete] = useState(
     () => isDirectOpen || initialSection === 'team'
@@ -158,8 +167,15 @@ export default function App() {
             onBootComplete={handleBootComplete}
             hasBooted={hasBootedHero}
           />
+          <LiveDemoSection />
+          <HowItWorksSection />
+          <WhatItDoesSection />
+          <LocalFirstSection />
           <AgentWorkspaceSection />
+          <InstallSection />
           <BuildInProduction />
+          <FaqSection />
+          <MeetYourFirstBotSection />
           {renderFooter()}
         </div>
       );
@@ -174,6 +190,7 @@ export default function App() {
         bootComplete={bootComplete}
         currentSection={activeSection}
         onNavigate={handleNavigate}
+        onOpenContents={() => setIsContentsOpen(true)}
       />
 
       {/* PHYSICAL DECK SLIDE TRANSITION */}
@@ -181,6 +198,14 @@ export default function App() {
         currentSection={activeSection}
         renderSection={renderSection}
       />
+
+      {/* FLOATING TABLE OF CONTENTS POPOVER */}
+      {activeSection === 'home' && (
+        <ContentsPopover
+          isOpen={isContentsOpen}
+          onOpenChange={setIsContentsOpen}
+        />
+      )}
     </main>
   );
 }
