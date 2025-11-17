@@ -2,7 +2,11 @@
 
 @theme {
   --font-montserrat: 'Montserrat', sans-serif;
-  --font-inter: 'Inter', sans-serif;
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 :root {
@@ -13,6 +17,23 @@
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Ensure interactive controls and pre/code elements inherit the designed typography */
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  font-feature-settings: inherit;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -20,6 +41,7 @@ body {
   color: #181F2F;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 .text-reveal-word {
@@ -54,7 +76,11 @@ body {
 }
 
 .font-body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 /* Shimmer Animation for image and screenshot placeholders */
@@ -90,4 +116,63 @@ body {
   );
   animation: shimmerSweep 2.2s infinite ease-in-out;
   pointer-events: none;
+}
+
+/* Seamless Overview Section Viewport: hide global floating HUD widgets during Overview */
+body.in-overview-stage #navbar-container {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-24px) scale(0.96) !important;
+  transition: opacity 0.35s ease, transform 0.35s ease !important;
+}
+
+body.in-overview-stage .contents-trigger-widget {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-50%) translateX(24px) scale(0.96) !important;
+  transition: opacity 0.35s ease, transform 0.35s ease !important;
+}
+
+/* Animated Dash Flow for connected tools runtime */
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-flow-dash {
+  animation: flowDash 1.2s linear infinite;
+}
+
+/* Subtle float / levitation */
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-soft-float {
+  animation: softFloat 4.2s ease-in-out infinite;
+}
+
+/* Subtle breathing scale glow */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 24px -4px rgba(135, 63, 255, 0.2);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 14px 36px -4px rgba(135, 63, 255, 0.38);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
 }

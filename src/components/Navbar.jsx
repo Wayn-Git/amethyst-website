@@ -121,7 +121,7 @@ export default function Navbar({
       />
 
       {/* Centered Morphing Navigation Bar / Card (Floating Fixed Island) */}
-      <div className="fixed top-6 sm:top-8 inset-x-0 z-50 flex justify-center pointer-events-none">
+      <div id="navbar-container" className="fixed top-6 sm:top-8 inset-x-0 z-50 flex justify-center pointer-events-none transition-all duration-300">
         <motion.nav
           initial={
             isDirectOpen

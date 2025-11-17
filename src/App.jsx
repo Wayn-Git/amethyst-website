@@ -4,15 +4,16 @@ import SectionTransition from './components/SectionTransition';
 import HeroAboutExperience from './components/HeroAboutExperience';
 import MeetTheTeam from './components/MeetTheTeam';
 import NotFound from './components/NotFound';
+import ProductStorySection from './components/sections/ProductStorySection';
 import LiveDemoSection from './components/sections/LiveDemoSection';
+import ConnectsToAppsSection from './components/sections/ConnectsToAppsSection';
 import HowItWorksSection from './components/sections/HowItWorksSection';
-import WhatItDoesSection from './components/sections/WhatItDoesSection';
-import LocalFirstSection from './components/sections/LocalFirstSection';
-import InstallSection from './components/sections/InstallSection';
+import CustomerStoriesSection from './components/sections/CustomerStoriesSection';
 import FaqSection from './components/sections/FaqSection';
+import InstallSection from './components/sections/InstallSection';
 import MeetYourFirstBotSection from './components/sections/MeetYourFirstBotSection';
 import ContentsPopover from './components/contents/ContentsPopover';
-import { ArrowUpRight, ShieldCheck, Terminal, Cpu } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
@@ -183,8 +184,6 @@ export default function App() {
 
   const renderFooter = () => (
     <footer className="w-full border-t border-black/[0.08] bg-[#EDEDEA]/90 backdrop-blur-md mt-auto py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Top Hairline Accent */}
-      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#873FFF]/30 to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
         {/* Brand & Tagline */}
@@ -211,19 +210,16 @@ export default function App() {
             Demo
           </a>
           <a href="#how-it-works" className="hover:text-[#873FFF] transition-colors">
-            Architecture
+            How It Works
           </a>
-          <a href="#features" className="hover:text-[#873FFF] transition-colors">
-            Capabilities
-          </a>
-          <a href="#local-first" className="hover:text-[#873FFF] transition-colors">
-            Security
-          </a>
-          <a href="#install" className="hover:text-[#873FFF] transition-colors">
-            Install
+          <a href="#testimonials" className="hover:text-[#873FFF] transition-colors">
+            Stories
           </a>
           <a href="#faq" className="hover:text-[#873FFF] transition-colors">
             FAQ
+          </a>
+          <a href="#install" className="hover:text-[#873FFF] transition-colors">
+            Install
           </a>
         </div>
 
@@ -259,12 +255,14 @@ export default function App() {
             onExploreClick={handleScrollToExplore}
             onBootComplete={handleBootComplete}
           />
+      
+          <ProductStorySection />
           <LiveDemoSection />
+          <ConnectsToAppsSection />
           <HowItWorksSection />
-          <WhatItDoesSection />
-          <LocalFirstSection />
-          <InstallSection />
+          <CustomerStoriesSection />
           <FaqSection />
+          <InstallSection />
           <MeetYourFirstBotSection />
           {renderFooter()}
         </div>

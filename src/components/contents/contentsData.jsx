@@ -7,6 +7,13 @@ export const CONTENTS_ENTRIES = [
     image: '/contents/introduction.png',
   },
   {
+    id: 'overview',
+    title: 'Overview',
+    subtitle: 'A workspace that moves with you',
+    anchor: 'overview',
+    image: '/contents/technology.png',
+  },
+  {
     id: 'services',
     title: 'Services',
     subtitle: 'Mundane made magic',
@@ -21,10 +28,10 @@ export const CONTENTS_ENTRIES = [
     image: '/contents/technology.png',
   },
   {
-    id: 'design',
-    title: 'Design',
-    subtitle: 'Designed for real life',
-    anchor: 'what-it-does',
+    id: 'stories',
+    title: 'Stories',
+    subtitle: 'More customer stories',
+    anchor: 'testimonials',
     image: '/contents/design.png',
   },
   {
