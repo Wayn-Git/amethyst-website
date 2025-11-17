@@ -29,6 +29,7 @@ const EASE_SMOOTH_OUT = [0.22, 1, 0.36, 1];
 export default function HeroAboutExperience({
   onExploreClick,
   onBootComplete,
+  hasBooted = false,
 }) {
   const heroRunwayRef = useRef(null);
 
@@ -37,13 +38,13 @@ export default function HeroAboutExperience({
     typeof window !== 'undefined'
       ? new URLSearchParams(window.location.search).get('state')
       : null;
-  const isDirectOpen = urlParam === 'open' || urlParam === '3';
+  const isDirectOpen = urlParam === 'open' || urlParam === '3' || hasBooted;
   const isDirectPill = urlParam === 'pill' || urlParam === '1';
 
   const initialPhase = isDirectOpen ? 'open' : isDirectPill ? 'pill' : 'blank';
   const [phase, setPhase] = useState(initialPhase);
   const [showContent, setShowContent] = useState(isDirectOpen);
-  const [replayKey] = useState(0);
+  const [replayKey, setReplayKey] = useState(0);
 
   const onBootCompleteRef = useRef(onBootComplete);
   useEffect(() => {
@@ -73,23 +74,33 @@ export default function HeroAboutExperience({
     }
     if (isDirectPill) return;
 
+    // Phase 0 -> Phase 1: Blank off-white canvas to centered seed capsule (300ms)
     const pillTimer = setTimeout(() => {
       setPhase('pill');
-    }, 400);
+    }, 300);
 
+    // Phase 1 -> Phase 2: Poised breath, then fluid clip-path blooming begins outward (850ms)
     const openTimer = setTimeout(() => {
       setPhase('open');
-    }, 1050);
+    }, 850);
 
+    // Phase 2 -> Phase 3: Card expansion completes across 2.0s (850ms + 2000ms = 2850ms)
+    // and settles into docked squircle corners. Now trigger the headline text unmasking:
     const contentTimer = setTimeout(() => {
       setShowContent(true);
+    }, 2850);
+
+    // Phase 3 -> Phase 4: Only after the card has docked and the headline text reveal animation
+    // has gracefully unmasked (duration 1.0s - 1.2s), notify parent so the Navbar and Contents appear.
+    const bootTimer = setTimeout(() => {
       onBootCompleteRef.current?.();
-    }, 2200);
+    }, 3900);
 
     return () => {
       clearTimeout(pillTimer);
       clearTimeout(openTimer);
       clearTimeout(contentTimer);
+      clearTimeout(bootTimer);
     };
   }, [replayKey, isDirectOpen, isDirectPill]);
 
@@ -144,9 +155,9 @@ export default function HeroAboutExperience({
         ref={heroRunwayRef}
         className="relative w-full h-[260vh] sm:h-[280vh]"
       >
-        {/* Sticky Pinned Hero Viewport */}
-        <div className="sticky top-0 h-screen w-full overflow-hidden select-none z-10 bg-[#F7F7F5]">
-          <div className="absolute inset-0 sm:inset-2 md:inset-3 rounded-none sm:rounded-[20px] overflow-hidden pointer-events-none">
+        {/* Sticky Pinned Hero Viewport with Responsive 100dvh on mobile */}
+        <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10 bg-[#F7F7F5]">
+          <div className="absolute inset-2 sm:inset-2.5 md:inset-3 rounded-[16px] sm:rounded-[20px] overflow-hidden pointer-events-none">
             {/* Animated Visual Canvas with hardware-accelerated clipPath opening */}
             <motion.div
               key={replayKey}
@@ -174,7 +185,7 @@ export default function HeroAboutExperience({
                       }
                     : {
                         clipPath:
-                          'inset(calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) round 20px)',
+                          'inset(calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) round 20px)',
                         opacity: 1,
                       }
               }
@@ -187,7 +198,7 @@ export default function HeroAboutExperience({
                       }
                     : phase === 'open'
                       ? {
-                          clipPath: { duration: 2.0, ease: [0.85, 0, 0.15, 1] },
+                          clipPath: { duration: 2.0, ease: [0.76, 0, 0.24, 1] },
                         }
                       : { duration: 0 }
               }

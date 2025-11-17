@@ -1,301 +1,302 @@
-import { useEffect, useRef } from 'react';
+'use client';
+
+import { useRef } from 'react';
+import {
+  motion,
+  useScroll,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 
 /**
  * AmethystCoreSculpture
- * A living, generative 3D Amethyst crystalline polyhedron rendered on canvas.
- * Replaces boxy software UI widgets with an organic, museum-grade physical art piece
- * that breathes, reacts to cursor parallax, and rotates with scroll momentum.
+ * Sequential 4-part scroll growth of the original Amethyst logo.
+ * Completes all 4 stages by 56% scroll progress so the user has a long
+ * hold window (56% -> 100%) to view and interact with the completed crystal.
  */
-export default function AmethystCoreSculpture({ className = '' }) {
-  const canvasRef = useRef(null);
+export default function AmethystCoreSculpture({
+  scrollYProgress: externalScrollProgress,
+  className = '',
+}) {
   const containerRef = useRef(null);
-  const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
+  const { scrollYProgress: fallbackProgress } = useScroll({
+    target: containerRef,
+    offset: ['start 85%', 'end 20%'],
+  });
 
-    let animationFrameId;
-    let width = 0;
-    let height = 0;
-    let time = 0;
+  const activeScroll = externalScrollProgress || fallbackProgress;
 
-    // Handle high-DPI Retina screens
-    const resize = () => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.scale(dpr, dpr);
-    };
+  // Responsive, silky spring so scroll-scrubbing feels weighty but never lags behind the user
+  const smoothScroll = useSpring(activeScroll, {
+    stiffness: 95,
+    damping: 24,
+    mass: 0.55,
+  });
 
-    resize();
-    window.addEventListener('resize', resize);
+  // =========================================================================
+  // SHARD 1: BOTTOM V-CRADLE BASE (Scroll 0.00 -> 0.16)
+  // =========================================================================
+  const baseOpacity = useTransform(smoothScroll, [0, 0.15], [0.22, 1]);
+  const baseScale = useTransform(smoothScroll, [0, 0.16], [0.74, 1]);
+  const baseY = useTransform(smoothScroll, [0, 0.16], [30, 0]);
 
-    // Mouse parallax tracking
-    const handleMouseMove = (e) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const x = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-      const y = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-      mouseRef.current.targetX = Math.max(-1, Math.min(1, x)) * 0.45;
-      mouseRef.current.targetY = Math.max(-1, Math.min(1, y)) * 0.45;
-    };
+  // =========================================================================
+  // SHARD 2: TALL CENTER OBELISK (Scroll 0.10 -> 0.30)
+  // =========================================================================
+  const centerOpacity = useTransform(smoothScroll, [0, 0.10, 0.29], [0.18, 0.25, 1]);
+  const centerScaleY = useTransform(smoothScroll, [0, 0.10, 0.30], [0.66, 0.72, 1]);
+  const centerScaleX = useTransform(smoothScroll, [0, 0.10, 0.30], [0.76, 0.82, 1]);
+  const centerY = useTransform(smoothScroll, [0, 0.10, 0.30], [46, 36, 0]);
 
-    const handleMouseLeave = () => {
-      mouseRef.current.targetX = 0;
-      mouseRef.current.targetY = 0;
-    };
+  // =========================================================================
+  // SHARD 3: LEFT LAVENDER WING (Scroll 0.24 -> 0.44)
+  // =========================================================================
+  const leftOpacity = useTransform(smoothScroll, [0, 0.24, 0.43], [0.16, 0.24, 1]);
+  const leftScale = useTransform(smoothScroll, [0, 0.24, 0.44], [0.72, 0.76, 1]);
+  const leftX = useTransform(smoothScroll, [0, 0.24, 0.44], [32, 26, 0]);
+  const leftY = useTransform(smoothScroll, [0, 0.24, 0.44], [26, 20, 0]);
+  const leftRotate = useTransform(smoothScroll, [0, 0.24, 0.44], [8, 6, 0]);
 
-    const container = containerRef.current;
-    if (container) {
-      window.addEventListener('mousemove', handleMouseMove);
-      container.addEventListener('mouseleave', handleMouseLeave);
-    }
+  // =========================================================================
+  // SHARD 4: RIGHT DEEP-VIOLET WING (Scroll 0.36 -> 0.56)
+  // From 0.56 -> 1.00, the entire crystal holds at 100% full bloom!
+  // =========================================================================
+  const rightOpacity = useTransform(smoothScroll, [0, 0.36, 0.55], [0.16, 0.24, 1]);
+  const rightScale = useTransform(smoothScroll, [0, 0.36, 0.56], [0.72, 0.76, 1]);
+  const rightX = useTransform(smoothScroll, [0, 0.36, 0.56], [-32, -26, 0]);
+  const rightY = useTransform(smoothScroll, [0, 0.36, 0.56], [26, 20, 0]);
+  const rightRotate = useTransform(smoothScroll, [0, 0.36, 0.56], [-8, -6, 0]);
 
-    // 3D Geometry: Hexagonal Bipyramid (Natural Faceted Amethyst Crystal)
-    const baseRadius = 68;
-    const apexHeight = 92;
-    const numSides = 6;
+  // Gentle whole-crystal scale-up during the hold phase (0.56 -> 1.0)
+  const completedHoldScale = useTransform(smoothScroll, [0, 0.56, 1], [0.94, 1.0, 1.05]);
 
-    // Build equatorial vertices with staggered heights for natural facets
-    const baseVertices = [];
-    for (let i = 0; i < numSides; i++) {
-      const angle = (i * Math.PI * 2) / numSides;
-      const yOffset = i % 2 === 0 ? 12 : -12;
-      baseVertices.push({
-        x: Math.cos(angle) * baseRadius,
-        y: yOffset,
-        z: Math.sin(angle) * baseRadius,
-      });
-    }
+  // Ambient Aura & Floor Shadow reach full intensity at 0.56 and hold
+  const auraOpacity = useTransform(smoothScroll, [0, 0.35, 0.56], [0.15, 0.55, 0.95]);
+  const auraScale = useTransform(smoothScroll, [0, 0.56, 1], [0.65, 1.1, 1.18]);
+  const shadowScaleX = useTransform(smoothScroll, [0, 0.56], [0.55, 1.05]);
+  const shadowOpacity = useTransform(smoothScroll, [0, 0.56], [0.18, 0.75]);
 
-    const topApex = { x: 0, y: -apexHeight, z: 0 };
-    const bottomApex = { x: 0, y: apexHeight, z: 0 };
+  // Interactive Mouse Parallax
+  const rawMouseX = useMotionValue(0);
+  const rawMouseY = useMotionValue(0);
+  const springMouseX = useSpring(rawMouseX, { stiffness: 90, damping: 20 });
+  const springMouseY = useSpring(rawMouseY, { stiffness: 90, damping: 20 });
 
-    // Build triangular faces: [v1, v2, v3, baseColor, isTop]
-    const faces = [];
-    for (let i = 0; i < numSides; i++) {
-      const next = (i + 1) % numSides;
-      // Top pyramid faces
-      faces.push({
-        verts: [topApex, baseVertices[i], baseVertices[next]],
-        hue: 268 + (i % 3) * 12,
-        lightness: 54 + (i % 2) * 12,
-      });
-      // Bottom pyramid faces
-      faces.push({
-        verts: [bottomApex, baseVertices[next], baseVertices[i]],
-        hue: 265 + (i % 3) * 10,
-        lightness: 42 + (i % 2) * 10,
-      });
-    }
+  const rotateX = useTransform(springMouseY, [-0.5, 0.5], [9, -9]);
+  const rotateY = useTransform(springMouseX, [-0.5, 0.5], [-11, 11]);
+  const sheenX1 = useTransform(springMouseX, [-0.5, 0.5], ['5%', '60%']);
+  const sheenX2 = useTransform(springMouseX, [-0.5, 0.5], ['40%', '95%']);
 
-    // Orbiting Stardust Particles
-    const particles = Array.from({ length: 22 }, (_, idx) => ({
-      angle: (idx / 22) * Math.PI * 2,
-      radius: 95 + (idx % 4) * 16,
-      speed: 0.008 + (idx % 3) * 0.004,
-      yOffset: ((idx - 11) / 11) * 65,
-      size: 1.5 + (idx % 3) * 0.8,
-      alpha: 0.35 + (idx % 3) * 0.25,
-      tilt: 0.35 + (idx % 2) * 0.2,
-    }));
+  const handlePointerMove = (e) => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    rawMouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    rawMouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
 
-    // Main 60fps render loop
-    const render = () => {
-      time += 0.016;
-
-      // Smooth mouse lerp
-      mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.06;
-      mouseRef.current.y += (mouseRef.current.targetY - mouseRef.current.y) * 0.06;
-
-      ctx.clearRect(0, 0, width, height);
-
-      const centerX = width / 2;
-      const centerY = height / 2 - 6;
-
-      // Breathing scale pulse
-      const breathe = 1 + Math.sin(time * 1.8) * 0.035;
-
-      // Rotation angles
-      const rotY = time * 0.55 + mouseRef.current.x * 1.2;
-      const rotX = 0.28 + mouseRef.current.y * 0.8 + Math.sin(time * 0.8) * 0.06;
-
-      // 3D Point Rotation & Projection
-      const project = (p) => {
-        // Rotate X
-        let y1 = p.y * Math.cos(rotX) - p.z * Math.sin(rotX);
-        let z1 = p.y * Math.sin(rotX) + p.z * Math.cos(rotX);
-
-        // Rotate Y
-        let x2 = p.x * Math.cos(rotY) + z1 * Math.sin(rotY);
-        let z2 = -p.x * Math.sin(rotY) + z1 * Math.cos(rotY);
-
-        // Perspective
-        const fov = 380;
-        const scale = fov / (fov + z2);
-
-        return {
-          x: centerX + x2 * breathe * scale,
-          y: centerY + y1 * breathe * scale,
-          z: z2,
-          scale,
-        };
-      };
-
-      // 1. Ambient Internal Glow Core (Behind faces)
-      const coreGrad = ctx.createRadialGradient(
-        centerX,
-        centerY,
-        4,
-        centerX,
-        centerY,
-        baseRadius * 1.4 * breathe
-      );
-      coreGrad.addColorStop(0, 'rgba(196, 124, 249, 0.55)');
-      coreGrad.addColorStop(0.4, 'rgba(135, 63, 255, 0.35)');
-      coreGrad.addColorStop(0.8, 'rgba(56, 189, 248, 0.12)');
-      coreGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-      ctx.save();
-      ctx.fillStyle = coreGrad;
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, baseRadius * 1.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // 2. Project and sort faces by average Z-depth (Painter Algorithm)
-      const projectedFaces = faces.map((face) => {
-        const p1 = project(face.verts[0]);
-        const p2 = project(face.verts[1]);
-        const p3 = project(face.verts[2]);
-        const avgZ = (p1.z + p2.z + p3.z) / 3;
-
-        // Calculate surface normal for dynamic lighting
-        const v1x = p2.x - p1.x;
-        const v1y = p2.y - p1.y;
-        const v2x = p3.x - p1.x;
-        const v2y = p3.y - p1.y;
-        const normalZ = v1x * v2y - v1y * v2x;
-
-        return {
-          p1,
-          p2,
-          p3,
-          avgZ,
-          normalZ,
-          hue: face.hue,
-          lightness: face.lightness,
-        };
-      });
-
-      // Sort back-to-front
-      projectedFaces.sort((a, b) => a.avgZ - b.avgZ);
-
-      // Render Crystal Facets
-      projectedFaces.forEach((f) => {
-        // Specular highlight factor based on face angle
-        const isFacing = f.normalZ > 0;
-        const lighting = isFacing
-          ? Math.min(1, Math.max(0.2, (f.normalZ / 3500) * 0.85 + 0.35))
-          : 0.25;
-
-        const alpha = isFacing ? 0.72 : 0.38;
-        const fillGrad = ctx.createLinearGradient(f.p1.x, f.p1.y, (f.p2.x + f.p3.x) / 2, (f.p2.y + f.p3.y) / 2);
-
-        const l = Math.min(85, Math.floor(f.lightness * lighting));
-        fillGrad.addColorStop(0, `hsla(${f.hue}, 88%, ${l + 12}%, ${alpha})`);
-        fillGrad.addColorStop(0.6, `hsla(${f.hue - 10}, 84%, ${l}%, ${alpha})`);
-        fillGrad.addColorStop(1, `hsla(215, 88%, ${l - 8}%, ${alpha * 0.85})`);
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(f.p1.x, f.p1.y);
-        ctx.lineTo(f.p2.x, f.p2.y);
-        ctx.lineTo(f.p3.x, f.p3.y);
-        ctx.closePath();
-
-        ctx.fillStyle = fillGrad;
-        ctx.fill();
-
-        // Facet Rim Edges
-        ctx.strokeStyle = isFacing
-          ? `hsla(280, 100%, 88%, ${alpha * 0.65})`
-          : `hsla(260, 80%, 65%, ${alpha * 0.3})`;
-        ctx.lineWidth = isFacing ? 1.2 : 0.7;
-        ctx.stroke();
-        ctx.restore();
-      });
-
-      // 3. Orbiting Stardust Particles
-      particles.forEach((pt) => {
-        pt.angle += pt.speed;
-        const px = Math.cos(pt.angle) * pt.radius;
-        const pz = Math.sin(pt.angle) * pt.radius;
-        const py = pt.yOffset + Math.sin(time * 2 + pt.angle) * 8;
-
-        const proj = project({ x: px, y: py, z: pz });
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(proj.x, proj.y, pt.size * proj.scale, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(213, 160, 255, ${pt.alpha})`;
-        ctx.shadowColor = '#873FFF';
-        ctx.shadowBlur = 8;
-        ctx.fill();
-        ctx.restore();
-      });
-
-      // 4. Subtle Orbital Trajectory Ring
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(centerX, centerY + 18, baseRadius * 1.6, 26, -0.15, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(135, 63, 255, 0.15)';
-      ctx.lineWidth = 1;
-      ctx.setLineDash([4, 8]);
-      ctx.stroke();
-      ctx.restore();
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('mousemove', handleMouseMove);
-      if (container) {
-        container.removeEventListener('mouseleave', handleMouseLeave);
-      }
-    };
-  }, []);
+  const handlePointerLeave = () => {
+    rawMouseX.set(0);
+    rawMouseY.set(0);
+  };
 
   return (
     <div
       ref={containerRef}
-      className={`relative w-full max-w-[420px] aspect-[16/11] flex items-center justify-center select-none ${className}`}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className={`relative flex items-center justify-center select-none ${className}`}
+      style={{ perspective: '1000px' }}
     >
-      {/* 3D Canvas rendering the Living Amethyst Core */}
-      <canvas ref={canvasRef} className="relative z-10 w-full h-full block" />
-
-      {/* Organic Physical Drop Shadow on Canvas Surface (#F7F7F5) */}
-      <div
-        className="absolute bottom-2 inset-x-12 h-6 rounded-full pointer-events-none opacity-60"
+      <motion.div
         style={{
-          background:
-            'radial-gradient(ellipse 65% 50% at 50% 50%, rgba(135, 63, 255, 0.28) 0%, rgba(135, 63, 255, 0.08) 50%, transparent 80%)',
-          filter: 'blur(14px)',
+          scale: completedHoldScale,
+          rotateX,
+          rotateY,
+          transformStyle: 'preserve-3d',
         }}
-      />
+        className="relative w-full max-w-[270px] sm:max-w-[300px] aspect-square flex items-center justify-center cursor-pointer will-change-transform"
+      >
+        {/* Scroll-Awakening Soft Violet Aura */}
+        <motion.div
+          style={{ scale: auraScale, opacity: auraOpacity }}
+          className="pointer-events-none absolute inset-4 rounded-full bg-gradient-to-tr from-[#873FFF]/22 via-[#A855F7]/12 to-transparent blur-3xl"
+        />
+
+        {/* Original Amethyst Logo Decomposed into 4 Sequentially Growing Crystal Parts */}
+        <svg
+          viewBox="0 0 1024 1024"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-full overflow-visible drop-shadow-[0_16px_32px_rgba(135,63,255,0.15)]"
+        >
+          <defs>
+            {/* Authentic Center & Base Gradient */}
+            <linearGradient
+              id="amethyst-orig-center"
+              x1="512"
+              y1="26"
+              x2="512"
+              y2="998"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#9B55FF" />
+              <stop offset="55%" stopColor="#8A44F9" />
+              <stop offset="100%" stopColor="#823CF5" />
+            </linearGradient>
+
+            {/* Authentic Left Wing Gradient */}
+            <linearGradient
+              id="amethyst-orig-left"
+              x1="150"
+              y1="316"
+              x2="436"
+              y2="846"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#BD68EE" />
+              <stop offset="55%" stopColor="#A551F4" />
+              <stop offset="100%" stopColor="#8C3BF9" />
+            </linearGradient>
+
+            {/* Authentic Right Wing Gradient */}
+            <linearGradient
+              id="amethyst-orig-right"
+              x1="874"
+              y1="316"
+              x2="588"
+              y2="846"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#7716BD" />
+              <stop offset="55%" stopColor="#6512A9" />
+              <stop offset="100%" stopColor="#4A0D87" />
+            </linearGradient>
+
+            {/* Cursor-Driven Specular Glass Highlight */}
+            <motion.linearGradient
+              id="amethyst-sheen"
+              x1={sheenX1}
+              y1="0%"
+              x2={sheenX2}
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+              <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0.04" />
+              <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.26" />
+              <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.04" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </motion.linearGradient>
+
+            {/* Subtle Top Specular Edge */}
+            <linearGradient id="amethyst-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.6" />
+              <stop offset="50%" stopColor="#E9D5FF" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#873FFF" stopOpacity="0.1" />
+            </linearGradient>
+          </defs>
+
+          {/* PART 3: LEFT WING SHARD (Grows 3rd: 0.24 -> 0.44) */}
+          <motion.g
+            style={{
+              opacity: leftOpacity,
+              scale: leftScale,
+              x: leftX,
+              y: leftY,
+              rotate: leftRotate,
+              transformOrigin: '436px 846px',
+            }}
+          >
+            <path
+              d="M 129 316 L 288 354 L 436 846 L 230 631 L 83 589 Z"
+              fill="url(#amethyst-orig-left)"
+              stroke="url(#amethyst-rim)"
+              strokeWidth="3.5"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M 129 316 L 288 354 L 436 846 L 230 631 L 83 589 Z"
+              fill="url(#amethyst-sheen)"
+            />
+          </motion.g>
+
+          {/* PART 4: RIGHT DEEP-VIOLET WING SHARD (Grows 4th: 0.36 -> 0.56) */}
+          <motion.g
+            style={{
+              opacity: rightOpacity,
+              scale: rightScale,
+              x: rightX,
+              y: rightY,
+              rotate: rightRotate,
+              transformOrigin: '588px 846px',
+            }}
+          >
+            <path
+              d="M 738 354 L 899 316 L 941 589 L 796 631 L 588 846 Z"
+              fill="url(#amethyst-orig-right)"
+              stroke="url(#amethyst-rim)"
+              strokeWidth="3.5"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M 738 354 L 899 316 L 941 589 L 796 631 L 588 846 Z"
+              fill="url(#amethyst-sheen)"
+            />
+          </motion.g>
+
+          {/* PART 2: TALL CENTER OBELISK SHARD (Grows 2nd: 0.10 -> 0.30) */}
+          <motion.g
+            style={{
+              opacity: centerOpacity,
+              scaleX: centerScaleX,
+              scaleY: centerScaleY,
+              y: centerY,
+              transformOrigin: '512px 910px',
+            }}
+          >
+            <path
+              d="M 512 26 L 734 245 L 538 906 L 489 906 L 292 245 Z"
+              fill="url(#amethyst-orig-center)"
+              stroke="url(#amethyst-rim)"
+              strokeWidth="3.5"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M 512 26 L 734 245 L 538 906 L 489 906 L 292 245 Z"
+              fill="url(#amethyst-sheen)"
+            />
+          </motion.g>
+
+          {/* PART 1: BOTTOM V-CRADLE BASE (Grows 1st: 0.00 -> 0.16) */}
+          <motion.g
+            style={{
+              opacity: baseOpacity,
+              scale: baseScale,
+              y: baseY,
+              transformOrigin: '512px 998px',
+            }}
+          >
+            <path
+              d="M 87 667 L 217 666 L 444 902 L 584 902 L 811 666 L 939 666 L 515 998 Z"
+              fill="url(#amethyst-orig-center)"
+              stroke="url(#amethyst-rim)"
+              strokeWidth="3.5"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M 87 667 L 217 666 L 444 902 L 584 902 L 811 666 L 939 666 L 515 998 Z"
+              fill="url(#amethyst-sheen)"
+            />
+          </motion.g>
+        </svg>
+
+        {/* Scroll-Growing Floor Shadow */}
+        <motion.div
+          style={{ scaleX: shadowScaleX, opacity: shadowOpacity }}
+          className="pointer-events-none absolute -bottom-4 w-40 h-3.5 rounded-full bg-[#873FFF]/25 blur-xl"
+        />
+      </motion.div>
     </div>
   );
 }

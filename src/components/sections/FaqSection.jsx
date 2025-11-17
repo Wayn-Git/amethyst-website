@@ -97,12 +97,12 @@ export default function FaqSection() {
                 <p>Join with us to find answers.</p>
               </div>
 
-              {/* Solid Coral Pill Button */}
+              {/* Architectural Community Button (#181F2F matching design system) */}
               <a
                 href="https://discord.gg"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#FF3E18] text-white font-body font-medium text-sm tracking-tight shadow-[0_4px_16px_rgba(255,62,24,0.25)] hover:bg-[#ff4e2b] active:scale-[0.97] transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#181F2F] text-white font-body font-medium text-sm tracking-tight shadow-[0_4px_16px_rgba(24,31,47,0.18)] hover:bg-[#121622] active:scale-[0.97] transition-all duration-200 cursor-pointer"
               >
                 Join our community
               </a>
@@ -173,15 +173,15 @@ export default function FaqSection() {
                       </div>
                     </div>
 
-                    {/* Indicator: Hollow ring when closed, solid glowing coral dot when open */}
+                    {/* Architectural Indicator: Hollow tick when closed, solid Amethyst purple tick when open */}
                     <div className="pt-1.5 sm:pt-2 shrink-0">
                       {isOpen ? (
                         <motion.span
                           layoutId={`indicator-${item.id}`}
-                          className="w-3 h-3 rounded-full bg-[#FF3E18] shadow-[0_0_8px_rgba(255,62,24,0.6)] block"
+                          className="w-2.5 h-2.5 rounded-[3px] bg-[#873FFF] shadow-[0_0_8px_rgba(135,63,255,0.4)] block"
                         />
                       ) : (
-                        <span className="w-3 h-3 rounded-full border border-black/25 block group-hover:border-black/50 transition-colors" />
+                        <span className="w-2.5 h-2.5 rounded-[3px] border border-black/30 block group-hover:border-black/60 transition-colors" />
                       )}
                     </div>
                   </button>

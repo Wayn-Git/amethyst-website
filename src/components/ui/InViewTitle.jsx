@@ -69,7 +69,12 @@ export function InViewTitle({
   const prefersReduced = useReducedMotion();
   const hydrated = useSyncExternalStore(subscribeHydration, clientSnapshot, serverSnapshot);
   const reduced = hydrated && prefersReduced;
-  const visible = reduced || (landed && (inView || passed));
+  const rawVisible = reduced || (landed && (inView || passed));
+  const hasRevealedRef = useRef(false);
+  if (rawVisible && once) {
+    hasRevealedRef.current = true;
+  }
+  const visible = once && hasRevealedRef.current ? true : rawVisible;
   const instant = Boolean(reduced);
   const Tag = as;
   const wrapperClass = [styles.wrap, hydrated ? '' : styles.pending, className].filter(Boolean).join(' ');
