@@ -314,10 +314,10 @@ export default function OverviewSection() {
                           <span className="font-mono text-xs xl:text-sm text-neutral-400 font-bold">
                             &lt;/&gt;
                           </span>
-                          <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-xs font-mono text-emerald-600 font-semibold">
+                          <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-100 text-xs font-mono text-emerald-600 font-semibold">
                             <span className="relative flex h-2 w-2">
-                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-[2px] bg-emerald-400 opacity-75" />
+                              <span className="relative inline-flex rounded-[2px] h-2 w-2 bg-emerald-500" />
                             </span>
                             <span>Local</span>
                           </div>
@@ -702,11 +702,11 @@ export default function OverviewSection() {
                         {isActive ? (
                           <motion.div
                             layoutId="overview-rail-indicator"
-                            className="w-[2.5px] h-6 bg-[#7C3AED] rounded-full shadow-[0_0_8px_rgba(124,58,237,0.4)]"
+                            className="w-[2.5px] h-6 bg-[#7C3AED] rounded-[2px] shadow-[0_0_8px_rgba(124,58,237,0.4)]"
                             transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                           />
                         ) : (
-                          <div className="w-[1.5px] h-2 bg-neutral-200 rounded-full group-hover:bg-neutral-300 transition-colors" />
+                          <div className="w-[1.5px] h-2 bg-neutral-200 rounded-[2px] group-hover:bg-neutral-300 transition-colors" />
                         )}
                       </div>
                     </button>

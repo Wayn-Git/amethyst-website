@@ -50,7 +50,7 @@ export default function NotFound({ onNavigateHome }) {
         <a
           href="/"
           onClick={handleReturnHome}
-          className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+          className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-md transition-all active:scale-95 cursor-pointer"
         >
           <img src="/logo.svg" alt="Amethyst Logo" className="w-5 h-5 object-contain" />
           <span className="font-heading font-semibold text-xs tracking-tight text-white uppercase">

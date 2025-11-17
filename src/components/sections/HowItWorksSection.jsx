@@ -27,7 +27,7 @@ function AgentRuntimeWireframe() {
 
       <div className="p-2.5 rounded-lg bg-white/80 border border-black/[0.04] flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-neutral-400" />
+          <div className="w-2 h-2 rounded-[2px] bg-neutral-400" />
           <div className="h-2.5 w-24 rounded bg-neutral-300" />
         </div>
         <div className="h-2 w-16 rounded bg-neutral-300" />

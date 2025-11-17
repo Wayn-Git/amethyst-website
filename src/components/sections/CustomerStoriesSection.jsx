@@ -50,7 +50,7 @@ export default function CustomerStoriesSection() {
               {/* Card 1.2: Brand Logo & Person Pill Card (Exact PubQ Match) */}
               <div className="p-6 sm:p-7 rounded-[22px] bg-white border border-black/[0.06] shadow-[0_8px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all duration-300">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-full bg-[#181F2F] text-white flex items-center justify-center font-heading font-black text-xs tracking-wider shrink-0 shadow-xs">
+                  <div className="w-11 h-11 rounded-xl bg-[#181F2F] text-white flex items-center justify-center font-heading font-black text-xs tracking-wider shrink-0 shadow-xs">
                     SOBI
                   </div>
                   <div>
@@ -140,7 +140,7 @@ export default function CustomerStoriesSection() {
                 <img
                   src="/team/wendy.jpg"
                   alt="Manager"
-                  className="w-9 h-9 rounded-full object-cover shrink-0"
+                  className="w-9 h-9 rounded-xl object-cover shrink-0"
                 />
                 <span className="font-body text-[12px] text-neutral-600 font-medium">
                   Manager, World of Food
@@ -156,7 +156,7 @@ export default function CustomerStoriesSection() {
                   <img
                     src="/team/david.jpg"
                     alt="Philip Luu"
-                    className="w-9 h-9 rounded-full object-cover shrink-0"
+                    className="w-9 h-9 rounded-xl object-cover shrink-0"
                   />
                   <div>
                     <h4 className="font-heading font-semibold text-[13px] text-[#181F2F]">
@@ -222,7 +222,7 @@ export default function CustomerStoriesSection() {
                   <img
                     src="/team/kunal_bagate.png"
                     alt="Security Analyst"
-                    className="w-9 h-9 rounded-full object-cover shrink-0"
+                    className="w-9 h-9 rounded-xl object-cover shrink-0"
                   />
                   <div>
                     <h4 className="font-heading font-semibold text-[13px] text-[#181F2F]">
@@ -292,7 +292,7 @@ export default function CustomerStoriesSection() {
                   <img
                     src="/team/zuzanna.jpg"
                     alt="Ronja Jännebring"
-                    className="w-9 h-9 rounded-full object-cover shrink-0"
+                    className="w-9 h-9 rounded-xl object-cover shrink-0"
                   />
                   <div>
                     <h4 className="font-heading font-semibold text-[13px] text-[#181F2F]">
@@ -370,7 +370,7 @@ export default function CustomerStoriesSection() {
                   <img
                     src="/team/felix.jpg"
                     alt="Felix S."
-                    className="w-9 h-9 rounded-full object-cover shrink-0"
+                    className="w-9 h-9 rounded-xl object-cover shrink-0"
                   />
                   <div>
                     <h4 className="font-heading font-semibold text-[13px] text-[#181F2F]">
@@ -392,7 +392,7 @@ export default function CustomerStoriesSection() {
                   <img
                     src="/team/bilal_rukundi.png"
                     alt="Bilal Rukundi"
-                    className="w-9 h-9 rounded-full object-cover shrink-0"
+                    className="w-9 h-9 rounded-xl object-cover shrink-0"
                   />
                   <div>
                     <h4 className="font-heading font-semibold text-[13px] text-[#181F2F]">
