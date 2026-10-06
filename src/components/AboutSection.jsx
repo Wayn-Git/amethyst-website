@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 
 // Reusable Stage 0 Visual: Automation Chat Tablet
-function AutomationStage({ isMobile = false }) {
+export function AutomationStage({ isMobile = false }) {
   return (
     <motion.div
       key="stage-automation"
@@ -88,7 +88,7 @@ function AutomationStage({ isMobile = false }) {
 }
 
 // Reusable Stage 1 Visual: Integrations 6-Tile Grid + Mini Dock
-function IntegrationsStage({ isMobile = false }) {
+export function IntegrationsStage({ isMobile = false }) {
   const items = [
     { name: 'Slack', detail: '12 channels', color: 'bg-emerald-500/10 text-emerald-600' },
     { name: 'Sentry', detail: '3 projects', color: 'bg-purple-500/10 text-purple-600' },
@@ -144,7 +144,7 @@ function IntegrationsStage({ isMobile = false }) {
 }
 
 // Reusable Stage 2 Visual: Neural Runtime Telemetry
-function IntelligenceStage({ isMobile = false }) {
+export function IntelligenceStage({ isMobile = false }) {
   return (
     <motion.div
       key="stage-intelligence"
@@ -201,7 +201,7 @@ function IntelligenceStage({ isMobile = false }) {
 }
 
 // Reusable Stage 3 Visual: Security Shield & Enclave Metrics
-function SecurityStage({ isMobile = false }) {
+export function SecurityStage({ isMobile = false }) {
   return (
     <motion.div
       key="stage-security"
@@ -239,6 +239,46 @@ function SecurityStage({ isMobile = false }) {
     </motion.div>
   );
 }
+
+// Tab definitions matching TwelveMei layout tailored for Amethyst
+export const aboutTabs = [
+  {
+    id: 'automation',
+    title: 'Automation',
+    subtitle: 'Smart AI Workflows',
+    heading: 'Automation',
+    description:
+      'Automate repetitive tasks and streamline your personal workflow with our intuitive, AI-driven process builders. Every routine operation executes locally with continuous contextual awareness.',
+    cta: 'Meet your Productivity',
+  },
+  {
+    id: 'integrations',
+    title: 'Integrations',
+    subtitle: 'Universal Ecosystem',
+    heading: 'Integrations',
+    description:
+      'Connect all your essential tools and data sources effortlessly, creating a unified ecosystem for your operating system. From messaging to devtools, everything synchronizes in real time.',
+    cta: 'Build your Ecosystem',
+  },
+  {
+    id: 'intelligence',
+    title: 'Intelligence',
+    subtitle: 'Local Neural Runtime',
+    heading: 'Intelligence',
+    description:
+      'Run cutting-edge multimodal models on device with zero cloud dependency. Low-latency inference, instant tool orchestration, and adaptive memory that grows alongside your habits.',
+    cta: 'Explore Intelligence',
+  },
+  {
+    id: 'security',
+    title: 'Security',
+    subtitle: 'Private Enclave Vault',
+    heading: 'Security',
+    description:
+      'Engineered from the silicon up for uncompromising privacy. End-to-end cryptographic isolation, encrypted local SQLite storage, and verifiable zero-telemetry guarantee your data remains yours.',
+    cta: 'Verify Security',
+  },
+];
 
 export default function AboutSection() {
   const containerRef = useRef(null);
@@ -283,45 +323,7 @@ export default function AboutSection() {
     return () => unsubscribe();
   }, [isDesktop, scrollYProgress]);
 
-  // Tab definitions matching TwelveMei layout tailored for Amethyst
-  const tabs = [
-    {
-      id: 'automation',
-      title: 'Automation',
-      subtitle: 'Smart AI Workflows',
-      heading: 'Automation',
-      description:
-        'Automate repetitive tasks and streamline your personal workflow with our intuitive, AI-driven process builders. Every routine operation executes locally with continuous contextual awareness.',
-      cta: 'Meet your Productivity',
-    },
-    {
-      id: 'integrations',
-      title: 'Integrations',
-      subtitle: 'Universal Ecosystem',
-      heading: 'Integrations',
-      description:
-        'Connect all your essential tools and data sources effortlessly, creating a unified ecosystem for your operating system. From messaging to devtools, everything synchronizes in real time.',
-      cta: 'Build your Ecosystem',
-    },
-    {
-      id: 'intelligence',
-      title: 'Intelligence',
-      subtitle: 'Local Neural Runtime',
-      heading: 'Intelligence',
-      description:
-        'Run cutting-edge multimodal models on device with zero cloud dependency. Low-latency inference, instant tool orchestration, and adaptive memory that grows alongside your habits.',
-      cta: 'Explore Intelligence',
-    },
-    {
-      id: 'security',
-      title: 'Security',
-      subtitle: 'Private Enclave Vault',
-      heading: 'Security',
-      description:
-        'Engineered from the silicon up for uncompromising privacy. End-to-end cryptographic isolation, encrypted local SQLite storage, and verifiable zero-telemetry guarantee your data remains yours.',
-      cta: 'Verify Security',
-    },
-  ];
+  const tabs = aboutTabs;
 
   // Handle Tab Click (Smooth scroll to step on desktop, direct state switch on mobile)
   const handleTabClick = (index) => {
