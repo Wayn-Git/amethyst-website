@@ -1,0 +1,233 @@
+import { useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
+import { Play } from 'lucide-react';
+
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('nav') === 'open';
+  });
+
+  const contentRef = useRef(null);
+  const [contentHeight, setContentHeight] = useState(380);
+
+  // Measure content height dynamically to support responsive layout and avoid layout projection bugs
+  useEffect(() => {
+    if (!contentRef.current) return;
+    const updateHeight = () => {
+      if (contentRef.current) {
+        const h = contentRef.current.offsetHeight || contentRef.current.scrollHeight;
+        if (h > 50) {
+          setContentHeight(h);
+        }
+      }
+    };
+    updateHeight();
+    const ro = new ResizeObserver(updateHeight);
+    ro.observe(contentRef.current);
+    window.addEventListener('resize', updateHeight);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateHeight);
+    };
+  }, []);
+
+  // Close on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const navLinks = [
+    { label: 'Technology', href: '#about' },
+    { label: 'Intelligence', href: '#about' },
+    { label: 'Architecture', href: '#architecture' },
+    { label: 'Platform', href: '#about' },
+    { label: 'Security', href: '#about' },
+    { label: 'Open Source', href: 'https://github.com/Wayn-Git/Amethyst' },
+  ];
+
+  const isPreOpened = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('nav') === 'open';
+
+  return (
+    <>
+      {/* Dimmed Backdrop when menu is open */}
+      <div
+        className={`fixed inset-0 z-40 bg-black/45 backdrop-blur-[3px] transition-opacity duration-300 ${
+          isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        onClick={() => setIsOpen(false)}
+      />
+
+      {/* Centered Morphing Navigation Bar / Card */}
+      <div className="w-full flex justify-center pointer-events-none relative z-50">
+        <motion.nav
+          initial={
+            isPreOpened
+              ? { width: 'min(720px, calc(100vw - 32px))', height: contentHeight + 60 }
+              : { width: '330px', height: 60 }
+          }
+          animate={{
+            width: isOpen ? 'min(720px, calc(100vw - 32px))' : '330px',
+            height: isOpen ? contentHeight + 60 : 60,
+          }}
+          transition={{
+            type: 'spring',
+            stiffness: 300,
+            damping: 26,
+            mass: 0.9,
+          }}
+          className="pointer-events-auto bg-white rounded-[20px] border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.15)] overflow-hidden"
+        >
+          {/* TOP BAR ROW: Logo, Product Name, Hamburger / Close Button */}
+          <div className="w-full h-[60px] px-5 sm:px-6 flex items-center justify-between select-none">
+            {/* Left: Official Amethyst Logo with smooth rotation */}
+            <a
+              href="#"
+              onClick={(e) => {
+                if (isOpen) {
+                  e.preventDefault();
+                  setIsOpen(false);
+                }
+              }}
+              className="flex h-[60px] w-[60px] -ml-2 items-center justify-center cursor-pointer group"
+              title="Amethyst Home"
+            >
+              <motion.div
+                initial={isPreOpened ? { rotate: -180 } : { rotate: 0 }}
+                animate={{ rotate: isOpen ? -180 : 0 }}
+                transition={{ type: 'spring', stiffness: 220, damping: 24, mass: 0.9 }}
+                whileHover={{ rotate: 180, scale: 0.95 }}
+                className="flex items-center justify-center"
+              >
+                <img
+                  src="/logo.svg"
+                  alt="Amethyst Logo"
+                  className="w-[26px] h-[26px] object-contain select-none"
+                />
+              </motion.div>
+            </a>
+
+            {/* Center: Brand Name (Montserrat bold uppercase tracking) */}
+            <span className="font-heading font-extrabold text-[15px] sm:text-base tracking-[0.18em] uppercase text-[#181F2F]">
+              AMETHYST
+            </span>
+
+            {/* Right: Morphing Hamburger into exact ✕ Close Button */}
+            <div className="flex items-center">
+              <button
+                type="button"
+                onClick={() => setIsOpen((prev) => !prev)}
+                aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={isOpen}
+                className="group relative h-[60px] w-[60px] -mr-2 cursor-pointer flex items-center justify-center select-none"
+              >
+                <div className="absolute inset-0 m-2.5 flex items-center justify-center rounded-lg transition-colors duration-200 group-hover:bg-black/5" />
+                <motion.span
+                  initial={isPreOpened ? { rotate: 45, y: 0 } : { rotate: 0, y: -4.5 }}
+                  animate={
+                    isOpen
+                      ? { rotate: 45, y: 0 }
+                      : { rotate: 0, y: -4.5 }
+                  }
+                  transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+                  className="absolute h-[1.8px] w-[19px] rounded-full bg-[#181F2F]"
+                />
+                <motion.span
+                  initial={isPreOpened ? { rotate: -45, y: 0 } : { rotate: 0, y: 4.5 }}
+                  animate={
+                    isOpen
+                      ? { rotate: -45, y: 0 }
+                      : { rotate: 0, y: 4.5 }
+                  }
+                  transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+                  className="absolute h-[1.8px] w-[19px] rounded-full bg-[#181F2F]"
+                />
+              </button>
+            </div>
+          </div>
+
+          {/* EXPANDED CONTENT: Navigation List, Featured Story Card, Footer Strip */}
+          <motion.div
+            ref={contentRef}
+            initial={isPreOpened ? { opacity: 1 } : { opacity: 0 }}
+            animate={{
+              opacity: isOpen ? 1 : 0,
+            }}
+            transition={{
+              duration: isOpen ? 0.22 : 0.14,
+              ease: 'easeOut',
+            }}
+            style={{
+              pointerEvents: isOpen ? 'auto' : 'none',
+            }}
+            className="w-[min(720px,calc(100vw-32px))] px-6 sm:px-7 pt-1 pb-6"
+          >
+            {/* Two-Column Layout */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+              {/* Left Column: Navigation Links */}
+              <div className="md:col-span-5 flex flex-col space-y-3.5 py-1">
+                {navLinks.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setIsOpen(false)}
+                    className="font-heading font-medium text-lg sm:text-[19px] tracking-tight text-[#181F2F] hover:text-[#873FFF] hover:translate-x-1 transition-all duration-150 inline-block cursor-pointer"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+
+              {/* Right Column: Featured Story Media Card */}
+              <div className="md:col-span-7">
+                <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden shadow-sm group cursor-pointer bg-neutral-900 border border-black/5">
+                  <img
+                    src="/our-story.jpg"
+                    alt="Amethyst Story Film"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                  />
+                  {/* Soft Vignette Overlay */}
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300" />
+
+                  {/* Centered Glassmorphic "Our Story" Badge */}
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div className="bg-black/50 backdrop-blur-md border border-white/25 text-white px-4 py-2 rounded-full flex items-center gap-2 shadow-lg group-hover:scale-105 transition-all duration-200">
+                      <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
+                        <Play className="w-2.5 h-2.5 fill-white text-white ml-0.5" />
+                      </span>
+                      <span className="font-body text-xs sm:text-[13px] font-medium tracking-normal text-white">
+                        Our story
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Metadata Strip matching reference */}
+            <div className="mt-7 pt-4 flex flex-wrap items-center justify-between gap-3 text-xs font-sans text-neutral-500">
+              <span className="tracking-tight">
+                The personal AI operating system
+              </span>
+              <span className="hidden sm:inline-block tracking-tight">
+                Launching 2026
+              </span>
+              <a
+                href="#beta"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-1.5 hover:text-[#181F2F] transition-colors cursor-pointer"
+              >
+                <span className="tracking-tight">Beta Application</span>
+                <span className="w-2 h-2 rounded-full bg-[#EAB308] shadow-[0_0_6px_#EAB308] inline-block animate-pulse" />
+              </a>
+            </div>
+          </motion.div>
+        </motion.nav>
+      </div>
+    </>
+  );
+}
