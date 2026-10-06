@@ -112,9 +112,9 @@ export default function HeroAboutExperience({
     offset: ['start start', 'end end'],
   });
 
-  // 5. Reactive Tab Switcher via Motion Value Event (works identically on desktop & phone)
+  // 5. Reactive Tab Switcher via Motion Value Event
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    if (isClickingTab.current) return;
+    if (isClickingTab.current || !isDesktop) return;
 
     // Progress 0.16 -> 0.80 maps to 4 tabs
     if (latest < 0.16) {
@@ -133,7 +133,7 @@ export default function HeroAboutExperience({
   // Handle Tab Click (smoothly scroll to designated runway position)
   const handleTabClick = (index) => {
     setActiveTab(index);
-    if (!containerRef.current) return;
+    if (!isDesktop || !containerRef.current) return;
 
     isClickingTab.current = true;
     const containerTop = containerRef.current.offsetTop;
@@ -153,6 +153,16 @@ export default function HeroAboutExperience({
     }, 650);
   };
 
+  // Touch Swipe for Mobile
+  const handleMobileDragEnd = (_, info) => {
+    const swipeThreshold = 40;
+    if (info.offset.x < -swipeThreshold) {
+      setActiveTab((prev) => Math.min(aboutTabs.length - 1, prev + 1));
+    } else if (info.offset.x > swipeThreshold) {
+      setActiveTab((prev) => Math.max(0, prev - 1));
+    }
+  };
+
   // =========================================================================
   // HARDWARE-ACCELERATED MOTION TRANSFORMS (motion.dev)
   // =========================================================================
@@ -161,15 +171,9 @@ export default function HeroAboutExperience({
   const shrinkProgress = useTransform(scrollYProgress, [0, 0.16], [0, 1]);
   const heroCardHeight = useTransform(
     shrinkProgress,
-    (s) => {
-      const reduction = isDesktop ? 0.62 : 0.72;
-      const inset = isDesktop ? 24 : 16;
-      return `calc(100dvh - ${inset}px - ${s * reduction} * (100dvh - ${inset}px))`;
-    }
+    (s) => `calc(100vh - 24px - ${s * 0.62} * (100vh - 24px))`
   );
-  const bottomCardsHeight = isDesktop
-    ? 'calc(100dvh - 38vh - 36px)'
-    : 'calc(100dvh - 28vh - 24px)';
+  const bottomCardsHeight = 'calc(100vh - 38vh - 36px)';
 
   // Subtext and CTA fade out in initial scroll
   const heroBottomOpacity = useTransform(shrinkProgress, [0, 0.35], [1, 0]);
@@ -232,9 +236,16 @@ export default function HeroAboutExperience({
     <section
       id="hero-experience"
       ref={containerRef}
-      className="relative w-full bg-[#F7F7F5] h-[450vh]"
+      className={`relative w-full bg-[#F7F7F5] ${
+        isDesktop ? 'h-[450vh]' : 'flex flex-col'
+      }`}
     >
-      <div className="sticky top-0 h-[100dvh] w-full p-2 sm:p-2.5 md:p-3 relative overflow-hidden select-none [perspective:1400px]">
+      {/* ===================================================================
+          DESKTOP VIEWPORT: PINNED STAGE (>= 1024px)
+          Firmly pinned to viewport top: 0 with sticky top-0
+         =================================================================== */}
+      {isDesktop ? (
+        <div className="sticky top-0 h-screen w-full p-2 sm:p-2.5 md:p-3 relative overflow-hidden select-none [perspective:1400px]">
           
           {/* ==============================================================
               TOP CARD: HERO SECTION -> HALVED HERO BANNER
@@ -406,251 +417,403 @@ export default function HeroAboutExperience({
             }}
             className="absolute inset-x-2 sm:inset-x-2.5 md:inset-x-3 bottom-2 sm:bottom-2.5 md:bottom-3 max-w-[1680px] mx-auto will-change-transform [perspective:1200px]"
           >
-            {isDesktop ? (
-              /* Desktop: 12-Column Split (Left Narrative + Right 3D Stage) */
-              <div className="grid grid-cols-12 gap-3.5 h-full">
-                {/* Left Card: Tabs & Editorial Narrative (3D Exit Tilt & Parting) */}
-                <motion.div
-                  style={{
-                    x: leftCardX,
-                    y: leftCardY,
-                    scale: leftCardScale,
-                    rotateY: leftCardRotateY,
-                    rotateZ: leftCardRotateZ,
-                    opacity: leftCardOpacity,
-                    filter: leftCardBlur,
-                  }}
-                  className="col-span-6 bg-white rounded-[20px] border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 md:p-8 flex flex-col justify-between overflow-hidden will-change-transform"
-                >
-                  <div>
-                    {/* 4 Tabs Bar */}
-                    <div className="grid grid-cols-4 gap-2 border-b border-black/[0.06] pb-2.5">
-                      {aboutTabs.map((tab, idx) => {
-                        const isActive = activeTab === idx;
-                        return (
-                          <button
-                            key={tab.id}
-                            type="button"
-                            onClick={() => handleTabClick(idx)}
-                            className="group relative text-left py-1.5 px-1 focus:outline-none cursor-pointer transition-colors"
-                          >
-                            <div className="flex flex-col">
-                              <span
-                                className={`font-heading text-xs sm:text-sm tracking-tight transition-colors ${
-                                  isActive
-                                    ? 'font-semibold text-[#181F2F]'
-                                    : 'font-normal text-neutral-400 group-hover:text-neutral-700'
-                                }`}
-                              >
-                                {tab.title}
-                              </span>
-                              <span className="font-body text-[10px] sm:text-[11px] text-neutral-400 font-normal truncate mt-0.5">
-                                {tab.subtitle}
-                              </span>
-                            </div>
-
-                            {/* Active Sliding Indicator */}
-                            {isActive && (
-                              <motion.div
-                                layoutId="active-about-tab-indicator"
-                                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                                className="absolute -bottom-[11px] left-0 right-0 h-[2.5px] bg-[#607254] rounded-full"
-                              />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {/* Editorial Headline & Narrative Copy */}
-                    <div className="mt-8 md:mt-12 min-h-[140px]">
-                      <AnimatePresence mode="wait" initial={false}>
-                        <motion.div
-                          key={aboutTabs[activeTab].id}
-                          initial={{ opacity: 0, y: 10, filter: 'blur(2px)' }}
-                          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                          exit={{ opacity: 0, y: -8, filter: 'blur(2px)' }}
-                          transition={{ duration: 0.25, ease: EASE_SMOOTH_OUT }}
-                        >
-                          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-[42px] text-[#181F2F] tracking-tight leading-[1.08]">
-                            {aboutTabs[activeTab].heading}
-                          </h2>
-                          <p className="font-body text-xs sm:text-[15px] text-[#181F2F]/80 leading-relaxed max-w-lg mt-3 sm:mt-4">
-                            {aboutTabs[activeTab].description}
-                          </p>
-                        </motion.div>
-                      </AnimatePresence>
-                    </div>
-                  </div>
-
-                  {/* Bottom CTA Button */}
-                  <div className="pt-4">
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.div
-                        key={aboutTabs[activeTab].cta}
-                        initial={{ opacity: 0, scale: 0.98 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.98 }}
-                        transition={{ duration: 0.2, ease: EASE_SMOOTH_OUT }}
-                      >
-                        <OrganicButton
-                          href="https://github.com/Wayn-Git/Amethyst"
-                          label={aboutTabs[activeTab].cta}
-                          variantColor="amethyst"
-                          size="sm"
-                          icon={
-                            <ArrowRight className="organic-icon stroke-[2] transition-transform duration-200 group-hover/organic:translate-x-1" />
-                          }
-                        />
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-                </motion.div>
-
-                {/* Right Card: 3D Nature Rock Stage & Floating Cards */}
-                <motion.div
-                  style={{
-                    x: rightCardX,
-                    y: rightCardY,
-                    scale: rightCardScale,
-                    rotateY: rightCardRotateY,
-                    rotateZ: rightCardRotateZ,
-                    opacity: rightCardOpacity,
-                    filter: rightCardBlur,
-                  }}
-                  className="col-span-6 rounded-[20px] overflow-hidden relative h-full border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex items-center justify-center p-5 md:p-6 will-change-transform"
-                >
-                  <motion.img
-                    style={{ scale: rockImageScale }}
-                    src="/about-rock-meadow.jpg"
-                    alt="Nature Rock Meadow Stage"
-                    className="absolute inset-0 w-full h-full object-cover object-[center_65%] pointer-events-none select-none will-change-transform"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-black/5 pointer-events-none" />
-
-                  {/* Floating Stage Stuff */}
-                  <motion.div
-                    style={{
-                      y: stageStuffY,
-                      scale: stageStuffScale,
-                      opacity: stageStuffOpacity,
-                    }}
-                    className="relative z-10 w-full max-w-[420px] flex items-center justify-center mb-4 will-change-transform"
-                  >
-                    <AnimatePresence mode="wait" initial={false}>
-                      {activeTab === 0 && <AutomationStage key="automation" />}
-                      {activeTab === 1 && <IntegrationsStage key="integrations" />}
-                      {activeTab === 2 && <IntelligenceStage key="intelligence" />}
-                      {activeTab === 3 && <SecurityStage key="security" />}
-                    </AnimatePresence>
-                  </motion.div>
-                </motion.div>
-              </div>
-            ) : (
-              /* Mobile Viewport: Integrated Bento Card with Reactive Tab Scrolling */
+            {/* Desktop: 12-Column Split (Left Narrative + Right 3D Stage) */}
+            <div className="grid grid-cols-12 gap-3.5 h-full">
+              {/* Left Card: Tabs & Editorial Narrative (3D Exit Tilt & Parting) */}
               <motion.div
                 style={{
                   x: leftCardX,
                   y: leftCardY,
                   scale: leftCardScale,
+                  rotateY: leftCardRotateY,
                   rotateZ: leftCardRotateZ,
                   opacity: leftCardOpacity,
                   filter: leftCardBlur,
                 }}
-                className="w-full h-full bg-white rounded-[20px] border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-3 sm:p-4 flex flex-col justify-between overflow-hidden relative will-change-transform"
+                className="col-span-6 bg-white rounded-[20px] border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 md:p-8 flex flex-col justify-between overflow-hidden will-change-transform"
               >
-                {/* 1. Top: Segmented Tab Bar */}
-                <div className="grid grid-cols-4 gap-1 border-b border-black/[0.06] pb-2 shrink-0">
-                  {aboutTabs.map((tab, idx) => {
-                    const isActive = activeTab === idx;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => handleTabClick(idx)}
-                        className="relative text-center py-1 px-1 focus:outline-none cursor-pointer"
-                      >
-                        <span
-                          className={`font-heading text-xs block truncate ${
-                            isActive
-                              ? 'font-semibold text-[#181F2F]'
-                              : 'font-normal text-neutral-400'
-                          }`}
+                <div>
+                  {/* 4 Tabs Bar */}
+                  <div className="grid grid-cols-4 gap-2 border-b border-black/[0.06] pb-2.5">
+                    {aboutTabs.map((tab, idx) => {
+                      const isActive = activeTab === idx;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => handleTabClick(idx)}
+                          className="group relative text-left py-1.5 px-1 focus:outline-none cursor-pointer transition-colors"
                         >
-                          {tab.title}
-                        </span>
-                        {isActive && (
-                          <motion.div
-                            layoutId="active-about-tab-indicator-m"
-                            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                            className="absolute -bottom-[9px] inset-x-0 h-[2.5px] bg-[#607254] rounded-full"
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
+                          <div className="flex flex-col">
+                            <span
+                              className={`font-heading text-xs sm:text-sm tracking-tight transition-colors ${
+                                isActive
+                                  ? 'font-semibold text-[#181F2F]'
+                                  : 'font-normal text-neutral-400 group-hover:text-neutral-700'
+                              }`}
+                            >
+                              {tab.title}
+                            </span>
+                            <span className="font-body text-[10px] sm:text-[11px] text-neutral-400 font-normal truncate mt-0.5">
+                              {tab.subtitle}
+                            </span>
+                          </div>
 
-                {/* 2. Middle: Visual Window with Stage */}
-                <div className="relative w-full h-[150px] sm:h-[180px] rounded-xl overflow-hidden border border-black/[0.06] my-2 shrink-0 flex items-center justify-center p-2">
-                  <img
-                    src="/about-rock-meadow.jpg"
-                    alt="Nature Rock Meadow Stage"
-                    className="absolute inset-0 w-full h-full object-cover object-[center_65%] pointer-events-none select-none"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-black/5 pointer-events-none" />
+                          {/* Active Sliding Indicator */}
+                          {isActive && (
+                            <motion.div
+                              layoutId="active-about-tab-indicator"
+                              transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                              className="absolute -bottom-[11px] left-0 right-0 h-[2.5px] bg-[#607254] rounded-full"
+                            />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
 
-                  <div className="relative z-10 w-full max-w-[340px] flex items-center justify-center">
+                  {/* Editorial Headline & Narrative Copy */}
+                  <div className="mt-8 md:mt-12 min-h-[140px]">
                     <AnimatePresence mode="wait" initial={false}>
-                      {activeTab === 0 && <AutomationStage key="automation-m" isMobile />}
-                      {activeTab === 1 && <IntegrationsStage key="integrations-m" isMobile />}
-                      {activeTab === 2 && <IntelligenceStage key="intelligence-m" isMobile />}
-                      {activeTab === 3 && <SecurityStage key="security-m" isMobile />}
+                      <motion.div
+                        key={aboutTabs[activeTab].id}
+                        initial={{ opacity: 0, y: 10, filter: 'blur(2px)' }}
+                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        exit={{ opacity: 0, y: -8, filter: 'blur(2px)' }}
+                        transition={{ duration: 0.25, ease: EASE_SMOOTH_OUT }}
+                      >
+                        <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-[42px] text-[#181F2F] tracking-tight leading-[1.08]">
+                          {aboutTabs[activeTab].heading}
+                        </h2>
+                        <p className="font-body text-xs sm:text-[15px] text-[#181F2F]/80 leading-relaxed max-w-lg mt-3 sm:mt-4">
+                          {aboutTabs[activeTab].description}
+                        </p>
+                      </motion.div>
                     </AnimatePresence>
                   </div>
-
-                  <div className="absolute bottom-1.5 right-2 z-20">
-                    <span className="text-[9px] font-mono font-medium text-neutral-700 bg-white/90 backdrop-blur-md px-2 py-0.5 rounded-full border border-black/5 shadow-xs">
-                      {activeTab + 1} / {aboutTabs.length}
-                    </span>
-                  </div>
                 </div>
 
-                {/* 3. Bottom: Narrative Copy & CTA */}
-                <div className="flex flex-col justify-between flex-1 min-h-0 pt-0.5">
+                {/* Bottom CTA Button */}
+                <div className="pt-4">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
-                      key={aboutTabs[activeTab].id}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
+                      key={aboutTabs[activeTab].cta}
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
                       transition={{ duration: 0.2, ease: EASE_SMOOTH_OUT }}
-                      className="flex-1"
                     >
-                      <h3 className="font-heading font-medium text-base sm:text-lg text-[#181F2F] tracking-tight leading-tight truncate">
-                        {aboutTabs[activeTab].heading}
-                      </h3>
-                      <p className="font-body text-xs text-[#181F2F]/75 leading-relaxed mt-1 line-clamp-2">
-                        {aboutTabs[activeTab].description}
-                      </p>
+                      <OrganicButton
+                        href="https://github.com/Wayn-Git/Amethyst"
+                        label={aboutTabs[activeTab].cta}
+                        variantColor="amethyst"
+                        size="sm"
+                        icon={
+                          <ArrowRight className="organic-icon stroke-[2] transition-transform duration-200 group-hover/organic:translate-x-1" />
+                        }
+                      />
                     </motion.div>
                   </AnimatePresence>
+                </div>
+              </motion.div>
 
-                  <div className="pt-2 shrink-0">
+              {/* Right Card: 3D Nature Rock Stage & Floating Cards */}
+              <motion.div
+                style={{
+                  x: rightCardX,
+                  y: rightCardY,
+                  scale: rightCardScale,
+                  rotateY: rightCardRotateY,
+                  rotateZ: rightCardRotateZ,
+                  opacity: rightCardOpacity,
+                  filter: rightCardBlur,
+                }}
+                className="col-span-6 rounded-[20px] overflow-hidden relative h-full border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex items-center justify-center p-5 md:p-6 will-change-transform"
+              >
+                <motion.img
+                  style={{ scale: rockImageScale }}
+                  src="/about-rock-meadow.jpg"
+                  alt="Nature Rock Meadow Stage"
+                  className="absolute inset-0 w-full h-full object-cover object-[center_65%] pointer-events-none select-none will-change-transform"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-black/5 pointer-events-none" />
+
+                {/* Floating Stage Stuff */}
+                <motion.div
+                  style={{
+                    y: stageStuffY,
+                    scale: stageStuffScale,
+                    opacity: stageStuffOpacity,
+                  }}
+                  className="relative z-10 w-full max-w-[420px] flex items-center justify-center mb-4 will-change-transform"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    {activeTab === 0 && <AutomationStage key="automation" />}
+                    {activeTab === 1 && <IntegrationsStage key="integrations" />}
+                    {activeTab === 2 && <IntelligenceStage key="intelligence" />}
+                    {activeTab === 3 && <SecurityStage key="security" />}
+                  </AnimatePresence>
+                </motion.div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      ) : (
+        /* ===================================================================
+            MOBILE VIEWPORT: NATURAL SCROLL FLOW (< 1024px)
+            Fullscreen hero with blooming aperture followed by touch-friendly mobile bento card
+           =================================================================== */
+        <div className="w-full flex flex-col gap-3 p-2">
+          {/* Mobile Fullscreen Hero with Blooming Aperture */}
+          <div className="w-full h-[calc(100dvh-16px)] rounded-[20px] overflow-hidden relative border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.08)]">
+            {/* Animated Canvas with hardware-accelerated clipPath blooming */}
+            <motion.div
+              initial={
+                isDirectOpen
+                  ? false
+                  : {
+                      clipPath:
+                        'inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)',
+                      opacity: 0,
+                    }
+              }
+              animate={
+                phase === 'blank'
+                  ? {
+                      clipPath:
+                        'inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)',
+                      opacity: 0,
+                    }
+                  : phase === 'pill'
+                    ? {
+                        clipPath:
+                          'inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)',
+                        opacity: 1,
+                      }
+                    : {
+                        clipPath:
+                          'inset(calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) round 20px)',
+                        opacity: 1,
+                      }
+              }
+              transition={
+                isDirectOpen
+                  ? { duration: 0 }
+                  : phase === 'pill'
+                    ? { opacity: { duration: 0.45, ease: 'easeOut' } }
+                    : phase === 'open'
+                      ? { clipPath: { duration: 2.0, ease: [0.85, 0, 0.15, 1] } }
+                      : { duration: 0 }
+              }
+              className="relative w-full h-full overflow-hidden"
+            >
+              {/* Live WebGL Shader Background */}
+              <div className="absolute inset-0 pointer-events-none">
+                <SkyGradient speed={phase === 'open' ? 90 : 120} />
+              </div>
+
+              {/* Cinematic Vignette */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none" />
+            </motion.div>
+
+            {/* Mobile Hero Content (revealed on Phase 3 when phase === 'open') */}
+            <AnimatePresence>
+              {showContent && phase === 'open' && (
+                <motion.div
+                  initial={isDirectOpen ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.65, ease: EASE_SMOOTH_OUT }}
+                  className="absolute inset-0 z-20 w-full h-full p-6 flex flex-col justify-between pointer-events-auto"
+                >
+                  <div className="h-10" />
+
+                  {/* Main Editorial Headline with Character Cascade */}
+                  <div className="my-auto">
+                    <h1 className="font-heading font-normal text-3xl sm:text-5xl leading-[1.08] text-white tracking-tight drop-shadow flex flex-col">
+                      <TextAnimate
+                        text="Engineering the future"
+                        type="calmInUp"
+                        delay={0}
+                        splitBy="characters"
+                        as="span"
+                        className="font-heading font-normal text-3xl sm:text-5xl text-white drop-shadow"
+                      />
+                      <TextAnimate
+                        text="of personal intelligence."
+                        type="calmInUp"
+                        delay={0.25}
+                        splitBy="characters"
+                        as="span"
+                        className="font-heading font-light opacity-95 text-3xl sm:text-5xl text-white drop-shadow mt-1"
+                      />
+                    </h1>
+                    <TextAnimate
+                      text="Multimodal intelligence datasets and AI-driven local runtime for personal operating systems."
+                      type="shiftInUp"
+                      delay={0.5}
+                      splitBy="words"
+                      as="p"
+                      className="font-body text-white/90 text-xs sm:text-sm mt-4 leading-relaxed max-w-sm drop-shadow"
+                    />
+                  </div>
+
+                  {/* Bottom Action Row: OrganicButton + Scroll to About Arrow */}
+                  <div className="flex items-center gap-2 pt-2">
                     <OrganicButton
                       href="https://github.com/Wayn-Git/Amethyst"
-                      label={aboutTabs[activeTab].cta}
+                      label="Explore on GitHub"
                       variantColor="amethyst"
                       size="sm"
-                      className="w-full sm:w-auto"
-                      icon={<ArrowRight className="organic-icon stroke-[2] transition-transform duration-200 group-hover/organic:translate-x-1" />}
+                      className="flex-1"
+                      icon={<GitHubIcon className="w-3.5 h-3.5 text-white" />}
                     />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        document
+                          .getElementById('mobile-about')
+                          ?.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className="w-9 h-9 rounded-full bg-[#D5F278] text-[#181F2F] flex items-center justify-center shrink-0 cursor-pointer shadow-md active:scale-95 transition-transform"
+                      title="Explore about section"
+                    >
+                      <ArrowUpRight className="w-4 h-4 stroke-[2.4]" />
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Mobile About Bento Card with Drag Swipe */}
+          <div id="mobile-about" className="w-full py-4">
+            <div className="w-full max-w-xl mx-auto bg-white rounded-[20px] border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-4 sm:p-5 flex flex-col gap-3.5 overflow-hidden">
+              {/* Segmented Tab Bar */}
+              <div className="w-full bg-[#F5F6F4] p-1 rounded-xl flex items-center gap-1 border border-black/[0.04]">
+                {aboutTabs.map((tab, idx) => {
+                  const isActive = activeTab === idx;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(idx)}
+                      className={`relative flex-1 py-1.5 px-1 rounded-lg text-center transition-all cursor-pointer focus:outline-none ${
+                        isActive
+                          ? 'text-[#181F2F]'
+                          : 'text-neutral-500 hover:text-neutral-800'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.div
+                          layoutId="mobile-about-tab-indicator"
+                          transition={{
+                            type: 'spring',
+                            stiffness: 400,
+                            damping: 32,
+                          }}
+                          className="absolute inset-0 bg-white rounded-lg shadow-xs border border-black/[0.06]"
+                        />
+                      )}
+                      <span className="relative z-10 font-heading text-[11px] sm:text-xs font-semibold tracking-tight block truncate">
+                        {tab.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* 3D Nature Visual Window with Drag Support */}
+              <motion.div
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.2}
+                onDragEnd={handleMobileDragEnd}
+                className="relative w-full h-[255px] sm:h-[285px] rounded-2xl overflow-hidden border border-black/[0.08] shadow-inner flex items-center justify-center p-3 sm:p-4 select-none cursor-grab active:cursor-grabbing"
+              >
+                <img
+                  src="/about-rock-meadow.jpg"
+                  alt="Nature Rock Meadow Stage"
+                  className="absolute inset-0 w-full h-full object-cover object-[center_65%] pointer-events-none select-none"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10 pointer-events-none" />
+
+                <div className="relative z-10 w-full max-w-[340px] flex items-center justify-center">
+                  <AnimatePresence mode="wait" initial={false}>
+                    {activeTab === 0 && (
+                      <AutomationStage key="automation-m" isMobile />
+                    )}
+                    {activeTab === 1 && (
+                      <IntegrationsStage key="integrations-m" isMobile />
+                    )}
+                    {activeTab === 2 && (
+                      <IntelligenceStage key="intelligence-m" isMobile />
+                    )}
+                    {activeTab === 3 && (
+                      <SecurityStage key="security-m" isMobile />
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <div className="absolute bottom-2 inset-x-0 flex items-center justify-between px-3 pointer-events-none z-20">
+                  <span className="text-[10px] font-mono font-medium text-neutral-700 bg-white/90 backdrop-blur-md px-2 py-0.5 rounded-full border border-black/5 shadow-xs">
+                    {activeTab + 1} / {aboutTabs.length}
+                  </span>
+                  <div className="flex items-center gap-1.5 bg-black/30 backdrop-blur-md px-2 py-1 rounded-full">
+                    {aboutTabs.map((_, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => setActiveTab(i)}
+                        className={`h-1.5 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer ${
+                          activeTab === i ? 'w-4 bg-white' : 'w-1.5 bg-white/50'
+                        }`}
+                        aria-label={`Jump to tab ${i + 1}`}
+                      />
+                    ))}
                   </div>
                 </div>
               </motion.div>
-            )}
-          </motion.div>
+
+              {/* Dynamic Narrative Copy */}
+              <div className="flex flex-col gap-2.5 pt-1">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={aboutTabs[activeTab].id}
+                    initial={{ opacity: 0, y: 8, filter: 'blur(2px)' }}
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    exit={{ opacity: 0, y: -6, filter: 'blur(2px)' }}
+                    transition={{ duration: 0.25, ease: EASE_SMOOTH_OUT }}
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="font-heading font-medium text-2xl sm:text-3xl text-[#181F2F] tracking-tight">
+                        {aboutTabs[activeTab].heading}
+                      </h3>
+                      <span className="text-[11px] font-mono text-[#607254] font-medium shrink-0">
+                        {aboutTabs[activeTab].subtitle}
+                      </span>
+                    </div>
+                    <p className="font-body text-xs sm:text-sm text-[#181F2F]/75 leading-relaxed mt-1.5">
+                      {aboutTabs[activeTab].description}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Mobile CTA */}
+                <div className="pt-2 flex items-center justify-between gap-3 border-t border-black/[0.05]">
+                  <OrganicButton
+                    href="https://github.com/Wayn-Git/Amethyst"
+                    label={aboutTabs[activeTab].cta}
+                    variantColor="amethyst"
+                    size="sm"
+                    icon={<ArrowRight className="organic-icon stroke-[2] transition-transform duration-200 group-hover/organic:translate-x-1" />}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
+      )}
+    </section>
   );
 }
