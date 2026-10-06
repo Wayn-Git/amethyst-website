@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
+import OrganicButton from './ui/OrganicButton';
 
 // Reusable Stage 0 Visual: Automation Chat Tablet
 export function AutomationStage({ isMobile = false }) {
@@ -24,7 +25,7 @@ export function AutomationStage({ isMobile = false }) {
       <div className={`bg-white rounded-2xl ${isMobile ? 'p-3.5 shadow-lg' : 'p-5 sm:p-6 shadow-[0_24px_60px_-10px_rgba(0,0,0,0.22)]'} border border-black/[0.06]`}>
         {/* Top Messaging Channels Pill */}
         <div className={`flex items-center justify-center gap-2 bg-neutral-100/90 rounded-xl ${isMobile ? 'py-1 px-2 mb-2 max-w-[160px]' : 'py-2 px-3 mb-5 max-w-[210px]'} mx-auto border border-black/[0.04]`}>
-          <span className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-lg bg-[#181F2F] text-white flex items-center justify-center text-[8px] sm:text-[10px] font-bold">
+          <span className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-lg bg-gradient-to-tr from-[#7522B8] via-[#8B5CF6] to-[#C47CF9] text-white flex items-center justify-center text-[8px] sm:text-[10px] font-bold shadow-[0_0_12px_rgba(139,92,246,0.45)]">
             A
           </span>
           <span className="w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-[#25D366] text-white flex items-center justify-center text-[7px] sm:text-[9px] font-bold">
@@ -212,7 +213,7 @@ export function SecurityStage({ isMobile = false }) {
       className="w-full"
     >
       <div className={`bg-white/95 backdrop-blur-md rounded-2xl ${isMobile ? 'p-3.5' : 'p-5 sm:p-6'} shadow-[0_20px_50px_rgba(0,0,0,0.18)] border border-white/70 flex flex-col ${isMobile ? 'gap-2.5' : 'gap-4'} text-center items-center`}>
-        <div className={`${isMobile ? 'w-9 h-9 rounded-xl' : 'w-12 h-12 rounded-2xl'} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 shadow-xs`}>
+        <div className={`${isMobile ? 'w-9 h-9 rounded-xl' : 'w-12 h-12 rounded-2xl'} bg-gradient-to-tr from-[#7522B8]/20 via-[#8B5CF6]/25 to-[#C47CF9]/20 border border-[#873FFF]/30 flex items-center justify-center text-[#873FFF] shadow-[0_0_20px_rgba(139,92,246,0.25)]`}>
           <ShieldCheck className={isMobile ? 'w-4 h-4' : 'w-6 h-6'} />
         </div>
 
@@ -445,13 +446,15 @@ export default function AboutSection() {
                     exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <button
-                      type="button"
-                      className="bg-[#181F2F] hover:bg-[#121622] text-white px-7 py-3.5 rounded-xl font-heading text-xs font-semibold tracking-wide flex items-center gap-2 shadow-sm transition-all active:scale-95 cursor-pointer"
-                    >
-                      <span>{tabs[activeTab].cta}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-white/70" />
-                    </button>
+                    <OrganicButton
+                      href="https://github.com/Wayn-Git/Amethyst"
+                      label={tabs[activeTab].cta}
+                      variantColor="amethyst"
+                      size="sm"
+                      icon={
+                        <ArrowRight className="organic-icon stroke-[2] transition-transform duration-200 group-hover/organic:translate-x-1" />
+                      }
+                    />
                   </motion.div>
                 </AnimatePresence>
               </div>
