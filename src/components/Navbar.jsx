@@ -72,7 +72,7 @@ export default function Navbar({ bootComplete = false }) {
   const navLinks = [
     { label: 'Technology', href: '#about' },
     { label: 'Intelligence', href: '#about' },
-    { label: 'Architecture', href: '#architecture' },
+    { label: 'Production', href: '#production' },
     { label: 'Platform', href: '#about' },
     { label: 'Security', href: '#about' },
     { label: 'Open Source', href: 'https://github.com/Wayn-Git/Amethyst' },
@@ -100,10 +100,10 @@ export default function Navbar({ bootComplete = false }) {
         const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.72;
         window.scrollTo({ top: target, behavior: 'smooth' });
       }
-    } else if (item.label === 'Architecture') {
-      const archEl = document.getElementById('architecture');
-      if (archEl) {
-        archEl.scrollIntoView({ behavior: 'smooth' });
+    } else if (item.label === 'Architecture' || item.label === 'Production') {
+      const prodEl = document.getElementById('production');
+      if (prodEl) {
+        prodEl.scrollIntoView({ behavior: 'smooth' });
       }
     }
   };
