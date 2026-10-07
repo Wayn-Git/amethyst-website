@@ -1,7 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import HeroAboutExperience from './components/HeroAboutExperience';
+import AgentWorkspaceSection from './components/AgentWorkspaceSection';
 import BuildInProduction from './components/BuildInProduction';
+import MeetTheTeam from './components/MeetTheTeam';
+import SectionTransition from './components/SectionTransition';
 import NotFound from './components/NotFound';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -19,7 +22,20 @@ export default function App() {
     (new URLSearchParams(window.location.search).get('state') === 'open' ||
       new URLSearchParams(window.location.search).get('state') === '3');
 
-  const [bootComplete, setBootComplete] = useState(isDirectOpen);
+  const initialSection =
+    typeof window !== 'undefined' &&
+    (window.location.hash === '#team' ||
+      new URLSearchParams(window.location.search).get('section') === 'team')
+      ? 'team'
+      : 'home';
+
+  const [activeSection, setActiveSection] = useState(initialSection);
+  const [transitionTrigger, setTransitionTrigger] = useState(null);
+  const [hasBootedHero, setHasBootedHero] = useState(false);
+
+  const [bootComplete, setBootComplete] = useState(
+    () => isDirectOpen || initialSection === 'team'
+  );
   const [isNotFound, setIsNotFound] = useState(() => {
     if (typeof window === 'undefined') return false;
     const path = window.location.pathname;
@@ -29,6 +45,7 @@ export default function App() {
 
   const handleBootComplete = useCallback(() => {
     setBootComplete(true);
+    setHasBootedHero(true);
   }, []);
 
   const handleScrollToExplore = () => {
@@ -43,25 +60,68 @@ export default function App() {
     }
   };
 
-  // Route & popstate listener for custom 404 page
+  // Section Switch Navigation Trigger
+  const handleNavigate = useCallback(
+    (targetSection, callback) => {
+      if (targetSection === activeSection || transitionTrigger !== null) {
+        callback?.();
+        return;
+      }
+
+      setTransitionTrigger({
+        from: activeSection,
+        to: targetSection,
+        id: Date.now(),
+        onComplete: callback,
+      });
+    },
+    [activeSection, transitionTrigger]
+  );
+
+  const handleTransitionEnd = useCallback(
+    (newSection) => {
+      setActiveSection(newSection);
+      const cb = transitionTrigger?.onComplete;
+      setTransitionTrigger(null);
+      cb?.();
+    },
+    [transitionTrigger]
+  );
+
+  // Sync section hash in browser URL
+  useEffect(() => {
+    if (activeSection === 'team') {
+      window.history.replaceState(null, '', '#team');
+    } else if (activeSection === 'home' && window.location.hash === '#team') {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, [activeSection]);
+
+  // Route & popstate listener for custom 404 page & section back/forward
   useEffect(() => {
     const checkRoute = () => {
       const path = window.location.pathname;
       const search = new URLSearchParams(window.location.search);
       setIsNotFound((path !== '/' && path !== '') || search.get('page') === '404' || search.get('state') === '404');
+
+      if (window.location.hash === '#team') {
+        setActiveSection('team');
+      } else if (!window.location.hash || window.location.hash === '#') {
+        setActiveSection('home');
+      }
     };
     window.addEventListener('popstate', checkRoute);
     return () => window.removeEventListener('popstate', checkRoute);
   }, []);
 
-  // Always start at the top on load / refresh like an actual website
+  // Always start at the top on initial load / refresh
   useEffect(() => {
     if (isNotFound) return;
     if (typeof window !== 'undefined') {
       if ('scrollRestoration' in window.history) {
         window.history.scrollRestoration = 'manual';
       }
-      if (window.location.hash) {
+      if (window.location.hash && window.location.hash !== '#team') {
         window.history.replaceState(null, '', window.location.pathname);
       }
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -77,44 +137,66 @@ export default function App() {
     return <NotFound onNavigateHome={() => setIsNotFound(false)} />;
   }
 
+  const renderFooter = () => (
+    <footer className="w-full border-t border-black/[0.08] bg-[#EDEDEA]/80 mt-auto py-10 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="flex items-center gap-3">
+          <img src="/logo.svg" alt="Amethyst Logo" className="w-6 h-6 object-contain" />
+          <span className="font-heading font-semibold text-sm text-[#181F2F] tracking-tight">Amethyst</span>
+          <span className="text-neutral-500 text-xs">· Personal AI Operating System</span>
+        </div>
+
+        <div className="flex items-center gap-6 text-xs font-mono text-neutral-600">
+          <a
+            href="https://github.com/Wayn-Git/Amethyst"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1.5 hover:text-[#181F2F] transition-colors"
+          >
+            <GitHubIcon className="w-4 h-4" />
+            <span>Wayn-Git/Amethyst</span>
+            <ArrowUpRight className="w-3 h-3 opacity-60" />
+          </a>
+          <span>MIT License</span>
+        </div>
+      </div>
+    </footer>
+  );
+
+  const renderSection = (sectionId) => {
+    if (sectionId === 'home') {
+      return (
+        <div className="w-full min-h-screen flex flex-col">
+          <HeroAboutExperience
+            onExploreClick={handleScrollToExplore}
+            onBootComplete={handleBootComplete}
+            hasBooted={hasBootedHero}
+          />
+          <AgentWorkspaceSection />
+          <BuildInProduction />
+          {renderFooter()}
+        </div>
+      );
+    }
+    return <MeetTheTeam onBackHome={() => handleNavigate('home')} />;
+  };
+
   return (
     <main className="w-full min-h-screen bg-[#F7F7F5] text-[#181F2F] selection:bg-[#873FFF] selection:text-white overflow-x-clip font-body flex flex-col">
       {/* FIXED MORPHING NAVBAR WITH LOGO-FIRST ENTER ANIMATION */}
-      <Navbar bootComplete={bootComplete} />
-
-      {/* 1 & 2. UNIFIED HERO HALVING & PINNED ABOUT TABS EXPERIENCE */}
-      <HeroAboutExperience
-        onExploreClick={handleScrollToExplore}
-        onBootComplete={handleBootComplete}
+      <Navbar
+        bootComplete={bootComplete}
+        currentSection={activeSection}
+        onNavigate={handleNavigate}
       />
 
-      {/* 3. REPLACED BOTTOM SECTION: BUILD IN PRODUCTION */}
-      <BuildInProduction />
-
-      {/* 5. FOOTER */}
-      <footer className="w-full border-t border-black/[0.08] bg-[#EDEDEA]/80 mt-auto py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <img src="/logo.svg" alt="Amethyst Logo" className="w-6 h-6 object-contain" />
-            <span className="font-heading font-semibold text-sm text-[#181F2F] tracking-tight">Amethyst</span>
-            <span className="text-neutral-500 text-xs">· Personal AI Operating System</span>
-          </div>
-
-          <div className="flex items-center gap-6 text-xs font-mono text-neutral-600">
-            <a
-              href="https://github.com/Wayn-Git/Amethyst"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1.5 hover:text-[#181F2F] transition-colors"
-            >
-              <GitHubIcon className="w-4 h-4" />
-              <span>Wayn-Git/Amethyst</span>
-              <ArrowUpRight className="w-3 h-3 opacity-60" />
-            </a>
-            <span>MIT License</span>
-          </div>
-        </div>
-      </footer>
+      {/* PHYSICAL DECK SLIDE TRANSITION */}
+      <SectionTransition
+        currentSection={activeSection}
+        renderSection={renderSection}
+        transitionTrigger={transitionTrigger}
+        onTransitionEnd={handleTransitionEnd}
+      />
     </main>
   );
 }

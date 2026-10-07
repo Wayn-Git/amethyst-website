@@ -2,7 +2,11 @@ import { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { Play } from 'lucide-react';
 
-export default function Navbar({ bootComplete = false }) {
+export default function Navbar({
+  bootComplete = false,
+  currentSection = 'home',
+  onNavigate,
+}) {
   const isDirectOpen =
     typeof window !== 'undefined' &&
     (new URLSearchParams(window.location.search).get('state') === 'open' ||
@@ -12,14 +16,16 @@ export default function Navbar({ bootComplete = false }) {
     new URLSearchParams(window.location.search).get('nav') === 'open';
 
   const [isOpen, setIsOpen] = useState(isPreOpened);
-  const [enterPhase, setEnterPhase] = useState(() => (isDirectOpen ? 'expanded' : 'hidden'));
+  const [enterPhase, setEnterPhase] = useState(() =>
+    isDirectOpen || currentSection !== 'home' ? 'expanded' : 'hidden'
+  );
 
   const contentRef = useRef(null);
   const [contentHeight, setContentHeight] = useState(380);
 
   // Synchronize enter animation: Logo drops in first, then expands to full bar
   useEffect(() => {
-    if (isDirectOpen) {
+    if (isDirectOpen || currentSection !== 'home') {
       setEnterPhase('expanded');
       return;
     }
@@ -37,7 +43,7 @@ export default function Navbar({ bootComplete = false }) {
     }, 450);
 
     return () => clearTimeout(expandTimer);
-  }, [bootComplete, isDirectOpen]);
+  }, [bootComplete, isDirectOpen, currentSection]);
 
   // Measure content height dynamically to support responsive layout and avoid layout projection bugs
   useEffect(() => {
@@ -71,41 +77,67 @@ export default function Navbar({ bootComplete = false }) {
 
   const navLinks = [
     { label: 'Technology', href: '#about' },
-    { label: 'Intelligence', href: '#about' },
+    { label: 'Providers', href: '#about' },
+    { label: 'How It Works', href: '#how-it-works' },
     { label: 'Production', href: '#production' },
-    { label: 'Platform', href: '#about' },
+    { label: 'Meet The Team', section: 'team' },
     { label: 'Security', href: '#about' },
     { label: 'Open Source', href: 'https://github.com/Wayn-Git/Amethyst' },
   ];
 
-  const handleNavClick = (item, e) => {
-    setIsOpen(false);
-    if (item.href.startsWith('http')) return;
-
-    e.preventDefault();
+  const scrollToAnchor = (label) => {
     const heroEl = document.getElementById('hero-experience');
-
-    if (item.label === 'Technology' || item.label === 'Platform') {
+    if (label === 'Technology') {
       if (heroEl) {
         const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.24;
         window.scrollTo({ top: target, behavior: 'smooth' });
       }
-    } else if (item.label === 'Intelligence') {
+    } else if (label === 'Providers') {
       if (heroEl) {
         const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.56;
         window.scrollTo({ top: target, behavior: 'smooth' });
       }
-    } else if (item.label === 'Security') {
+    } else if (label === 'How It Works') {
+      const el = document.getElementById('how-it-works');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (label === 'Security') {
       if (heroEl) {
         const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.72;
         window.scrollTo({ top: target, behavior: 'smooth' });
       }
-    } else if (item.label === 'Architecture' || item.label === 'Production') {
+    } else if (label === 'Architecture' || label === 'Production') {
       const prodEl = document.getElementById('production');
       if (prodEl) {
         prodEl.scrollIntoView({ behavior: 'smooth' });
       }
     }
+  };
+
+  const handleNavClick = (item, e) => {
+    setIsOpen(false);
+    if (item.href && item.href.startsWith('http')) return;
+
+    e.preventDefault();
+
+    if (item.section) {
+      if (item.section !== currentSection) {
+        onNavigate?.(item.section);
+      }
+      return;
+    }
+
+    if (currentSection !== 'home') {
+      onNavigate?.('home', () => {
+        setTimeout(() => {
+          scrollToAnchor(item.label);
+        }, 120);
+      });
+      return;
+    }
+
+    scrollToAnchor(item.label);
   };
 
   return (
@@ -144,7 +176,7 @@ export default function Navbar({ bootComplete = false }) {
             damping: 24,
             mass: 0.85,
           }}
-          className="pointer-events-auto bg-white/95 backdrop-blur-md rounded-[20px] border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.15)] overflow-hidden"
+          className="pointer-events-auto bg-[#F7F7F5] rounded-[24px] border border-black/[0.08] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] overflow-hidden"
         >
           {/* TOP BAR ROW: Logo, Product Name, Hamburger / Close Button */}
           <div
@@ -160,7 +192,11 @@ export default function Navbar({ bootComplete = false }) {
               onClick={(e) => {
                 e.preventDefault();
                 setIsOpen(false);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (currentSection !== 'home') {
+                  onNavigate?.('home');
+                } else {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
               }}
               className={`flex h-[60px] w-[60px] items-center justify-center cursor-pointer group transition-all duration-300 ${
                 enterPhase === 'logo' ? 'mx-auto' : '-ml-2'
@@ -217,7 +253,7 @@ export default function Navbar({ bootComplete = false }) {
                 aria-expanded={isOpen}
                 className="group relative h-[60px] w-[60px] -mr-2 cursor-pointer flex items-center justify-center select-none"
               >
-                <div className="absolute inset-0 m-2.5 flex items-center justify-center rounded-lg transition-colors duration-200 group-hover:bg-black/5" />
+                <div className="absolute inset-0 m-2.5 flex items-center justify-center rounded-xl transition-colors duration-200 group-hover:bg-black/5" />
                 <motion.span
                   initial={isPreOpened ? { rotate: 45, y: 0 } : { rotate: 0, y: -4.5 }}
                   animate={
@@ -256,39 +292,49 @@ export default function Navbar({ bootComplete = false }) {
             style={{
               pointerEvents: isOpen ? 'auto' : 'none',
             }}
-            className="w-[min(720px,calc(100vw-32px))] px-6 sm:px-7 pt-1 pb-6"
+            className="w-[min(720px,calc(100vw-32px))] px-6 sm:px-8 pt-2 pb-7"
           >
             {/* Two-Column Layout */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
               {/* Left Column: Navigation Links */}
-              <div className="md:col-span-5 flex flex-col space-y-3.5 py-1">
-                {navLinks.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={(e) => handleNavClick(item, e)}
-                    className="font-heading font-medium text-lg sm:text-[19px] tracking-tight text-[#181F2F] hover:text-[#873FFF] hover:translate-x-1 transition-all duration-150 inline-block cursor-pointer"
-                  >
-                    {item.label}
-                  </a>
-                ))}
+              <div className="md:col-span-5 flex flex-col space-y-4 py-1">
+                {navLinks.map((item) => {
+                  const isActive = item.section ? currentSection === item.section : false;
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href || '#'}
+                      onClick={(e) => handleNavClick(item, e)}
+                      className={`font-heading font-medium text-lg sm:text-[19px] tracking-tight hover:text-[#873FFF] hover:translate-x-1 transition-all duration-150 inline-flex items-center gap-2.5 cursor-pointer ${
+                        isActive
+                          ? 'text-[#873FFF] font-semibold'
+                          : 'text-[#181F2F]'
+                      }`}
+                    >
+                      {item.label}
+                      {isActive && (
+                        <span className="w-2 h-2 rounded-[2px] bg-[#873FFF] shrink-0" />
+                      )}
+                    </a>
+                  );
+                })}
               </div>
 
               {/* Right Column: Featured Story Media Card */}
               <div className="md:col-span-7">
-                <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden shadow-sm group cursor-pointer bg-neutral-900 border border-black/5">
+                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-sm group cursor-pointer bg-[#18202F] border border-black/10">
                   <img
                     src="/our-story.jpg"
                     alt="Amethyst Story Film"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out opacity-90"
                   />
                   {/* Soft Vignette Overlay */}
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300" />
+                  <div className="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition-colors duration-300" />
 
                   {/* Centered Glassmorphic "Our Story" Badge */}
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="bg-black/50 backdrop-blur-md border border-white/25 text-white px-4 py-2 rounded-full flex items-center gap-2 shadow-lg group-hover:scale-105 transition-all duration-200">
-                      <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
+                    <div className="bg-black/55 backdrop-blur-md border border-white/25 text-white px-4 py-2 rounded-xl flex items-center gap-2.5 shadow-lg group-hover:scale-105 transition-all duration-200">
+                      <span className="w-5 h-5 rounded-[4px] bg-white/20 flex items-center justify-center">
                         <Play className="w-2.5 h-2.5 fill-white text-white ml-0.5" />
                       </span>
                       <span className="font-body text-xs sm:text-[13px] font-medium tracking-normal text-white">
@@ -301,20 +347,20 @@ export default function Navbar({ bootComplete = false }) {
             </div>
 
             {/* Bottom Metadata Strip matching reference */}
-            <div className="mt-7 pt-4 flex flex-wrap items-center justify-between gap-3 text-xs font-sans text-neutral-500">
+            <div className="mt-7 pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#181F2F]/60">
               <span className="tracking-tight">
-                The personal AI operating system
+                THE PERSONAL AI OPERATING SYSTEM
               </span>
               <span className="hidden sm:inline-block tracking-tight">
-                Launching 2026
+                LAUNCHING 2026
               </span>
               <a
                 href="#beta"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-1.5 hover:text-[#181F2F] transition-colors cursor-pointer"
+                className="flex items-center gap-2 hover:text-[#181F2F] transition-colors cursor-pointer"
               >
-                <span className="tracking-tight">Beta Application</span>
-                <span className="w-2 h-2 rounded-full bg-[#EAB308] shadow-[0_0_6px_#EAB308] inline-block animate-pulse" />
+                <span className="tracking-tight uppercase">BETA APPLICATION</span>
+                <span className="w-2 h-2 rounded-[2px] bg-[#D5F278] shadow-[0_0_8px_#D5F278] inline-block animate-pulse shrink-0" />
               </a>
             </div>
           </motion.div>
