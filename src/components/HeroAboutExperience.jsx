@@ -11,7 +11,7 @@ import SkyGradient from './SkyGradient';
 import {
   AutomationStage,
   IntegrationsStage,
-  IntelligenceStage,
+  ProvidersStage,
   SecurityStage,
   aboutTabs,
 } from './AboutSection';
@@ -36,6 +36,7 @@ const EASE_SMOOTH_OUT = [0.22, 1, 0.36, 1];
 export default function HeroAboutExperience({
   onExploreClick,
   onBootComplete,
+  hasBooted = false,
 }) {
   const containerRef = useRef(null);
   const isClickingTab = useRef(false);
@@ -45,7 +46,7 @@ export default function HeroAboutExperience({
     typeof window !== 'undefined'
       ? new URLSearchParams(window.location.search).get('state')
       : null;
-  const isDirectOpen = urlParam === 'open' || urlParam === '3';
+  const isDirectOpen = urlParam === 'open' || urlParam === '3' || hasBooted;
   const isDirectPill = urlParam === 'pill' || urlParam === '1';
 
   const initialPhase = isDirectOpen ? 'open' : isDirectPill ? 'pill' : 'blank';
@@ -324,8 +325,8 @@ export default function HeroAboutExperience({
                   className="absolute inset-0 z-20 w-full h-full p-6 sm:p-8 md:p-12 flex flex-col justify-between pointer-events-auto"
                 >
                   {/* Main Editorial Headline with Staggered Character TextAnimate & Split 3D Exit */}
-                  <div className="my-auto text-center mx-auto will-change-transform max-w-5xl pt-4 sm:pt-10">
-                    <h1 className="font-heading font-medium text-2xl sm:text-4xl md:text-6xl lg:text-[4.2rem] leading-[1.08] text-white drop-shadow-md tracking-[-0.035em] flex flex-col items-center">
+                  <div className="my-auto text-center mx-auto will-change-transform max-w-5xl pt-4 sm:pt-8">
+                    <h1 className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] leading-[1.04] text-white drop-shadow-md tracking-[-0.035em] flex flex-col items-center">
                       <motion.span
                         style={{
                           x: line1X,
@@ -337,12 +338,12 @@ export default function HeroAboutExperience({
                         className="inline-block"
                       >
                         <TextAnimate
-                          text="Engineering the future"
+                          text="One mind for your"
                           type="calmInUp"
                           delay={0}
                           splitBy="characters"
                           as="span"
-                          className="font-heading font-normal text-2xl sm:text-4xl md:text-6xl lg:text-[4.2rem] leading-[1.08] text-white drop-shadow-md tracking-[-0.035em]"
+                          className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] leading-[1.04] text-white drop-shadow-md tracking-[-0.035em]"
                         />
                       </motion.span>
                       <motion.span
@@ -356,12 +357,12 @@ export default function HeroAboutExperience({
                         className="font-light opacity-95 inline-block will-change-transform mt-0.5 sm:mt-1.5"
                       >
                         <TextAnimate
-                          text="of personal intelligence."
+                          text="digital life."
                           type="calmInUp"
                           delay={0.25}
                           splitBy="characters"
                           as="span"
-                          className="font-heading font-light opacity-95 text-2xl sm:text-4xl md:text-6xl lg:text-[4.2rem] leading-[1.08] text-white drop-shadow-md tracking-[-0.035em]"
+                          className="font-heading font-light opacity-95 text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] leading-[1.04] text-white drop-shadow-md tracking-[-0.035em]"
                         />
                       </motion.span>
                     </h1>
@@ -550,7 +551,7 @@ export default function HeroAboutExperience({
                   <AnimatePresence mode="wait" initial={false}>
                     {activeTab === 0 && <AutomationStage key="automation" />}
                     {activeTab === 1 && <IntegrationsStage key="integrations" />}
-                    {activeTab === 2 && <IntelligenceStage key="intelligence" />}
+                    {activeTab === 2 && <ProvidersStage key="providers" />}
                     {activeTab === 3 && <SecurityStage key="security" />}
                   </AnimatePresence>
                 </motion.div>
@@ -630,22 +631,22 @@ export default function HeroAboutExperience({
 
                   {/* Main Editorial Headline with Character Cascade */}
                   <div className="my-auto">
-                    <h1 className="font-heading font-normal text-3xl sm:text-5xl leading-[1.08] text-white tracking-tight drop-shadow flex flex-col">
+                    <h1 className="font-heading font-normal text-3xl sm:text-5xl leading-[1.04] text-white tracking-[-0.035em] drop-shadow flex flex-col">
                       <TextAnimate
-                        text="Engineering the future"
+                        text="One mind for your"
                         type="calmInUp"
                         delay={0}
                         splitBy="characters"
                         as="span"
-                        className="font-heading font-normal text-3xl sm:text-5xl text-white drop-shadow"
+                        className="font-heading font-normal text-3xl sm:text-5xl text-white drop-shadow tracking-[-0.035em]"
                       />
                       <TextAnimate
-                        text="of personal intelligence."
+                        text="digital life."
                         type="calmInUp"
                         delay={0.25}
                         splitBy="characters"
                         as="span"
-                        className="font-heading font-light opacity-95 text-3xl sm:text-5xl text-white drop-shadow mt-1"
+                        className="font-heading font-light opacity-95 text-3xl sm:text-5xl text-white drop-shadow mt-1 tracking-[-0.035em]"
                       />
                     </h1>
                     <TextAnimate
@@ -747,7 +748,7 @@ export default function HeroAboutExperience({
                       <IntegrationsStage key="integrations-m" isMobile />
                     )}
                     {activeTab === 2 && (
-                      <IntelligenceStage key="intelligence-m" isMobile />
+                      <ProvidersStage key="providers-m" isMobile />
                     )}
                     {activeTab === 3 && (
                       <SecurityStage key="security-m" isMobile />

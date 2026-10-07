@@ -8,6 +8,12 @@ import {
   Workflow,
   ChevronLeft,
   ChevronRight,
+  Sparkles,
+  Zap,
+  Cloud,
+  Plus,
+  Terminal,
+  Globe,
 } from 'lucide-react';
 import OrganicButton from './ui/OrganicButton';
 
@@ -144,62 +150,148 @@ export function IntegrationsStage({ isMobile = false }) {
   );
 }
 
-// Reusable Stage 2 Visual: Neural Runtime Telemetry
-export function IntelligenceStage({ isMobile = false }) {
+// Reusable Stage 2 Visual: Model Providers Mesh & Extensible Catalog
+export function ProvidersStage({ isMobile = false }) {
+  const providers = [
+    {
+      name: 'OpenCode Zen',
+      tag: 'Free · High Context',
+      icon: Terminal,
+      color: 'bg-purple-500/10 text-[#873FFF]',
+    },
+    {
+      name: 'OpenRouter',
+      tag: 'Free Models Hub',
+      icon: Globe,
+      color: 'bg-blue-500/10 text-blue-600',
+    },
+    {
+      name: 'Groq',
+      tag: '~500 tok/s · LPU',
+      icon: Zap,
+      color: 'bg-orange-500/10 text-orange-600',
+    },
+    {
+      name: 'Cloudflare',
+      tag: 'Workers AI Edge',
+      icon: Cloud,
+      color: 'bg-amber-500/10 text-amber-600',
+    },
+    {
+      name: 'KiloCode',
+      tag: 'Free Dev API',
+      icon: Cpu,
+      color: 'bg-emerald-500/10 text-emerald-600',
+    },
+    {
+      name: 'Add Custom',
+      tag: 'BYOK / Ollama',
+      icon: Plus,
+      color: 'border border-dashed border-neutral-300 bg-neutral-50/80 text-neutral-500',
+      isCustom: true,
+    },
+  ];
+
   return (
     <motion.div
-      key="stage-intelligence"
+      key="stage-providers"
       initial={{ opacity: 0, y: 16, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -16, scale: 0.96 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       className="w-full"
     >
-      <div className={`bg-white/95 backdrop-blur-md rounded-2xl ${isMobile ? 'p-3.5' : 'p-5 sm:p-6'} shadow-[0_20px_50px_rgba(0,0,0,0.18)] border border-white/70 flex flex-col ${isMobile ? 'gap-2.5' : 'gap-4'}`}>
-        <div className="flex items-center justify-between border-b border-black/[0.06] pb-2.5">
-          <div className="flex items-center gap-2">
-            <Cpu className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#873FFF]" />
-            <span className={`font-heading font-semibold ${isMobile ? 'text-[11px]' : 'text-xs'} text-[#181F2F]`}>
-              Local Neural Runtime
+      <div
+        className={`bg-white/95 backdrop-blur-md rounded-2xl ${
+          isMobile ? 'p-3' : 'p-4 sm:p-5'
+        } shadow-[0_20px_50px_rgba(0,0,0,0.18)] border border-white/70 flex flex-col ${
+          isMobile ? 'gap-2' : 'gap-3'
+        }`}
+      >
+        {/* Top Header with Mesh Status */}
+        <div className="flex items-center justify-between border-b border-black/[0.06] pb-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#873FFF]" />
+            <span
+              className={`font-heading font-semibold ${
+                isMobile ? 'text-[11px]' : 'text-xs'
+              } text-[#181F2F]`}
+            >
+              Universal Model Mesh
             </span>
           </div>
-          <span className="font-mono text-[9px] sm:text-[10px] bg-purple-50 text-[#873FFF] px-2 py-0.5 rounded-full border border-purple-200">
-            Apple Metal / CUDA
+          <span className="font-mono text-[9px] sm:text-[10px] bg-purple-50 text-[#873FFF] px-2 py-0.5 rounded-full border border-purple-200/80 flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#873FFF] animate-pulse" />
+            <span>5 Free Connected</span>
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5">
-          <div className={`bg-neutral-50 rounded-xl ${isMobile ? 'p-2' : 'p-3'} border border-black/[0.04]`}>
-            <span className="font-mono text-[9px] sm:text-[10px] text-neutral-400 uppercase block">
-              Throughput
-            </span>
-            <span className={`font-heading font-bold ${isMobile ? 'text-sm' : 'text-lg'} text-[#181F2F]`}>
-              148 tok/s
-            </span>
-          </div>
-          <div className={`bg-neutral-50 rounded-xl ${isMobile ? 'p-2' : 'p-3'} border border-black/[0.04]`}>
-            <span className="font-mono text-[9px] sm:text-[10px] text-neutral-400 uppercase block">
-              TTFT Latency
-            </span>
-            <span className={`font-heading font-bold ${isMobile ? 'text-sm' : 'text-lg'} text-emerald-600`}>
-              14.2 ms
-            </span>
-          </div>
+        {/* 6-Grid Provider Catalog */}
+        <div className={`grid grid-cols-2 ${isMobile ? 'gap-1.5' : 'gap-2'} w-full`}>
+          {providers.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.03, duration: 0.25 }}
+                className={`bg-white rounded-xl ${
+                  isMobile ? 'p-1.5' : 'p-2 sm:p-2.5'
+                } border ${
+                  item.isCustom
+                    ? 'border-dashed border-neutral-300 bg-neutral-50/60'
+                    : 'border-black/[0.06] shadow-xs'
+                } flex items-center gap-2 hover:translate-y-[-1px] transition-transform`}
+              >
+                <div
+                  className={`${
+                    isMobile ? 'w-6 h-6' : 'w-7 h-7 sm:w-8 sm:h-8'
+                  } rounded-lg flex items-center justify-center shrink-0 ${item.color}`}
+                >
+                  <Icon className={`${isMobile ? 'w-3 h-3' : 'w-3.5 h-3.5 sm:w-4 sm:h-4'}`} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div
+                    className={`font-heading font-semibold ${
+                      isMobile ? 'text-[10px]' : 'text-[11px] sm:text-xs'
+                    } text-[#181F2F] truncate`}
+                  >
+                    {item.name}
+                  </div>
+                  <div
+                    className={`font-body ${
+                      isMobile ? 'text-[8.5px]' : 'text-[9.5px]'
+                    } text-neutral-400 truncate`}
+                  >
+                    {item.tag}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
-        <div className={`bg-neutral-900 text-white rounded-xl ${isMobile ? 'p-2.5' : 'p-3'} text-xs font-mono`}>
-          <div className="flex items-center justify-between text-neutral-400 text-[9px] sm:text-[10px] mb-1">
-            <span>amethyst-core-8b.gguf</span>
-            <span className="text-emerald-400">streaming</span>
+        {/* Bottom Extensibility & Failover Footer */}
+        <div
+          className={`bg-neutral-50 rounded-xl ${
+            isMobile ? 'py-1 px-2 text-[9px]' : 'py-1.5 px-3 text-[10px]'
+          } border border-black/[0.04] flex items-center justify-between font-mono text-neutral-600`}
+        >
+          <div className="flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="font-medium text-[#181F2F]">Zero Subscription Tolls</span>
           </div>
-          <div className={`text-neutral-200 ${isMobile ? 'text-[10px]' : 'text-[11px]'} leading-relaxed truncate`}>
-            &gt; Parsing workspace: 4 files indexed. Formulating DAG...
-          </div>
+          <span className="text-neutral-300">|</span>
+          <span className="text-neutral-500">Auto-Failover</span>
         </div>
       </div>
     </motion.div>
   );
 }
+
+// Backward-compatible alias
+export const IntelligenceStage = ProvidersStage;
 
 // Reusable Stage 3 Visual: Security Shield & Enclave Metrics
 export function SecurityStage({ isMobile = false }) {
@@ -262,13 +354,13 @@ export const aboutTabs = [
     cta: 'Build your Ecosystem',
   },
   {
-    id: 'intelligence',
-    title: 'Intelligence',
-    subtitle: 'Local Neural Runtime',
-    heading: 'Intelligence',
+    id: 'providers',
+    title: 'Providers',
+    subtitle: 'Free Frontier Models',
+    heading: 'Free Model Providers',
     description:
-      'Run cutting-edge multimodal models on device with zero cloud dependency. Low-latency inference, instant tool orchestration, and adaptive memory that grows alongside your habits.',
-    cta: 'Explore Intelligence',
+      'Connect out of the box to leading free model providers including OpenCode Zen, OpenRouter, Groq, Cloudflare Workers AI, and KiloCode. Seamlessly hot-swap runtimes, eliminate recurring subscription tolls, and plug in your own custom endpoints with zero lock-in.',
+    cta: 'Explore Providers',
   },
   {
     id: 'security',
@@ -287,7 +379,7 @@ export default function AboutSection() {
     if (typeof window === 'undefined') return 0;
     const tabParam = new URLSearchParams(window.location.search).get('tab');
     if (tabParam === '1' || tabParam === 'integrations') return 1;
-    if (tabParam === '2' || tabParam === 'intelligence') return 2;
+    if (tabParam === '2' || tabParam === 'intelligence' || tabParam === 'providers') return 2;
     if (tabParam === '3' || tabParam === 'security') return 3;
     return 0;
   });
@@ -473,7 +565,7 @@ export default function AboutSection() {
                 <AnimatePresence mode="wait" initial={false}>
                   {activeTab === 0 && <AutomationStage key="automation" />}
                   {activeTab === 1 && <IntegrationsStage key="integrations" />}
-                  {activeTab === 2 && <IntelligenceStage key="intelligence" />}
+                  {activeTab === 2 && <ProvidersStage key="providers" />}
                   {activeTab === 3 && <SecurityStage key="security" />}
                 </AnimatePresence>
               </div>
@@ -538,7 +630,7 @@ export default function AboutSection() {
                 <AnimatePresence mode="wait" initial={false}>
                   {activeTab === 0 && <AutomationStage key="automation-m" isMobile />}
                   {activeTab === 1 && <IntegrationsStage key="integrations-m" isMobile />}
-                  {activeTab === 2 && <IntelligenceStage key="intelligence-m" isMobile />}
+                  {activeTab === 2 && <ProvidersStage key="providers-m" isMobile />}
                   {activeTab === 3 && <SecurityStage key="security-m" isMobile />}
                 </AnimatePresence>
               </div>
