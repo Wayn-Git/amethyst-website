@@ -24,139 +24,147 @@ import { PartnerLogo, PartnerVisual } from './InvestorVisuals';
 // Leadership Team data with authentic photos
 const leadershipTeam = [
   {
-    id: 'felix',
-    name: 'Felix Wong, PhD',
-    role: 'CHIEF EXECUTIVE OFFICER & CO-FOUNDER',
-    image: '/team/felix.jpg',
+    id: 'bilal',
+    name: 'Bilal Rukundi',
+    role: 'FOUNDER & CORE ENGINEERING · STUDENT',
+    image: '/team/bilal_rukundi.png',
+    objectPosition: 'center 20%',
     buttonTheme: 'lime',
     shortBio:
-      'Felix co-founded Amethyst to bridge foundational AI models with deterministic operating system architecture. Previously an NIH-funded independent fellow at the Broad Institute of MIT and Harvard.',
+      'Bilal started Amethyst and built the parts it runs on — the vault, the agent loop, the permission gate, and the interface you actually use.',
     bioParagraphs: [
-      'Felix co-founded Amethyst after serving as an NIH-funded independent fellow at the Broad Institute of MIT and Harvard. He brings over a decade of experience at the intersection of distributed systems, high-concurrency kernels, and generative artificial intelligence.',
-      'His research has been published in leading computational journals including Nature, Science, and Cell, and he has contributed to pioneering architectures in autonomous reasoning and localized neural execution.',
-      'Felix holds degrees in applied physics, computer science, and mathematics from Harvard University, where he focused on statistical physics and high-dimensional model dynamics.',
+      'Bilal is a student who started Amethyst because he wanted one place for his own notes, links and files that an agent could genuinely work with — and that stayed on his machine.',
+      'He built the core of it: the markdown vault and its semantic and keyword search, the Director loop that reasons through a request and picks the tools for it, and the permission gate that keeps reads, writes and shell commands on separate explicit approvals.',
+      'He also owns the surface people judge the project by — the views, the motion, and the install path, so that cloning the repository and running it takes minutes rather than an afternoon.',
     ],
-    linkedin: 'https://linkedin.com',
+    linkedin: "https://www.linkedin.com/in/bilal-rukundi/",
   },
   {
-    id: 'max',
-    name: 'Max Wilson, PhD',
-    role: 'CHIEF TECHNOLOGY OFFICER & CO-FOUNDER',
-    image: '/team/max.jpg',
-    buttonTheme: 'lime',
-    shortBio:
-      'Max leads core systems architecture at Amethyst OS, directing low-level kernel execution, local memory graphs, and deterministic runtime virtualization.',
-    bioParagraphs: [
-      'Max leads technology and systems engineering at Amethyst. Prior to co-founding Amethyst, he directed compiler optimization and distributed runtime systems, constructing sub-millisecond execution fabrics for high-concurrency neural pipelines.',
-      'He earned his doctorate in distributed computing and systems engineering, publishing over 25 papers on low-level performance, hardware-accelerated memory virtualization, and private local inference pipelines.',
-      'Max specializes in zero-overhead IPC protocols, deterministic GPU memory virtualization, and sandboxed daemon execution.',
-    ],
-    linkedin: 'https://linkedin.com',
-  },
-  {
-    id: 'zuzanna',
-    name: 'Zuzanna Brzosko, PhD',
-    role: 'CHIEF BUSINESS OFFICER',
-    image: '/team/zuzanna.jpg',
+    id: 'kunal',
+    name: 'Kunal Bagate',
+    role: 'QUALITY & RELIABILITY',
+    image: '/team/kunal_bagate.png',
+    objectPosition: 'center 5%',
     buttonTheme: 'dark',
     shortBio:
-      'Zuzanna oversees strategic partnerships, developer platform expansion, and commercial deployment across global enterprise networks.',
+      'Kunal reproduces the thing that broke, files it properly, and checks the fix instead of assuming it worked.',
     bioParagraphs: [
-      'Zuzanna directs commercial growth, enterprise integration, and the open-source platform ecosystem at Amethyst. She brings extensive experience scaling deep-technology and computing infrastructure platforms across global enterprise markets.',
-      'She holds a PhD in neuroscience from Cambridge University and an MBA, fusing scientific rigor with enterprise growth strategy to deploy Amethyst into mission-critical developer environments.',
-      'Zuzanna previously advised frontier deep-tech funds and led strategic alliances for next-generation computing consortia.',
+      'Kunal handles testing and bug fixing across Amethyst. When something behaves badly, he turns it into a repeatable case: the exact steps, the state it needs, and what should have happened instead.',
+      'That habit is what makes a fix count. He verifies the change against the original repro, checks the paths next to it that share the same assumption, and keeps the regression suite honest so the same bug does not come back wearing a new face.',
+      'It is the least glamorous layer of the project and one of the most load-bearing — a personal AI you cannot trust to behave the same way twice is not worth running.',
     ],
-    linkedin: 'https://linkedin.com',
+    linkedin: "https://www.linkedin.com/in/kunal-bagate/",
   },
   {
-    id: 'elena',
-    name: 'Elena Rostova, PhD',
-    role: 'HEAD OF AI & SYSTEM ARCHITECTURE',
-    image: '/team/elena.jpg',
-    buttonTheme: 'lime',
+    id: 'mohanish',
+    name: 'Mohanish Kumar',
+    role: 'DOCUMENTATION',
+    image: '/team/mohanish_kumar.png',
+    objectPosition: 'center 12%',
+    buttonTheme: 'dark',
     shortBio:
-      'Elena directs the intelligence layer of Amethyst, designing multi-agent synthesis engines that operate directly on private user memory graphs.',
+      'Mohanish writes the guides that turn “clone and run” into something a stranger can follow without asking anyone.',
     bioParagraphs: [
-      'Elena directs the intelligence layer of Amethyst, designing multi-agent synthesis engines that operate directly on private user memory graphs without transmitting data off-device.',
-      'She received her PhD in Artificial Intelligence and System Security from Stanford University, specializing in multimodal transformer distillation, localized attention caches, and cryptographic state isolation.',
-      'Her prior work helped define modern zero-leakage inference boundaries and deterministic multi-step reasoning kernels.',
+      "Mohanish owns Amethyst's documentation — the quickstart, the architecture notes, and the explanations that sit between them.",
+      "He writes from the reader's side: if a step only works for someone who already knows what the author meant, it is not finished. That means real commands, real output, and honest notes about what a feature does and does not do yet.",
+      "On an open-source project the documentation is the front door. Most people who clone the repository never open an issue — they either get running from the README or they quietly leave."
     ],
-    linkedin: 'https://linkedin.com',
+    linkedin: "https://www.linkedin.com/in/mohanish-kumar-4b9622372/",
+  },
+  {
+    id: 'vedant',
+    name: 'Vedant Palai',
+    role: 'REPOSITORY & RELEASES',
+    image: null,
+    objectPosition: 'center top',
+    buttonTheme: 'dark',
+    shortBio:
+      'Vedant keeps the repository healthy — pull requests reviewed and landed, issues triaged and reported, and a changelog that says what changed and why.',
+    bioParagraphs: [
+      'Vedant looks after the GitHub side of Amethyst: reviewing pull requests, triaging issues, and reporting problems clearly enough that they can be acted on rather than argued about.',
+      'He is the reason contribution stays possible as the project grows. A contribution that is never answered is a contributor lost, so his work is mostly about keeping the queue legible — what is open, what is blocked, and what is actually fixed.',
+      'It also keeps the project honest with itself. A changelog and a clean issue trail are the only history an open-source project has, and they are what a stranger reads before deciding to trust the code.',
+    ],
+    linkedin: "https://www.linkedin.com/in/vedant-palai-4307b5377/",
   },
 ];
+
 
 // Scientific & Technical Advisory Board (Matching IntegratedBio Image 2)
 const advisoryBoard = [
   {
-    id: 'jim',
-    name: 'Jim Collins, PhD',
-    role: 'SCIENTIFIC CO-FOUNDER & SAB CHAIR, PROFESSOR AT MIT',
-    image: '/team/jim.jpg',
-    affiliation: 'MIT & Broad Institute',
-    bio: 'Pioneer of synthetic biology and biological systems modeling. Termeer Professor of Medical Engineering & Science at MIT.',
+    id: 'salko',
+    name: 'Salko Hajrić',
+    role: 'FULL-STACK DEVELOPER',
+    image: '/team/salko.png',
+    objectPosition: 'center top',
+    affiliation: 'DCCS IT Business Solutions',
+    bio: 'Full-stack developer based in Tuzla, Bosnia and Herzegovina, with a background in web development and electrical engineering studies.',
     bioParagraphs: [
-      'Jim Collins is the Termeer Professor of Medical Engineering & Science at MIT and a core faculty member at the Broad Institute of MIT and Harvard. He is one of the recognized founders of synthetic biology.',
-      'His pioneering research demonstrates how synthetic gene circuits and computational network biology can direct cellular dynamics, publishing over 200 papers in Nature, Science, and Cell.',
-      'At Amethyst, Jim advises on deterministic state machine behavior, localized feedback loops, and biological network architectures for robust multi-agent execution.',
+      'Salko is a full-stack developer at DCCS IT Business Solutions. His work spans the frontend and backend of web applications.',
+      'His profile lists experience with JavaScript, Node.js, React, Next.js, NestJS, and SQL and NoSQL databases, alongside electrical engineering studies at the University of Tuzla.',
     ],
-    linkedin: 'https://linkedin.com',
+    linkedin: 'https://www.linkedin.com/in/salko-hajri%C4%87-3487101a6/',
   },
   {
-    id: 'david',
-    name: 'David MacMillan, PhD',
-    role: 'PROFESSOR AT PRINCETON & 2021 NOBEL PRIZE IN CHEMISTRY',
-    image: '/team/david.jpg',
-    affiliation: 'Princeton University',
-    bio: '2021 Nobel Laureate in Chemistry. James S. McDonnell Distinguished University Professor of Chemistry at Princeton.',
+    id: 'Mayur',
+    name: 'Mayur Gund',
+    role: 'CLOUD & SOFTWARE DEVELOPMENT',
+    image: '/team/mayur_gund.png',
+    objectPosition: 'center 12%',
+    affiliation: '',
+    bio: 'Technology practitioner based in Pune with interests in cloud computing, web development, and practical applications of artificial intelligence.',
     bioParagraphs: [
-      'David MacMillan was awarded the 2021 Nobel Prize in Chemistry for his groundbreaking development of asymmetric organocatalysis, a precise tool for molecular construction.',
-      'He is the James S. McDonnell Distinguished University Professor of Chemistry at Princeton University and a member of the National Academy of Sciences and Royal Society.',
-      'David guides Amethyst in foundational mathematical modeling, combinatorial graph optimization, and precision algorithmic frameworks.',
+      'Mayur explores cloud technologies and software development, sharing perspectives on infrastructure resilience, cloud independence, and the evolving role of AI in development.',
+      'His profile lists coursework and certifications in JavaScript, full-stack web development, generative AI, large language models, responsible AI, and AI/ML for geodata analysis.',
     ],
-    linkedin: 'https://linkedin.com',
+    linkedin: 'https://www.linkedin.com/in/mayurgund99/',
   },
   {
-    id: 'wendy',
-    name: 'Wendy Young, PhD',
-    role: 'FORMER SVP OF SMALL MOLECULE DISCOVERY AT GENENTECH',
-    image: '/team/wendy.jpg',
-    affiliation: 'Genentech (2006-2021) & GV',
-    bio: 'Former SVP of Small Molecule Discovery at Genentech. Led development of 25+ clinical candidates, co-inventor of fenebrutinib, and senior advisor at GV.',
+    id: 'vikramsinh',
+    name: 'Vikramsinh Saste',
+    role: 'HEAD OF AI/ML DEPARTMENT & AI EDUCATOR',
+    image: '/team/vikramsinh.png',
+    objectPosition: 'center top',
+    affiliation: 'RIT Polytechnic, Lohagaon, Pune',
+    bio: 'Electrical engineer turned AI educator, leading the AI/ML department at RIT Polytechnic and supporting practical, responsible AI learning.',
     bioParagraphs: [
-      'Wendy Young directed discovery chemistry and small molecule therapeutics at Genentech for over 15 years, advancing more than 25 clinical development candidates.',
-      'She is currently a senior advisor at Google Ventures (GV) and serves on multiple biotechnology boards, guiding translational technology from fundamental research into enterprise reality.',
-      'At Amethyst, Wendy advises on strategic platform architecture, developer adoption pipelines, and high-reliability systems validation.',
+      'Vikramsinh heads the AI/ML department at RIT Polytechnic in Lohagaon, Pune. His work connects engineering education with the practical application of artificial intelligence.',
+      'Through workshops, mentorship, and public speaking, he supports students and educators in developing AI skills, with an emphasis on real-world problem solving and ethical development.',
+      'He is also the founder of the Association of AI Educators, extending his focus on AI education and community building.',
     ],
-    linkedin: 'https://linkedin.com',
+    linkedin: 'https://www.linkedin.com/in/vikramsinhsaste/',
   },
-  {
-    id: 'uri',
-    name: 'Uri Alon, PhD',
-    role: 'PROFESSOR AT THE WEIZMANN INSTITUTE OF SCIENCE',
-    image: '/team/uri.jpg',
-    affiliation: 'Weizmann Institute of Science',
-    bio: 'Pioneer in systems biology and network motifs. Author of An Introduction to Systems Biology and recipient of the Michael Bruno Memorial Award.',
-    bioParagraphs: [
-      'Uri Alon discovered basic network motifs—the recurring regulatory circuits that govern information processing in complex living networks.',
-      'He is a professor at the Weizmann Institute of Science, author of the landmark text An Introduction to Systems Biology, and a member of EMBO and the Israel Academy of Sciences.',
-      'Uri advises Amethyst on topological agent networks, cyclic graph resilience, and modular self-stabilizing orchestration protocols.',
-    ],
-    linkedin: 'https://linkedin.com',
-  },
-  {
-    id: 'tony',
-    name: 'Yuhuai (Tony) Wu, PhD',
-    role: 'CO-FOUNDER OF XAI',
-    image: '/team/tony.jpg',
-    affiliation: 'xAI Co-Founder',
-    bio: 'Co-founder of xAI together with Elon Musk. Led pre- and post-training of Grok, AI expert reasoning, and co-created Minerva and AlphaGeometry.',
-    bioParagraphs: [
-      'Tony Wu co-founded xAI together with Elon Musk, leading pre- and post-training for Grok and directing frontier research in autonomous mathematical reasoning.',
-      'During his research at Google Research and Stanford, he co-invented AlphaGeometry and Minerva, models capable of solving Olympiad-level mathematical and geometric problems.',
-      'Tony advises Amethyst on localized inference kernel optimization, test-time compute scaling, and deterministic reasoning trees.',
-    ],
-    linkedin: 'https://linkedin.com',
-  },
+
+
+  // {
+  //   id: 'uri',
+  //   name: 'Uri Alon, PhD',
+  //   role: 'PROFESSOR AT THE WEIZMANN INSTITUTE OF SCIENCE',
+  //   image: '/team/uri.jpg',
+  //   affiliation: 'Weizmann Institute of Science',
+  //   bio: 'Pioneer in systems biology and network motifs. Author of An Introduction to Systems Biology and recipient of the Michael Bruno Memorial Award.',
+  //   bioParagraphs: [
+  //     'Uri Alon discovered basic network motifs—the recurring regulatory circuits that govern information processing in complex living networks.',
+  //     'He is a professor at the Weizmann Institute of Science, author of the landmark text An Introduction to Systems Biology, and a member of EMBO and the Israel Academy of Sciences.',
+  //     'Uri advises Amethyst on topological agent networks, cyclic graph resilience, and modular self-stabilizing orchestration protocols.',
+  //   ],
+  //   linkedin: 'https://linkedin.com',
+  // },
+  // {
+  //   id: 'tony',
+  //   name: 'Yuhuai (Tony) Wu, PhD',
+  //   role: 'CO-FOUNDER OF XAI',
+  //   image: '/team/tony.jpg',
+  //   affiliation: 'xAI Co-Founder',
+  //   bio: 'Co-founder of xAI together with Elon Musk. Led pre- and post-training of Grok, AI expert reasoning, and co-created Minerva and AlphaGeometry.',
+  //   bioParagraphs: [
+  //     'Tony Wu co-founded xAI together with Elon Musk, leading pre- and post-training for Grok and directing frontier research in autonomous mathematical reasoning.',
+  //     'During his research at Google Research and Stanford, he co-invented AlphaGeometry and Minerva, models capable of solving Olympiad-level mathematical and geometric problems.',
+  //     'Tony advises Amethyst on localized inference kernel optimization, test-time compute scaling, and deterministic reasoning trees.',
+  //   ],
+  //   linkedin: 'https://linkedin.com',
+  // },
 ];
 
 // 8 Core Technical & Design Inspirations (Matching Screenshot 2 / IntegratedBio 4x2 grid)
@@ -244,7 +252,12 @@ function LinkedInIcon({ className = 'w-3.5 h-3.5' }) {
 }
 
 // Portrait component with photo image and fallback
-function PersonPortrait({ image, name, className = 'w-full h-full' }) {
+function PersonPortrait({
+  image,
+  name,
+  className = 'w-full h-full',
+  objectPosition = 'center top',
+}) {
   const [imageError, setImageError] = useState(false);
 
   if (image && !imageError) {
@@ -253,6 +266,7 @@ function PersonPortrait({ image, name, className = 'w-full h-full' }) {
         src={image}
         alt={name}
         onError={() => setImageError(true)}
+        style={{ objectPosition }}
         className={`w-full h-full object-cover select-none ${className}`}
       />
     );
@@ -358,19 +372,19 @@ export default function MeetTheTeam({ onBackHome }) {
             }}
             className="w-full h-[600px] sm:h-[720px] md:h-[840px] lg:h-[920px] xl:h-[980px] rounded-[20px] overflow-hidden border border-black/[0.08] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.12)] relative [isolation:isolate] [transform:translateZ(0)] bg-[#0E131F]"
           >
-            <img
-              src="/hero-ribbon.jpg"
-              alt="Amethyst Architecture Visual"
+            <video
+              src="/background/Night sky (1).mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
               className="absolute inset-0 w-full h-full object-cover object-center select-none"
             />
-            <div className="absolute inset-0 pointer-events-none">
-              <SkyGradient className="w-full h-full object-cover opacity-25 mix-blend-screen" speed={45} />
-            </div>
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20 pointer-events-none" />
 
             <div className="absolute bottom-6 sm:bottom-8 left-6 sm:left-8 z-10 hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-xl bg-black/45 backdrop-blur-md border border-white/20 text-white text-xs font-mono">
               <span className="w-2 h-2 rounded-[2px] bg-[#D5F278] shadow-[0_0_8px_#D5F278] animate-pulse" />
-              <span>NEURAL KERNEL LABORATORY · SAN FRANCISCO & CAMBRIDGE</span>
+              <span>Knowledge Base - On Your Machine</span>
             </div>
           </motion.div>
         </div>
@@ -394,7 +408,7 @@ export default function MeetTheTeam({ onBackHome }) {
             {/* Right Column: Giant Mission Statement spanning full available width */}
             <div className="lg:col-span-9">
               <TextReveal
-                text="At Amethyst, we advance bold research at the intersection of private memory, local neural runtime, and agentic operating systems, drawing on deep expertise in distributed systems and AI to redefine what's possible in human agency and computing."
+                text="At Amethyst, we build software where your information stays on your machine and an agent can actually do something with it — searchable, inspectable, and never locked behind someone else's server."
                 as="h2"
                 overlayColor="#181F2F"
                 accentOverlayColor="#C9CBBE"
@@ -409,10 +423,10 @@ export default function MeetTheTeam({ onBackHome }) {
               <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start pt-8 border-t border-black/[0.08]">
                 <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 font-body text-sm sm:text-base text-[#181F2F]/70 leading-relaxed">
                   <p>
-                    We are building the personal AI operating system by bridging private local neural kernels with deterministic execution fabrics. Inspired by breakthrough research across distributed runtimes and frontier reasoning, our systems execute sub-millisecond multi-agent workflows directly on private memory graphs.
+                    Amethyst is a personal knowledge base that runs on your own machine. Your notes, links, files and conversations live in one place you can read, edit and back up — and one agent works from that same place, using your tools and asking before it touches anything it shouldn't.
                   </p>
                   <p>
-                    Today, we empower developers and autonomous workflows with local-first streaming, self-verifying guardrails, and ambient OS integration, with the mission of placing deterministic personal intelligence in the hands of every human.
+                    We build it in the open so anyone can see exactly where their information goes. No hosted account, no upload, no vendor deciding what your memory is worth. If it works for you, you keep it. If it doesn't, you walk away with your files.
                   </p>
                 </div>
 
@@ -443,11 +457,11 @@ export default function MeetTheTeam({ onBackHome }) {
             <div className="lg:col-span-4 lg:sticky lg:top-36">
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.06] text-[#181F2F] text-xs font-mono uppercase tracking-wider shadow-2xs mb-6">
                 <span className="w-2.5 h-2.5 rounded-[2px] bg-[#A7E26E] shrink-0" />
-                <span>LEADERSHIP</span>
+                <span>Who builds this</span>
               </div>
 
               <TextReveal
-                text="Our leadership team embodies our mission, combining expertise in distributed operating systems, frontier intelligence, and compiler design to transform computing."
+                text="The four of us divide the system the way it's built: knowledge base and library, agent and tooling, interface and motion, backend and integrations. Each of us owns that layer from schema to screen."
                 as="h2"
                 overlayColor="#181F2F"
                 accentOverlayColor="#C9CBBE"
@@ -459,7 +473,7 @@ export default function MeetTheTeam({ onBackHome }) {
               />
 
               <p className="font-body text-sm sm:text-[15px] text-[#181F2F]/65 leading-relaxed">
-                Rooted in foundational systems research across Harvard, Stanford, Cambridge, and the Broad Institute.
+                Built in the open, end to end. Every line runs on your machine, and the source is there for you to read.
               </p>
             </div>
 
@@ -483,7 +497,11 @@ export default function MeetTheTeam({ onBackHome }) {
                       <div>
                         <div className="w-full aspect-[4/3] rounded-[18px] overflow-hidden relative border border-black/5 bg-[#E5E9E7] mb-5">
                           <div className="w-full h-full transition-transform duration-700 ease-out group-hover/organic-card:scale-105">
-                            <PersonPortrait image={member.image} name={member.name} />
+                            <PersonPortrait
+                              image={member.image}
+                              name={member.name}
+                              objectPosition={member.objectPosition || 'center top'}
+                            />
                           </div>
 
                           <a
@@ -535,9 +553,9 @@ export default function MeetTheTeam({ onBackHome }) {
         <div className="w-full max-w-[1524px] mx-auto px-4 sm:px-8 lg:px-12 mb-10 flex items-center justify-between">
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.06] text-[#181F2F] text-xs font-mono uppercase tracking-wider shadow-2xs">
             <span className="w-2.5 h-2.5 rounded-[2px] bg-[#A7E26E] shrink-0" />
-            <span>SCIENTIFIC ADVISORY BOARD</span>
+            <span>supporters and leading</span>
           </div>
-          <span className="font-mono text-xs text-[#181F2F]/40 tracking-wider">5 FELLOWS</span>
+          <span className="font-mono text-xs text-[#181F2F]/40 tracking-wider">3 FELLOWS</span>
         </div>
 
         {/* 100% Edge-to-Edge Full-Bleed Table matching Screenshot 3 */}
@@ -565,20 +583,22 @@ export default function MeetTheTeam({ onBackHome }) {
                   {/* Left: Avatar Thumbnail + Name */}
                   <div className="flex items-center gap-5 sm:gap-6 shrink-0 md:w-1/3">
                     <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] overflow-hidden bg-neutral-200 shrink-0 border border-black/10 shadow-xs">
-                      <PersonPortrait image={advisor.image} name={advisor.name} />
+                      <PersonPortrait
+                        image={advisor.image}
+                        name={advisor.name}
+                        objectPosition={advisor.objectPosition || 'center top'}
+                      />
                     </div>
                     <div>
                       <span
-                        className={`font-heading font-semibold text-lg sm:text-[21px] tracking-tight block transition-colors duration-200 ${
-                          isHovered ? 'text-white' : 'text-[#181F2F]'
-                        }`}
+                        className={`font-heading font-semibold text-lg sm:text-[21px] tracking-tight block transition-colors duration-200 ${isHovered ? 'text-white' : 'text-[#181F2F]'
+                          }`}
                       >
                         {advisor.name}
                       </span>
                       <span
-                        className={`text-xs font-mono transition-colors duration-200 block md:hidden mt-0.5 ${
-                          isHovered ? 'text-[#D5F278]' : 'text-neutral-500'
-                        }`}
+                        className={`text-xs font-mono transition-colors duration-200 block md:hidden mt-0.5 ${isHovered ? 'text-[#D5F278]' : 'text-neutral-500'
+                          }`}
                       >
                         {advisor.affiliation}
                       </span>
@@ -588,9 +608,8 @@ export default function MeetTheTeam({ onBackHome }) {
                   {/* Center: Monospace Role Tracking */}
                   <div className="flex-1 text-left hidden md:block px-6">
                     <span
-                      className={`font-mono text-xs uppercase tracking-wider transition-colors duration-200 ${
-                        isHovered ? 'text-neutral-300' : 'text-neutral-500'
-                      }`}
+                      className={`font-mono text-xs uppercase tracking-wider transition-colors duration-200 ${isHovered ? 'text-neutral-300' : 'text-neutral-500'
+                        }`}
                     >
                       {advisor.role}
                     </span>
@@ -726,11 +745,10 @@ export default function MeetTheTeam({ onBackHome }) {
                   onMouseLeave={() => setHoveredInspirationId(null)}
                   whileHover={{ y: -3, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className={`relative p-6 sm:p-8 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col items-center justify-center text-center select-none min-h-[135px] sm:min-h-[150px] group/item ${
-                    isActive
-                      ? 'bg-white/[0.09] shadow-xl'
-                      : 'hover:bg-white/[0.04]'
-                  }`}
+                  className={`relative p-6 sm:p-8 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col items-center justify-center text-center select-none min-h-[135px] sm:min-h-[150px] group/item ${isActive
+                    ? 'bg-white/[0.09] shadow-xl'
+                    : 'hover:bg-white/[0.04]'
+                    }`}
                 >
                   {/* Animated Layout Active Pill */}
                   {isActive && (
@@ -749,8 +767,8 @@ export default function MeetTheTeam({ onBackHome }) {
                       borderColor: isActive
                         ? '#D5F278'
                         : isHovered
-                        ? '#FFFFFF'
-                        : 'rgba(255,255,255,0.22)',
+                          ? '#FFFFFF'
+                          : 'rgba(255,255,255,0.22)',
                     }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                     className="absolute top-3 left-3 border-t border-l"
@@ -762,8 +780,8 @@ export default function MeetTheTeam({ onBackHome }) {
                       borderColor: isActive
                         ? '#D5F278'
                         : isHovered
-                        ? '#FFFFFF'
-                        : 'rgba(255,255,255,0.22)',
+                          ? '#FFFFFF'
+                          : 'rgba(255,255,255,0.22)',
                     }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                     className="absolute top-3 right-3 border-t border-r"
@@ -775,8 +793,8 @@ export default function MeetTheTeam({ onBackHome }) {
                       borderColor: isActive
                         ? '#D5F278'
                         : isHovered
-                        ? '#FFFFFF'
-                        : 'rgba(255,255,255,0.22)',
+                          ? '#FFFFFF'
+                          : 'rgba(255,255,255,0.22)',
                     }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                     className="absolute bottom-3 left-3 border-b border-l"
@@ -788,8 +806,8 @@ export default function MeetTheTeam({ onBackHome }) {
                       borderColor: isActive
                         ? '#D5F278'
                         : isHovered
-                        ? '#FFFFFF'
-                        : 'rgba(255,255,255,0.22)',
+                          ? '#FFFFFF'
+                          : 'rgba(255,255,255,0.22)',
                     }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                     className="absolute bottom-3 right-3 border-b border-r"
@@ -799,11 +817,10 @@ export default function MeetTheTeam({ onBackHome }) {
                   <div className="relative z-10 w-full flex items-center justify-center">
                     <PartnerLogo
                       partnerId={item.id}
-                      className={`transition-all duration-300 ${
-                        isActive
-                          ? 'text-white scale-105'
-                          : 'text-white/60 group-hover/item:text-white group-hover/item:scale-105'
-                      }`}
+                      className={`transition-all duration-300 ${isActive
+                        ? 'text-white scale-105'
+                        : 'text-white/60 group-hover/item:text-white group-hover/item:scale-105'
+                        }`}
                     />
                   </div>
                 </motion.div>
@@ -824,20 +841,15 @@ export default function MeetTheTeam({ onBackHome }) {
         }}
         className="relative w-full bg-[#0E131F] text-white pt-16 sm:pt-24 pb-12 overflow-hidden border-t border-black/25 rounded-t-[36px] sm:rounded-t-[48px] md:rounded-t-[60px] [transform:translateZ(0)] isolate"
       >
-        {/* Exact 3D Ribbon Artwork Background from Reference Screenshot */}
-        <img
-          src="/footer-ribbon.jpg"
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none opacity-95"
+        {/* Exact Night Sky Video Background */}
+        <video
+          src="/background/Night sky (1).mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
         />
-
-        {/* Subtle Ambient Live WebGL SkyGradient */}
-        <div className="absolute inset-0 pointer-events-none">
-          <SkyGradient
-            className="w-full h-full object-cover opacity-20 mix-blend-screen"
-            speed={30}
-          />
-        </div>
 
         {/* Cinematic Vignette */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0E131F]/90 via-[#0E131F]/45 to-black/30 pointer-events-none" />
@@ -1054,7 +1066,11 @@ export default function MeetTheTeam({ onBackHome }) {
 
               {/* Portrait Container */}
               <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden relative border border-white/10 bg-[#E5E9E7] shadow-inner mt-6">
-                <PersonPortrait image={selectedTeammate.image} name={selectedTeammate.name} />
+                <PersonPortrait
+                  image={selectedTeammate.image}
+                  name={selectedTeammate.name}
+                  objectPosition={selectedTeammate.objectPosition || 'center top'}
+                />
               </div>
 
               {/* Teammate Bio Content */}

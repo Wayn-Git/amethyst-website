@@ -14,6 +14,11 @@ import {
   Plus,
   Terminal,
   Globe,
+  Database,
+  Search,
+  User,
+  Link2,
+  MessageSquare,
 } from 'lucide-react';
 import OrganicButton from './ui/OrganicButton';
 
@@ -293,39 +298,141 @@ export function ProvidersStage({ isMobile = false }) {
 // Backward-compatible alias
 export const IntelligenceStage = ProvidersStage;
 
-// Reusable Stage 3 Visual: Security Shield & Enclave Metrics
-export function SecurityStage({ isMobile = false }) {
+// Reusable Stage 0 Visual: Personal Knowledge Base & Agent Memory
+export function KnowledgeStage({ isMobile = false }) {
+  const knowledgeItems = [
+    {
+      title: 'Notes About You & Bio',
+      meta: 'Preferences, work style, habits & personal context',
+      tag: '#about-me',
+      icon: User,
+      color: 'bg-purple-500/10 text-[#873FFF]',
+    },
+    {
+      title: 'Saved Links, Twitter & Instagram',
+      meta: 'x.com threads, IG inspiration, bookmarks & websites',
+      tag: '#links',
+      icon: Link2,
+      color: 'bg-blue-500/10 text-blue-600',
+    },
+    {
+      title: 'Episodic Conversation Memory',
+      meta: 'Things the agent remembers from your past chats',
+      tag: '#recalled',
+      icon: MessageSquare,
+      color: 'bg-emerald-500/10 text-emerald-600',
+    },
+  ];
+
   return (
     <motion.div
-      key="stage-security"
+      key="stage-knowledge"
       initial={{ opacity: 0, y: 16, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -16, scale: 0.96 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       className="w-full"
     >
-      <div className={`bg-white/95 backdrop-blur-md rounded-2xl ${isMobile ? 'p-3.5' : 'p-5 sm:p-6'} shadow-[0_20px_50px_rgba(0,0,0,0.18)] border border-white/70 flex flex-col ${isMobile ? 'gap-2.5' : 'gap-4'} text-center items-center`}>
-        <div className={`${isMobile ? 'w-9 h-9 rounded-xl' : 'w-12 h-12 rounded-2xl'} bg-gradient-to-tr from-[#7522B8]/20 via-[#8B5CF6]/25 to-[#C47CF9]/20 border border-[#873FFF]/30 flex items-center justify-center text-[#873FFF] shadow-[0_0_20px_rgba(139,92,246,0.25)]`}>
-          <ShieldCheck className={isMobile ? 'w-4 h-4' : 'w-6 h-6'} />
-        </div>
-
-        <div>
-          <h4 className={`font-heading font-semibold ${isMobile ? 'text-xs' : 'text-sm'} text-[#181F2F]`}>
-            Zero-Knowledge Hardware Enclave
-          </h4>
-          <p className={`font-body ${isMobile ? 'text-[10px]' : 'text-xs'} text-neutral-500 mt-1 max-w-xs`}>
-            All embeddings, SQL stores, and conversation histories are encrypted with local Secure Enclave keys.
-          </p>
-        </div>
-
-        <div className="w-full grid grid-cols-2 gap-2 text-left pt-2 border-t border-black/[0.06]">
-          <div className="bg-neutral-50 rounded-lg p-2 sm:p-2.5 border border-black/[0.04]">
-            <span className="text-[9px] sm:text-[10px] font-mono text-neutral-400 block">Outbound Telemetry</span>
-            <span className="text-[11px] sm:text-xs font-semibold text-emerald-600">0 KB / Blocked</span>
+      <div
+        className={`bg-white/95 backdrop-blur-md rounded-2xl ${
+          isMobile ? 'p-3' : 'p-4 sm:p-5'
+        } shadow-[0_20px_50px_rgba(0,0,0,0.18)] border border-white/70 flex flex-col ${
+          isMobile ? 'gap-2' : 'gap-2.5'
+        }`}
+      >
+        {/* Top Header with Agent Access Status */}
+        <div className="flex items-center justify-between border-b border-black/[0.06] pb-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-gradient-to-tr from-[#7522B8]/20 via-[#8B5CF6]/25 to-[#C47CF9]/20 border border-[#873FFF]/30 flex items-center justify-center text-[#873FFF]">
+              <Database className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            </div>
+            <span
+              className={`font-heading font-semibold ${
+                isMobile ? 'text-[11px]' : 'text-xs sm:text-[13px]'
+              } text-[#181F2F]`}
+            >
+              Personal Knowledge & Memory
+            </span>
           </div>
-          <div className="bg-neutral-50 rounded-lg p-2 sm:p-2.5 border border-black/[0.04]">
-            <span className="text-[9px] sm:text-[10px] font-mono text-neutral-400 block">Database Encryption</span>
-            <span className="text-[11px] sm:text-xs font-semibold text-[#181F2F]">AES-256-GCM</span>
+          <span className="font-mono text-[9px] sm:text-[10px] bg-purple-50 text-[#873FFF] px-2 py-0.5 rounded-full border border-purple-200/80 flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#873FFF] animate-pulse" />
+            <span>Agent Accessed</span>
+          </span>
+        </div>
+
+        {/* Quick Search / Retrieval Input Mockup */}
+        <div className="flex items-center gap-2 bg-neutral-50 rounded-xl px-2.5 py-1.5 border border-black/[0.04]">
+          <Search className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-neutral-400 shrink-0" />
+          <span className="font-body text-[10px] sm:text-[11px] text-neutral-600 truncate">
+            "Find notes about me & Twitter links from yesterday's chat..."
+          </span>
+        </div>
+
+        {/* Knowledge & Data Items Stack */}
+        <div className="flex flex-col gap-1.5 w-full">
+          {knowledgeItems.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.04, duration: 0.22 }}
+                className={`bg-white rounded-xl ${
+                  isMobile ? 'p-1.5' : 'p-2'
+                } border border-black/[0.05] shadow-xs flex items-center justify-between gap-2 hover:translate-y-[-1px] transition-transform`}
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <div
+                    className={`${
+                      isMobile ? 'w-6 h-6' : 'w-7 h-7'
+                    } rounded-lg flex items-center justify-center shrink-0 ${item.color}`}
+                  >
+                    <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div
+                      className={`font-heading font-semibold ${
+                        isMobile ? 'text-[10px]' : 'text-[11px] sm:text-xs'
+                      } text-[#181F2F] truncate`}
+                    >
+                      {item.title}
+                    </div>
+                    <div
+                      className={`font-body ${
+                        isMobile ? 'text-[8.5px]' : 'text-[9.5px]'
+                      } text-neutral-400 truncate`}
+                    >
+                      {item.meta}
+                    </div>
+                  </div>
+                </div>
+                <span className="font-mono text-[8.5px] sm:text-[9.5px] bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded shrink-0">
+                  {item.tag}
+                </span>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Bottom Hardware Enclave Privacy & Autonomous Recall Footer */}
+        <div className="w-full grid grid-cols-2 gap-1.5 text-left pt-1.5 border-t border-black/[0.06]">
+          <div className="bg-neutral-50 rounded-lg p-1.5 sm:p-2 border border-black/[0.04]">
+            <span className="text-[8.5px] sm:text-[9px] font-mono text-neutral-400 block">
+              Autonomous Recall
+            </span>
+            <span className="text-[10.5px] sm:text-[11px] font-semibold text-emerald-600 flex items-center gap-1">
+              <ShieldCheck className="w-3 h-3" />
+              <span>Real-Time Memory</span>
+            </span>
+          </div>
+          <div className="bg-neutral-50 rounded-lg p-1.5 sm:p-2 border border-black/[0.04]">
+            <span className="text-[8.5px] sm:text-[9px] font-mono text-neutral-400 block">
+              Storage Privacy
+            </span>
+            <span className="text-[10.5px] sm:text-[11px] font-semibold text-[#181F2F]">
+              100% Local · Zero Cloud
+            </span>
           </div>
         </div>
       </div>
@@ -333,16 +440,19 @@ export function SecurityStage({ isMobile = false }) {
   );
 }
 
+// Backward-compatible alias
+export const SecurityStage = KnowledgeStage;
+
 // Tab definitions matching TwelveMei layout tailored for Amethyst
 export const aboutTabs = [
   {
-    id: 'automation',
-    title: 'Automation',
-    subtitle: 'Smart AI Workflows',
-    heading: 'Automation',
+    id: 'knowledge',
+    title: 'Knowledge Base',
+    subtitle: 'Notes, Links & Memory',
+    heading: 'Your Personal Knowledge Base',
     description:
-      'Automate repetitive tasks and streamline your personal workflow with our intuitive, AI-driven process builders. Every routine operation executes locally with continuous contextual awareness.',
-    cta: 'Meet your Productivity',
+      'Notes about you, saved links across Instagram, Twitter, and the web, and custom resources—organized, tagged, and autonomously accessed by the agent itself. Amethyst synthesizes episodic conversation memory, remembering your habits, personal preferences, and past decisions over time.',
+    cta: 'Explore Knowledge Base',
   },
   {
     id: 'integrations',
@@ -363,24 +473,25 @@ export const aboutTabs = [
     cta: 'Explore Providers',
   },
   {
-    id: 'security',
-    title: 'Security',
-    subtitle: 'Private Enclave Vault',
-    heading: 'Security',
+    id: 'automation',
+    title: 'Automation',
+    subtitle: 'Smart AI Workflows',
+    heading: 'Automation',
     description:
-      'Engineered from the silicon up for uncompromising privacy. End-to-end cryptographic isolation, encrypted local SQLite storage, and verifiable zero-telemetry guarantee your data remains yours.',
-    cta: 'Verify Security',
+      'Automate repetitive tasks and streamline your personal workflow with our intuitive, AI-driven process builders. Every routine operation executes locally with continuous contextual awareness.',
+    cta: 'Meet your Productivity',
   },
 ];
 
 export default function AboutSection() {
   const containerRef = useRef(null);
   const [activeTab, setActiveTab] = useState(() => {
-    if (typeof window === 'undefined') return 0;
+    if (typeof window !== 'undefined') return 0;
     const tabParam = new URLSearchParams(window.location.search).get('tab');
+    if (tabParam === '0' || tabParam === 'knowledge' || tabParam === 'security') return 0;
     if (tabParam === '1' || tabParam === 'integrations') return 1;
     if (tabParam === '2' || tabParam === 'intelligence' || tabParam === 'providers') return 2;
-    if (tabParam === '3' || tabParam === 'security') return 3;
+    if (tabParam === '3' || tabParam === 'automation') return 3;
     return 0;
   });
   const [isDesktop, setIsDesktop] = useState(false);
@@ -563,10 +674,10 @@ export default function AboutSection() {
 
               <div className="relative z-10 w-full max-w-[440px] flex items-center justify-center mb-6">
                 <AnimatePresence mode="wait" initial={false}>
-                  {activeTab === 0 && <AutomationStage key="automation" />}
+                  {activeTab === 0 && <KnowledgeStage key="knowledge" />}
                   {activeTab === 1 && <IntegrationsStage key="integrations" />}
                   {activeTab === 2 && <ProvidersStage key="providers" />}
-                  {activeTab === 3 && <SecurityStage key="security" />}
+                  {activeTab === 3 && <AutomationStage key="automation" />}
                 </AnimatePresence>
               </div>
             </div>
@@ -628,10 +739,10 @@ export default function AboutSection() {
               {/* Floating UI Elements inside */}
               <div className="relative z-10 w-full max-w-[340px] flex items-center justify-center">
                 <AnimatePresence mode="wait" initial={false}>
-                  {activeTab === 0 && <AutomationStage key="automation-m" isMobile />}
+                  {activeTab === 0 && <KnowledgeStage key="knowledge-m" isMobile />}
                   {activeTab === 1 && <IntegrationsStage key="integrations-m" isMobile />}
                   {activeTab === 2 && <ProvidersStage key="providers-m" isMobile />}
-                  {activeTab === 3 && <SecurityStage key="security-m" isMobile />}
+                  {activeTab === 3 && <AutomationStage key="automation-m" isMobile />}
                 </AnimatePresence>
               </div>
 

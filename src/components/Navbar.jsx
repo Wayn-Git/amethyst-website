@@ -76,18 +76,18 @@ export default function Navbar({
   }, []);
 
   const navLinks = [
-    { label: 'Technology', href: '#about' },
+    { label: 'Knowledge', href: '#about' },
     { label: 'Providers', href: '#about' },
     { label: 'How It Works', href: '#how-it-works' },
     { label: 'Production', href: '#production' },
     { label: 'Meet The Team', section: 'team' },
-    { label: 'Security', href: '#about' },
+    { label: 'Automation', href: '#about' },
     { label: 'Open Source', href: 'https://github.com/Wayn-Git/Amethyst' },
   ];
 
   const scrollToAnchor = (label) => {
     const heroEl = document.getElementById('hero-experience');
-    if (label === 'Technology') {
+    if (label === 'Technology' || label === 'Knowledge' || label === 'Knowledge Base') {
       if (heroEl) {
         const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.24;
         window.scrollTo({ top: target, behavior: 'smooth' });
@@ -102,9 +102,14 @@ export default function Navbar({
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
       }
-    } else if (label === 'Security') {
+    } else if (label === 'Automation') {
       if (heroEl) {
         const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.72;
+        window.scrollTo({ top: target, behavior: 'smooth' });
+      }
+    } else if (label === 'Security') {
+      if (heroEl) {
+        const target = heroEl.offsetTop + (heroEl.offsetHeight - window.innerHeight) * 0.24;
         window.scrollTo({ top: target, behavior: 'smooth' });
       }
     } else if (label === 'Architecture' || label === 'Production') {
