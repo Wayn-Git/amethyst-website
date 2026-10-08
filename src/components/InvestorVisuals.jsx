@@ -216,6 +216,140 @@ export function MITLogo({ className = 'text-white' }) {
   );
 }
 
+export function MissionLogo({ className = 'text-white' }) {
+  return (
+    <div className={`flex flex-col items-center justify-center select-none ${className}`}>
+      <span className="font-heading font-bold text-lg sm:text-xl tracking-tight lowercase">
+        mission
+      </span>
+      <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.25em] opacity-80 mt-0.5">
+        BIOCAPITAL
+      </span>
+    </div>
+  );
+}
+
+export function LifespanLogo({ className = 'text-white' }) {
+  return (
+    <div className={`flex items-center justify-center gap-2 select-none ${className}`}>
+      <svg className="w-5 h-5 shrink-0 text-current" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M7 7L17 17M17 7L7 17" stroke="currentColor" strokeWidth="1.8" />
+        <circle cx="12" cy="12" r="3" fill="currentColor" />
+      </svg>
+      <div className="flex flex-col text-left leading-tight">
+        <span className="font-heading font-semibold text-[10px] sm:text-[11px] tracking-wider uppercase">
+          LIFESPAN VISION
+        </span>
+        <span className="font-mono text-[8px] uppercase tracking-[0.2em] opacity-75">
+          VENTURES
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function PolymathLogo({ className = 'text-white' }) {
+  return (
+    <div className={`flex items-center justify-center gap-2.5 select-none ${className}`}>
+      <div className="w-6 h-6 bg-white text-[#1C2627] font-heading font-black text-xs flex items-center justify-center rounded-[3px]">
+        <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M4 4h16v4l-8 8h8v4H4v-4l8-8H4V4z" />
+        </svg>
+      </div>
+      <div className="flex flex-col text-left leading-none">
+        <span className="font-heading font-bold text-xs sm:text-[13px] tracking-tight">
+          Polymath
+        </span>
+        <span className="font-body text-[8px] sm:text-[9px] text-white/70 mt-0.5 tracking-wider">
+          Capital Partners
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function OverlapLogo({ className = 'text-white' }) {
+  return (
+    <div className={`flex items-center justify-center gap-2 select-none ${className}`}>
+      <svg className="w-6 h-4 shrink-0 text-current" viewBox="0 0 32 20" fill="none">
+        <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="2.2" />
+        <circle cx="22" cy="10" r="7" stroke="currentColor" strokeWidth="2.2" />
+      </svg>
+      <div className="flex flex-col text-left leading-tight">
+        <span className="font-heading font-bold text-xs sm:text-[13px] tracking-wider">
+          OVERLAP
+        </span>
+        <span className="font-mono text-[8px] tracking-[0.25em] opacity-80">
+          HOLDINGS
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function ReinforcedLogo({ className = 'text-white' }) {
+  return (
+    <div className={`flex flex-col items-center justify-center select-none ${className}`}>
+      <div className="flex items-center justify-center text-lg font-heading font-black tracking-tighter leading-none mb-0.5">
+        <span className="text-white">R</span>
+        <span className="text-white -ml-0.5">V</span>
+      </div>
+      <span className="font-heading font-semibold text-[10px] tracking-wider lowercase">
+        reinforced
+      </span>
+      <span className="font-mono text-[8px] tracking-[0.2em] uppercase opacity-75">
+        ventures
+      </span>
+    </div>
+  );
+}
+
+export function ConscienceLogo({ className = 'text-white' }) {
+  return (
+    <div className={`flex flex-col items-center justify-center gap-1 select-none ${className}`}>
+      <div className="flex items-end gap-1 h-5">
+        <span className="w-0.5 h-3 bg-white" />
+        <span className="w-0.5 h-4.5 bg-white" />
+        <span className="w-0.5 h-5 bg-white" />
+        <span className="w-0.5 h-5 bg-white" />
+        <span className="w-0.5 h-4.5 bg-white" />
+        <span className="w-0.5 h-3 bg-white" />
+      </div>
+      <span className="font-heading font-semibold text-[10px] sm:text-[11px] tracking-[0.2em] uppercase">
+        CONSCIENCE
+      </span>
+    </div>
+  );
+}
+
+export function PyTorchLogo({ className = 'text-white' }) {
+  return (
+    <div className={`flex items-center justify-center gap-2 select-none ${className}`}>
+      {/* PyTorch Flame Emblem */}
+      <svg className="w-5 h-5 shrink-0 text-[#EE4C2C]" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.5 2C12.5 2 7 6 7 11.5C7 14.5 9.5 17 12.5 17C15.5 17 18 14.5 18 11.5C18 6 12.5 2 12.5 2ZM15.5 11.5C15.5 13.2 14.2 14.5 12.5 14.5C10.8 14.5 9.5 13.2 9.5 11.5C9.5 9.2 11.5 6.4 12.5 5.2C13.5 6.4 15.5 9.2 15.5 11.5ZM16.5 4.5C16.5 5.3 15.8 6 15 6C14.2 6 13.5 5.3 13.5 4.5C13.5 3.7 14.2 3 15 3C15.8 3 16.5 3.7 16.5 4.5Z" />
+      </svg>
+      <span className="font-heading font-medium text-xs sm:text-sm tracking-tight text-white">
+        PyTorch
+      </span>
+    </div>
+  );
+}
+
+export function OllamaLogo({ className = 'text-white' }) {
+  return (
+    <div className={`flex items-center justify-center gap-2 select-none ${className}`}>
+      <div className="w-5 h-5 rounded-md bg-white/10 border border-white/20 flex items-center justify-center text-[10px] font-mono font-bold text-[#D5F278]">
+        ⚡
+      </div>
+      <span className="font-heading font-semibold text-xs sm:text-sm tracking-wide text-white">
+        Ollama
+      </span>
+    </div>
+  );
+}
+
 export function PartnerLogo({ partnerId, className }) {
   switch (partnerId) {
     case 'integratedbio':
@@ -229,6 +363,18 @@ export function PartnerLogo({ partnerId, className }) {
       return <CivilizationLogo className={className} />;
     case 'root':
       return <RootLogo className={className} />;
+    case 'mission':
+      return <MissionLogo className={className} />;
+    case 'lifespan':
+      return <LifespanLogo className={className} />;
+    case 'polymath':
+      return <PolymathLogo className={className} />;
+    case 'overlap':
+      return <OverlapLogo className={className} />;
+    case 'reinforced':
+      return <ReinforcedLogo className={className} />;
+    case 'conscience':
+      return <ConscienceLogo className={className} />;
     case 'openai':
       return <OpenAILogo className={className} />;
     case 'anthropic':
@@ -243,6 +389,10 @@ export function PartnerLogo({ partnerId, className }) {
       return <HuggingFaceLogo className={className} />;
     case 'mit':
       return <MITLogo className={className} />;
+    case 'pytorch':
+      return <PyTorchLogo className={className} />;
+    case 'ollama':
+      return <OllamaLogo className={className} />;
     default:
       return null;
   }
@@ -252,94 +402,28 @@ export function PartnerLogo({ partnerId, className }) {
 // 2. INTERACTIVE ANIMATED TECH BENCHMARK VISUALS (FOR THE FEATURED CARD)
 // =========================================================================
 
-// Sutter Hill: 3x4 capsule grid with rhythmically pulsing lights (Matching Screenshot 2)
+// Sutter Hill: 3x4 capsule grid with exact clean layout (Matching Reference Screenshot)
 export function SutterHillVisual() {
   return (
-    <div className="w-full h-full flex flex-col justify-between items-center py-2">
-      <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
-          VENTURE STACK
-        </span>
-        <span className="flex items-center gap-1 text-[10px] font-mono text-[#D5F278]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#D5F278] animate-ping" />
-          ACTIVE
-        </span>
+    <div className="w-full h-full flex items-center justify-center p-4">
+      <div className="grid grid-cols-4 gap-2.5 w-full max-w-[210px]">
+        {/* Row 1: 4 white capsules */}
+        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
+        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
+        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
+        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
+
+        {/* Row 2: 3 white capsules + 1 shaded capsule */}
+        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
+        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
+        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
+        <div className="h-4 rounded-[4px] bg-white/60 shadow-xs" />
+
+        {/* Row 3: 2 white capsules + 1 double-width capsule */}
+        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
+        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
+        <div className="col-span-2 h-4 rounded-[4px] bg-white shadow-xs" />
       </div>
-
-      {/* Grid of 3 rows x 4 columns with exact capsules from Image 2 */}
-      <div className="grid grid-cols-4 gap-2 w-full max-w-[210px]">
-        {/* Row 1 */}
-        <motion.div
-          animate={{ opacity: [0.8, 1, 0.8] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-4 rounded-[4px] bg-white shadow-xs"
-        />
-        <motion.div
-          animate={{ opacity: [0.85, 1, 0.85] }}
-          transition={{ duration: 2.2, delay: 0.2, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-4 rounded-[4px] bg-white shadow-xs"
-        />
-        <motion.div
-          animate={{ opacity: [0.5, 0.75, 0.5] }}
-          transition={{ duration: 2.2, delay: 0.4, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-4 rounded-[4px] bg-white/70 shadow-xs"
-        />
-        <motion.div
-          animate={{ opacity: [0.25, 0.45, 0.25] }}
-          transition={{ duration: 2.2, delay: 0.6, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-4 rounded-[4px] bg-white/35 shadow-xs"
-        />
-
-        {/* Row 2 */}
-        <motion.div
-          animate={{ opacity: [0.9, 1, 0.9] }}
-          transition={{ duration: 2.2, delay: 0.1, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-4 rounded-[4px] bg-white shadow-xs"
-        />
-        <motion.div
-          animate={{ opacity: [0.85, 1, 0.85] }}
-          transition={{ duration: 2.2, delay: 0.3, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-4 rounded-[4px] bg-white shadow-xs"
-        />
-        <motion.div
-          animate={{ opacity: [0.75, 0.95, 0.75] }}
-          transition={{ duration: 2.2, delay: 0.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-4 rounded-[4px] bg-white/80 shadow-xs"
-        />
-        <motion.div
-          animate={{ opacity: [0.2, 0.4, 0.2] }}
-          transition={{ duration: 2.2, delay: 0.7, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-4 rounded-[4px] bg-white/30 shadow-xs"
-        />
-
-        {/* Row 3 with wide lime bar */}
-        <motion.div
-          animate={{ opacity: [0.9, 1, 0.9] }}
-          transition={{ duration: 2.2, delay: 0.2, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-4 rounded-[4px] bg-white shadow-xs"
-        />
-        <motion.div
-          animate={{ opacity: [0.85, 1, 0.85] }}
-          transition={{ duration: 2.2, delay: 0.4, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-4 rounded-[4px] bg-white shadow-xs"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.02, 1],
-            boxShadow: [
-              '0 0 0px #D5F278',
-              '0 0 12px rgba(213,242,120,0.4)',
-              '0 0 0px #D5F278',
-            ],
-          }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-          className="col-span-2 h-4 rounded-[4px] bg-[#D5F278] text-[#181F2F] shadow-xs"
-        />
-      </div>
-
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
-        SERIES A / CAPITAL ALLOCATION
-      </span>
     </div>
   );
 }
@@ -684,6 +768,60 @@ export function MITVisual() {
   );
 }
 
+// PyTorch: Dynamic Tensor Shape Engine & JIT Compiler
+export function PyTorchVisual() {
+  return (
+    <div className="w-full h-full flex flex-col justify-between items-center py-2">
+      <div className="w-full flex items-center justify-between px-1">
+        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+          AUTOGRAD TENSOR
+        </span>
+        <span className="text-[10px] font-mono text-[#D5F278]">CUDA JIT</span>
+      </div>
+
+      <div className="flex items-center justify-center gap-2 w-full">
+        {['[B, 4096]', 'MATMUL', 'FUSED_KERNEL'].map((tag, idx) => (
+          <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-[9px] font-mono text-white flex items-center gap-1.5">
+            <span className={`w-1.5 h-1.5 rounded-full ${idx === 1 ? 'bg-[#EE4C2C]' : 'bg-[#D5F278]'}`} />
+            <span>{tag}</span>
+          </div>
+        ))}
+      </div>
+
+      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+        TORCH COMPILE PIPELINE
+      </span>
+    </div>
+  );
+}
+
+// Ollama: On-Device Model Runtime & Streaming Tokens
+export function OllamaVisual() {
+  return (
+    <div className="w-full h-full flex flex-col justify-between items-center py-2">
+      <div className="w-full flex items-center justify-between px-1">
+        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+          LOCAL INFERENCE
+        </span>
+        <span className="text-[10px] font-mono text-[#D5F278]">14.2 TOK/S</span>
+      </div>
+
+      <div className="flex items-center justify-center gap-2 w-full">
+        {['LLAMA-3.3', 'Q4_K_M', 'METAL / CUDA'].map((tag, idx) => (
+          <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-[9px] font-mono text-white flex items-center gap-1.5">
+            <span className={`w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-[#D5F278]' : 'bg-white/60'}`} />
+            <span>{tag}</span>
+          </div>
+        ))}
+      </div>
+
+      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+        ZERO-CLOUD LOCAL RUNTIME
+      </span>
+    </div>
+  );
+}
+
 export function PartnerVisual({ partnerId }) {
   switch (partnerId) {
     case 'integratedbio':
@@ -711,7 +849,12 @@ export function PartnerVisual({ partnerId }) {
       return <HuggingFaceVisual />;
     case 'mit':
       return <MITVisual />;
+    case 'pytorch':
+      return <PyTorchVisual />;
+    case 'ollama':
+      return <OllamaVisual />;
     default:
       return <SutterHillVisual />;
   }
 }
+

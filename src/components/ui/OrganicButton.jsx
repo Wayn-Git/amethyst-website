@@ -28,6 +28,7 @@ const organicButtonVariants = cva("flex w-fit flex-col select-none", {
     size: {
       sm: "h-9 min-h-9 [&_.organic-icon]:w-3.5 [&_.organic-icon]:h-3.5 [&_.organic-label]:text-xs",
       md: "h-11 min-h-11 [&_.organic-icon]:w-4 [&_.organic-icon]:h-4 [&_.organic-label]:text-sm",
+      default: "h-11 min-h-11 [&_.organic-icon]:w-4 [&_.organic-icon]:h-4 [&_.organic-label]:text-sm",
       lg: "h-14 min-h-14 [&_.organic-icon]:w-5 [&_.organic-icon]:h-5 [&_.organic-label]:text-base",
     },
     animationSpeed: {
@@ -80,9 +81,10 @@ export const OrganicButton = forwardRef(
     const minWBySize = {
       sm: "min-w-[9rem]",
       md: "min-w-[11rem]",
+      default: "min-w-[11rem]",
       lg: "min-w-[13rem]",
     };
-    const minW = minWBySize[size ?? "md"];
+    const minW = minWBySize[size] || minWBySize.md;
 
     const resolvedTarget = href ? (target ?? (isExternalHref(href) ? "_blank" : "_self")) : undefined;
     const resolvedRel = href ? (rel ?? (isExternalHref(href) ? "noopener noreferrer" : undefined)) : undefined;

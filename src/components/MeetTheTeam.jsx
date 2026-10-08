@@ -7,7 +7,6 @@ import {
   X,
   ExternalLink,
 } from 'lucide-react';
-import SkyGradient from './SkyGradient';
 import {
   OrganicCard,
   OrganicCardBody,
@@ -17,7 +16,7 @@ import {
   OrganicCardFooterIcon,
 } from './ui/OrganicCard';
 import { OrganicButton } from './ui/OrganicButton';
-import { TextReveal, WordReveal } from './ui/TextReveal';
+import { InViewTitle } from './ui/InViewTitle';
 import { PartnerLogo, PartnerVisual } from './InvestorVisuals';
 
 
@@ -167,13 +166,11 @@ const advisoryBoard = [
   // },
 ];
 
-// 8 Core Technical & Design Inspirations (Matching Screenshot 2 / IntegratedBio 4x2 grid)
+// 10 Core Project Inspirations & Foundations (Matching Screenshot Layout: 4 + 4 + 2 Grid)
 const inspirations = [
   {
     id: 'integrated-bio',
     name: 'Integrated Bio',
-    badge: 'DESIGN & GEOMETRY',
-    category: 'COMPUTATIONAL BIOLOGY · SQUIRCLE ARCHITECTURE',
     description:
       'Integrated Biosciences pioneered computational biology with generative AI. Their precision visual engineering, concentric geometry, and squircle aperture physics served as our direct design inspiration.',
     website: 'https://integratedbio.com',
@@ -181,8 +178,6 @@ const inspirations = [
   {
     id: 'openai',
     name: 'OpenAI',
-    badge: 'REASONING KERNEL',
-    category: 'FRONTIER INTELLIGENCE & REASONING',
     description:
       'Frontier model intelligence and reasoning capabilities interface directly with Amethyst’s local-first streaming kernel for multi-step agent execution.',
     website: 'https://openai.com',
@@ -190,8 +185,6 @@ const inspirations = [
   {
     id: 'anthropic',
     name: 'Anthropic',
-    badge: 'SAFETY FRAMEWORK',
-    category: 'CONSTITUTIONAL AI & EXTENDED REASONING',
     description:
       'Constitutional AI principles and verifiable guardrail protocols empower Amethyst’s private memory engine with deterministic self-verification.',
     website: 'https://anthropic.com',
@@ -199,8 +192,6 @@ const inspirations = [
   {
     id: 'apple',
     name: 'Apple Intelligence',
-    badge: 'ARCHITECTURAL PATTERN',
-    category: 'ON-DEVICE NEURAL SILICON & PRIVACY',
     description:
       'Silicon-level cryptographic isolation and on-device neural processing inspire Amethyst’s zero-leak architecture, running models with near-zero latency.',
     website: 'https://apple.com',
@@ -208,8 +199,6 @@ const inspirations = [
   {
     id: 'deepmind',
     name: 'Google DeepMind',
-    badge: 'NEURAL SYNTHESIS',
-    category: 'AUTONOMOUS REASONING & STRUCTURED SEARCH',
     description:
       'AlphaFold and Gemini research into structured search spaces and latent space planning guide Amethyst’s autonomous multi-agent task planning.',
     website: 'https://deepmind.google',
@@ -217,8 +206,6 @@ const inspirations = [
   {
     id: 'linux',
     name: 'Linux Kernel',
-    badge: 'SYSTEMS ARCHITECTURE',
-    category: 'POSIX STANDARDS & IPC FABRIC',
     description:
       'Decades of UNIX philosophy and deterministic process scheduling inspire Amethyst’s sub-millisecond IPC bus and sandboxed agent process isolation.',
     website: 'https://kernel.org',
@@ -226,8 +213,6 @@ const inspirations = [
   {
     id: 'huggingface',
     name: 'Hugging Face',
-    badge: 'MODEL ECOSYSTEM',
-    category: 'OPEN WEIGHTS & EDGE QUANTIZATION',
     description:
       'Open-source machine learning weights, quantization toolchains, and community model standards power Amethyst’s plug-and-play local model execution.',
     website: 'https://huggingface.co',
@@ -235,11 +220,23 @@ const inspirations = [
   {
     id: 'mit',
     name: 'MIT CSAIL',
-    badge: 'FOUNDATIONAL RESEARCH',
-    category: 'DISTRIBUTED SYSTEMS & VERIFICATION',
     description:
       'Foundational research in distributed memory consistency, program synthesis, and provable algorithmic bounds guide Amethyst’s private knowledge graphs.',
     website: 'https://csail.mit.edu',
+  },
+  {
+    id: 'pytorch',
+    name: 'PyTorch Foundation',
+    description:
+      'Dynamic compute graphs, accelerated linear algebra kernels, and custom autograd operators drive Amethyst’s localized neural inference execution.',
+    website: 'https://pytorch.org',
+  },
+  {
+    id: 'ollama',
+    name: 'Ollama Runtime',
+    description:
+      'Zero-configuration local model orchestration, llama.cpp quantization bindings, and on-device inference power Amethyst’s offline capabilities.',
+    website: 'https://ollama.com',
   },
 ];
 
@@ -305,75 +302,112 @@ export default function MeetTheTeam({ onBackHome }) {
       {/* =========================================================================
           1. HEADER & HERO CANVAS (Spacious IntegratedBio Layout & Color Curtain TextReveal)
           ========================================================================= */}
+      {/* =========================================================================
+          1. HEADER & HERO CANVAS (Spacious IntegratedBio Layout & Motion TextReveal)
+          ========================================================================= */}
       <section className="w-full pt-32 sm:pt-40 md:pt-44 pb-14 sm:pb-20">
         <div className="w-full max-w-[1524px] mx-auto px-4 sm:px-8 lg:px-12">
-          {/* Top Framing border lines with square notch styling */}
-          <div className="w-full border-t border-black/[0.08] pt-6 sm:pt-8 mb-8 sm:mb-12 flex items-center justify-between">
+          {/* Top Framing border line with animated scaleX entrance */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformOrigin: 'left' }}
+            className="w-full border-t border-black/[0.08]"
+          />
+
+          <motion.div
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="pt-6 sm:pt-8 mb-8 sm:mb-12 flex items-center justify-between"
+          >
             <div className="flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#D5F278] shrink-0" />
-              <span className="font-mono text-xs uppercase tracking-wider text-[#181F2F]/60">
+              <motion.span
+                animate={{ scale: [1, 1.3, 1], opacity: [0.7, 1, 0.7] }}
+                transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
+                className="w-2.5 h-2.5 rounded-[2px] bg-[#D5F278] shadow-[0_0_8px_rgba(213,242,120,0.8)] shrink-0"
+              />
+              <span className="font-mono text-xs uppercase tracking-wider text-[#181F2F]/70">
                 AMETHYST TEAM & ADVISORY
               </span>
             </div>
-            <span className="text-xs font-mono text-[#181F2F]/40 tracking-wider">SERIES A · 2026</span>
-          </div>
+            <span className="text-xs font-mono text-[#181F2F]/50 tracking-wider">SERIES A · 2026</span>
+          </motion.div>
 
-          {/* Display Typography: "About Amethyst OS" with Solid Color Curtain Block WordReveal */}
-          <div className="pb-8 sm:pb-12">
-            <h1 className="font-heading text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-normal tracking-[-0.035em] leading-[1.02]">
-              <WordReveal overlayColor="#181F2F" delay={0.15} duration={0.85}>
-                <span className="text-[#181F2F]">About</span>
-              </WordReveal>
-              <WordReveal overlayColor="#C9CBBE" delay={0.3} duration={0.85}>
-                <span className="text-[#181F2F]">Amethyst</span>
-              </WordReveal>
-              <WordReveal overlayColor="#C9CBBE" delay={0.45} duration={0.85}>
-                <span className="text-[#873FFF] font-light">OS</span>
-              </WordReveal>
+          {/* Display Typography: "About the Team" */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.0, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="pb-8 sm:pb-12"
+          >
+            <h1 className="font-heading text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-normal tracking-[-0.035em] leading-[1.02] text-[#181F2F]">
+              <InViewTitle
+                text="About the Team"
+                variant="word"
+                as="span"
+                duration={1.6}
+                initialInView={true}
+                className="inline-block"
+              />
             </h1>
-          </div>
+          </motion.div>
 
-          {/* Hairline Divider & Subhead matching Screenshot 5 */}
-          <div className="w-full border-t border-black/[0.08] my-8 sm:my-10" />
+          {/* Hairline Divider with ScaleX wipe */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 1.1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformOrigin: 'left' }}
+            className="w-full border-t border-black/[0.08] my-8 sm:my-10"
+          />
 
-          <div className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 mb-8 sm:mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 mb-8 sm:mb-10"
+          >
             <motion.button
-              whileHover={{ scale: 1.06 }}
-              whileTap={{ scale: 0.94 }}
+              whileHover={{ scale: 1.1, rotate: [0, -6, 6, 0] }}
+              whileTap={{ scale: 0.92 }}
               type="button"
               onClick={handleScrollToWhatWeDo}
               aria-label="Scroll to What We Do"
-              className="w-11 h-11 rounded-xl bg-[#1C262B] text-white flex items-center justify-center hover:bg-[#873FFF] transition-all duration-300 cursor-pointer shadow-sm shrink-0"
+              className="w-12 h-12 rounded-xl bg-[#1C262B] text-white flex items-center justify-center hover:bg-[#873FFF] transition-all duration-300 cursor-pointer shadow-md shrink-0 group"
             >
-              <ArrowDown className="w-4 h-4" />
+              <motion.div
+                animate={{ y: [0, 4, 0] }}
+                transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
+              >
+                <ArrowDown className="w-4 h-4 stroke-[2.2]" />
+              </motion.div>
             </motion.button>
 
-            <TextReveal
+            <InViewTitle
               text="At Amethyst, we're engineering the personal AI operating system — uniting frontier neural models, deterministic kernels, and ambient human experience."
+              variant="blur"
               as="p"
-              overlayColor="#181F2F"
-              accentOverlayColor="#C9CBBE"
-              accentIndices={[4, 5, 6, 7]}
-              delay={0.25}
-              stagger={0.06}
-              duration={0.8}
               className="font-body text-base sm:text-lg text-[#181F2F]/75 max-w-xl leading-relaxed text-left sm:text-right"
             />
-          </div>
+          </motion.div>
 
-          {/* Hero Stage Banner matching Hero page 20px radius and expanded monumental scale */}
+          {/* Hero Stage Banner matching reference screenshot aspect ratio and 20px radius */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, scale: 0.97, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ scale: 1.006, transition: { duration: 0.4 } }}
             style={{
               clipPath: 'inset(0% 0% 0% 0% round 20px)',
               WebkitClipPath: 'inset(0% 0% 0% 0% round 20px)',
             }}
-            className="w-full h-[600px] sm:h-[720px] md:h-[840px] lg:h-[920px] xl:h-[980px] rounded-[20px] overflow-hidden border border-black/[0.08] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.12)] relative [isolation:isolate] [transform:translateZ(0)] bg-[#0E131F]"
+            className="w-full aspect-[16/9] sm:aspect-[2.1/1] md:aspect-[2.35/1] max-h-[520px] rounded-[20px] overflow-hidden border border-black/[0.08] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.18)] relative [isolation:isolate] [transform:translateZ(0)] bg-[#0E131F]"
           >
             <video
               src="/background/Night sky (1).mp4"
+              poster="/hero-ribbon.jpg"
               autoPlay
               loop
               muted
@@ -381,11 +415,6 @@ export default function MeetTheTeam({ onBackHome }) {
               className="absolute inset-0 w-full h-full object-cover object-center select-none"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20 pointer-events-none" />
-
-            <div className="absolute bottom-6 sm:bottom-8 left-6 sm:left-8 z-10 hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-xl bg-black/45 backdrop-blur-md border border-white/20 text-white text-xs font-mono">
-              <span className="w-2 h-2 rounded-[2px] bg-[#D5F278] shadow-[0_0_8px_#D5F278] animate-pulse" />
-              <span>Knowledge Base - On Your Machine</span>
-            </div>
           </motion.div>
         </div>
       </section>
@@ -399,38 +428,73 @@ export default function MeetTheTeam({ onBackHome }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Pill Eyebrow Badge matching Image 4 */}
             <div className="lg:col-span-3">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.06] text-[#181F2F] text-xs font-mono uppercase tracking-wider shadow-2xs">
-                <span className="w-2.5 h-2.5 rounded-[2px] bg-[#A7E26E] shrink-0" />
-                <span>WHAT WE DO</span>
-              </div>
+              <motion.div
+                initial={{ opacity: 0, x: -24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.06] text-[#181F2F] text-xs font-mono uppercase tracking-wider shadow-2xs"
+              >
+                <motion.span
+                  animate={{ scale: [1, 1.3, 1] }}
+                  transition={{ repeat: Infinity, duration: 2.0, ease: 'easeInOut' }}
+                  className="w-2.5 h-2.5 rounded-[2px] bg-[#A7E26E] shrink-0"
+                />
+                <InViewTitle text="WHAT WE DO" variant="tracking" as="span" />
+              </motion.div>
             </div>
 
             {/* Right Column: Giant Mission Statement spanning full available width */}
             <div className="lg:col-span-9">
-              <TextReveal
+              <InViewTitle
                 text="At Amethyst, we build software where your information stays on your machine and an agent can actually do something with it — searchable, inspectable, and never locked behind someone else's server."
+                variant="line"
+                lines={[
+                  "At Amethyst, we build software where your information",
+                  "stays on your machine and an agent can actually do something with it —",
+                  "searchable, inspectable, and never locked behind someone else's server."
+                ]}
                 as="h2"
-                overlayColor="#181F2F"
-                accentOverlayColor="#C9CBBE"
-                accentIndices={[25, 26, 27, 28, 29, 30]}
-                delay={0.15}
-                stagger={0.06}
-                duration={0.8}
-                className="font-heading text-2xl sm:text-4xl md:text-5xl lg:text-[46px] font-normal text-[#181F2F] leading-[1.14] tracking-tight w-full mb-12 sm:mb-16"
+                className="font-heading text-2xl sm:text-4xl md:text-5xl lg:text-[46px] font-normal text-[#181F2F] leading-[1.18] tracking-tight w-full mb-12 sm:mb-16"
               />
 
               {/* Two-Column Editorial Copy & Connected Pill Button */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start pt-8 border-t border-black/[0.08]">
+              <motion.div
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+                style={{ transformOrigin: 'left' }}
+                className="w-full border-t border-black/[0.08]"
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start pt-8">
                 <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 font-body text-sm sm:text-base text-[#181F2F]/70 leading-relaxed">
-                  <p>
+                  <motion.p
+                    initial={{ opacity: 0, y: 24, filter: 'blur(3px)' }}
+                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  >
                     Amethyst is a personal knowledge base that runs on your own machine. Your notes, links, files and conversations live in one place you can read, edit and back up — and one agent works from that same place, using your tools and asking before it touches anything it shouldn't.
-                  </p>
-                  <p>
+                  </motion.p>
+                  <motion.p
+                    initial={{ opacity: 0, y: 24, filter: 'blur(3px)' }}
+                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                  >
                     We build it in the open so anyone can see exactly where their information goes. No hosted account, no upload, no vendor deciding what your memory is worth. If it works for you, you keep it. If it doesn't, you walk away with your files.
-                  </p>
+                  </motion.p>
                 </div>
 
-                <div className="md:col-span-4 flex items-start md:justify-end">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92, y: 16 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  className="md:col-span-4 flex items-start md:justify-end"
+                >
                   <OrganicButton
                     href="https://github.com/Wayn-Git/Amethyst"
                     label="WORK WITH US"
@@ -440,7 +504,7 @@ export default function MeetTheTeam({ onBackHome }) {
                       <ArrowRight className="organic-icon stroke-[2.2] transition-transform duration-200 group-hover/organic:translate-x-1" />
                     }
                   />
-                </div>
+                </motion.div>
               </div>
             </div>
           </div>
@@ -454,49 +518,61 @@ export default function MeetTheTeam({ onBackHome }) {
         <div className="w-full max-w-[1524px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Left Column: Mission copy with Slow TextReveal */}
-            <div className="lg:col-span-4 lg:sticky lg:top-36">
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-4 lg:sticky lg:top-36"
+            >
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.06] text-[#181F2F] text-xs font-mono uppercase tracking-wider shadow-2xs mb-6">
-                <span className="w-2.5 h-2.5 rounded-[2px] bg-[#A7E26E] shrink-0" />
-                <span>Who builds this</span>
+                <motion.span
+                  animate={{ scale: [1, 1.3, 1] }}
+                  transition={{ repeat: Infinity, duration: 2.0, ease: 'easeInOut' }}
+                  className="w-2.5 h-2.5 rounded-[2px] bg-[#A7E26E] shrink-0"
+                />
+                <InViewTitle text="WHO BUILDS THIS" variant="tracking" as="span" />
               </div>
 
-              <TextReveal
+              <InViewTitle
                 text="The four of us divide the system the way it's built: knowledge base and library, agent and tooling, interface and motion, backend and integrations. Each of us owns that layer from schema to screen."
+                variant="word"
                 as="h2"
-                overlayColor="#181F2F"
-                accentOverlayColor="#C9CBBE"
-                accentIndices={[13, 14, 15]}
-                delay={0.15}
-                stagger={0.06}
-                duration={0.8}
                 className="font-heading font-medium text-2xl sm:text-3xl lg:text-[2.2rem] text-[#181F2F] leading-[1.2] tracking-tight mb-6"
               />
 
-              <p className="font-body text-sm sm:text-[15px] text-[#181F2F]/65 leading-relaxed">
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="font-body text-sm sm:text-[15px] text-[#181F2F]/65 leading-relaxed"
+              >
                 Built in the open, end to end. Every line runs on your machine, and the source is there for you to read.
-              </p>
-            </div>
+              </motion.p>
+            </motion.div>
 
             {/* Right Column: 4 Teammates with Cult UI OrganicCard */}
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
               {leadershipTeam.map((member, idx) => (
                 <motion.div
                   key={member.id}
-                  initial={{ opacity: 0, y: 32 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
-                  transition={{ duration: 0.9, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ opacity: 0, y: 36, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.85, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
                   className="h-full"
                 >
                   <OrganicCard
                     backgroundColor="#FFFFFF"
                     onClick={() => setSelectedTeammate(member)}
-                    className="h-full border border-black/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.1)] transition-all duration-500"
+                    className="h-full border border-black/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_18px_38px_-8px_rgba(0,0,0,0.12)] transition-all duration-500 cursor-pointer"
                   >
                     <OrganicCardBody>
                       <div>
                         <div className="w-full aspect-[4/3] rounded-[18px] overflow-hidden relative border border-black/5 bg-[#E5E9E7] mb-5">
-                          <div className="w-full h-full transition-transform duration-700 ease-out group-hover/organic-card:scale-105">
+                          <div className="w-full h-full transition-transform duration-700 ease-out group-hover/organic-card:scale-108">
                             <PersonPortrait
                               image={member.image}
                               name={member.name}
@@ -504,7 +580,9 @@ export default function MeetTheTeam({ onBackHome }) {
                             />
                           </div>
 
-                          <a
+                          <motion.a
+                            whileHover={{ scale: 1.15, rotate: 6 }}
+                            whileTap={{ scale: 0.9 }}
                             href={member.linkedin}
                             target="_blank"
                             rel="noreferrer"
@@ -513,10 +591,10 @@ export default function MeetTheTeam({ onBackHome }) {
                             title={`${member.name} LinkedIn`}
                           >
                             <LinkedInIcon className="w-4 h-4" />
-                          </a>
+                          </motion.a>
                         </div>
 
-                        <p className="font-mono text-[11px] uppercase tracking-wider text-[#181F2F]/55 mb-1.5">
+                        <p className="font-mono text-[11px] uppercase tracking-wider text-[#181F2F]/55 mb-1.5 transition-colors group-hover/organic-card:text-[#873FFF]">
                           {member.role}
                         </p>
                         <h3 className="font-heading font-semibold text-xl sm:text-[22px] tracking-tight text-[#181F2F] group-hover/organic-card:text-[#873FFF] transition-colors duration-300">
@@ -542,29 +620,41 @@ export default function MeetTheTeam({ onBackHome }) {
         </div>
       </section>
 
-
-
       {/* =========================================================================
           4. SCIENTIFIC ADVISORY BOARD (EXACT MATCH TO REFERENCE IMAGE 3)
           100% Full-Bleed Edge-to-Edge Rows + Continuous Sliding Hover Highlight + Shifting Arrow Button
           ========================================================================= */}
       <section className="w-full py-20 sm:py-28 lg:py-36 border-t border-black/[0.08]">
         {/* Section Title Container */}
-        <div className="w-full max-w-[1524px] mx-auto px-4 sm:px-8 lg:px-12 mb-10 flex items-center justify-between">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full max-w-[1524px] mx-auto px-4 sm:px-8 lg:px-12 mb-10 flex items-center justify-between"
+        >
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.06] text-[#181F2F] text-xs font-mono uppercase tracking-wider shadow-2xs">
-            <span className="w-2.5 h-2.5 rounded-[2px] bg-[#A7E26E] shrink-0" />
+            <motion.span
+              animate={{ scale: [1, 1.3, 1] }}
+              transition={{ repeat: Infinity, duration: 2.0, ease: 'easeInOut' }}
+              className="w-2.5 h-2.5 rounded-[2px] bg-[#A7E26E] shrink-0"
+            />
             <span>supporters and leading</span>
           </div>
           <span className="font-mono text-xs text-[#181F2F]/40 tracking-wider">3 FELLOWS</span>
-        </div>
+        </motion.div>
 
         {/* 100% Edge-to-Edge Full-Bleed Table matching Screenshot 3 */}
         <div className="w-full border-t border-b border-black/[0.08] divide-y divide-black/[0.08] relative">
-          {advisoryBoard.map((advisor) => {
+          {advisoryBoard.map((advisor, idx) => {
             const isHovered = hoveredAdvisorId === advisor.id;
             return (
-              <div
+              <motion.div
                 key={advisor.id}
+                initial={{ opacity: 0, x: -28 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.75, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 onMouseEnter={() => setHoveredAdvisorId(advisor.id)}
                 onClick={() => setSelectedTeammate(advisor)}
                 className="w-full relative cursor-pointer select-none group/advisor transition-colors duration-150"
@@ -582,13 +672,17 @@ export default function MeetTheTeam({ onBackHome }) {
                 <div className="w-full max-w-[1524px] mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-7 flex items-center justify-between gap-6 relative z-10">
                   {/* Left: Avatar Thumbnail + Name */}
                   <div className="flex items-center gap-5 sm:gap-6 shrink-0 md:w-1/3">
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] overflow-hidden bg-neutral-200 shrink-0 border border-black/10 shadow-xs">
+                    <motion.div
+                      animate={{ scale: isHovered ? 1.06 : 1 }}
+                      transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                      className="w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] overflow-hidden bg-neutral-200 shrink-0 border border-black/10 shadow-xs"
+                    >
                       <PersonPortrait
                         image={advisor.image}
                         name={advisor.name}
                         objectPosition={advisor.objectPosition || 'center top'}
                       />
-                    </div>
+                    </motion.div>
                     <div>
                       <span
                         className={`font-heading font-semibold text-lg sm:text-[21px] tracking-tight block transition-colors duration-200 ${isHovered ? 'text-white' : 'text-[#181F2F]'
@@ -619,60 +713,82 @@ export default function MeetTheTeam({ onBackHome }) {
                   <div>
                     <motion.div
                       animate={{
-                        scale: isHovered ? 1.05 : 1,
-                        x: isHovered ? 4 : 0,
+                        scale: isHovered ? 1.08 : 1,
+                        x: isHovered ? 6 : 0,
+                        rotate: isHovered ? -5 : 0,
                       }}
-                      transition={{ duration: 0.2 }}
+                      transition={{ type: 'spring', stiffness: 420, damping: 26 }}
                       className="w-11 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-colors duration-200 bg-[#D5F278] text-[#181F2F]"
                     >
                       <ArrowRight className="w-4 h-4 stroke-[2.2]" />
                     </motion.div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
       </section>
 
       {/* =========================================================================
-          5. OUR INSPIRATIONS (EXACT MATCH TO REFERENCE IMAGE 2)
-          100% Full-Bleed Dark Spruce (#222F30) Section + White Featured Card + 4-Column Grid
+          5. OUR INSPIRATIONS (FULL-BLEED ENTIRE PAGE WIDTH & SLIGHT OVERLAP ON FOOTER)
+          Full Width Edge-to-Edge Dark Section (#1C2627) with White Featured Card & 10 Inspiration Grid
           ========================================================================= */}
-      <section className="w-full bg-[#1C2627] text-white rounded-t-[32px] sm:rounded-t-[48px] md:rounded-t-[56px] rounded-b-[32px] sm:rounded-b-[48px] md:rounded-b-[56px] py-18 sm:py-24 lg:py-28 relative overflow-hidden my-12 sm:my-18 shadow-2xl">
-        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
-          {/* Eyebrow Tag */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/10 text-white text-xs font-mono uppercase tracking-wider backdrop-blur-md mb-8">
-            <span className="w-2.5 h-2.5 rounded-[2px] bg-[#D5F278] shrink-0" />
+      <motion.section
+        initial={{ opacity: 0, y: 36 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        className="w-full bg-[#1C2627] text-white rounded-t-[32px] sm:rounded-t-[48px] rounded-b-[28px] sm:rounded-b-[44px] -mb-20 sm:-mb-24 md:-mb-28 relative z-20 shadow-[0_30px_80px_rgba(0,0,0,0.6)] border-t border-white/10 px-6 sm:px-12 lg:px-20 pt-12 sm:pt-16 pb-12 sm:pb-16 mt-16 sm:mt-24"
+      >
+        <div className="w-full max-w-[1600px] mx-auto">
+          {/* Eyebrow Tag: [ ■ OUR INSPIRATIONS ] */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/10 text-white text-xs font-mono uppercase tracking-wider backdrop-blur-md mb-8"
+          >
+            <motion.span
+              animate={{ scale: [1, 1.3, 1] }}
+              transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
+              className="w-2.5 h-2.5 rounded-[2px] bg-[#D5F278] shrink-0"
+            />
             <span>OUR INSPIRATIONS</span>
-          </div>
+          </motion.div>
 
-          <div className="w-full border-t border-white/10 mb-8 sm:mb-12" />
+          {/* ScaleX Hairline Divider */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformOrigin: 'left' }}
+            className="w-full border-t border-white/10 mb-8 sm:mb-10"
+          />
 
-          {/* TOP INTERACTIVE FEATURED CARD with Deep Spring Physics & Depth Parallax */}
-          <div className="relative min-h-[320px] sm:min-h-[280px] overflow-hidden rounded-[24px] sm:rounded-[36px]">
+          {/* WHITE FEATURED CARD with exact 3-column layout matching Reference Screenshot */}
+          <div className="relative min-h-[220px] sm:min-h-[200px] overflow-hidden rounded-[24px] sm:rounded-[28px] w-full">
             <AnimatePresence mode="wait" custom={inspirationDirection}>
               <motion.div
                 key={activeInspiration.id}
                 custom={inspirationDirection}
                 variants={{
                   enter: (dir) => ({
-                    x: dir > 0 ? 50 : -50,
+                    x: dir > 0 ? 40 : -40,
                     opacity: 0,
-                    scale: 0.98,
-                    filter: 'blur(4px)',
+                    scale: 0.99,
                   }),
                   center: {
                     x: 0,
                     opacity: 1,
                     scale: 1,
-                    filter: 'blur(0px)',
                   },
                   exit: (dir) => ({
-                    x: dir > 0 ? -50 : 50,
+                    x: dir > 0 ? -40 : 40,
                     opacity: 0,
-                    scale: 0.98,
-                    filter: 'blur(4px)',
+                    scale: 0.99,
                   }),
                 }}
                 initial="enter"
@@ -680,57 +796,67 @@ export default function MeetTheTeam({ onBackHome }) {
                 exit="exit"
                 transition={{
                   type: 'spring',
-                  stiffness: 280,
-                  damping: 30,
+                  stiffness: 300,
+                  damping: 32,
                 }}
-                className="bg-white text-[#181F2F] rounded-[24px] sm:rounded-[36px] p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-stretch justify-between gap-10 shadow-2xl"
+                className="bg-white text-[#181F2F] rounded-[24px] sm:rounded-[28px] p-8 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 shadow-2xl w-full"
               >
-                {/* Left / Center Info */}
-                <div className="flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="font-mono text-xs uppercase tracking-widest text-[#873FFF] font-semibold">
-                        {activeInspiration.badge}
-                      </span>
-                      <span className="text-black/20">·</span>
-                      <span className="font-mono text-xs uppercase tracking-wider text-[#181F2F]/45">
-                        {activeInspiration.category}
-                      </span>
-                    </div>
+                {/* Col 1: Clean Display Title */}
+                <div className="w-full lg:w-[320px] shrink-0">
+                  <motion.h3
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4 }}
+                    className="font-heading font-medium text-2xl sm:text-3xl lg:text-[34px] tracking-tight text-[#181F2F] leading-tight"
+                  >
+                    {activeInspiration.name}
+                  </motion.h3>
+                </div>
 
-                    <h3 className="font-heading font-medium text-3xl sm:text-4xl lg:text-[44px] tracking-tight text-[#181F2F] leading-tight">
-                      {activeInspiration.name}
-                    </h3>
+                {/* Col 2: Description + Inline VISIT WEBSITE CTA */}
+                <div className="flex-1 flex flex-col justify-between self-stretch pr-2 lg:pr-8">
+                  <motion.p
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.08 }}
+                    className="font-body text-[#181F2F]/80 text-xs sm:text-[13px] leading-relaxed max-w-xl"
+                  >
+                    {activeInspiration.description}
+                  </motion.p>
 
-                    <p className="font-body text-[#181F2F]/75 text-base sm:text-lg max-w-xl leading-relaxed mt-4">
-                      {activeInspiration.description}
-                    </p>
-                  </div>
-
-                  {/* Visit Website CTA with Cult UI OrganicButton */}
-                  <div className="mt-8 flex items-center">
-                    <OrganicButton
+                  <div className="mt-6 sm:mt-8 flex items-center">
+                    <motion.a
+                      whileHover={{ x: 3 }}
                       href={activeInspiration.website}
-                      label="VISIT WEBSITE"
-                      variantColor="lime"
-                      size="sm"
-                      icon={
-                        <ArrowRight className="organic-icon stroke-[2.2] transition-transform duration-200 group-hover/organic:translate-x-1" />
-                      }
-                    />
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 group cursor-pointer"
+                    >
+                      <span className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#181F2F]/80 group-hover:text-black transition-colors font-semibold">
+                        VISIT WEBSITE
+                      </span>
+                      <span className="w-6 h-6 rounded-[6px] bg-[#D5F278] text-[#181F2F] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shadow-2xs">
+                        <ArrowRight className="w-3.5 h-3.5 stroke-[2.4]" />
+                      </span>
+                    </motion.a>
                   </div>
                 </div>
 
-                {/* Right Abstract Benchmark Graphic Block (Bespoke per inspiration, matching Image 2) */}
-                <div className="w-full lg:w-84 h-48 sm:h-56 bg-[#182324] rounded-[22px] p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden border border-white/10 shadow-inner shrink-0 self-center">
+                {/* Col 3: Dark Graphic Box (#384E50) with Centered Visual */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.45 }}
+                  className="w-full lg:w-[340px] h-[175px] sm:h-[185px] bg-[#384E50] rounded-[18px] flex items-center justify-center p-6 shrink-0 relative overflow-hidden shadow-inner"
+                >
                   <PartnerVisual partnerId={activeInspiration.id} />
-                </div>
+                </motion.div>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* BOTTOM WIDE GRID OF 4 INSPIRATIONS WITH AUTHENTIC SVG LOGOS & ANIMATED CORNER BRACKETS */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-10 sm:mt-12">
+          {/* 10 INSPIRATIONS GRID: 3 rows (4 + 4 + 2) with Motion Stagger & Corner Hover Physics */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-8 sm:mt-12 w-full">
             {inspirations.map((item, index) => {
               const isActive = index === activeInspirationIndex;
               const isHovered = hoveredInspirationId === item.id;
@@ -743,84 +869,81 @@ export default function MeetTheTeam({ onBackHome }) {
                     handleSelectInspiration(index);
                   }}
                   onMouseLeave={() => setHoveredInspirationId(null)}
-                  whileHover={{ y: -3, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className={`relative p-6 sm:p-8 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col items-center justify-center text-center select-none min-h-[135px] sm:min-h-[150px] group/item ${isActive
-                    ? 'bg-white/[0.09] shadow-xl'
-                    : 'hover:bg-white/[0.04]'
-                    }`}
+                  initial={{ opacity: 0, scale: 0.92, y: 22 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.6, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover={{ y: -4, scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className={`relative p-5 sm:p-7 rounded-2xl cursor-pointer transition-colors duration-300 flex flex-col items-center justify-center text-center select-none min-h-[140px] sm:min-h-[155px] group/item ${
+                    isActive
+                      ? 'bg-[#2A3536] shadow-xl'
+                      : 'hover:bg-white/[0.04]'
+                  }`}
                 >
-                  {/* Animated Layout Active Pill */}
-                  {isActive && (
-                    <motion.div
-                      layoutId="inspiration-active-tile"
-                      className="absolute inset-0 rounded-2xl ring-1 ring-white/20 bg-white/[0.05]"
-                      transition={{ type: 'spring', stiffness: 420, damping: 35 }}
-                    />
-                  )}
-
-                  {/* Technical Corner Brackets that expand on hover/active */}
+                  {/* 4 Corner Tick Brackets (┌ ┐ └ ┘) turning Lime on Active/Hover */}
                   <motion.span
                     animate={{
-                      width: isActive || isHovered ? 16 : 9,
-                      height: isActive || isHovered ? 16 : 9,
+                      width: isActive || isHovered ? 14 : 9,
+                      height: isActive || isHovered ? 14 : 9,
                       borderColor: isActive
                         ? '#D5F278'
                         : isHovered
-                          ? '#FFFFFF'
-                          : 'rgba(255,255,255,0.22)',
+                        ? '#FFFFFF'
+                        : 'rgba(255,255,255,0.22)',
                     }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                     className="absolute top-3 left-3 border-t border-l"
                   />
                   <motion.span
                     animate={{
-                      width: isActive || isHovered ? 16 : 9,
-                      height: isActive || isHovered ? 16 : 9,
+                      width: isActive || isHovered ? 14 : 9,
+                      height: isActive || isHovered ? 14 : 9,
                       borderColor: isActive
                         ? '#D5F278'
                         : isHovered
-                          ? '#FFFFFF'
-                          : 'rgba(255,255,255,0.22)',
+                        ? '#FFFFFF'
+                        : 'rgba(255,255,255,0.22)',
                     }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                     className="absolute top-3 right-3 border-t border-r"
                   />
                   <motion.span
                     animate={{
-                      width: isActive || isHovered ? 16 : 9,
-                      height: isActive || isHovered ? 16 : 9,
+                      width: isActive || isHovered ? 14 : 9,
+                      height: isActive || isHovered ? 14 : 9,
                       borderColor: isActive
                         ? '#D5F278'
                         : isHovered
-                          ? '#FFFFFF'
-                          : 'rgba(255,255,255,0.22)',
+                        ? '#FFFFFF'
+                        : 'rgba(255,255,255,0.22)',
                     }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                     className="absolute bottom-3 left-3 border-b border-l"
                   />
                   <motion.span
                     animate={{
-                      width: isActive || isHovered ? 16 : 9,
-                      height: isActive || isHovered ? 16 : 9,
+                      width: isActive || isHovered ? 14 : 9,
+                      height: isActive || isHovered ? 14 : 9,
                       borderColor: isActive
                         ? '#D5F278'
                         : isHovered
-                          ? '#FFFFFF'
-                          : 'rgba(255,255,255,0.22)',
+                        ? '#FFFFFF'
+                        : 'rgba(255,255,255,0.22)',
                     }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                     className="absolute bottom-3 right-3 border-b border-r"
                   />
 
-                  {/* Authentic Vector SVG Inspiration Logo */}
+                  {/* Logo Centered with Interactive Scaling */}
                   <div className="relative z-10 w-full flex items-center justify-center">
                     <PartnerLogo
                       partnerId={item.id}
-                      className={`transition-all duration-300 ${isActive
-                        ? 'text-white scale-105'
-                        : 'text-white/60 group-hover/item:text-white group-hover/item:scale-105'
-                        }`}
+                      className={`transition-all duration-300 ${
+                        isActive
+                          ? 'text-white scale-108'
+                          : 'text-white/60 group-hover/item:text-white group-hover/item:scale-105'
+                      }`}
                     />
                   </div>
                 </motion.div>
@@ -828,134 +951,124 @@ export default function MeetTheTeam({ onBackHome }) {
             })}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* =========================================================================
-          6. HERO FOOTER (EXACT MATCH TO REFERENCE IMAGE 1)
-          Exact Ribbon Artwork Background + Rounded Top Inset + Header Capsule + Colossal Typography
+          6. FOOTER (FULL-BLEED ENTIRE PAGE WIDTH & OVERLAPPED BY INSPIRATIONS ABOVE)
+          Full Width Edge-to-Edge Dark Footer + Night Sky Video Background + Motion Animations
           ========================================================================= */}
-      <footer
-        style={{
-          clipPath: 'inset(0% 0% 0% 0% round 36px 36px 0px 0px)',
-          WebkitClipPath: 'inset(0% 0% 0% 0% round 36px 36px 0px 0px)',
-        }}
-        className="relative w-full bg-[#0E131F] text-white pt-16 sm:pt-24 pb-12 overflow-hidden border-t border-black/25 rounded-t-[36px] sm:rounded-t-[48px] md:rounded-t-[60px] [transform:translateZ(0)] isolate"
-      >
-        {/* Exact Night Sky Video Background */}
+      <footer className="w-full bg-[#0E131F] text-white overflow-hidden relative shadow-2xl min-h-[850px] sm:min-h-[950px] lg:min-h-[1050px] pt-44 sm:pt-52 md:pt-60 px-6 sm:px-12 lg:px-20 pb-12 sm:pb-16 isolate relative z-10 mb-0 flex flex-col justify-between">
+        {/* Night Sky Video Background spanning 100% of the entire page width */}
         <video
           src="/background/Night sky (1).mp4"
           autoPlay
           loop
           muted
           playsInline
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none opacity-80"
         />
 
-        {/* Cinematic Vignette */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0E131F]/90 via-[#0E131F]/45 to-black/30 pointer-events-none" />
+        {/* Cinematic Atmospheric Vignettes & Deep Purple Glow */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0E131F] via-[#0E131F]/50 to-[#0E131F]/80 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(135,63,255,0.18),transparent)] pointer-events-none" />
+        <div className="absolute inset-0 bg-black/25 pointer-events-none" />
 
-        <div className="relative z-10 max-w-[1524px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col justify-between">
-          {/* Top Row: Floating Navigation Capsule Bar matching Screenshot 1 */}
-          <div className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-12 sm:pb-16 border-b border-white/10">
-            {/* Left Brand Capsule */}
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 border border-white/10 backdrop-blur-md">
-              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#D5F278] shadow-[0_0_8px_#D5F278]" />
-              <span className="font-heading font-semibold text-xs tracking-wider uppercase text-white">
-                AMETHYST OS
-              </span>
-            </div>
-
-            {/* Right Quick Nav Capsule */}
-            <div className="inline-flex items-center gap-1.5 p-1 rounded-full bg-white/10 border border-white/10 backdrop-blur-md text-xs font-mono">
-              <button
-                type="button"
-                onClick={onBackHome}
-                className="px-3.5 py-1.5 rounded-full hover:bg-white/15 text-white/80 hover:text-white transition-colors cursor-pointer"
-              >
-                COMPANY
-              </button>
-              <a
-                href="#leadership-section"
-                className="px-3.5 py-1.5 rounded-full hover:bg-white/15 text-white/80 hover:text-white transition-colors"
-              >
-                LEADERSHIP
-              </a>
-              <a
-                href="https://github.com/Wayn-Git/Amethyst"
-                target="_blank"
-                rel="noreferrer"
-                className="px-3.5 py-1.5 rounded-full bg-[#18202F] text-white hover:bg-black transition-colors"
-              >
-                WORK WITH US
-              </a>
-            </div>
-          </div>
-
-          {/* Middle Row: Mission Statement, OrganicButton CTA & Nav Columns */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pt-12 sm:pt-16">
+        <div className="relative z-10 w-full max-w-[1600px] mx-auto flex flex-col justify-between flex-1">
+          {/* Top Grid: Mission Statement & Dual Button (Left) | Links & Up Button (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start pt-2 sm:pt-6">
+            {/* Left Column: Headline and Buttons */}
             <div className="lg:col-span-7 flex flex-col items-start">
-              <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight max-w-2xl leading-[1.08] text-white">
-                We are building the personal AI operating system for human agency.
-              </h2>
+              <InViewTitle
+                text="We are building the personal AI operating system for human agency."
+                variant="word"
+                as="h2"
+                duration={1.6}
+                className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-[54px] font-normal tracking-tight max-w-2xl leading-[1.08] text-white"
+              />
 
-              <div className="mt-8 sm:mt-10 flex items-center">
-                <OrganicButton
+              {/* Dual Button CTA with Motion.dev physics */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-8 sm:mt-10 flex items-center gap-3"
+              >
+                <motion.a
                   href="https://github.com/Wayn-Git/Amethyst"
-                  label="WORK WITH US"
-                  variantColor="integrated"
-                  size="md"
-                  icon={
-                    <ArrowRight className="organic-icon stroke-[2.2] transition-transform duration-200 group-hover/organic:translate-x-1" />
-                  }
-                />
-              </div>
+                  target="_blank"
+                  rel="noreferrer"
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-[#18202F] hover:bg-black text-white text-[11px] sm:text-xs font-mono uppercase tracking-widest font-semibold transition-colors shadow-lg border border-white/10 hover:border-white/20"
+                >
+                  WORK WITH US
+                </motion.a>
+                <motion.a
+                  href="https://github.com/Wayn-Git/Amethyst"
+                  target="_blank"
+                  rel="noreferrer"
+                  whileHover={{ scale: 1.1, rotate: -10, y: -2 }}
+                  whileTap={{ scale: 0.9 }}
+                  className="w-11 h-11 rounded-[14px] bg-[#D5F278] hover:bg-[#c6e65d] text-[#181F2F] flex items-center justify-center shadow-lg transition-colors"
+                >
+                  <ArrowRight className="w-4 h-4 stroke-[2.4]" />
+                </motion.a>
+              </motion.div>
             </div>
 
-            {/* Right Column: Navigation Links & Squircle Scroll-to-Top Button */}
-            <div className="lg:col-span-5 flex flex-wrap sm:flex-nowrap justify-between items-start gap-10">
-              {/* Navigate Links */}
-              <div>
-                <span className="font-mono text-xs uppercase text-white/40 tracking-wider block mb-4">
+            {/* Right Column: NAVIGATE, CONNECT & Scroll-to-Top Button */}
+            <div className="lg:col-span-5 flex flex-wrap sm:flex-nowrap justify-between items-start gap-8">
+              {/* NAVIGATE Links */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase text-white/50 tracking-widest block mb-4">
                   NAVIGATE
                 </span>
-                <ul className="space-y-3 font-body text-sm text-white/80">
-                  <li>
+                <ul className="space-y-3 font-body text-xs sm:text-sm text-white/80">
+                  <motion.li whileHover={{ x: 4 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>
                     <button
                       type="button"
                       onClick={onBackHome}
-                      className="hover:text-white hover:underline transition-colors cursor-pointer"
+                      className="hover:text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors cursor-pointer"
                     >
-                      Overview / Home
+                      Company
                     </button>
-                  </li>
-                  <li>
-                    <span className="text-white font-medium cursor-default">Meet The Team</span>
-                  </li>
-                  <li>
-                    <a href="#leadership-section" className="hover:text-white hover:underline transition-colors">
-                      Leadership
+                  </motion.li>
+                  <motion.li whileHover={{ x: 4 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>
+                    <a href="#what-we-do-section" className="hover:text-white hover:underline transition-colors">
+                      Newsroom
                     </a>
-                  </li>
-                  <li>
+                  </motion.li>
+                  <motion.li whileHover={{ x: 4 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>
                     <a
                       href="https://github.com/Wayn-Git/Amethyst"
                       target="_blank"
                       rel="noreferrer"
                       className="hover:text-white hover:underline transition-colors"
                     >
-                      Open Source
+                      Work with us
                     </a>
-                  </li>
+                  </motion.li>
                 </ul>
-              </div>
+              </motion.div>
 
-              {/* Connect Links */}
-              <div>
-                <span className="font-mono text-xs uppercase text-white/40 tracking-wider block mb-4">
+              {/* CONNECT Links */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase text-white/50 tracking-widest block mb-4">
                   CONNECT
                 </span>
-                <ul className="space-y-3 font-body text-sm text-white/80">
-                  <li>
+                <ul className="space-y-3 font-body text-xs sm:text-sm text-white/80">
+                  <motion.li whileHover={{ x: 4 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>
                     <a
                       href="https://linkedin.com"
                       target="_blank"
@@ -964,18 +1077,18 @@ export default function MeetTheTeam({ onBackHome }) {
                     >
                       LinkedIn
                     </a>
-                  </li>
-                  <li>
+                  </motion.li>
+                  <motion.li whileHover={{ x: 4 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>
                     <a
                       href="https://x.com"
                       target="_blank"
                       rel="noreferrer"
                       className="hover:text-white hover:underline transition-colors"
                     >
-                      X / Twitter
+                      X
                     </a>
-                  </li>
-                  <li>
+                  </motion.li>
+                  <motion.li whileHover={{ x: 4 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>
                     <a
                       href="https://github.com/Wayn-Git/Amethyst"
                       target="_blank"
@@ -984,37 +1097,92 @@ export default function MeetTheTeam({ onBackHome }) {
                     >
                       GitHub
                     </a>
-                  </li>
+                  </motion.li>
                 </ul>
-              </div>
+              </motion.div>
 
-              {/* Scroll to Top Squircle Button */}
-              <div>
+              {/* Circular Scroll-to-Top Button */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+              >
                 <motion.button
-                  whileHover={{ scale: 1.08 }}
-                  whileTap={{ scale: 0.92 }}
+                  whileHover={{ scale: 1.15, y: -4, borderColor: 'rgba(213,242,120,0.6)', backgroundColor: 'rgba(255,255,255,0.2)' }}
+                  whileTap={{ scale: 0.9 }}
                   type="button"
                   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   aria-label="Scroll to top"
-                  className="w-12 h-12 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all cursor-pointer shadow-md"
+                  className="w-11 h-11 rounded-full border border-white/20 bg-white/10 text-white flex items-center justify-center transition-all cursor-pointer shadow-lg"
                 >
-                  <ArrowUp className="w-5 h-5" />
+                  <ArrowUp className="w-4 h-4 stroke-[2.2]" />
                 </motion.button>
-              </div>
+              </motion.div>
             </div>
           </div>
 
-          {/* Bottom Monumental Display Typography: "Amethyst" (Exact match to Image 1) */}
-          <div className="pt-24 sm:pt-36 select-none overflow-hidden">
-            <h1 className="font-heading font-normal text-[15vw] sm:text-[16vw] tracking-[-0.04em] text-white leading-none text-left select-none overflow-hidden drop-shadow-sm">
-              Amethyst
-            </h1>
+          {/* Monumental Display Wordmark: "Amethyst" letter cascade unmasking */}
+          <div className="pt-32 sm:pt-44 md:pt-52 select-none overflow-hidden w-full">
+            <motion.h1
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: {
+                    staggerChildren: 0.05,
+                    delayChildren: 0.1,
+                  },
+                },
+              }}
+              className="font-heading font-medium text-[16vw] sm:text-[18vw] tracking-[-0.035em] text-white leading-none text-left select-none overflow-hidden drop-shadow-sm flex"
+            >
+              {'Amethyst'.split('').map((char, index) => (
+                <motion.span
+                  key={index}
+                  variants={{
+                    hidden: { y: '100%', opacity: 0, filter: 'blur(8px)' },
+                    visible: {
+                      y: '0%',
+                      opacity: 1,
+                      filter: 'blur(0px)',
+                      transition: {
+                        duration: 1.0,
+                        ease: [0.16, 1, 0.3, 1],
+                      },
+                    },
+                  }}
+                  whileHover={{
+                    y: -12,
+                    color: '#D5F278',
+                    transition: { duration: 0.25 },
+                  }}
+                  className="inline-block transition-colors duration-300"
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </motion.h1>
 
-            {/* Copyright & License bar */}
-            <div className="pt-8 pb-2 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-white/50">
+            {/* Copyright & Legal Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              className="pt-10 sm:pt-14 pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[10px] sm:text-xs font-mono text-white/50 tracking-wider border-t border-white/10 mt-6"
+            >
               <span>© 2026 AMETHYST AI. ALL RIGHTS RESERVED.</span>
-              <span>PERSONAL AI OPERATING SYSTEM · MIT LICENSE</span>
-            </div>
+              <div className="flex items-center gap-6 text-white/40">
+                <span className="hover:text-white/80 transition-colors cursor-pointer">PRIVACY POLICY</span>
+                <span>·</span>
+                <span className="hover:text-white/80 transition-colors cursor-pointer">TERMS OF SERVICE</span>
+                <span>·</span>
+                <span className="hover:text-white/80 transition-colors cursor-pointer">SECURITY DISCLOSURE</span>
+              </div>
+            </motion.div>
           </div>
         </div>
       </footer>
@@ -1064,33 +1232,60 @@ export default function MeetTheTeam({ onBackHome }) {
                 </motion.button>
               </div>
 
-              {/* Portrait Container */}
-              <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden relative border border-white/10 bg-[#E5E9E7] shadow-inner mt-6">
+              {/* Portrait Container with Motion reveal */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="w-full aspect-[4/3] rounded-2xl overflow-hidden relative border border-white/10 bg-[#E5E9E7] shadow-inner mt-6"
+              >
                 <PersonPortrait
                   image={selectedTeammate.image}
                   name={selectedTeammate.name}
                   objectPosition={selectedTeammate.objectPosition || 'center top'}
                 />
-              </div>
+              </motion.div>
 
-              {/* Teammate Bio Content */}
+              {/* Teammate Bio Content with Staggered Entrance */}
               <div className="py-6 flex-1">
-                <h3 className="font-heading font-semibold text-2xl sm:text-3xl tracking-tight text-white">
+                <motion.h3
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.15 }}
+                  className="font-heading font-semibold text-2xl sm:text-3xl tracking-tight text-white"
+                >
                   {selectedTeammate.name}
-                </h3>
-                <p className="font-mono text-xs uppercase tracking-wider text-[#D5F278] mt-1.5 mb-6">
+                </motion.h3>
+                <motion.p
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.2 }}
+                  className="font-mono text-xs uppercase tracking-wider text-[#D5F278] mt-1.5 mb-6"
+                >
                   {selectedTeammate.role}
-                </p>
+                </motion.p>
 
                 <div className="space-y-4 font-body text-sm sm:text-[15px] text-white/80 leading-relaxed">
                   {selectedTeammate.bioParagraphs?.map((para, i) => (
-                    <p key={i}>{para}</p>
+                    <motion.p
+                      key={i}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: 0.25 + i * 0.08 }}
+                    >
+                      {para}
+                    </motion.p>
                   ))}
                 </div>
               </div>
 
               {/* Bottom Bar with Cult UI OrganicButton */}
-              <div className="pt-6 border-t border-white/10 flex items-center justify-between gap-4">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.35 }}
+                className="pt-6 border-t border-white/10 flex items-center justify-between gap-4"
+              >
                 <OrganicButton
                   href={selectedTeammate.linkedin}
                   label="CONNECT ON LINKEDIN"
@@ -1101,14 +1296,16 @@ export default function MeetTheTeam({ onBackHome }) {
                   }
                 />
 
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   type="button"
                   onClick={() => setSelectedTeammate(null)}
                   className="text-xs font-mono text-white/50 hover:text-white transition-colors cursor-pointer"
                 >
                   Close
-                </button>
-              </div>
+                </motion.button>
+              </motion.div>
             </motion.div>
           </>
         )}

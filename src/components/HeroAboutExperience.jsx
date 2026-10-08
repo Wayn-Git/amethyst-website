@@ -689,9 +689,9 @@ export default function HeroAboutExperience({
 
           {/* Mobile About Bento Card with Drag Swipe */}
           <div id="mobile-about" className="w-full py-4">
-            <div className="w-full max-w-xl mx-auto bg-white rounded-[20px] border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-4 sm:p-5 flex flex-col gap-3.5 overflow-hidden">
-              {/* Segmented Tab Bar */}
-              <div className="w-full bg-[#F5F6F4] p-1 rounded-xl flex items-center gap-1 border border-black/[0.04]">
+            <div className="w-full max-w-xl mx-auto bg-white rounded-[22px] border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-4 sm:p-6 flex flex-col gap-4 overflow-hidden">
+              {/* Responsive Pill Tab Bar */}
+              <div className="w-full bg-[#F5F6F4] p-1.5 rounded-2xl flex items-center gap-1.5 border border-black/[0.04] overflow-x-auto no-scrollbar scroll-smooth">
                 {aboutTabs.map((tab, idx) => {
                   const isActive = activeTab === idx;
                   return (
@@ -699,7 +699,7 @@ export default function HeroAboutExperience({
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(idx)}
-                      className={`relative flex-1 py-1.5 px-1 rounded-lg text-center transition-all cursor-pointer focus:outline-none ${
+                      className={`relative shrink-0 py-2 px-3.5 rounded-xl text-center transition-all cursor-pointer focus:outline-none ${
                         isActive
                           ? 'text-[#181F2F]'
                           : 'text-neutral-500 hover:text-neutral-800'
@@ -713,10 +713,10 @@ export default function HeroAboutExperience({
                             stiffness: 400,
                             damping: 32,
                           }}
-                          className="absolute inset-0 bg-white rounded-lg shadow-xs border border-black/[0.06]"
+                          className="absolute inset-0 bg-white rounded-xl shadow-xs border border-black/[0.06]"
                         />
                       )}
-                      <span className="relative z-10 font-heading text-[11px] sm:text-xs font-semibold tracking-tight block truncate">
+                      <span className="relative z-10 font-heading text-xs font-semibold tracking-tight whitespace-nowrap block">
                         {tab.title}
                       </span>
                     </button>
@@ -730,7 +730,7 @@ export default function HeroAboutExperience({
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.2}
                 onDragEnd={handleMobileDragEnd}
-                className="relative w-full h-[255px] sm:h-[285px] rounded-2xl overflow-hidden border border-black/[0.08] shadow-inner flex items-center justify-center p-3 sm:p-4 select-none cursor-grab active:cursor-grabbing"
+                className="relative w-full h-[280px] sm:h-[310px] rounded-2xl overflow-hidden border border-black/[0.08] shadow-inner flex items-center justify-center p-3 sm:p-4 select-none cursor-grab active:cursor-grabbing"
               >
                 <img
                   src="/about-rock-meadow.jpg"
@@ -756,18 +756,18 @@ export default function HeroAboutExperience({
                   </AnimatePresence>
                 </div>
 
-                <div className="absolute bottom-2 inset-x-0 flex items-center justify-between px-3 pointer-events-none z-20">
-                  <span className="text-[10px] font-mono font-medium text-neutral-700 bg-white/90 backdrop-blur-md px-2 py-0.5 rounded-full border border-black/5 shadow-xs">
+                <div className="absolute bottom-2.5 inset-x-0 flex items-center justify-between px-3.5 pointer-events-none z-20">
+                  <span className="text-[10px] font-mono font-medium text-neutral-700 bg-white/90 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-black/5 shadow-xs">
                     {activeTab + 1} / {aboutTabs.length}
                   </span>
-                  <div className="flex items-center gap-1.5 bg-black/30 backdrop-blur-md px-2 py-1 rounded-full">
+                  <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
                     {aboutTabs.map((_, i) => (
                       <button
                         key={i}
                         type="button"
                         onClick={() => setActiveTab(i)}
                         className={`h-1.5 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer ${
-                          activeTab === i ? 'w-4 bg-white' : 'w-1.5 bg-white/50'
+                          activeTab === i ? 'w-4 bg-[#D5F278]' : 'w-1.5 bg-white/50'
                         }`}
                         aria-label={`Jump to tab ${i + 1}`}
                       />

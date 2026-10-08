@@ -22,6 +22,7 @@ import {
   Layers,
 } from 'lucide-react';
 import OrganicButton from './ui/OrganicButton';
+import { InViewTitle } from './ui/InViewTitle';
 
 // =========================================================================
 // SCENARIO DEFINITIONS FOR TIER 1: AGENT THOUGHT ENGINE
@@ -217,9 +218,12 @@ export function AgentThoughtEngine() {
         </div>
 
         {/* Display Heading */}
-        <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-[46px] text-[#181F2F] tracking-[-0.035em] leading-[1.08]">
-          It reasons before it acts.
-        </h2>
+        <InViewTitle
+          text="It reasons before it acts."
+          variant="word"
+          as="h2"
+          className="font-heading font-medium text-3xl sm:text-4xl md:text-[46px] text-[#181F2F] tracking-[-0.035em] leading-[1.08]"
+        />
 
         {/* Narrative Paragraph */}
         <p className="font-body text-sm sm:text-base text-[#181F2F]/80 leading-relaxed mt-4 sm:mt-5 max-w-lg">
@@ -314,7 +318,13 @@ export function AgentThoughtEngine() {
       </div>
 
       {/* Right Column: Live Thought Process Interactive Card */}
-      <div className="lg:col-span-7">
+      <motion.div
+        initial={{ opacity: 0, y: 32 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+        className="lg:col-span-7"
+      >
         <div className="bg-white rounded-[20px] p-5 sm:p-7 border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.06)] relative overflow-hidden">
           {/* Card Top Title Bar */}
           <div className="flex items-center justify-between pb-4 border-b border-black/[0.06] mb-5">
@@ -426,7 +436,7 @@ export function AgentThoughtEngine() {
             <span className="text-neutral-500">Autonomous loop: ACTIVE</span>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -449,13 +459,16 @@ export function AgentPillarsGrid() {
     <div className="w-full flex flex-col items-center">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#873FFF] bg-[#873FFF]/10 px-3 py-1 rounded-full border border-[#873FFF]/20 font-semibold inline-flex items-center gap-1.5 mb-3">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#873FFF]/10 border border-[#873FFF]/20 text-[#873FFF] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-wider mb-3">
           <Layers className="w-3.5 h-3.5" />
-          <span>Core Agent Capabilities</span>
-        </span>
-        <h2 className="font-heading font-medium text-3xl sm:text-5xl text-[#181F2F] tracking-[-0.035em] leading-[1.05]">
-          On the same page. Ready for anything.
-        </h2>
+          <InViewTitle text="Core Agent Capabilities" variant="tracking" as="span" />
+        </div>
+        <InViewTitle
+          text="On the same page. Ready for anything."
+          variant="word"
+          as="h2"
+          className="font-heading font-medium text-3xl sm:text-5xl text-[#181F2F] tracking-[-0.035em] leading-[1.05]"
+        />
         <p className="font-body text-sm sm:text-base text-[#181F2F]/75 leading-relaxed mt-4 max-w-xl mx-auto">
           From ambient inline explanations to multi-source meeting preparation and automatic fact-checking, Amethyst equips your agent with real tools and private memory.
         </p>
@@ -465,7 +478,13 @@ export function AgentPillarsGrid() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl mx-auto">
         
         {/* Pillar 1: Tool Autonomy */}
-        <div className="bg-white rounded-[20px] p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.8, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          className="bg-white rounded-[20px] p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform"
+        >
           {/* Visual Interactive Sandbox */}
           <div className="bg-[#FAFBF9] rounded-xl p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
             {/* Ambient subtle glow */}
@@ -520,10 +539,16 @@ export function AgentPillarsGrid() {
               Just highlight text, and Amethyst will summarize it, explain it, translate it, or unpack it—all without you leaving the page.
             </p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Pillar 2: Episodic Private Memory */}
-        <div className="bg-white rounded-[20px] p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="bg-white rounded-[20px] p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform"
+        >
           {/* Visual Interactive Sandbox */}
           <div className="bg-[#FAFBF9] rounded-xl p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
             <div className="flex items-center justify-between mb-2">
@@ -574,10 +599,16 @@ export function AgentPillarsGrid() {
               Amethyst turns scattered inputs across meetings, threads, and feedback into clear next steps, so you're always prepared for what's next.
             </p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Pillar 3: Deterministic Verification */}
-        <div className="bg-white rounded-[20px] p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="bg-white rounded-[20px] p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform"
+        >
           {/* Visual Interactive Sandbox */}
           <div className="bg-[#FAFBF9] rounded-xl p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
             <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 mb-2">
@@ -628,7 +659,7 @@ export function AgentPillarsGrid() {
               Amethyst checks facts, tightens the message, and makes sure your work feels accurate, polished, and ready to share.
             </p>
           </div>
-        </div>
+        </motion.div>
 
       </div>
     </div>
@@ -652,17 +683,29 @@ export function AgentWorkspaceStage() {
     <div className="w-full flex flex-col items-center">
       {/* Editorial Headline */}
       <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-14">
-        <h2 className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl leading-[1.04] tracking-[-0.035em] text-[#181F2F]">
-          A full workspace.<br />
-          <span className="font-light opacity-90">Not just a chat window.</span>
-        </h2>
-        <p className="font-body text-sm sm:text-base md:text-lg text-[#181F2F]/75 leading-relaxed mt-5 max-w-2xl mx-auto">
-          Your agent gets its own browser, email, terminal, file system, and task board — the same tools you'd give a new hire on day one.
-        </p>
+        <InViewTitle
+          text="A full workspace. Not just a chat window."
+          variant="line"
+          lines={["A full workspace.", "Not just a chat window."]}
+          as="h2"
+          className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl leading-[1.04] tracking-[-0.035em] text-[#181F2F]"
+        />
+        <InViewTitle
+          text="Your agent gets its own browser, email, terminal, file system, and task board — the same tools you'd give a new hire on day one."
+          variant="blur"
+          as="p"
+          className="font-body text-sm sm:text-base md:text-lg text-[#181F2F]/75 leading-relaxed mt-5 max-w-2xl mx-auto"
+        />
       </div>
 
       {/* Grand macOS/Amethyst OS Frame */}
-      <div className="w-full max-w-6xl mx-auto rounded-[20px] sm:rounded-[24px] overflow-hidden border border-black/[0.12] shadow-[0_24px_70px_-12px_rgba(0,0,0,0.18)] bg-[#0E131F] relative">
+      <motion.div
+        initial={{ opacity: 0, y: 36, scale: 0.98 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        className="w-full max-w-6xl mx-auto rounded-[20px] sm:rounded-[24px] overflow-hidden border border-black/[0.12] shadow-[0_24px_70px_-12px_rgba(0,0,0,0.18)] bg-[#0E131F] relative"
+      >
         
         {/* macOS Desktop Top Title Bar */}
         <div className="h-10 bg-[#161C2A] px-4 flex items-center justify-between border-b border-white/[0.08] select-none">
@@ -728,37 +771,88 @@ export function AgentWorkspaceStage() {
           {/* Centerpiece 16:9 Video Player Container */}
           <div className="relative z-10 w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black/80 aspect-video flex flex-col justify-between group">
             
-            {/* Fallback Simulation Video Canvas */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <img
-                src="/assets/hero.png"
-                alt="Amethyst Demo Preview"
-                className="w-full h-full object-cover opacity-60 filter blur-[0.5px] scale-105"
-                onError={(e) => {
-                  // If hero.png is not found, fallback to graceful gradient
-                  e.target.style.display = 'none';
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/60" />
+            {/* Elegant Skeleton Grey Workspace Canvas */}
+            <div className="absolute inset-0 bg-[#0B0F19] p-4 sm:p-6 flex flex-col justify-between overflow-hidden select-none">
+              {/* Skeleton Top Window Header */}
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/20 animate-pulse" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/15 animate-pulse" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/15 animate-pulse" />
+                  <div className="h-3 w-28 bg-white/15 rounded-md ml-2 animate-pulse" />
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="h-3 w-16 bg-white/10 rounded-md animate-pulse" />
+                  <div className="h-3 w-20 bg-white/15 rounded-full animate-pulse" />
+                </div>
+              </div>
+
+              {/* Skeleton Multi-Column Workspace Layout */}
+              <div className="flex-1 grid grid-cols-12 gap-3 min-h-0">
+                {/* Left Mini Sidebar Skeleton */}
+                <div className="col-span-3 hidden sm:flex flex-col gap-2 p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                  <div className="h-2.5 w-16 bg-white/20 rounded animate-pulse" />
+                  <div className="h-2 w-full bg-white/10 rounded animate-pulse mt-1" />
+                  <div className="h-2 w-4/5 bg-white/10 rounded animate-pulse" />
+                  <div className="h-2 w-3/4 bg-white/10 rounded animate-pulse" />
+                  <div className="h-px bg-white/[0.06] my-1" />
+                  <div className="h-2 w-12 bg-white/15 rounded animate-pulse" />
+                  <div className="h-2 w-5/6 bg-white/10 rounded animate-pulse" />
+                  <div className="h-2 w-2/3 bg-white/10 rounded animate-pulse" />
+                </div>
+
+                {/* Center Editor / Execution Buffer Skeleton */}
+                <div className="col-span-12 sm:col-span-6 flex flex-col gap-2 p-3 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-1.5">
+                    <div className="h-2.5 w-24 bg-white/20 rounded animate-pulse" />
+                    <div className="h-2 w-12 bg-[#873FFF]/40 rounded animate-pulse" />
+                  </div>
+                  <div className="space-y-1.5 mt-1">
+                    <div className="h-2 w-11/12 bg-white/15 rounded animate-pulse" />
+                    <div className="h-2 w-3/4 bg-white/10 rounded animate-pulse" />
+                    <div className="h-2 w-5/6 bg-white/10 rounded animate-pulse" />
+                    <div className="h-2 w-2/3 bg-white/10 rounded animate-pulse" />
+                    <div className="h-2 w-4/5 bg-white/10 rounded animate-pulse" />
+                  </div>
+                  <div className="mt-auto p-2 rounded-lg bg-black/40 border border-white/[0.06] flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-emerald-400/80 animate-ping" />
+                    <div className="h-2 w-32 bg-white/20 rounded animate-pulse" />
+                  </div>
+                </div>
+
+                {/* Right Inspector / Vault Panel Skeleton */}
+                <div className="col-span-3 hidden sm:flex flex-col gap-2 p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                  <div className="h-2.5 w-20 bg-white/20 rounded animate-pulse" />
+                  <div className="h-10 w-full rounded-lg bg-white/[0.04] border border-white/[0.06] p-1.5 flex flex-col justify-between">
+                    <div className="h-1.5 w-12 bg-white/20 rounded" />
+                    <div className="h-1.5 w-20 bg-emerald-400/40 rounded" />
+                  </div>
+                  <div className="h-10 w-full rounded-lg bg-white/[0.04] border border-white/[0.06] p-1.5 flex flex-col justify-between">
+                    <div className="h-1.5 w-14 bg-white/20 rounded" />
+                    <div className="h-1.5 w-16 bg-[#873FFF]/40 rounded" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Shimmer Ambient Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 pointer-events-none" />
 
               {/* Center Play Button Overlay */}
-              <button
-                type="button"
-                onClick={handlePlayToggle}
-                className="relative z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#D5F278] hover:bg-[#c6e667] text-[#181F2F] flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(213,242,120,0.5)] cursor-pointer"
-                aria-label={isPlaying ? 'Pause Demo Video' : 'Play Demo Video'}
-              >
-                {isPlaying ? (
-                  <Pause className="w-7 h-7 sm:w-8 sm:h-8 fill-current" />
-                ) : (
-                  <Play className="w-7 h-7 sm:w-8 sm:h-8 ml-1 fill-current" />
-                )}
-              </button>
-
-              {/* Status overlay label */}
-              <div className="absolute bottom-16 text-center inset-x-0 pointer-events-none">
-                <span className="font-heading font-semibold text-xs sm:text-sm text-white/90 tracking-wide drop-shadow">
-                  {isPlaying ? 'Playing Product Walkthrough...' : 'Click to Watch Amethyst Demo'}
+              <div className="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none">
+                <button
+                  type="button"
+                  onClick={handlePlayToggle}
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#D5F278] hover:bg-[#c6e667] text-[#181F2F] flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_35px_rgba(213,242,120,0.45)] cursor-pointer pointer-events-auto"
+                  aria-label={isPlaying ? 'Pause Demo Video' : 'Play Demo Video'}
+                >
+                  {isPlaying ? (
+                    <Pause className="w-6 h-6 fill-current" />
+                  ) : (
+                    <Play className="w-6 h-6 ml-0.5 fill-current" />
+                  )}
+                </button>
+                <span className="font-mono text-[11px] text-white/80 tracking-wide mt-3 drop-shadow bg-black/60 px-3 py-1 rounded-full border border-white/10 backdrop-blur-sm">
+                  {isPlaying ? 'Active Sandbox Live' : 'Click to Preview Amethyst Workspace'}
                 </span>
               </div>
             </div>
@@ -830,7 +924,7 @@ export function AgentWorkspaceStage() {
 
         </div>
 
-      </div>
+      </motion.div>
 
       {/* Bottom Launch Button */}
       <div className="mt-8 sm:mt-12">
@@ -838,7 +932,7 @@ export function AgentWorkspaceStage() {
           href="https://github.com/Wayn-Git/Amethyst"
           label="Launch Workspace"
           variantColor="amethyst"
-          size="default"
+          size="md"
           icon={<ArrowRight className="organic-icon stroke-[2] transition-transform duration-200 group-hover/organic:translate-x-1" />}
         />
       </div>
