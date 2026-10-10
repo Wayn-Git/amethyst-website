@@ -6,6 +6,7 @@ export default function Navbar({
   bootComplete = false,
   currentSection = 'home',
   onNavigate,
+  onOpenContents,
 }) {
   const isDirectOpen =
     typeof window !== 'undefined' &&
@@ -77,30 +78,45 @@ export default function Navbar({
 
   const navLinks = [
     { label: 'Home', section: 'home' },
+    { label: 'Table of Contents', action: 'contents' },
+    { label: 'Live Demo', href: '#demo' },
     { label: 'How It Works', href: '#how-it-works' },
-    { label: 'Production', href: '#production' },
+    { label: 'What It Does', href: '#what-it-does' },
+    { label: 'Local-First', href: '#local-first' },
+    { label: 'Install', href: '#install' },
+    { label: 'FAQ', href: '#faq' },
     { label: 'Meet The Team', section: 'team' },
     { label: 'Open Source', href: 'https://github.com/Wayn-Git/Amethyst' },
   ];
 
-  const scrollToAnchor = (label) => {
-    if (label === 'Home') {
+  const scrollToAnchor = (hrefOrLabel) => {
+    if (hrefOrLabel === 'Home' || hrefOrLabel === '#') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (label === 'How It Works') {
-      const el = document.getElementById('how-it-works');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else if (label === 'Production') {
-      const prodEl = document.getElementById('production');
-      if (prodEl) {
-        prodEl.scrollIntoView({ behavior: 'smooth' });
-      }
+      return;
+    }
+    const targetId = hrefOrLabel.startsWith('#')
+      ? hrefOrLabel.slice(1)
+      : hrefOrLabel.toLowerCase().replace(/\s+/g, '-');
+    const el = document.getElementById(targetId);
+    if (el) {
+      const offset = 80;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = el.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
     }
   };
 
   const handleNavClick = (item, e) => {
     setIsOpen(false);
+
+    if (item.action === 'contents') {
+      e?.preventDefault();
+      onOpenContents?.();
+      return;
+    }
+
     if (item.href && item.href.startsWith('http')) return;
 
     e.preventDefault();
@@ -115,13 +131,13 @@ export default function Navbar({
     if (currentSection !== 'home') {
       onNavigate?.('home', () => {
         setTimeout(() => {
-          scrollToAnchor(item.label);
+          scrollToAnchor(item.href || item.label);
         }, 120);
       });
       return;
     }
 
-    scrollToAnchor(item.label);
+    scrollToAnchor(item.href || item.label);
   };
 
   return (

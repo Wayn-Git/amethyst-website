@@ -1,0 +1,183 @@
+import { useState } from 'react';
+import { motion } from 'motion/react';
+import {
+  RotateCcw,
+  BookOpen,
+  Link2,
+  Sparkles,
+  Sun,
+  Database,
+} from 'lucide-react';
+import { enter, enterAt, SCROLL_VIEWPORT } from '../../lib/reveal';
+
+const CAPABILITIES = [
+  {
+    id: 'agent-loop',
+    title: 'Agent Loop',
+    badge: 'Core Engine',
+    description: 'The autonomous plan-act-verify heartbeat that executes complex multi-step workflows without derailment.',
+    icon: RotateCcw,
+    accent: '#873FFF',
+    details: [
+      'Chain-of-thought verification at each execution boundary',
+      'Automatic self-healing when compiler or test errors arise',
+      'Deterministic rollback checkpoints if an action fails',
+    ],
+  },
+  {
+    id: 'library',
+    title: 'Tool Library',
+    badge: '40+ Built-ins',
+    description: 'Sandboxed native capabilities for filesystem manipulation, shell executions, browser automation, and AST code refactors.',
+    icon: BookOpen,
+    accent: '#D5F278',
+    details: [
+      'AST-aware syntax search & structural codemods',
+      'Headless Chromium sandbox with full DOM accessibility tree',
+      'Air-gapped subprocess runner with strict timeout gates',
+    ],
+  },
+  {
+    id: 'connectors',
+    title: 'Connectors',
+    badge: 'Zero-Proxy Sync',
+    description: 'Direct local connectors to GitHub, Slack, Notion, Google Workspace, PostgreSQL, and Linear with end-to-end encryption.',
+    icon: Link2,
+    accent: '#38BDF8',
+    details: [
+      'Direct client-to-API credentials managed via OS Keychain',
+      'Zero intermediary relays or cloud middleware telemetry',
+      'Real-time webhook ingestion normalized into single event stream',
+    ],
+  },
+  {
+    id: 'skills',
+    title: 'Skills & Cheatsheets',
+    badge: 'Extensible',
+    description: 'Hot-reloading markdown instruction files that teach agents your exact repository protocols, conventions, and style guides.',
+    icon: Sparkles,
+    accent: '#F43F5E',
+    details: [
+      'Auto-discovered from .agents/skills/ in your workspace',
+      'Scoped execution prompts with reproducible test recipes',
+      'Instant hot-swap during active conversation turns',
+    ],
+  },
+  {
+    id: 'daily-briefing',
+    title: 'Daily Briefing',
+    badge: 'Proactive Intelligence',
+    description: 'Automated morning synthesis summarizing overnight commits, pull request discussions, test suites, and priority schedule items.',
+    icon: Sun,
+    accent: '#F59E0B',
+    details: [
+      'Synthesizes cross-repository activity before your morning starts',
+      'Flags blocking dependencies and unreviewed security diffs',
+      'Presents structured high-leverage action items',
+    ],
+  },
+  {
+    id: 'memory',
+    title: 'Episodic Memory',
+    badge: 'Local-First SQLite',
+    description: 'Semantic vector search paired with structural knowledge graphs to recall context, decisions, and past discussions from months ago.',
+    icon: Database,
+    accent: '#10B981',
+    details: [
+      'Locally embedded via on-device embedding models',
+      'Indexed directly into SQLite FTS5 + sqlite-vec tables',
+      'Maintains context continuity without bloating token windows',
+    ],
+  },
+];
+
+export default function WhatItDoesSection() {
+  const [selectedCap, setSelectedCap] = useState(CAPABILITIES[0].id);
+  const activeCap = CAPABILITIES.find((c) => c.id === selectedCap) || CAPABILITIES[0];
+
+  return (
+    <section
+      id="what-it-does"
+      className="w-full bg-[#07090E] text-white py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative"
+    >
+      <div className="max-w-6xl mx-auto">
+        {/* Section Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={SCROLL_VIEWPORT}
+          transition={enter(0.7)}
+          className="mb-14 sm:mb-18"
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono tracking-widest uppercase mb-4 text-[#D5F278]">
+            <span>CAPABILITIES</span>
+          </div>
+
+          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-white mb-4">
+            What it does
+          </h2>
+
+          <p className="font-body text-sm sm:text-base text-white/60 max-w-2xl leading-relaxed">
+            Agent loop, library, connectors, skills, daily briefing, memory. Everything an engineer needs to turn terminal CLIs into an autonomous companion.
+          </p>
+        </motion.div>
+
+        {/* 6 Capabilities Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {CAPABILITIES.map((cap, idx) => {
+            const Icon = cap.icon;
+            const isSelected = selectedCap === cap.id;
+
+            return (
+              <motion.div
+                key={cap.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={SCROLL_VIEWPORT}
+                transition={enter(0.75, enterAt(idx, 0.08))}
+                onClick={() => setSelectedCap(cap.id)}
+                className={`p-6 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between group ${
+                  isSelected
+                    ? 'bg-[#121826] border-white/25 shadow-[0_12px_36px_rgba(0,0,0,0.5)]'
+                    : 'bg-[#0B0F18] border-white/10 hover:border-white/20 hover:bg-[#0E1422]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center border border-white/10"
+                      style={{ backgroundColor: `${cap.accent}15` }}
+                    >
+                      <Icon className="w-5 h-5" style={{ color: cap.accent }} />
+                    </div>
+
+                    <span className="font-mono text-[10px] tracking-wider uppercase px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/60">
+                      {cap.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="font-heading font-semibold text-lg text-white mb-2 tracking-tight group-hover:text-[#D5F278] transition-colors">
+                    {cap.title}
+                  </h3>
+
+                  <p className="font-body text-xs sm:text-[13px] text-white/60 leading-relaxed mb-4">
+                    {cap.description}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-white/10 space-y-1.5">
+                  {cap.details.map((detail, dIdx) => (
+                    <div key={dIdx} className="flex items-start gap-2 text-[11px] font-body text-white/70">
+                      <span className="w-1 h-1 rounded-full bg-[#D5F278] mt-1.5 shrink-0" />
+                      <span>{detail}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
