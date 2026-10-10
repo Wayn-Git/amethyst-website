@@ -176,7 +176,7 @@ export default function Navbar({
             damping: 24,
             mass: 0.85,
           }}
-          className="pointer-events-auto bg-[#F7F7F5] rounded-[24px] border border-black/[0.08] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] overflow-hidden"
+          className="pointer-events-auto bg-[#0E131F]/90 backdrop-blur-xl rounded-[24px] border border-white/10 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] overflow-hidden"
         >
           {/* TOP BAR ROW: Logo, Product Name, Hamburger / Close Button */}
           <div
@@ -229,7 +229,7 @@ export default function Navbar({
                 x: enterPhase === 'expanded' ? 0 : -10,
               }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className={`font-heading font-extrabold text-[15px] sm:text-base tracking-[0.18em] uppercase text-[#181F2F] whitespace-nowrap ${
+              className={`font-heading font-extrabold text-[15px] sm:text-base tracking-[0.18em] uppercase text-white whitespace-nowrap ${
                 enterPhase === 'logo' ? 'hidden' : 'inline-block'
               }`}
             >
@@ -253,7 +253,7 @@ export default function Navbar({
                 aria-expanded={isOpen}
                 className="group relative h-[60px] w-[60px] -mr-2 cursor-pointer flex items-center justify-center select-none"
               >
-                <div className="absolute inset-0 m-2.5 flex items-center justify-center rounded-xl transition-colors duration-200 group-hover:bg-black/5" />
+                <div className="absolute inset-0 m-2.5 flex items-center justify-center rounded-xl transition-colors duration-200 group-hover:bg-white/10" />
                 <motion.span
                   initial={isPreOpened ? { rotate: 45, y: 0 } : { rotate: 0, y: -4.5 }}
                   animate={
@@ -262,7 +262,7 @@ export default function Navbar({
                       : { rotate: 0, y: -4.5 }
                   }
                   transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                  className="absolute h-[1.8px] w-[19px] rounded-full bg-[#181F2F]"
+                  className="absolute h-[1.8px] w-[19px] rounded-full bg-white"
                 />
                 <motion.span
                   initial={isPreOpened ? { rotate: -45, y: 0 } : { rotate: 0, y: 4.5 }}
@@ -272,7 +272,7 @@ export default function Navbar({
                       : { rotate: 0, y: 4.5 }
                   }
                   transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                  className="absolute h-[1.8px] w-[19px] rounded-full bg-[#181F2F]"
+                  className="absolute h-[1.8px] w-[19px] rounded-full bg-white"
                 />
               </button>
             </motion.div>
@@ -308,7 +308,7 @@ export default function Navbar({
                       className={`font-heading font-medium text-lg sm:text-[19px] tracking-tight hover:text-[#873FFF] hover:translate-x-1 transition-all duration-150 inline-flex items-center gap-2.5 cursor-pointer ${
                         isActive
                           ? 'text-[#873FFF] font-semibold'
-                          : 'text-[#181F2F]'
+                          : 'text-white/80 hover:text-white'
                       }`}
                     >
                       {item.label}
@@ -322,7 +322,7 @@ export default function Navbar({
 
               {/* Right Column: Featured Story Media Card */}
               <div className="md:col-span-7">
-                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-sm group cursor-pointer bg-[#18202F] border border-black/10">
+                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-sm group cursor-pointer bg-[#18202F] border border-white/10">
                   <img
                     src="/our-story.jpg"
                     alt="Amethyst Story Film"
@@ -347,7 +347,7 @@ export default function Navbar({
             </div>
 
             {/* Bottom Metadata Strip matching reference */}
-            <div className="mt-7 pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#181F2F]/60">
+            <div className="mt-7 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-white/50">
               <span className="tracking-tight">
                 THE PERSONAL AI OPERATING SYSTEM
               </span>
@@ -357,7 +357,7 @@ export default function Navbar({
               <a
                 href="#beta"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2 hover:text-[#181F2F] transition-colors cursor-pointer"
+                className="flex items-center gap-2 hover:text-white transition-colors cursor-pointer"
               >
                 <span className="tracking-tight uppercase">BETA APPLICATION</span>
                 <span className="w-2 h-2 rounded-[2px] bg-[#D5F278] shadow-[0_0_8px_#D5F278] inline-block animate-pulse shrink-0" />
