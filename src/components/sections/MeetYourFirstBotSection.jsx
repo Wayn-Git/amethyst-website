@@ -107,7 +107,7 @@ export default function MeetYourFirstBotSection() {
   return (
     <section
       id="first-bot"
-      className="w-full bg-[#07090E] text-white py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative overflow-hidden flex flex-col items-center text-center"
+      className="w-full bg-[#F7F7F5] text-[#181F2F] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative overflow-hidden flex flex-col items-center text-center"
     >
       <div className="max-w-3xl mx-auto flex flex-col items-center">
         {/* Header Title */}
@@ -116,7 +116,7 @@ export default function MeetYourFirstBotSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={enter(0.7)}
-          className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-white mb-4"
+          className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F] mb-4"
         >
           Meet your first bot
         </motion.h2>
@@ -127,7 +127,7 @@ export default function MeetYourFirstBotSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={enter(0.75, 0.1)}
-          className="font-body text-sm sm:text-base text-white/60 max-w-xl leading-relaxed mb-8"
+          className="font-body text-sm sm:text-base text-neutral-600 max-w-xl leading-relaxed mb-8"
         >
           Free and open source. Connect one supported provider and start with a useful task. Provider fees and limits apply.
         </motion.p>
@@ -142,20 +142,20 @@ export default function MeetYourFirstBotSection() {
         >
           {/* Download with Dropdown */}
           <div className="relative">
-            <div className="inline-flex rounded-full bg-white text-[#0A0D15] p-1 font-heading font-semibold text-xs tracking-tight shadow-lg shadow-white/10 hover:bg-neutral-100 transition-colors">
+            <div className="inline-flex rounded-full bg-[#18202F] text-white p-1 font-heading font-semibold text-xs tracking-tight shadow-md hover:bg-[#121622] transition-colors">
               <button
                 type="button"
                 onClick={() => alert(`Starting download for Amethyst on ${downloadOS}...`)}
                 className="flex items-center gap-2 pl-4 pr-3 py-2 cursor-pointer"
               >
-                <Play className="w-3.5 h-3.5 fill-[#0A0D15] text-[#0A0D15]" />
+                <Play className="w-3.5 h-3.5 fill-white text-white" />
                 <span>Download for {downloadOS}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="pl-1.5 pr-3 py-2 border-l border-black/10 hover:bg-black/5 rounded-r-full cursor-pointer flex items-center justify-center"
+                className="pl-1.5 pr-3 py-2 border-l border-white/20 hover:bg-white/10 rounded-r-full cursor-pointer flex items-center justify-center"
                 title="Change OS"
               >
                 <ChevronDown className="w-3.5 h-3.5" />
@@ -169,7 +169,7 @@ export default function MeetYourFirstBotSection() {
                   initial={{ opacity: 0, y: 8, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                  className="absolute left-0 mt-2 w-52 rounded-2xl bg-[#141A28] border border-white/15 p-1.5 shadow-2xl text-left z-30 font-body text-xs"
+                  className="absolute left-0 mt-2 w-52 rounded-2xl bg-[#18202F] border border-black/10 p-1.5 shadow-2xl text-left z-30 font-body text-xs text-white"
                 >
                   {OS_OPTIONS.map((os) => (
                     <button
@@ -181,7 +181,7 @@ export default function MeetYourFirstBotSection() {
                       }}
                       className={`w-full px-3 py-2 rounded-xl flex items-center justify-between transition-colors cursor-pointer ${
                         downloadOS === os
-                          ? 'bg-white/15 text-white font-semibold'
+                          ? 'bg-white/20 text-white font-semibold'
                           : 'text-white/70 hover:bg-white/10 hover:text-white'
                       }`}
                     >
@@ -198,7 +198,7 @@ export default function MeetYourFirstBotSection() {
           <button
             type="button"
             onClick={() => alert('Amethyst Cloud: Hosted sandboxes and remote pairing.')}
-            className="px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 text-white font-heading font-medium text-xs tracking-tight border border-white/15 transition-transform active:scale-95 cursor-pointer"
+            className="px-5 py-3 rounded-full bg-black/5 hover:bg-black/10 text-[#181F2F] font-heading font-medium text-xs tracking-tight border border-black/10 transition-transform active:scale-95 cursor-pointer"
           >
             Explore optional Cloud
           </button>
@@ -210,13 +210,13 @@ export default function MeetYourFirstBotSection() {
           whileInView={{ opacity: 1 }}
           viewport={SCROLL_VIEWPORT}
           transition={enter(0.7, 0.2)}
-          className="flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-white/50 mb-14"
+          className="flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-neutral-600 mb-14"
         >
           <a
             href="https://github.com/Wayn-Git/Amethyst#installation"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-white transition-colors"
+            className="hover:text-[#181F2F] underline underline-offset-4 decoration-black/20 hover:decoration-black transition-colors"
           >
             Installation help
           </a>
@@ -224,7 +224,7 @@ export default function MeetYourFirstBotSection() {
             href="https://discord.gg"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-white transition-colors"
+            className="hover:text-[#181F2F] underline underline-offset-4 decoration-black/20 hover:decoration-black transition-colors"
           >
             Discord support
           </a>
@@ -232,7 +232,7 @@ export default function MeetYourFirstBotSection() {
             href="https://github.com/Wayn-Git/Amethyst/issues"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-white transition-colors"
+            className="hover:text-[#181F2F] underline underline-offset-4 decoration-black/20 hover:decoration-black transition-colors"
           >
             Report an Issue
           </a>

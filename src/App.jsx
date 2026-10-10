@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
+import HeroAboutExperience from './components/HeroAboutExperience';
 import MeetTheTeam from './components/MeetTheTeam';
 import SectionTransition from './components/SectionTransition';
 import NotFound from './components/NotFound';
@@ -61,7 +61,15 @@ export default function App() {
   }, []);
 
   const handleScrollToExplore = () => {
-    document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' });
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      document.getElementById('mobile-about')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    const el = document.getElementById('about');
+    if (el) {
+      const target = el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.22;
+      window.scrollTo({ top: target, behavior: 'smooth' });
+    }
   };
 
   // Section Switch Navigation Trigger
@@ -132,7 +140,7 @@ export default function App() {
   }
 
   const renderFooter = () => (
-    <footer className="w-full border-t border-white/10 bg-[#07090E] mt-auto py-10 px-4 sm:px-6 lg:px-8">
+    <footer className="w-full border-t border-black/[0.08] bg-[#EDEDEA]/80 mt-auto py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-3">
           <img
@@ -140,20 +148,20 @@ export default function App() {
             alt="Amethyst Logo"
             className="w-6 h-6 object-contain"
           />
-          <span className="font-heading font-semibold text-sm text-white tracking-tight">
+          <span className="font-heading font-semibold text-sm text-[#181F2F] tracking-tight">
             Amethyst
           </span>
-          <span className="text-white/40 text-xs">
+          <span className="text-neutral-500 text-xs">
             · Personal AI Operating System
           </span>
         </div>
 
-        <div className="flex items-center gap-6 text-xs font-mono text-white/60">
+        <div className="flex items-center gap-6 text-xs font-mono text-neutral-600">
           <a
             href="https://github.com/Wayn-Git/Amethyst"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1.5 hover:text-white transition-colors"
+            className="flex items-center gap-1.5 hover:text-[#181F2F] transition-colors"
           >
             <GitHubIcon className="w-4 h-4" />
             <span>Wayn-Git/Amethyst</span>
@@ -168,8 +176,8 @@ export default function App() {
   const renderSection = (sectionId) => {
     if (sectionId === 'home') {
       return (
-        <div className="w-full min-h-screen flex flex-col bg-[#07090E]">
-          <HeroSection
+        <div className="w-full min-h-screen flex flex-col">
+          <HeroAboutExperience
             onExploreClick={handleScrollToExplore}
             onBootComplete={handleBootComplete}
           />
@@ -188,13 +196,12 @@ export default function App() {
   };
 
   return (
-    <main className="w-full min-h-screen bg-[#07090E] text-white selection:bg-[#873FFF] selection:text-white overflow-x-clip font-body flex flex-col">
+    <main className="w-full min-h-screen bg-[#F7F7F5] text-[#181F2F] selection:bg-[#873FFF] selection:text-white overflow-x-clip font-body flex flex-col">
       {/* FIXED MORPHING NAVBAR WITH LOGO-FIRST ENTER ANIMATION */}
       <Navbar
         bootComplete={bootComplete}
         currentSection={activeSection}
         onNavigate={handleNavigate}
-        onOpenContents={() => setIsContentsOpen(true)}
       />
 
       {/* PHYSICAL DECK SLIDE TRANSITION */}

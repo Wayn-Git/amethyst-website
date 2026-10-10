@@ -6,7 +6,6 @@ export default function Navbar({
   bootComplete = false,
   currentSection = 'home',
   onNavigate,
-  onOpenContents,
 }) {
   const isDirectOpen =
     typeof window !== 'undefined' &&
@@ -78,66 +77,24 @@ export default function Navbar({
 
   const navLinks = [
     { label: 'Home', section: 'home' },
-    { label: 'Table of Contents', action: 'contents' },
-    { label: 'Live Demo', href: '#demo' },
-    { label: 'How It Works', href: '#how-it-works' },
-    { label: 'What It Does', href: '#what-it-does' },
-    { label: 'Local-First', href: '#local-first' },
-    { label: 'Install', href: '#install' },
-    { label: 'FAQ', href: '#faq' },
     { label: 'Meet The Team', section: 'team' },
     { label: 'Open Source', href: 'https://github.com/Wayn-Git/Amethyst' },
   ];
 
-  const scrollToAnchor = (hrefOrLabel) => {
-    if (hrefOrLabel === 'Home' || hrefOrLabel === '#') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const targetId = hrefOrLabel.startsWith('#')
-      ? hrefOrLabel.slice(1)
-      : hrefOrLabel.toLowerCase().replace(/\s+/g, '-');
-    const el = document.getElementById(targetId);
-    if (el) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = el.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-    }
-  };
-
   const handleNavClick = (item, e) => {
     setIsOpen(false);
 
-    if (item.action === 'contents') {
-      e?.preventDefault();
-      onOpenContents?.();
-      return;
-    }
-
     if (item.href && item.href.startsWith('http')) return;
 
-    e.preventDefault();
+    e?.preventDefault();
 
     if (item.section) {
       if (item.section !== currentSection) {
         onNavigate?.(item.section);
+      } else if (item.section === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      return;
     }
-
-    if (currentSection !== 'home') {
-      onNavigate?.('home', () => {
-        setTimeout(() => {
-          scrollToAnchor(item.href || item.label);
-        }, 120);
-      });
-      return;
-    }
-
-    scrollToAnchor(item.href || item.label);
   };
 
   return (
@@ -176,7 +133,7 @@ export default function Navbar({
             damping: 24,
             mass: 0.85,
           }}
-          className="pointer-events-auto bg-[#0E131F]/90 backdrop-blur-xl rounded-[24px] border border-white/10 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] overflow-hidden"
+          className="pointer-events-auto bg-[#F7F7F5] rounded-[24px] border border-black/[0.08] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] overflow-hidden"
         >
           {/* TOP BAR ROW: Logo, Product Name, Hamburger / Close Button */}
           <div
@@ -229,7 +186,7 @@ export default function Navbar({
                 x: enterPhase === 'expanded' ? 0 : -10,
               }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className={`font-heading font-extrabold text-[15px] sm:text-base tracking-[0.18em] uppercase text-white whitespace-nowrap ${
+              className={`font-heading font-extrabold text-[15px] sm:text-base tracking-[0.18em] uppercase text-[#181F2F] whitespace-nowrap ${
                 enterPhase === 'logo' ? 'hidden' : 'inline-block'
               }`}
             >
@@ -253,7 +210,7 @@ export default function Navbar({
                 aria-expanded={isOpen}
                 className="group relative h-[60px] w-[60px] -mr-2 cursor-pointer flex items-center justify-center select-none"
               >
-                <div className="absolute inset-0 m-2.5 flex items-center justify-center rounded-xl transition-colors duration-200 group-hover:bg-white/10" />
+                <div className="absolute inset-0 m-2.5 flex items-center justify-center rounded-xl transition-colors duration-200 group-hover:bg-black/5" />
                 <motion.span
                   initial={isPreOpened ? { rotate: 45, y: 0 } : { rotate: 0, y: -4.5 }}
                   animate={
@@ -262,7 +219,7 @@ export default function Navbar({
                       : { rotate: 0, y: -4.5 }
                   }
                   transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                  className="absolute h-[1.8px] w-[19px] rounded-full bg-white"
+                  className="absolute h-[1.8px] w-[19px] rounded-full bg-[#181F2F]"
                 />
                 <motion.span
                   initial={isPreOpened ? { rotate: -45, y: 0 } : { rotate: 0, y: 4.5 }}
@@ -272,7 +229,7 @@ export default function Navbar({
                       : { rotate: 0, y: 4.5 }
                   }
                   transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                  className="absolute h-[1.8px] w-[19px] rounded-full bg-white"
+                  className="absolute h-[1.8px] w-[19px] rounded-full bg-[#181F2F]"
                 />
               </button>
             </motion.div>
@@ -308,7 +265,7 @@ export default function Navbar({
                       className={`font-heading font-medium text-lg sm:text-[19px] tracking-tight hover:text-[#873FFF] hover:translate-x-1 transition-all duration-150 inline-flex items-center gap-2.5 cursor-pointer ${
                         isActive
                           ? 'text-[#873FFF] font-semibold'
-                          : 'text-white/80 hover:text-white'
+                          : 'text-[#181F2F]'
                       }`}
                     >
                       {item.label}
@@ -322,7 +279,7 @@ export default function Navbar({
 
               {/* Right Column: Featured Story Media Card */}
               <div className="md:col-span-7">
-                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-sm group cursor-pointer bg-[#18202F] border border-white/10">
+                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-sm group cursor-pointer bg-[#18202F] border border-black/10">
                   <img
                     src="/our-story.jpg"
                     alt="Amethyst Story Film"
@@ -347,7 +304,7 @@ export default function Navbar({
             </div>
 
             {/* Bottom Metadata Strip matching reference */}
-            <div className="mt-7 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-white/50">
+            <div className="mt-7 pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#181F2F]/60">
               <span className="tracking-tight">
                 THE PERSONAL AI OPERATING SYSTEM
               </span>
@@ -357,7 +314,7 @@ export default function Navbar({
               <a
                 href="#beta"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2 hover:text-white transition-colors cursor-pointer"
+                className="flex items-center gap-2 hover:text-[#181F2F] transition-colors cursor-pointer"
               >
                 <span className="tracking-tight uppercase">BETA APPLICATION</span>
                 <span className="w-2 h-2 rounded-[2px] bg-[#D5F278] shadow-[0_0_8px_#D5F278] inline-block animate-pulse shrink-0" />

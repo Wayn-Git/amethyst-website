@@ -313,7 +313,7 @@ export default function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="w-full bg-[#07090E] text-white py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative"
+      className="w-full bg-[#F7F7F5] text-[#181F2F] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative"
     >
       <div className="max-w-6xl mx-auto">
         {/* Section Heading */}
@@ -324,8 +324,12 @@ export default function HowItWorksSection() {
           transition={enter(0.7)}
           className="mb-14 sm:mb-18"
         >
-          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-white">
-            How it works
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/5 border border-black/10 text-xs font-mono tracking-widest uppercase mb-4 text-[#181F2F]">
+            <span className="w-2 h-2 rounded-full bg-[#873FFF] shadow-[0_0_8px_#873FFF]" />
+            <span>HOW IT WORKS</span>
+          </div>
+          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F]">
+            Ask in one line. It picks the tools. You see what it did.
           </h2>
         </motion.div>
 
@@ -341,17 +345,17 @@ export default function HowItWorksSection() {
               className="flex flex-col group"
             >
               {/* Illustration Stage */}
-              <div className="w-full bg-[#0B0F18] border border-white/10 rounded-2xl mb-6 overflow-hidden transition-colors group-hover:border-white/20 shadow-inner">
+              <div className="w-full bg-[#18202F] border border-black/10 rounded-2xl mb-6 overflow-hidden transition-all group-hover:border-[#873FFF]/40 group-hover:shadow-lg shadow-sm">
                 {card.illustration}
               </div>
 
               {/* Title */}
-              <h3 className="font-heading font-medium text-base sm:text-lg text-white mb-2.5 tracking-tight group-hover:text-[#D5F278] transition-colors">
+              <h3 className="font-heading font-medium text-base sm:text-lg text-[#181F2F] mb-2.5 tracking-tight group-hover:text-[#873FFF] transition-colors">
                 {card.title}
               </h3>
 
               {/* Body Text */}
-              <p className="font-body text-xs sm:text-[13px] text-white/60 leading-relaxed">
+              <p className="font-body text-xs sm:text-[13px] text-neutral-600 leading-relaxed">
                 {card.text}
               </p>
             </motion.div>

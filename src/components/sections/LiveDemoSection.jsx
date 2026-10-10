@@ -229,7 +229,7 @@ export default function LiveDemoSection() {
   return (
     <section
       id="demo"
-      className="w-full bg-[#07090E] text-white py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
+      className="w-full bg-[#F7F7F5] border-t border-black/[0.06] text-[#181F2F] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
     >
       {/* Subtle ambient lighting bloom */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#873FFF]/10 blur-[140px] pointer-events-none rounded-full" />
@@ -245,16 +245,16 @@ export default function LiveDemoSection() {
           className="text-center mb-10 sm:mb-14 flex flex-col items-center"
         >
           {/* Badge: LIVE DEMO */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono tracking-widest uppercase mb-4 text-white/90">
-            <span className="w-2 h-2 rounded-full bg-[#D5F278] shadow-[0_0_10px_#D5F278] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/5 border border-black/10 text-xs font-mono tracking-widest uppercase mb-4 text-[#181F2F]">
+            <span className="w-2 h-2 rounded-full bg-[#873FFF] shadow-[0_0_8px_#873FFF] animate-pulse" />
             <span>LIVE DEMO</span>
           </div>
 
-          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-white mb-4">
+          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F] mb-4">
             The interface, a real multi-step turn, and the permission prompt.
           </h2>
 
-          <p className="font-body text-sm sm:text-base text-white/70 max-w-2xl leading-relaxed">
+          <p className="font-body text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
             The real Amethyst desktop app, running in your browser. Click a bot, open a room, send a message.
           </p>
         </motion.div>
