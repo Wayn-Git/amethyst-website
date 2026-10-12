@@ -183,10 +183,9 @@ function usePick(source, key) {
 const useIsoLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
-// Resting styles. Plain numbers => `transform: none`, so no stray stacking
-// contexts or containing blocks (fixed/sticky children keep working at rest).
-const IDLE_CARD = { y: 0, scale: 1, rotateX: 0, borderRadius: 0 };
-const IDLE_INNER = { scale: 1 };
+// Resting styles. Empty object => no transform inline style, so fixed/sticky children work at rest.
+const IDLE_CARD = {};
+const IDLE_INNER = {};
 
 // ─── Phase: lets a section time its own entrances ──────────────────────────
 // 'idle'    resting on screen (also what you get with no transition running)
@@ -202,21 +201,25 @@ export const useLanded = () => useContext(PhaseContext) !== 'moving';
 // ─── One page of the deck ──────────────────────────────────────────────────
 function Layer({ role, phase, scrollY, styles, children }) {
   const moving = role !== 'idle';
+  if (!moving) {
+    return (
+      <div className="relative w-full min-h-screen bg-[#F7F7F5]">
+        <PhaseContext.Provider value={phase}>{children}</PhaseContext.Provider>
+      </div>
+    );
+  }
+
   const isFrom = role === 'from';
   const isTo = role === 'to';
   const cardStyle = isFrom ? styles.from : isTo ? styles.to : IDLE_CARD;
 
   return (
     <motion.div
-      className={
-        moving
-          ? 'absolute inset-0 isolate overflow-hidden origin-center bg-[#F7F7F5] ring-1 ring-white/10 shadow-[0_50px_140px_-30px_rgba(0,0,0,0.85)]'
-          : 'relative w-full min-h-screen bg-[#F7F7F5]'
-      }
+      className="absolute inset-0 isolate overflow-hidden origin-center bg-[#F7F7F5] ring-1 ring-white/10 shadow-[0_50px_140px_-30px_rgba(0,0,0,0.85)]"
       style={{
         ...cardStyle,
         zIndex: isTo ? 2 : 1,
-        willChange: moving ? 'transform' : 'auto',
+        willChange: 'transform',
         backfaceVisibility: 'hidden',
       }}
     >
@@ -233,16 +236,14 @@ function Layer({ role, phase, scrollY, styles, children }) {
         </motion.div>
       </div>
 
-      {moving && (
-        <motion.div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 z-[999]"
-          style={{
-            background: OBSIDIAN,
-            opacity: isFrom ? styles.fromDim : styles.toDim,
-          }}
-        />
-      )}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[999]"
+        style={{
+          background: OBSIDIAN,
+          opacity: isFrom ? styles.fromDim : styles.toDim,
+        }}
+      />
     </motion.div>
   );
 }

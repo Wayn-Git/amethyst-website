@@ -1,85 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ListFilter, X, ChevronRight, Compass } from 'lucide-react';
+import { X } from 'lucide-react';
 import { CONTENTS_ENTRIES } from './contentsData';
-
-function ThumbnailRenderer({ type }) {
-  switch (type) {
-    case 'hero-texture':
-      return (
-        <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-gradient-to-br from-[#873FFF] via-[#5B21B6] to-[#1E1145] p-1 flex items-center justify-center border border-white/10 shadow-inner group-hover:scale-105 transition-transform duration-300">
-          <div className="absolute inset-0 opacity-40 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
-          <div className="w-6 h-6 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-            <span className="w-2 h-2 rounded-full bg-[#D5F278] shadow-[0_0_8px_#D5F278]" />
-          </div>
-        </div>
-      );
-    case 'interface-demo':
-      return (
-        <div className="w-12 h-12 rounded-xl bg-[#0F141F] border border-white/10 p-1.5 flex flex-col justify-between group-hover:scale-105 transition-transform duration-300 shadow-inner">
-          <div className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF5F56]" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FFBD2E]" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#27C93F]" />
-          </div>
-          <div className="space-y-1">
-            <div className="w-7 h-1.5 rounded-sm bg-white/20" />
-            <div className="w-9 h-1.5 rounded-sm bg-[#873FFF]/50" />
-          </div>
-        </div>
-      );
-    case 'nodes-orbit':
-      return (
-        <div className="w-12 h-12 rounded-xl bg-[#0A0D14] border border-white/10 relative flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-          <div className="w-8 h-8 rounded-full border border-dashed border-white/20 animate-[spin_12s_linear_infinite]" />
-          <div className="absolute w-2.5 h-2.5 rounded-full bg-[#873FFF] shadow-[0_0_8px_#873FFF]" />
-          <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-[#D5F278]" />
-          <div className="absolute bottom-2 left-2 w-1.5 h-1.5 rounded-full bg-white/40" />
-        </div>
-      );
-    case 'bento-grid':
-      return (
-        <div className="w-12 h-12 rounded-xl bg-[#0F131D] border border-white/10 p-1.5 grid grid-cols-2 gap-1 group-hover:scale-105 transition-transform duration-300">
-          <div className="rounded bg-white/10" />
-          <div className="rounded bg-[#873FFF]/40" />
-          <div className="rounded bg-[#D5F278]/30" />
-          <div className="rounded bg-white/15" />
-        </div>
-      );
-    case 'vault-safe':
-      return (
-        <div className="w-12 h-12 rounded-xl bg-[#0D121B] border border-white/10 flex items-center justify-center relative group-hover:scale-105 transition-transform duration-300">
-          <div className="w-7 h-7 rounded border border-white/20 flex items-center justify-center">
-            <div className="w-3.5 h-3.5 rounded-full border border-dashed border-[#D5F278] flex items-center justify-center">
-              <span className="w-1 h-1 rounded-full bg-[#D5F278]" />
-            </div>
-          </div>
-        </div>
-      );
-    case 'terminal-crop':
-      return (
-        <div className="w-12 h-12 rounded-xl bg-black border border-white/10 p-1.5 flex flex-col justify-between font-mono text-[7px] text-[#D5F278] group-hover:scale-105 transition-transform duration-300">
-          <div className="flex items-center gap-0.5 text-white/40">
-            <span>&gt;_</span>
-            <span className="w-1.5 h-0.5 bg-white/40" />
-          </div>
-          <div className="text-[6.5px] text-white/80 leading-none">./run.sh</div>
-        </div>
-      );
-    case 'question-tile':
-    default:
-      return (
-        <div className="w-12 h-12 rounded-xl bg-[#090C12] border border-white/10 flex items-center justify-center font-heading font-medium text-lg text-white/90 group-hover:scale-105 transition-transform duration-300 shadow-inner">
-          ?
-        </div>
-      );
-  }
-}
 
 export default function ContentsPopover({
   isOpen: controlledIsOpen,
   onOpenChange,
-  showFloatingButton = true,
 }) {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const isControlled = controlledIsOpen !== undefined;
@@ -93,12 +19,13 @@ export default function ContentsPopover({
   };
 
   const [activeSection, setActiveSection] = useState('about');
+  const [hoveredIdx, setHoveredIdx] = useState(null);
   const popoverRef = useRef(null);
 
-  // ScrollSpy to track currently visible section
+  // ScrollSpy to track currently visible section among the 5 entries
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 260;
+      const scrollPos = window.scrollY + window.innerHeight * 0.38;
       for (let i = CONTENTS_ENTRIES.length - 1; i >= 0; i--) {
         const entry = CONTENTS_ENTRIES[i];
         const el = document.getElementById(entry.anchor);
@@ -146,151 +73,175 @@ export default function ContentsPopover({
     }
   };
 
+  const activeIndex = Math.max(
+    0,
+    CONTENTS_ENTRIES.findIndex((e) => e.id === activeSection)
+  );
+
   return (
     <>
-      {/* Floating Quick Navigation Trigger Capsule (Bottom Right HUD) */}
-      {showFloatingButton && (
-        <div className="fixed bottom-6 right-6 z-40">
-          <motion.button
-            type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            aria-label="Toggle Contents Navigation"
-            aria-expanded={isOpen}
-            className="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#181F2F]/90 hover:bg-[#181F2F] text-white border border-white/15 backdrop-blur-xl shadow-[0_16px_36px_rgba(0,0,0,0.35)] cursor-pointer select-none transition-colors group"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#D5F278] shadow-[0_0_8px_#D5F278] animate-pulse" />
-            <Compass className="w-4 h-4 text-[#D5F278] group-hover:rotate-45 transition-transform duration-300" />
-            <span className="font-heading font-semibold text-xs tracking-wider uppercase">
-              Contents
-            </span>
-            <span className="text-[10px] font-mono text-white/50 px-1.5 py-0.5 rounded bg-white/10">
-              {CONTENTS_ENTRIES.findIndex((e) => e.id === activeSection) + 1}/
-              {CONTENTS_ENTRIES.length}
-            </span>
-          </motion.button>
-        </div>
-      )}
-
-      {/* Backdrop overlay */}
+      {/* Dim backdrop when open (clicking outside closes) */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-black/15 backdrop-blur-[2px]"
           />
         )}
       </AnimatePresence>
 
-      {/* Modal / Popover Content Card */}
-      <AnimatePresence>
-        {isOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+      <AnimatePresence mode="wait">
+        {!isOpen ? (
+          /* ==============================================================
+             CLOSED STATE: VERTICAL SEGMENTED PILL (Right-anchored HUD)
+             Matches reference: 40px width x ~130px height, #F1F0E9 bg,
+             5 vertical dashes with current section dynamically elongated.
+             ============================================================== */
+          <motion.div
+            key="closed-pill"
+            initial={{ opacity: 0, scale: 0.85, x: 12 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            exit={{ opacity: 0, scale: 0.85, x: 12 }}
+            transition={{
+              type: 'spring',
+              stiffness: 380,
+              damping: 26,
+            }}
+            className="fixed right-3 sm:right-6 md:right-8 top-1/2 -translate-y-1/2 z-40"
+          >
+            <motion.button
+              type="button"
+              onClick={() => setIsOpen(true)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              aria-label="Open contents navigation"
+              title="Contents"
+              className="group relative w-[40px] h-[130px] rounded-[20px] bg-[#F1F0E9] border border-black/[0.05] shadow-[0_8px_24px_rgba(0,0,0,0.06),0_2px_6px_rgba(0,0,0,0.04)] flex flex-col items-center justify-center gap-[7px] cursor-pointer select-none transition-shadow hover:shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
+            >
+              {CONTENTS_ENTRIES.map((entry, idx) => {
+                const isActive = activeIndex === idx;
+                return (
+                  <motion.span
+                    key={entry.id}
+                    layout
+                    animate={{
+                      height: isActive ? 30 : 10,
+                      backgroundColor: isActive ? '#403F3D' : '#696866',
+                      opacity: isActive ? 1 : 0.65,
+                    }}
+                    transition={{
+                      type: 'spring',
+                      stiffness: 420,
+                      damping: 30,
+                    }}
+                    className="w-[5px] rounded-full inline-block"
+                  />
+                );
+              })}
+
+              {/* Subtle hover tooltip showing "Contents" */}
+              <span className="pointer-events-none absolute right-[50px] top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#181F2F] text-white text-[11px] font-mono uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md">
+                Contents
+              </span>
+            </motion.button>
+          </motion.div>
+        ) : (
+          /* ==============================================================
+             OPEN STATE: EXPANDED CONTENTS CARD (Right-anchored Dialog)
+             Matches reference: #E8E7E6 container, rounded-2xl, "Contents" + ✕,
+             5 items with photographic thumbnails, title, and subtitle.
+             ============================================================== */
+          <div
+            key="open-card-container"
+            className="fixed right-3 sm:right-6 md:right-8 top-1/2 -translate-y-1/2 z-50 pointer-events-none max-sm:inset-x-3 max-sm:right-auto max-sm:left-3"
+          >
             <motion.div
               ref={popoverRef}
-              initial={{ opacity: 0, scale: 0.92, y: 24 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92, y: 24 }}
+              initial={{ opacity: 0, scale: 0.92, x: 20 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              exit={{ opacity: 0, scale: 0.92, x: 20 }}
               transition={{
                 type: 'spring',
-                stiffness: 320,
-                damping: 26,
+                stiffness: 340,
+                damping: 28,
+                mass: 0.85,
               }}
-              className="pointer-events-auto w-full max-w-[540px] max-h-[85vh] bg-[#0E131F]/95 backdrop-blur-2xl border border-white/15 rounded-[24px] shadow-[0_32px_80px_rgba(0,0,0,0.6)] flex flex-col overflow-hidden text-white"
+              className="pointer-events-auto w-full sm:w-[358px] max-w-[calc(100vw-24px)] max-h-[88vh] bg-[#E8E7E6] text-[#181F2F] rounded-[24px] shadow-[0_24px_60px_-10px_rgba(0,0,0,0.22),0_10px_20px_rgba(0,0,0,0.08)] border border-black/[0.06] flex flex-col overflow-hidden"
             >
-              {/* Header */}
-              <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-[#873FFF]/20 border border-[#873FFF]/30 flex items-center justify-center">
-                    <ListFilter className="w-4 h-4 text-[#D5F278]" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-semibold text-base text-white tracking-tight">
-                      Table of Contents
-                    </h3>
-                    <p className="font-body text-xs text-white/50">
-                      Explore Amethyst architecture & systems
-                    </p>
-                  </div>
-                </div>
+              {/* Header: "Contents" on left, "✕" on right */}
+              <div className="px-5 pt-5 pb-3 flex items-center justify-between select-none shrink-0">
+                <h2 className="font-heading font-medium text-base sm:text-[17px] text-[#181F2F] tracking-tight">
+                  Contents
+                </h2>
 
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-white/70 hover:text-white transition-colors cursor-pointer"
+                  aria-label="Close contents"
+                  className="w-7 h-7 rounded-full flex items-center justify-center text-[#181F2F]/80 hover:text-[#181F2F] hover:bg-black/5 active:scale-95 transition-all cursor-pointer"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-4 h-4 stroke-[2.2]" />
                 </button>
               </div>
 
-              {/* Entries List */}
-              <div className="p-3 sm:p-4 space-y-1.5 overflow-y-auto overscroll-contain">
+              {/* 5 Content Rows matching reference screenshot */}
+              <div className="px-3 pb-4 space-y-1 overflow-y-auto overscroll-contain max-h-[calc(88vh-70px)]">
                 {CONTENTS_ENTRIES.map((entry, idx) => {
-                  const isActive = activeSection === entry.id;
+                  const isActive = activeIndex === idx;
                   return (
                     <motion.div
                       key={entry.id}
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.035 }}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        delay: idx * 0.035,
+                        duration: 0.24,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
                     >
                       <button
                         type="button"
                         onClick={() => handleNavigateTo(entry.anchor, entry.id)}
-                        className={`group w-full p-2.5 sm:p-3 rounded-2xl flex items-center gap-3.5 transition-all duration-200 cursor-pointer text-left border ${
+                        onMouseEnter={() => setHoveredIdx(idx)}
+                        onMouseLeave={() => setHoveredIdx(null)}
+                        className={`group w-full p-2 rounded-2xl flex items-center gap-3.5 transition-colors duration-150 cursor-pointer text-left ${
                           isActive
-                            ? 'bg-[#182133] border-[#873FFF]/50 shadow-[0_4px_20px_rgba(135,63,255,0.15)]'
-                            : 'bg-white/[0.02] hover:bg-white/[0.06] border-white/[0.05] hover:border-white/15'
+                            ? 'bg-black/[0.06]'
+                            : 'hover:bg-black/[0.04]'
                         }`}
                       >
-                        {/* Left: Rich Visual Thumbnail */}
-                        <div className="shrink-0">
-                          <ThumbnailRenderer type={entry.thumbnailType} />
+                        {/* Left: Thumbnail (82px x 50px rounded) */}
+                        <div className="relative w-[82px] h-[50px] rounded-[10px] overflow-hidden shrink-0 bg-[#d8d7d4] border border-black/[0.06] shadow-xs">
+                          <img
+                            src={entry.image}
+                            alt={entry.title}
+                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            loading="lazy"
+                          />
                         </div>
 
-                        {/* Center: Label & One-line description */}
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-0.5">
-                            <span
-                              className={`font-heading font-semibold text-sm tracking-tight transition-colors ${
-                                isActive
-                                  ? 'text-white'
-                                  : 'text-white/90 group-hover:text-white'
-                              }`}
-                            >
-                              {entry.label}
-                            </span>
-                            <span className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.2 rounded bg-white/10 text-white/60">
-                              {entry.badge}
+                        {/* Right: Title & Subtitle */}
+                        <div className="flex-1 min-w-0 pr-1">
+                          <div className="flex items-center gap-2">
+                            <span className="font-heading font-medium text-[14px] text-[#181F2F] tracking-tight">
+                              {entry.title}
                             </span>
                             {isActive && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#D5F278] shadow-[0_0_6px_#D5F278] animate-pulse" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#873FFF] shadow-[0_0_6px_#873FFF]" />
                             )}
                           </div>
-                          <p className="font-body text-xs text-white/60 line-clamp-1 group-hover:text-white/80 transition-colors">
-                            {entry.description}
+                          <p className="font-body text-[12px] text-[#696866] line-clamp-1 mt-0.5">
+                            {entry.subtitle}
                           </p>
-                        </div>
-
-                        {/* Right: Jump Arrow */}
-                        <div className="shrink-0 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">
-                          <ChevronRight className="w-4 h-4 text-white" />
                         </div>
                       </button>
                     </motion.div>
                   );
                 })}
-              </div>
-
-              {/* Footer bar */}
-              <div className="px-6 py-3 border-t border-white/10 bg-black/20 flex items-center justify-between text-xs font-mono text-white/40">
-                <span>PRESS ESC TO CLOSE</span>
-                <span className="text-[#D5F278]">7 ARCHITECTURE LAYERS</span>
               </div>
             </motion.div>
           </div>
