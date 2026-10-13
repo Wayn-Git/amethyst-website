@@ -53,6 +53,30 @@ async function run() {
     await new Promise(r => setTimeout(r, 1200));
     await page.screenshot({ path: '/tmp/cap_about_metrics_scroll.png' });
     console.log('Captured cap_about_metrics_scroll.png');
+
+    // Scroll to Product Story Section (Block 1 & 2)
+    const storyInfo = await page.evaluate(() => {
+      const el = document.getElementById('product-story');
+      if (!el) return null;
+      const rect = el.getBoundingClientRect();
+      return { top: rect.top + window.scrollY };
+    });
+
+    if (storyInfo) {
+      await page.evaluate((top) => {
+        window.scrollTo(0, top + 200);
+      }, storyInfo.top);
+      await new Promise(r => setTimeout(r, 800));
+      await page.screenshot({ path: '/tmp/cap_story_block1.png' });
+      console.log('Captured cap_story_block1.png');
+
+      await page.evaluate((top) => {
+        window.scrollTo(0, top + 900);
+      }, storyInfo.top);
+      await new Promise(r => setTimeout(r, 800));
+      await page.screenshot({ path: '/tmp/cap_story_block2.png' });
+      console.log('Captured cap_story_block2.png');
+    }
   }
 
   await browser.close();

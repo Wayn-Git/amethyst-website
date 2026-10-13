@@ -1,155 +1,195 @@
-import { motion } from 'framer-motion';
-import { ArrowUpRight, HelpCircle, MessageSquare, BookOpen, Bug } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { enter, SCROLL_VIEWPORT } from '../../lib/reveal';
-import { AnimatedShinyText } from '../ui/AnimatedShinyText';
-import { FaqAccordion } from '../ui/FaqAccordion';
 
 const FAQ_ITEMS = [
   {
-    id: 'free',
-    question: 'What is free, and what do I pay for?',
+    id: '01',
+    number: '01',
+    question: 'What do I need to get started with Amethyst?',
     answer:
-      'Amethyst is 100% free and open source under the MIT license. You bring your own model API keys (Claude, OpenAI, Groq, Ollama) or run completely offline local models at zero cost. There are zero subscription tiers, proxy surcharges, or hidden cloud fees.',
+      'Amethyst runs with a single command on macOS, Linux, and Windows. You only need your computer and your favorite local model runtime (like Ollama or LM Studio) or LLM API keys (Claude, OpenAI, Groq).',
   },
   {
-    id: 'platforms',
-    question: 'Which platforms can I use?',
+    id: '02',
+    number: '02',
+    question: 'How does local-first privacy protect my code and credentials?',
     answer:
-      'Amethyst runs natively on macOS (Apple Silicon & Intel), Windows 10/11, Linux (Ubuntu, Debian, Fedora, Arch), and Docker. An iOS companion app allows remote approval and notifications paired over your local network.',
+      'Amethyst operates entirely on your local machine with an air-gapped SQLite database and OS Keychain storage. Zero source code, telemetry, or conversation transcripts are ever sent to central servers.',
   },
   {
-    id: 'connect',
-    question: 'Do I need to connect Gmail, Slack, or a cloud computer?',
+    id: '03',
+    number: '03',
+    question: 'Can I run agents completely offline with zero API costs?',
     answer:
-      'No. Amethyst operates entirely on your local machine by default. Cloud connectors to Slack, Google Workspace, GitHub, or Notion are entirely optional and store credentials exclusively in your local OS Keychain.',
+      'Yes. Amethyst includes native local-model support for Ollama, llama.cpp, and LM Studio. You can run air-gapped open-weight models like Llama 3, DeepSeek, and Mistral with 100% offline autonomy and zero subscription fees.',
   },
   {
-    id: 'access',
-    question: 'What can a bot access, and when does it ask for approval?',
+    id: '04',
+    number: '04',
+    question: 'How do agents connect to my desktop applications?',
     answer:
-      'Bots can inspect files in your workspace for read-only analysis. However, any mutating action—modifying code, executing terminal commands, creating git commits, or making external network requests—triggers an interactive permission gate where you see the exact diff before approving.',
+      'Agents connect through local protocols and OS accessibility APIs to tools like VS Code, Git, Slack, Chrome, PostgreSQL, and terminal shells. Every mutating action requires explicit user permission before execution.',
   },
   {
-    id: 'local',
-    question: 'Is my data local or in the cloud?',
+    id: '05',
+    number: '05',
+    question: 'What happens when my computer sleeps or shuts down?',
     answer:
-      '100% local. Your chat transcripts, memory graphs, API keys, and SQLite database live in ~/.amethyst on your own SSD. Nothing is uploaded to central servers or used to train third-party AI models.',
+      'Because Amethyst runs locally on your device, active agent loops pause automatically when your machine sleeps. If you need 24/7 background agents, you can run the amethyst daemon on a home lab server or Docker container.',
   },
   {
-    id: 'phone',
-    question: 'Does the phone app run my bots?',
+    id: '06',
+    number: '06',
+    question: 'Is Amethyst free and open source?',
     answer:
-      'No. Your computer does all the heavy lifting and model execution. The phone app acts as an encrypted remote monitor and permission-approval device that lets you check progress while away from your desk.',
-  },
-  {
-    id: 'off',
-    question: 'What happens when my computer is off?',
-    answer:
-      'Because Amethyst is local-first, agents pause when your computer shuts down or sleeps. If you require 24/7 background scheduling, you can run the amethyst-host daemon on a headless Linux server, Docker container, or home lab.',
-  },
-  {
-    id: 'help',
-    question: 'Where can I get help?',
-    answer:
-      'Our team and community are active on GitHub and Discord. You can browse installation documentation, file issues, and connect with other developers building autonomous workflows.',
+      'Yes. Amethyst is 100% free and open source under the permissive MIT license. You own your code, your models, and your data forever with zero vendor lock-in.',
   },
 ];
 
 export default function FaqSection() {
+  // In the reference layout, item 02 is open by default
+  const [openIndex, setOpenIndex] = useState(1);
+
+  const toggleItem = (idx) => {
+    setOpenIndex(openIndex === idx ? null : idx);
+  };
+
   return (
     <section
       id="faq"
-      className="w-full bg-[#F7F7F5] text-[#181F2F] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative"
+      className="w-full bg-[#F7F7F5] text-[#181F2F] py-24 sm:py-32 lg:py-36 px-4 sm:px-6 lg:px-12 relative overflow-hidden border-t border-black/[0.06]"
     >
-      <div className="max-w-4xl mx-auto">
-        {/* Section Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={SCROLL_VIEWPORT}
-          transition={enter(0.7)}
-          className="mb-12 sm:mb-16"
-        >
-          {/* Animated Shiny Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] shadow-xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#873FFF] animate-pulse" />
-            <AnimatedShinyText className="text-[11px] font-mono tracking-widest uppercase text-neutral-600">
-              FREQUENTLY ASKED QUESTIONS
-            </AnimatedShinyText>
-          </div>
-
-          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F] mb-3">
-            A few things to know before you start.
-          </h2>
-          <p className="font-body text-sm sm:text-base text-neutral-600 max-w-xl leading-relaxed">
-            Everything you need to know about Amethyst architecture, security model, and local execution guarantees.
-          </p>
-        </motion.div>
-
-        {/* Enhanced Accordion List */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={SCROLL_VIEWPORT}
-          transition={enter(0.75, 0.1)}
-          className="mb-14"
-        >
-          <FaqAccordion items={FAQ_ITEMS} />
-        </motion.div>
-
-        {/* Support Links Footer */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={SCROLL_VIEWPORT}
-          transition={enter(0.7, 0.2)}
-          className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-xs flex flex-wrap items-center justify-between gap-4"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#873FFF]/10 text-[#873FFF] flex items-center justify-center">
-              <HelpCircle className="w-4 h-4" />
-            </div>
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* ============================================================
+              LEFT COLUMN (Eyebrow, Multi-line Title, Subtext, Coral Button)
+             ============================================================ */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={SCROLL_VIEWPORT}
+            transition={enter(0.7)}
+            className="lg:col-span-5 flex flex-col justify-between"
+          >
             <div>
-              <p className="font-heading font-semibold text-xs text-[#181F2F]">Still have questions?</p>
-              <p className="font-body text-[11px] text-neutral-500">Reach the community or inspect the documentation</p>
+              {/* Eyebrow tag */}
+              <p className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-8 sm:mb-10">
+                FAQS
+              </p>
+
+              {/* Exact multi-line headline format */}
+              <h2 className="font-heading font-light sm:font-normal text-4xl sm:text-5xl lg:text-[56px] text-[#181F2F] leading-[1.08] tracking-[-0.03em] mb-10 sm:mb-12">
+                If some
+                <br />
+                things
+                <br />
+                wouldn&rsquo;t be
+                <br />
+                clear, some
+                <br />
+                answers
+              </h2>
+
+              {/* Subtext */}
+              <div className="font-body text-neutral-600 text-sm sm:text-base leading-relaxed mb-8 sm:mb-10">
+                <p>Still need help?</p>
+                <p>Join with us to find answers.</p>
+              </div>
+
+              {/* Solid Coral Pill Button */}
+              <a
+                href="https://discord.gg"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#FF3E18] text-white font-body font-medium text-sm tracking-tight shadow-[0_4px_16px_rgba(255,62,24,0.25)] hover:bg-[#ff4e2b] active:scale-[0.97] transition-all duration-200 cursor-pointer"
+              >
+                Join our community
+              </a>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-mono">
-            <a
-              href="https://github.com/Wayn-Git/Amethyst#installation"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/[0.04] hover:bg-[#873FFF] text-neutral-700 hover:text-white border border-black/[0.06] hover:border-transparent transition-all duration-200 cursor-pointer"
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Installation Docs</span>
-              <ArrowUpRight className="w-3 h-3 opacity-60" />
-            </a>
+          {/* ============================================================
+              RIGHT COLUMN (Numbered Accordion Items 01 - 06)
+             ============================================================ */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={SCROLL_VIEWPORT}
+            transition={enter(0.7, 0.1)}
+            className="lg:col-span-7 flex flex-col border-t border-black/[0.08]"
+          >
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openIndex === idx;
 
-            <a
-              href="https://discord.gg"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/[0.04] hover:bg-[#5865F2] text-neutral-700 hover:text-white border border-black/[0.06] hover:border-transparent transition-all duration-200 cursor-pointer"
-            >
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>Discord Community</span>
-              <ArrowUpRight className="w-3 h-3 opacity-60" />
-            </a>
+              return (
+                <div
+                  key={item.id}
+                  className="border-b border-black/[0.08] transition-colors"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleItem(idx)}
+                    className="w-full py-6 sm:py-7 flex items-start justify-between gap-4 text-left cursor-pointer group select-none"
+                    aria-expanded={isOpen}
+                  >
+                    <div className="flex items-start gap-4 sm:gap-6 flex-1 min-w-0 pr-4">
+                      {/* Item Number (01, 02, etc.) */}
+                      <span className="font-mono text-xs sm:text-sm text-neutral-400 pt-0.5 sm:pt-1 w-6 sm:w-8 shrink-0">
+                        {item.number}
+                      </span>
 
-            <a
-              href="https://github.com/Wayn-Git/Amethyst/issues"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/[0.04] hover:bg-[#181F2F] text-neutral-700 hover:text-white border border-black/[0.06] hover:border-transparent transition-all duration-200 cursor-pointer"
-            >
-              <Bug className="w-3.5 h-3.5" />
-              <span>File Issue</span>
-              <ArrowUpRight className="w-3 h-3 opacity-60" />
-            </a>
-          </div>
-        </motion.div>
+                      {/* Question Text */}
+                      <div className="flex-1">
+                        <span
+                          className={`font-heading text-base sm:text-[18px] font-normal tracking-tight transition-colors duration-200 ${
+                            isOpen
+                              ? 'text-[#181F2F] font-medium'
+                              : 'text-[#181F2F]/80 group-hover:text-[#181F2F]'
+                          }`}
+                        >
+                          {item.question}
+                        </span>
+
+                        {/* Animated Answer Body */}
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{
+                                duration: 0.32,
+                                ease: [0.23, 1, 0.32, 1],
+                              }}
+                              className="overflow-hidden"
+                            >
+                              <div className="pt-3 sm:pt-4 text-neutral-600 font-body text-sm sm:text-[14.5px] leading-relaxed max-w-xl">
+                                {item.answer}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </div>
+
+                    {/* Indicator: Hollow ring when closed, solid glowing coral dot when open */}
+                    <div className="pt-1.5 sm:pt-2 shrink-0">
+                      {isOpen ? (
+                        <motion.span
+                          layoutId={`indicator-${item.id}`}
+                          className="w-3 h-3 rounded-full bg-[#FF3E18] shadow-[0_0_8px_rgba(255,62,24,0.6)] block"
+                        />
+                      ) : (
+                        <span className="w-3 h-3 rounded-full border border-black/25 block group-hover:border-black/50 transition-colors" />
+                      )}
+                    </div>
+                  </button>
+                </div>
+              );
+            })}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

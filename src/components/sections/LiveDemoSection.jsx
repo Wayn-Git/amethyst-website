@@ -278,8 +278,8 @@ export default function LiveDemoSection() {
                       </span>
                       {!sidebarCollapsed && (
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between text-xs font-semibold">
-                            <span className="truncate">{bot.name}</span>
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-heading font-medium text-white truncate">{bot.name}</span>
                             <span className="text-[10px] font-mono text-white/40">{bot.timestamp}</span>
                           </div>
                           <p className="text-[11px] text-white/40 truncate mt-0.5 font-body">

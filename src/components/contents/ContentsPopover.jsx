@@ -111,7 +111,7 @@ export default function ContentsPopover({
               stiffness: 380,
               damping: 26,
             }}
-            className="fixed right-3 sm:right-6 md:right-8 top-1/2 -translate-y-1/2 z-40"
+            className="fixed right-3 sm:right-6 md:right-8 top-1/2 -translate-y-1/2 z-40 transition-all duration-300 contents-trigger-widget"
           >
             <motion.button
               type="button"

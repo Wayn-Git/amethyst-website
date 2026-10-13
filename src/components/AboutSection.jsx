@@ -58,7 +58,7 @@ export function AutomationStage({ isMobile = false }) {
           <div className="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-neutral-800 text-white shrink-0 flex items-center justify-center text-[9px] sm:text-[11px] font-semibold">
             M
           </div>
-          <div className="flex-1 text-[10px] sm:text-xs">
+          <div className="flex-1 text-[10px] sm:text-xs font-body">
             <div className="flex items-center justify-between">
               <span className="font-heading font-semibold text-[#181F2F]">
                 Marcus
@@ -67,7 +67,7 @@ export function AutomationStage({ isMobile = false }) {
                 #SH-24819
               </span>
             </div>
-            <p className="text-neutral-700 mt-0.5 leading-snug">
+            <p className="font-body text-neutral-700 mt-0.5 leading-snug">
               Hey, I ordered yesterday. Where is it?
             </p>
           </div>
@@ -83,14 +83,14 @@ export function AutomationStage({ isMobile = false }) {
 
         {/* AI Fulfillment Bubble */}
         <div className={`bg-white rounded-xl ${isMobile ? 'p-2' : 'p-3.5'} border border-emerald-500/25 shadow-xs bg-gradient-to-b from-white to-emerald-50/20`}>
-          <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-emerald-700 mb-0.5">
+          <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-emerald-700 mb-0.5 font-body">
             <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-emerald-600 text-white" />
             <span>Found it</span>
           </div>
-          <p className="text-[10px] sm:text-xs text-neutral-800 leading-snug">
+          <p className="font-body text-[10px] sm:text-xs text-neutral-800 leading-snug">
             Status: Out for delivery today (3–6pm).
           </p>
-          <p className="text-[9px] sm:text-xs text-neutral-500 mt-0.5 leading-snug">
+          <p className="font-body text-[9px] sm:text-xs text-neutral-500 mt-0.5 leading-snug">
             Do you want delivery updates here on WhatsApp?
           </p>
         </div>

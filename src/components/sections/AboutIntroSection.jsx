@@ -3,12 +3,14 @@ import { motion, useInView } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import StatsCounter from '../ui/StatsCounter';
 import ScrollTextReveal from '../ui/ScrollTextReveal';
+import AmethystCoreSculpture from '../ui/AmethystCoreSculpture';
 
 /**
  * AboutIntroSection
- * Full-space 2-column sticky layout directly derived from UnitedCarriers reference.
- * Left: Anchored official Amethyst logo emblem + massive 4-line display typography with slow clip reveals.
- * Right: Scroll-scrubbed manifesto word illumination + slow kinetic metric tickers.
+ * Full-space 2-column sticky layout.
+ * Left: Museum-grade living 3D Amethyst crystalline sculpture on canvas with mouse parallax,
+ *       docked above the iconic bold staggered editorial statement.
+ * Right: Scroll-scrubbed manifesto word illumination + kinetic metric tickers.
  */
 export default function AboutIntroSection() {
   const headlineRef = useRef(null);
@@ -52,36 +54,29 @@ export default function AboutIntroSection() {
     <section className="relative w-full bg-[#F7F7F5] text-[#181F2F] pt-8 pb-24 sm:pb-32 md:pb-40 px-4 sm:px-8 md:px-12 lg:px-16">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 relative">
         {/* ===================================================================
-            LEFT COLUMN: PINNED STICKY ANCHOR (Official Logo + Slow Headline Reveal)
-            Parent column stretches full grid row height; inner div sticks at top-28
+            LEFT COLUMN: PINNED STICKY ANCHOR
+            (3D Living Amethyst Crystal Sculpture + Slow Headline Reveal)
+            Stays neatly docked in view while the right column scrolls
            =================================================================== */}
         <div className="lg:col-span-5 relative">
-          <div className="lg:sticky lg:top-28 flex flex-col justify-start will-change-transform z-10 pb-8 sm:pb-12">
-            {/* Official Website Logo Anchor (Replacing Previous Image Component) */}
-            <div className="w-full flex justify-center lg:justify-start">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.92, y: 16 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                className="relative group cursor-pointer"
-              >
-                {/* Ambient Violet Aura Glow */}
-                <div className="absolute -inset-3 rounded-[28px] bg-gradient-to-tr from-[#873FFF]/25 to-sky-400/15 blur-xl opacity-70 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+          <div className="lg:sticky lg:top-24 flex flex-col justify-start will-change-transform z-10 pb-8 sm:pb-12">
+            {/* Museum-Grade Living 3D Amethyst Crystal Core Sculpture */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 18 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full max-w-[360px] -mb-3 sm:-mb-5 -ml-2 select-none"
+            >
+              {/* Ethereal Atmospheric Violet Halo Aura */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#873FFF]/15 via-sky-400/10 to-transparent rounded-full blur-3xl pointer-events-none transform -translate-y-4" />
 
-                {/* Refined Circular Platform Frame */}
-                <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-[26px] bg-white border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(135,63,255,0.18),0_4px_16px_-4px_rgba(0,0,0,0.06)] flex items-center justify-center p-5 sm:p-6 transition-all duration-500 group-hover:shadow-[0_24px_50px_-10px_rgba(135,63,255,0.28)] group-hover:-translate-y-1">
-                  <img
-                    src="/logo.svg"
-                    alt="Amethyst Logo"
-                    className="w-full h-full object-contain select-none drop-shadow-xs transition-transform duration-700 ease-out group-hover:scale-105 group-hover:rotate-3"
-                  />
-                </div>
-              </motion.div>
-            </div>
+              {/* The Generative 3D Canvas Sculpture */}
+              <AmethystCoreSculpture className="w-full" />
+            </motion.div>
 
-            {/* High-Impact Editorial Statement with Slow Staggered Line Reveal (differentanimations.md) */}
-            <div ref={headlineRef} className="flex flex-col mt-6 sm:mt-8 select-none">
+            {/* High-Impact Editorial Statement with Slow Staggered Line Reveal */}
+            <div ref={headlineRef} className="flex flex-col mt-2 sm:mt-3 select-none">
               {headlineLines.map((line, i) => (
                 <span
                   key={i}
@@ -102,6 +97,16 @@ export default function AboutIntroSection() {
                 </span>
               ))}
             </div>
+
+            {/* Quiet Editorial Sub-Caption */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={isHeadlineInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 1.2, delay: 0.72, ease: [0.16, 1, 0.3, 1] }}
+              className="font-body text-sm sm:text-[15px] text-neutral-500 leading-relaxed mt-4 sm:mt-5 max-w-sm"
+            >
+              A sovereign intelligence engine running 100% in-memory on your physical machine.
+            </motion.p>
           </div>
         </div>
 
