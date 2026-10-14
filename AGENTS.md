@@ -69,7 +69,10 @@ The design system pairs **Montserrat** (editorial display headings) with **Inter
   - **Seed Capsule State:** `inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)` (exact `190px × 88px` capsule with 100% circular ends)
   - **Docked State:** `inset(calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) round 20px)`
   - **Mid-Expansion Curvature:** Interpolates smoothly from `200px` down to `20px`, ensuring corners are prominent rounded squircles across all intermediate frames and never sharp/square.
-- **Interactive Button Pills:** `9999px` (`rounded-full`)
+- **Interactive Buttons:** `12px` (`rounded-xl` squircle) across ALL buttons, CTAs, and interactive controls. Never use `rounded-full` pills or circular buttons.
+- **Indicators & Micro-Badges:** Subtle squircle dashes (`rounded-[2px]`) or squircle tags (`rounded-md`). Never use circular dot indicators (`rounded-full w-2 h-2`, `●`, pulsing circles).
+- **Footer Architecture:** Full-width container (`w-full`) with rounded top only (`rounded-t-[40px] sm:rounded-t-[56px] lg:rounded-t-[64px] rounded-b-none`). Interior buttons must strictly use `rounded-xl`.
+- **Wireframe & Skeleton Philosophy:** Minimalist grey architectural skeletons (`bg-neutral-100`, `border-black/[0.06]`, subtle shimmer, squircle layout grids) instead of mock videos or generic illustrations.
 
 ---
 

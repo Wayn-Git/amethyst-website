@@ -62,7 +62,7 @@ export default function LiveDemoSection() {
             <div className="h-5 w-44 sm:w-64 rounded-md bg-neutral-200/70 border border-black/[0.03]" />
 
             {/* Right Status Pill Skeleton */}
-            <div className="h-5 w-14 rounded-full bg-neutral-200/70" />
+            <div className="h-5 w-14 rounded-md bg-neutral-200/70" />
           </div>
 
           {/* Skeleton Canvas Body */}

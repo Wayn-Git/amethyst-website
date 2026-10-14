@@ -177,7 +177,7 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                   <button
                     type="button"
                     onClick={onExploreClick}
-                    className="bg-[#18202F] hover:bg-[#121622] text-white text-[11px] sm:text-xs font-mono tracking-widest uppercase px-6 py-3.5 rounded-full shadow-lg border border-white/10 transition-all duration-200 active:scale-[0.97] cursor-pointer"
+                    className="bg-[#18202F] hover:bg-[#121622] text-white text-[11px] sm:text-xs font-mono tracking-widest uppercase px-6 py-3.5 rounded-xl shadow-lg border border-white/10 transition-all duration-200 active:scale-[0.97] cursor-pointer"
                   >
                     Discover Amethyst
                   </button>

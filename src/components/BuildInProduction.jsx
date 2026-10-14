@@ -147,7 +147,7 @@ export default function BuildInProduction() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveDeployTab(idx)}
-                className={`px-3.5 py-1.5 rounded-lg font-mono text-xs transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-xl font-mono text-xs transition-all whitespace-nowrap cursor-pointer ${
                   activeDeployTab === idx
                     ? 'bg-[#8B5CF6] text-white shadow-sm font-semibold'
                     : 'text-white/60 hover:text-white hover:bg-white/5'
@@ -160,8 +160,8 @@ export default function BuildInProduction() {
 
           {/* Status + Copy Button */}
           <div className="flex items-center gap-3">
-            <span className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+              <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-400 animate-pulse" />
               Verified Spec
             </span>
             <button

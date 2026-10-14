@@ -750,18 +750,18 @@ export default function AboutSection() {
 
               {/* Step Badge & Progress Dots */}
               <div className="absolute bottom-2 inset-x-0 flex items-center justify-between px-3 pointer-events-none z-20">
-                <span className="text-[10px] font-mono font-medium text-neutral-700 bg-white/90 backdrop-blur-md px-2 py-0.5 rounded-full border border-black/5 shadow-xs">
+                <span className="text-[10px] font-mono font-medium text-neutral-700 bg-white/90 backdrop-blur-md px-2 py-0.5 rounded-md border border-black/5 shadow-xs">
                   {activeTab + 1} / {tabs.length}
                 </span>
 
                 {/* Progress Indicators */}
-                <div className="flex items-center gap-1.5 bg-black/30 backdrop-blur-md px-2 py-1 rounded-full">
+                <div className="flex items-center gap-1.5 bg-black/30 backdrop-blur-md px-2 py-1 rounded-md">
                   {tabs.map((_, i) => (
                     <button
                       key={i}
                       type="button"
                       onClick={() => setActiveTab(i)}
-                      className={`h-1.5 rounded-full transition-all duration-300 pointer-events-auto cursor-pointer ${
+                      className={`h-1.5 rounded-[2px] transition-all duration-300 pointer-events-auto cursor-pointer ${
                         activeTab === i ? 'w-4 bg-white' : 'w-1.5 bg-white/50'
                       }`}
                       aria-label={`Jump to tab ${i + 1}`}
@@ -812,7 +812,7 @@ export default function AboutSection() {
                     onClick={() => setActiveTab((prev) => Math.max(0, prev - 1))}
                     disabled={activeTab === 0}
                     aria-label="Previous tab"
-                    className="w-8 h-8 rounded-lg bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-[#181F2F] transition-all cursor-pointer active:scale-95"
+                    className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-[#181F2F] transition-all cursor-pointer active:scale-95"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -821,7 +821,7 @@ export default function AboutSection() {
                     onClick={() => setActiveTab((prev) => Math.min(tabs.length - 1, prev + 1))}
                     disabled={activeTab === tabs.length - 1}
                     aria-label="Next tab"
-                    className="w-8 h-8 rounded-lg bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-[#181F2F] transition-all cursor-pointer active:scale-95"
+                    className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-[#181F2F] transition-all cursor-pointer active:scale-95"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>

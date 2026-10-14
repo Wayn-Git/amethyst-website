@@ -211,7 +211,7 @@ export function AgentThoughtEngine() {
       <div className="lg:col-span-5 flex flex-col justify-center">
         {/* Micro Badge */}
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#873FFF] bg-[#873FFF]/10 px-3 py-1 rounded-full border border-[#873FFF]/20 font-semibold inline-flex items-center gap-1.5">
+          <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#873FFF] bg-[#873FFF]/10 px-3 py-1 rounded-md border border-[#873FFF]/20 font-semibold inline-flex items-center gap-1.5">
             <Brain className="w-3.5 h-3.5" />
             <span>Autonomous Execution</span>
           </span>
@@ -249,7 +249,7 @@ export function AgentThoughtEngine() {
                       : 'bg-white hover:bg-neutral-100 text-[#181F2F] border border-black/[0.08]'
                   }`}
                 >
-                  <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#D5F278]' : 'bg-neutral-300'}`} />
+                  <span className={`w-1.5 h-1.5 rounded-[2px] ${isSelected ? 'bg-[#D5F278]' : 'bg-neutral-300'}`} />
                   <span>{sc.label}</span>
                 </button>
               );
@@ -263,7 +263,7 @@ export function AgentThoughtEngine() {
             <button
               type="button"
               onClick={() => setIsPlaying(!isPlaying)}
-              className="w-8 h-8 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-[#181F2F] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-[#181F2F] flex items-center justify-center transition-colors cursor-pointer"
               aria-label={isPlaying ? 'Pause' : 'Play'}
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />}
@@ -271,7 +271,7 @@ export function AgentThoughtEngine() {
             <button
               type="button"
               onClick={handleStepPrev}
-              className="w-8 h-8 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-[#181F2F] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-[#181F2F] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Previous Step"
             >
               <SkipBack className="w-3.5 h-3.5" />
@@ -279,7 +279,7 @@ export function AgentThoughtEngine() {
             <button
               type="button"
               onClick={handleStepNext}
-              className="w-8 h-8 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-[#181F2F] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-[#181F2F] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Next Step"
             >
               <SkipForward className="w-3.5 h-3.5" />
@@ -287,7 +287,7 @@ export function AgentThoughtEngine() {
             <button
               type="button"
               onClick={handleReset}
-              className="w-8 h-8 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-[#181F2F] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-[#181F2F] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Restart Scenario"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -306,7 +306,7 @@ export function AgentThoughtEngine() {
                     setIsPlaying(false);
                     setCurrentStep(i);
                   }}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  className={`h-1.5 rounded-[2px] transition-all duration-300 cursor-pointer ${
                     currentStep === i ? 'w-4 bg-[#873FFF]' : 'w-1.5 bg-neutral-200 hover:bg-neutral-400'
                   }`}
                   aria-label={`Jump to step ${i + 1}`}
@@ -342,8 +342,8 @@ export function AgentThoughtEngine() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-200/60 font-mono text-[10px]">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md border border-emerald-200/60 font-mono text-[10px]">
+              <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-500 animate-pulse" />
               <span>Live Tool Trace</span>
             </div>
           </div>
@@ -842,7 +842,7 @@ export function AgentWorkspaceStage() {
                 <button
                   type="button"
                   onClick={handlePlayToggle}
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#D5F278] hover:bg-[#c6e667] text-[#181F2F] flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_35px_rgba(213,242,120,0.45)] cursor-pointer pointer-events-auto"
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#D5F278] hover:bg-[#c6e667] text-[#181F2F] flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_35px_rgba(213,242,120,0.45)] cursor-pointer pointer-events-auto"
                   aria-label={isPlaying ? 'Pause Demo Video' : 'Play Demo Video'}
                 >
                   {isPlaying ? (
@@ -851,7 +851,7 @@ export function AgentWorkspaceStage() {
                     <Play className="w-6 h-6 ml-0.5 fill-current" />
                   )}
                 </button>
-                <span className="font-mono text-[11px] text-white/80 tracking-wide mt-3 drop-shadow bg-black/60 px-3 py-1 rounded-full border border-white/10 backdrop-blur-sm">
+                <span className="font-mono text-[11px] text-white/80 tracking-wide mt-3 drop-shadow bg-black/60 px-3 py-1 rounded-md border border-white/10 backdrop-blur-sm">
                   {isPlaying ? 'Active Sandbox Live' : 'Click to Preview Amethyst Workspace'}
                 </span>
               </div>
@@ -859,10 +859,10 @@ export function AgentWorkspaceStage() {
 
             {/* Top Video Header Tag */}
             <div className="relative z-10 p-3 sm:p-4 flex items-center justify-between text-white/70 font-mono text-[10px]">
-              <span className="bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
+              <span className="bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
                 Amethyst OS 1.0 Demo
               </span>
-              <span className="bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10 text-emerald-400">
+              <span className="bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 text-emerald-400">
                 4K 60FPS
               </span>
             </div>
@@ -871,7 +871,7 @@ export function AgentWorkspaceStage() {
             <div className="relative z-10 p-3 sm:p-4 bg-gradient-to-t from-black/95 via-black/80 to-transparent flex flex-col gap-2">
               {/* Progress Scrubber */}
               <div
-                className="w-full h-1.5 bg-white/20 rounded-full cursor-pointer relative overflow-hidden group/bar"
+                className="w-full h-1.5 bg-white/20 rounded-xs cursor-pointer relative overflow-hidden group/bar"
                 onClick={(e) => {
                   const rect = e.currentTarget.getBoundingClientRect();
                   const clickX = e.clientX - rect.left;
@@ -880,7 +880,7 @@ export function AgentWorkspaceStage() {
                 }}
               >
                 <div
-                  className="h-full bg-gradient-to-r from-[#873FFF] to-[#D5F278] rounded-full transition-all"
+                  className="h-full bg-gradient-to-r from-[#873FFF] to-[#D5F278] rounded-xs transition-all"
                   style={{ width: `${progress}%` }}
                 />
               </div>
