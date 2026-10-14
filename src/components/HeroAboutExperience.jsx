@@ -288,7 +288,7 @@ export default function HeroAboutExperience({
                       </div>
 
                       {/* Right: Cult UI OrganicButton themed to Amethyst */}
-                      <div className="self-end md:self-auto flex items-center">
+                      <div className="self-start md:self-auto flex items-center">
                         <OrganicButton
                           href="https://github.com/Wayn-Git/Amethyst"
                           label="Explore on GitHub"
