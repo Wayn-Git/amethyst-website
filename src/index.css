@@ -1,54 +1,178 @@
 @import "tailwindcss";
 
 @theme {
-  --font-montserrat: 'Montserrat', sans-serif;
+  --font-montserrat: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Montserrat', sans-serif;
+  --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Core Brand & Surface Tokens */
+  --color-canvas: #F7F7F5;
+  --color-canvas-subtle: #EFECE6;
+  --color-ink: #121621;
+  --color-ink-muted: #5A6275;
+  --color-amethyst: #873FFF;
+  --color-amethyst-deep: #5E17EB;
+  --color-obsidian: #0B0D13;
+  --color-obsidian-elevated: #121621;
 }
 
 :root {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color-scheme: dark;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  font-family: var(--font-body);
+  color-scheme: light;
+
+  /* Slower, Cinematic Luxury Easing Curves */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-}
+  --ease-cinematic: cubic-bezier(0.19, 1, 0.22, 1); /* Ultra-long, velvety tail */
+  --ease-silk: cubic-bezier(0.25, 1, 0.5, 1);
 
-/* Ensure interactive controls and pre/code elements inherit the designed typography */
-button,
-input,
-optgroup,
-select,
-textarea {
-  font-family: inherit;
-  font-feature-settings: inherit;
-}
+  /* Architectural Breathing Room Tokens */
+  --section-pad-y: clamp(7rem, 14vh, 13rem);
+  --section-pad-x: clamp(1.5rem, 6vw, 6rem);
+  --stage-gap: clamp(3rem, 6vw, 6.5rem);
 
-code,
-kbd,
-samp,
-pre {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Tactile Multi-Layered Shadows */
+  --shadow-ceramic: 
+    0 2px 4px rgba(18, 22, 33, 0.03),
+    0 12px 32px -6px rgba(18, 22, 33, 0.05),
+    0 32px 64px -16px rgba(18, 22, 33, 0.06),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+
+  --shadow-obsidian-glass:
+    0 1px 0 0 rgba(255, 255, 255, 0.09) inset,
+    0 -1px 0 0 rgba(0, 0, 0, 0.55) inset,
+    0 28px 68px -16px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #F7F7F5;
-  color: #181F2F;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
+::selection {
+  background-color: rgba(135, 63, 255, 0.14);
+  color: #5E17EB;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* --------------------------------------------------
+   Spacious Layout Containers
+-------------------------------------------------- */
+.section-spacious {
+  padding-top: var(--section-pad-y);
+  padding-bottom: var(--section-pad-y);
+  padding-left: var(--section-pad-x);
+  padding-right: var(--section-pad-x);
+}
+
+/* --------------------------------------------------
+   Typography Hierarchy
+-------------------------------------------------- */
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.035em;
+  font-optical-sizing: auto;
+}
+
+.heading-display {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.heading-section {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  line-height: 1.14;
+}
+
+.font-body {
+  font-family: var(--font-body);
+  letter-spacing: -0.011em;
+  line-height: 1.7;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "zero" 1, "ss01" 1;
+}
+
+/* --------------------------------------------------
+   Glass & Tactile Surfaces (Slow, Weighty Hover Physics)
+-------------------------------------------------- */
+.surface-ceramic {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.76) 100%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(24, 31, 47, 0.065);
+  box-shadow: var(--shadow-ceramic);
+  /* Only transition shadow & border on CSS to prevent fighting JS transform animations */
+  transition: 
+    box-shadow 0.85s var(--ease-cinematic),
+    border-color 0.65s var(--ease-silk),
+    background-color 0.65s var(--ease-silk);
+}
+
+.surface-ceramic:hover {
+  border-color: rgba(135, 63, 255, 0.24);
+  box-shadow: 
+    0 4px 8px rgba(18, 22, 33, 0.03),
+    0 24px 48px -12px rgba(135, 63, 255, 0.09),
+    0 40px 80px -20px rgba(18, 22, 33, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.98);
+}
+
+.surface-obsidian {
+  background: radial-gradient(130% 110% at 50% 0%, rgba(135, 63, 255, 0.14) 0%, rgba(18, 22, 33, 0.95) 58%, rgba(11, 13, 19, 0.99) 100%);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  box-shadow: var(--shadow-obsidian-glass);
+}
+
+.surface-hud-pill {
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid rgba(24, 31, 47, 0.075);
+  box-shadow: 
+    0 8px 28px -4px rgba(18, 22, 33, 0.06),
+    0 2px 4px rgba(18, 22, 33, 0.03),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+/* --------------------------------------------------
+   Single-Pass Text & Section Reveal Mechanics (Anti-Flicker)
+-------------------------------------------------- */
 .text-reveal-word {
-  clip-path: inset(-0.16em -0.03em -0.16em -0.03em);
+  clip-path: inset(-0.18em -0.04em -0.18em -0.04em);
   overflow: visible !important;
   display: inline-block;
   position: relative;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .text-reveal-overlay {
@@ -60,37 +184,36 @@ body {
   transform-origin: center bottom;
   z-index: 10;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
-#root {
-  width: 100%;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.font-heading {
-  font-family: 'Montserrat', sans-serif;
-}
-
-.font-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-.font-mono {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-/* Shimmer Animation for image and screenshot placeholders */
-@keyframes shimmerSweep {
+/* Single-pass stage reveal class — locks at 100% and never replays unless unmounted */
+@keyframes stageRevealUp {
   0% {
-    transform: translateX(-100%);
+    opacity: 0;
+    transform: translate3d(0, 36px, 0) scale(0.985);
+    filter: blur(10px);
   }
   100% {
-    transform: translateX(100%);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
   }
+}
+
+.animate-stage-enter {
+  animation: stageRevealUp 1.15s var(--ease-cinematic) forwards;
+  animation-iteration-count: 1;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+/* --------------------------------------------------
+   Slow Luxury Shimmer & Ambient Keyframes
+-------------------------------------------------- */
+@keyframes shimmerSweep {
+  0% { transform: translate3d(-130%, 0, 0) skewX(-15deg); }
+  45%, 100% { transform: translate3d(230%, 0, 0) skewX(-15deg); }
 }
 
 .shimmer-effect {
@@ -101,78 +224,86 @@ body {
 .shimmer-effect::after {
   content: '';
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  transform: translateX(-100%);
+  top: 0; right: 0; bottom: 0; left: 0;
+  width: 55%;
+  transform: translate3d(-130%, 0, 0) skewX(-15deg);
   background-image: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.04) 20%,
-    rgba(255, 255, 255, 0.14) 50%,
-    rgba(255, 255, 255, 0.04) 80%,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.05) 75%,
     rgba(255, 255, 255, 0) 100%
   );
-  animation: shimmerSweep 2.2s infinite ease-in-out;
+  animation: shimmerSweep 5.5s infinite var(--ease-cinematic);
   pointer-events: none;
 }
 
-/* Seamless Overview Section Viewport: hide global floating HUD widgets during Overview */
+/* --------------------------------------------------
+   Overview Stage HUD Auto-Hide (Slow Cinematic Glide)
+-------------------------------------------------- */
+#navbar-container,
+.contents-trigger-widget {
+  transition: 
+    opacity 0.85s var(--ease-cinematic),
+    transform 0.85s var(--ease-cinematic),
+    filter 0.85s var(--ease-cinematic);
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+}
+
 body.in-overview-stage #navbar-container {
   opacity: 0 !important;
   pointer-events: none !important;
-  transform: translateY(-24px) scale(0.96) !important;
-  transition: opacity 0.35s ease, transform 0.35s ease !important;
+  filter: blur(12px) !important;
+  transform: translate3d(0, -32px, 0) scale(0.96) !important;
 }
 
 body.in-overview-stage .contents-trigger-widget {
   opacity: 0 !important;
   pointer-events: none !important;
-  transform: translateY(-50%) translateX(24px) scale(0.96) !important;
-  transition: opacity 0.35s ease, transform 0.35s ease !important;
+  filter: blur(12px) !important;
+  transform: translate3d(32px, -50%, 0) scale(0.96) !important;
 }
 
-/* Animated Dash Flow for connected tools runtime */
+/* --------------------------------------------------
+   Slower, Calmer Data-Flow & Breathing Animations
+-------------------------------------------------- */
 @keyframes flowDash {
-  from {
-    stroke-dashoffset: 24;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
 }
 
 .animate-flow-dash {
-  animation: flowDash 1.2s linear infinite;
+  animation: flowDash 2.4s linear infinite;
 }
 
-/* Subtle float / levitation */
 @keyframes softFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
 }
 
 .animate-soft-float {
-  animation: softFloat 4.2s ease-in-out infinite;
+  animation: softFloat 6.5s var(--ease-in-out) infinite;
 }
 
-/* Subtle breathing scale glow */
 @keyframes pulseGlow {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 8px 24px -4px rgba(135, 63, 255, 0.2);
+    box-shadow: 
+      0 1px 0 0 rgba(255, 255, 255, 0.35) inset,
+      0 10px 30px -6px rgba(135, 63, 255, 0.22),
+      0 0 0 1px rgba(135, 63, 255, 0.28);
   }
   50% {
-    transform: scale(1.05);
-    box-shadow: 0 14px 36px -4px rgba(135, 63, 255, 0.38);
+    transform: scale(1.028);
+    box-shadow: 
+      0 1px 0 0 rgba(255, 255, 255, 0.5) inset,
+      0 18px 48px -6px rgba(135, 63, 255, 0.42),
+      0 0 0 6px rgba(135, 63, 255, 0.09);
   }
 }
 
 .animate-pulse-glow {
-  animation: pulseGlow 3s ease-in-out infinite;
+  animation: pulseGlow 5.2s var(--ease-in-out) infinite;
 }

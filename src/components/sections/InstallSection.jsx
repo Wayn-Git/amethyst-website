@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Apple,
@@ -7,12 +7,8 @@ import {
   Copy,
   Check,
   Download,
-  Sparkles,
 } from 'lucide-react';
 import { enter, SCROLL_VIEWPORT } from '../../lib/reveal';
-import { BorderBeam } from '../ui/BorderBeam';
-import { AnimatedShinyText } from '../ui/AnimatedShinyText';
-import { CandyButton } from '../ui/CandyButton';
 
 function WindowsIcon({ className = 'w-4 h-4' }) {
   return (
@@ -46,19 +42,8 @@ export default function InstallSection() {
       id="install"
       className="w-full bg-[#F7F7F5] text-[#181F2F] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative overflow-hidden"
     >
-      {/* Halftone / Dot Grid pattern fading in on the right edge */}
-      <div
-        className="absolute right-0 top-0 bottom-0 w-1/3 opacity-20 pointer-events-none"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(0,0,0,0.2) 1px, transparent 1px)',
-          backgroundSize: '16px 16px',
-          maskImage: 'linear-gradient(to right, transparent, black)',
-          WebkitMaskImage: 'linear-gradient(to right, transparent, black)',
-        }}
-      />
-
       <div className="max-w-6xl mx-auto relative z-10">
-        {/* Header */}
+        {/* Clean Editorial Header (Zero indicator badges, zero circle pills) */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -66,14 +51,6 @@ export default function InstallSection() {
           transition={enter(0.7)}
           className="mb-14 sm:mb-18"
         >
-          {/* Animated Shiny Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] shadow-xs mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#873FFF] animate-pulse" />
-            <AnimatedShinyText className="text-[11px] font-mono tracking-widest uppercase text-neutral-600">
-              ONE-COMMAND SETUP · CROSS-PLATFORM
-            </AnimatedShinyText>
-          </div>
-
           <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#181F2F] mb-3">
             Install once. Run everywhere.
           </h2>
@@ -82,32 +59,20 @@ export default function InstallSection() {
           </p>
         </motion.div>
 
-        {/* 4 Cards Responsive Grid */}
+        {/* 4 Clean Architectural Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          {/* Card 1: Mac (Featured with BorderBeam) */}
+          {/* Card 1: macOS */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -4 }}
+            whileHover={{ y: -3 }}
             viewport={SCROLL_VIEWPORT}
-            transition={enter(0.7, 0.05)}
-            className="relative p-6 rounded-2xl bg-white border border-[#873FFF]/20 shadow-md flex flex-col justify-between overflow-hidden group"
+            transition={enter(0.65, 0.05)}
+            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-[0_12px_36px_rgba(18,22,33,0.04)] flex flex-col justify-between"
           >
-            <BorderBeam
-              size={120}
-              duration={10}
-              colorFrom="#873FFF"
-              colorTo="#D5F278"
-            />
-
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-xl bg-[#873FFF]/10 flex items-center justify-center text-[#873FFF] group-hover:bg-[#873FFF] group-hover:text-white transition-all duration-300">
-                  <Apple className="w-5 h-5" />
-                </div>
-                <span className="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded-full bg-[#873FFF]/10 text-[#873FFF] border border-[#873FFF]/20">
-                  Recommended
-                </span>
+              <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[#181F2F] mb-4">
+                <Apple className="w-5 h-5" />
               </div>
 
               <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-1">
@@ -119,7 +84,7 @@ export default function InstallSection() {
               </p>
 
               {/* Code Box with Copy */}
-              <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#18202F] border border-white/10 font-mono text-[11px] text-white/90 mb-6 group/code">
+              <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#181F2F] border border-white/10 font-mono text-[11px] text-white/90 mb-6 group/code">
                 <span className="truncate mr-2 select-all">brew install --cask amethyst</span>
                 <button
                   type="button"
@@ -130,33 +95,33 @@ export default function InstallSection() {
                   {copiedMac ? (
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 group-hover/code:text-[#D5F278]" />
+                    <Copy className="w-3.5 h-3.5 text-white/60 hover:text-white" />
                   )}
                 </button>
               </div>
             </div>
 
-            <CandyButton
-              variant="purple"
+            <button
+              type="button"
               onClick={() => alert('Downloading Amethyst for macOS (Apple Silicon & Intel .dmg)...')}
-              className="w-full text-xs py-3"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#181F2F] hover:bg-black text-white font-mono text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xs active:scale-[0.98]"
             >
               <Apple className="w-3.5 h-3.5" />
               <span>Download for Mac</span>
-            </CandyButton>
+            </button>
           </motion.div>
 
           {/* Card 2: Windows */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -4 }}
+            whileHover={{ y: -3 }}
             viewport={SCROLL_VIEWPORT}
-            transition={enter(0.7, 0.1)}
-            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-sm flex flex-col justify-between hover:border-black/20 hover:shadow-md transition-all group"
+            transition={enter(0.65, 0.1)}
+            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-[0_12px_36px_rgba(18,22,33,0.04)] flex flex-col justify-between"
           >
             <div>
-              <div className="w-10 h-10 rounded-xl bg-black/[0.04] flex items-center justify-center text-[#181F2F] mb-4 group-hover:bg-[#181F2F] group-hover:text-white transition-all duration-300">
+              <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[#181F2F] mb-4">
                 <WindowsIcon className="w-5 h-5" />
               </div>
               <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-1">
@@ -168,7 +133,7 @@ export default function InstallSection() {
               </p>
 
               {/* Code Box with Copy */}
-              <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#18202F] border border-white/10 font-mono text-[11px] text-white/90 mb-6 group/code">
+              <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#181F2F] border border-white/10 font-mono text-[11px] text-white/90 mb-6 group/code">
                 <span className="truncate mr-2 select-all">winget install Amethyst.App</span>
                 <button
                   type="button"
@@ -179,45 +144,45 @@ export default function InstallSection() {
                   {copiedWindows ? (
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 group-hover/code:text-[#D5F278]" />
+                    <Copy className="w-3.5 h-3.5 text-white/60 hover:text-white" />
                   )}
                 </button>
               </div>
             </div>
 
-            <CandyButton
-              variant="dark"
+            <button
+              type="button"
               onClick={() => alert('Downloading Amethyst Installer for Windows (x64 / ARM64 .exe)...')}
-              className="w-full text-xs py-3"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#181F2F] hover:bg-black text-white font-mono text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xs active:scale-[0.98]"
             >
               <WindowsIcon className="w-3.5 h-3.5" />
               <span>Download for PC</span>
-            </CandyButton>
+            </button>
           </motion.div>
 
-          {/* Card 3: Linux and servers */}
+          {/* Card 3: Linux & Servers */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -4 }}
+            whileHover={{ y: -3 }}
             viewport={SCROLL_VIEWPORT}
-            transition={enter(0.7, 0.15)}
-            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-sm flex flex-col justify-between hover:border-black/20 hover:shadow-md transition-all group"
+            transition={enter(0.65, 0.15)}
+            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-[0_12px_36px_rgba(18,22,33,0.04)] flex flex-col justify-between"
           >
             <div>
-              <div className="w-10 h-10 rounded-xl bg-black/[0.04] flex items-center justify-center text-[#181F2F] mb-4 group-hover:bg-[#181F2F] group-hover:text-white transition-all duration-300">
+              <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[#181F2F] mb-4">
                 <LinuxTuxIcon className="w-5 h-5" />
               </div>
               <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-1">
                 Linux & Servers
               </h3>
-              <p className="font-mono text-[11px] text-neutral-400 mb-2">Debian · Ubuntu · Fedora · Arch</p>
+              <p className="font-mono text-[11px] text-neutral-400 mb-2">Debian · Ubuntu · Arch</p>
               <p className="font-body text-xs text-neutral-600 leading-relaxed mb-4">
                 Desktop app plus headless daemon for cloud VPS and homelabs with zero display required:
               </p>
 
               {/* Code Box with Copy */}
-              <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#18202F] border border-white/10 font-mono text-[11px] text-white/90 mb-6 group/code">
+              <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#181F2F] border border-white/10 font-mono text-[11px] text-white/90 mb-6 group/code">
                 <span className="truncate mr-2 select-all">curl -fsSL https://get.amethyst.app | sh</span>
                 <button
                   type="button"
@@ -230,59 +195,57 @@ export default function InstallSection() {
                   {copiedLinux ? (
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 group-hover/code:text-[#D5F278]" />
+                    <Copy className="w-3.5 h-3.5 text-white/60 hover:text-white" />
                   )}
                 </button>
               </div>
             </div>
 
-            <CandyButton
-              variant="dark"
+            <button
+              type="button"
               onClick={() => alert('Linux Package: .deb, .rpm, and AppImage available on GitHub Releases.')}
-              className="w-full text-xs py-3"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#181F2F] hover:bg-black text-white font-mono text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xs active:scale-[0.98]"
             >
-              <Terminal className="w-3.5 h-3.5 text-[#D5F278]" />
+              <Terminal className="w-3.5 h-3.5" />
               <span>Server Docs & CLI</span>
-            </CandyButton>
+            </button>
           </motion.div>
 
-          {/* Card 4: iPhone */}
+          {/* Card 4: Mobile Companion */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -4 }}
+            whileHover={{ y: -3 }}
             viewport={SCROLL_VIEWPORT}
-            transition={enter(0.7, 0.2)}
-            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-sm flex flex-col justify-between hover:border-black/20 hover:shadow-md transition-all group"
+            transition={enter(0.65, 0.2)}
+            className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-[0_12px_36px_rgba(18,22,33,0.04)] flex flex-col justify-between"
           >
             <div>
-              <div className="w-10 h-10 rounded-xl bg-[#D5F278]/20 flex items-center justify-center text-[#181F2F] mb-4 group-hover:bg-[#D5F278] transition-all duration-300">
-                <Smartphone className="w-5 h-5 text-[#181F2F]" />
+              <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[#181F2F] mb-4">
+                <Smartphone className="w-5 h-5" />
               </div>
               <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-1">
-                iPhone & iPad
+                iOS & Android
               </h3>
-              <p className="font-mono text-[11px] text-neutral-400 mb-2">iOS 16+ Companion</p>
-              <p className="font-body text-xs text-neutral-600 leading-relaxed mb-6">
-                Instant push alerts and interactive code approvals. Pair via local QR code with <code className="text-[#873FFF] font-mono text-[11px]">amethyst pair</code>.
+              <p className="font-mono text-[11px] text-neutral-400 mb-2">Private Mobile Companion</p>
+              <p className="font-body text-xs text-neutral-600 leading-relaxed mb-4">
+                Pair your phone with your machine via encrypted peer-to-peer wireguard loop. Control tasks from anywhere.
               </p>
+
+              <div className="p-3 rounded-xl bg-neutral-50 border border-black/[0.04] mb-6 space-y-1">
+                <div className="h-2 w-32 rounded bg-neutral-300" />
+                <div className="h-2 w-20 rounded bg-neutral-200" />
+              </div>
             </div>
 
-            {/* Apple App Store Candy Pill */}
-            <a
-              href="https://apps.apple.com"
-              target="_blank"
-              rel="noreferrer"
-              className="w-full"
+            <button
+              type="button"
+              onClick={() => alert('Mobile companion pairing available in desktop app settings.')}
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#181F2F] hover:bg-black text-white font-mono text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xs active:scale-[0.98]"
             >
-              <CandyButton
-                variant="lime"
-                className="w-full text-xs py-3 text-[#181F2F]"
-              >
-                <Apple className="w-4 h-4 fill-current" />
-                <span>Get on App Store</span>
-              </CandyButton>
-            </a>
+              <Download className="w-3.5 h-3.5" />
+              <span>Get Mobile Companion</span>
+            </button>
           </motion.div>
         </div>
       </div>

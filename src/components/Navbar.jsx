@@ -4,6 +4,7 @@ import { Play } from 'lucide-react';
 
 export default function Navbar({
   bootComplete = false,
+  isTransitioning = false,
   currentSection = 'home',
   onNavigate,
   onOpenContents,
@@ -18,7 +19,7 @@ export default function Navbar({
 
   const [isOpen, setIsOpen] = useState(isPreOpened);
   const [enterPhase, setEnterPhase] = useState(() =>
-    isDirectOpen || currentSection !== 'home' ? 'expanded' : 'hidden'
+    isDirectOpen ? 'expanded' : 'hidden'
   );
 
   const contentRef = useRef(null);
@@ -26,12 +27,16 @@ export default function Navbar({
 
   // Synchronize enter animation: Logo drops in first, then expands to full bar
   useEffect(() => {
-    if (isDirectOpen || currentSection !== 'home') {
+    if (!bootComplete || isTransitioning) {
+      setEnterPhase('hidden');
+      return;
+    }
+    if (isDirectOpen) {
       setEnterPhase('expanded');
       return;
     }
-    if (!bootComplete) {
-      setEnterPhase('hidden');
+    if (currentSection !== 'home') {
+      setEnterPhase('expanded');
       return;
     }
 
@@ -44,7 +49,7 @@ export default function Navbar({
     }, 450);
 
     return () => clearTimeout(expandTimer);
-  }, [bootComplete, isDirectOpen, currentSection]);
+  }, [bootComplete, isDirectOpen, currentSection, isTransitioning]);
 
   // Measure content height dynamically to support responsive layout and avoid layout projection bugs
   useEffect(() => {
@@ -121,7 +126,14 @@ export default function Navbar({
       />
 
       {/* Centered Morphing Navigation Bar / Card (Floating Fixed Island) */}
-      <div id="navbar-container" className="fixed top-6 sm:top-8 inset-x-0 z-50 flex justify-center pointer-events-none transition-all duration-300">
+      <div
+        id="navbar-container"
+        className={`fixed top-6 sm:top-8 inset-x-0 z-50 flex justify-center pointer-events-none transition-all ease-out ${
+          enterPhase === 'hidden' || !bootComplete || isTransitioning
+            ? 'opacity-0 pointer-events-none -translate-y-8 scale-90 duration-150'
+            : 'opacity-100 pointer-events-auto translate-y-0 scale-100 duration-300'
+        }`}
+      >
         <motion.nav
           initial={
             isDirectOpen
@@ -130,15 +142,15 @@ export default function Navbar({
           }
           animate={{
             width:
-              enterPhase === 'logo' || enterPhase === 'hidden'
+              enterPhase === 'logo' || enterPhase === 'hidden' || !bootComplete || isTransitioning
                 ? 60
                 : isOpen
                 ? 'min(720px, calc(100vw - 32px))'
                 : 330,
             height: isOpen ? contentHeight + 60 : 60,
-            opacity: enterPhase === 'hidden' ? 0 : 1,
-            y: enterPhase === 'hidden' ? -24 : 0,
-            scale: enterPhase === 'hidden' ? 0.8 : 1,
+            opacity: enterPhase === 'hidden' || !bootComplete || isTransitioning ? 0 : 1,
+            y: enterPhase === 'hidden' || !bootComplete || isTransitioning ? -24 : 0,
+            scale: enterPhase === 'hidden' || !bootComplete || isTransitioning ? 0.8 : 1,
           }}
           transition={{
             type: 'spring',
@@ -290,47 +302,67 @@ export default function Navbar({
                 })}
               </div>
 
-              {/* Right Column: Featured Story Media Card */}
+              {/* Right Column: Architectural Grey Desktop App Skeleton */}
               <div className="md:col-span-7">
-                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-sm group cursor-pointer bg-[#18202F] border border-black/10">
-                  <img
-                    src="/our-story.jpg"
-                    alt="Amethyst Story Film"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out opacity-90"
-                  />
-                  {/* Soft Vignette Overlay */}
-                  <div className="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition-colors duration-300" />
+                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-xs bg-white border border-black/[0.08] flex flex-col justify-between p-4 select-none">
+                  {/* Subtle Shimmer */}
+                  <div className="absolute inset-0 pointer-events-none shimmer-effect opacity-35 z-10" />
 
-                  {/* Centered Glassmorphic "Our Story" Badge */}
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="bg-black/55 backdrop-blur-md border border-white/25 text-white px-4 py-2 rounded-xl flex items-center gap-2.5 shadow-lg group-hover:scale-105 transition-all duration-200">
-                      <span className="w-5 h-5 rounded-[4px] bg-white/20 flex items-center justify-center">
-                        <Play className="w-2.5 h-2.5 fill-white text-white ml-0.5" />
-                      </span>
-                      <span className="font-body text-xs sm:text-[13px] font-medium tracking-normal text-white">
-                        Our story
-                      </span>
+                  {/* Window Title Bar Skeleton */}
+                  <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
                     </div>
+                    <div className="h-4 w-28 sm:w-36 rounded-md bg-neutral-200 border border-black/[0.03]" />
+                    <div className="h-4 w-10 rounded bg-neutral-200" />
+                  </div>
+
+                  {/* Body Wireframe Grid */}
+                  <div className="grid grid-cols-12 gap-3 py-2 flex-1 items-center">
+                    {/* Left Rail */}
+                    <div className="col-span-4 space-y-2">
+                      <div className="h-2.5 w-full rounded bg-neutral-300/80" />
+                      <div className="h-2 w-4/5 rounded bg-neutral-200" />
+                      <div className="h-2 w-3/4 rounded bg-neutral-200" />
+                    </div>
+
+                    {/* Right Main Viewport */}
+                    <div className="col-span-8 p-3 rounded-xl bg-neutral-50 border border-black/[0.04] space-y-2">
+                      <div className="flex items-center justify-between">
+                        <div className="h-3 w-24 rounded bg-neutral-300" />
+                        <div className="h-5 w-12 rounded bg-neutral-200" />
+                      </div>
+                      <div className="h-2 w-full rounded bg-neutral-200" />
+                      <div className="h-2 w-5/6 rounded bg-neutral-200" />
+                    </div>
+                  </div>
+
+                  {/* Footer Status Wireframe */}
+                  <div className="flex items-center justify-between pt-2 border-t border-black/[0.04]">
+                    <div className="h-2 w-20 rounded bg-neutral-200" />
+                    <div className="h-2 w-12 rounded bg-neutral-300" />
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Bottom Metadata Strip matching reference */}
-            <div className="mt-7 pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#181F2F]/60">
-              <span className="tracking-tight">
+            <div className="mt-7 pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 font-heading text-[11px] font-medium tracking-[0.12em] text-[#181F2F]/65">
+              <span>
                 THE PERSONAL AI OPERATING SYSTEM
               </span>
-              <span className="hidden sm:inline-block tracking-tight">
+              <span className="hidden sm:inline-block">
                 LAUNCHING 2026
               </span>
               <a
                 href="#beta"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2 hover:text-[#181F2F] transition-colors cursor-pointer"
+                className="flex items-center gap-2 hover:text-[#873FFF] transition-colors cursor-pointer group"
               >
-                <span className="tracking-tight uppercase">BETA APPLICATION</span>
-                <span className="w-2 h-2 rounded-[2px] bg-[#D5F278] shadow-[0_0_8px_#D5F278] inline-block animate-pulse shrink-0" />
+                <span className="uppercase text-[#181F2F] group-hover:text-[#873FFF] transition-colors">BETA APPLICATION</span>
+                <span className="w-2 h-2 rounded-[3px] bg-[#873FFF] shadow-[0_0_8px_rgba(135,63,255,0.45)] inline-block shrink-0 group-hover:scale-110 transition-transform" />
               </a>
             </div>
           </motion.div>

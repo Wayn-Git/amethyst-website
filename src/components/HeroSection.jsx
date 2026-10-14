@@ -37,11 +37,11 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
       setPhase('open');
     }, 1050);
 
-    // Phase 2 -> Phase 3: Reveal text & notify parent as card finishes blooming (~2200ms)
+    // Phase 2 -> Phase 3: Reveal text & notify parent as card finishes blooming (~3150ms)
     const contentTimer = setTimeout(() => {
       setShowContent(true);
       onBootComplete?.();
-    }, 2200);
+    }, 3150);
 
     return () => {
       clearTimeout(pillTimer);

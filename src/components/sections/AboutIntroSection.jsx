@@ -1,20 +1,71 @@
+'use client';
+
 import { useRef } from 'react';
-import { motion, useInView } from 'motion/react';
+import {
+  motion,
+  useInView,
+  useScroll,
+  useMotionValue,
+  useSpring,
+} from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import StatsCounter from '../ui/StatsCounter';
 import ScrollTextReveal from '../ui/ScrollTextReveal';
 import AmethystCoreSculpture from '../ui/AmethystCoreSculpture';
 
 /**
- * AboutIntroSection
- * Full-space 2-column sticky layout.
- * Left: Museum-grade living 3D Amethyst crystalline sculpture on canvas with mouse parallax,
- *       docked above the iconic bold staggered editorial statement.
- * Right: Scroll-scrubbed manifesto word illumination + kinetic metric tickers.
+ * Architectural CTA Button (Crisp rounded-lg 8px corners)
  */
+function ArchitecturalButton({ href, children }) {
+  const ref = useRef(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const springX = useSpring(x, { stiffness: 150, damping: 18, mass: 0.5 });
+  const springY = useSpring(y, { stiffness: 150, damping: 18, mass: 0.5 });
+
+  const handlePointerMove = (e) => {
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    x.set((e.clientX - centerX) * 0.14);
+    y.set((e.clientY - centerY) * 0.18);
+  };
+
+  const handlePointerLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.a
+      ref={ref}
+      href={href}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{ x: springX, y: springY }}
+      className="group relative inline-flex items-center gap-3 rounded-xl border border-black/20 hover:border-[#181F2F] bg-white hover:bg-[#181F2F] px-6 sm:px-7 py-3 sm:py-3.5 text-[#181F2F] hover:text-white shadow-2xs transition-colors duration-300 active:scale-[0.98] cursor-pointer"
+    >
+      {children}
+    </motion.a>
+  );
+}
+
 export default function AboutIntroSection() {
+  const sectionRef = useRef(null);
   const headlineRef = useRef(null);
-  const isHeadlineInView = useInView(headlineRef, { once: true, margin: '0px 0px -50px 0px' });
+  const isHeadlineInView = useInView(headlineRef, {
+    once: true,
+    margin: '0px 0px -50px 0px',
+  });
+
+  // Calibrated scroll window: starts when the section settles into view ('start 45%')
+  // and tracks all the way until the bottom of the tall section reaches 'end 85%'
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start 45%', 'end 85%'],
+  });
 
   const metrics = [
     {
@@ -45,84 +96,85 @@ export default function AboutIntroSection() {
 
   const headlineLines = [
     { text: 'Autonomous', color: 'text-[#8E95A5]', weight: 'font-medium', delay: 0.12 },
-    { text: 'Core.', color: 'text-[#8E95A5]', weight: 'font-medium', delay: 0.28 },
-    { text: 'You Own', color: 'text-[#181F2F]', weight: 'font-bold', delay: 0.44, extraTop: true },
-    { text: 'The Intelligence.', color: 'text-[#181F2F]', weight: 'font-bold', delay: 0.60 },
+    { text: 'Core.', color: 'text-[#8E95A5]', weight: 'font-medium', delay: 0.26 },
+    { text: 'You Own', color: 'text-[#181F2F]', weight: 'font-bold', delay: 0.40, extraTop: true },
+    { text: 'The Intelligence.', color: 'text-[#181F2F]', weight: 'font-bold', delay: 0.54 },
   ];
 
   return (
-    <section className="relative w-full bg-[#F7F7F5] text-[#181F2F] pt-8 pb-24 sm:pb-32 md:pb-40 px-4 sm:px-8 md:px-12 lg:px-16">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 relative">
+    <section
+      ref={sectionRef}
+      className="relative w-full bg-[#F7F7F5] text-[#181F2F] pt-20 sm:pt-28 pb-36 sm:pb-48 md:pb-60 px-4 sm:px-8 md:px-12 lg:px-16"
+    >
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start relative">
         {/* ===================================================================
-            LEFT COLUMN: PINNED STICKY ANCHOR
-            (3D Living Amethyst Crystal Sculpture + Slow Headline Reveal)
-            Stays neatly docked in view while the right column scrolls
+            LEFT COLUMN: VERTICALLY CENTERED STICKY ANCHOR
+            Uses min-h-[calc(100dvh-3rem)] + justify-center + pt-10 so the crystal
+            and headline sit comfortably centered in the viewport, never jammed at the top.
            =================================================================== */}
-        <div className="lg:col-span-5 relative">
-          <div className="lg:sticky lg:top-24 flex flex-col justify-start will-change-transform z-10 pb-8 sm:pb-12">
-            {/* Museum-Grade Living 3D Amethyst Crystal Core Sculpture */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 18 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-[360px] -mb-3 sm:-mb-5 -ml-2 select-none"
-            >
-              {/* Ethereal Atmospheric Violet Halo Aura */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#873FFF]/15 via-sky-400/10 to-transparent rounded-full blur-3xl pointer-events-none transform -translate-y-4" />
-
-              {/* The Generative 3D Canvas Sculpture */}
-              <AmethystCoreSculpture className="w-full" />
-            </motion.div>
-
-            {/* High-Impact Editorial Statement with Slow Staggered Line Reveal */}
-            <div ref={headlineRef} className="flex flex-col mt-2 sm:mt-3 select-none">
-              {headlineLines.map((line, i) => (
-                <span
-                  key={i}
-                  className={`overflow-hidden inline-block ${line.extraTop ? 'mt-2 sm:mt-3' : ''}`}
-                >
-                  <motion.span
-                    initial={{ y: '115%', opacity: 0, filter: 'blur(14px)' }}
-                    animate={
-                      isHeadlineInView
-                        ? { y: '0%', opacity: 1, filter: 'blur(0px)' }
-                        : { y: '115%', opacity: 0, filter: 'blur(14px)' }
-                    }
-                    transition={{ duration: 1.35, delay: line.delay, ease: [0.16, 1, 0.3, 1] }}
-                    className={`font-heading ${line.weight} text-3xl sm:text-5xl lg:text-[3.25rem] leading-[0.98] tracking-[-0.04em] uppercase ${line.color} inline-block will-change-transform`}
-                  >
-                    {line.text}
-                  </motion.span>
-                </span>
-              ))}
-            </div>
-
-            {/* Quiet Editorial Sub-Caption */}
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={isHeadlineInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 1.2, delay: 0.72, ease: [0.16, 1, 0.3, 1] }}
-              className="font-body text-sm sm:text-[15px] text-neutral-500 leading-relaxed mt-4 sm:mt-5 max-w-sm"
-            >
-              A sovereign intelligence engine running 100% in-memory on your physical machine.
-            </motion.p>
+        <div className="lg:col-span-5 lg:sticky lg:top-8 lg:min-h-[calc(100dvh-2rem)] self-start flex flex-col justify-center z-10 py-8 lg:pt-14">
+          {/* Original Amethyst Logo — Parts Grow Sequentially One by One on Scroll */}
+          <div className="relative w-full max-w-[280px] sm:max-w-[300px] mb-4 sm:mb-6 -ml-2 select-none">
+            <AmethystCoreSculpture
+              scrollYProgress={scrollYProgress}
+              className="w-full"
+            />
           </div>
+
+          {/* Original High-Impact Editorial Statement */}
+          <div ref={headlineRef} className="flex flex-col mt-1 select-none">
+            {headlineLines.map((line, i) => (
+              <span
+                key={i}
+                className={`overflow-hidden inline-block ${
+                  line.extraTop ? 'mt-2 sm:mt-3' : ''
+                }`}
+              >
+                <motion.span
+                  initial={{ y: '115%', opacity: 0, filter: 'blur(14px)' }}
+                  animate={
+                    isHeadlineInView
+                      ? { y: '0%', opacity: 1, filter: 'blur(0px)' }
+                      : { y: '115%', opacity: 0, filter: 'blur(14px)' }
+                  }
+                  transition={{
+                    duration: 1.35,
+                    delay: line.delay,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className={`font-heading ${line.weight} text-3xl sm:text-5xl lg:text-[3.15rem] leading-[0.98] tracking-[-0.04em] uppercase ${line.color} inline-block will-change-transform`}
+                >
+                  {line.text}
+                </motion.span>
+              </span>
+            ))}
+          </div>
+
+          {/* Editorial Sub-Caption */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={isHeadlineInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: 1.2, delay: 0.68, ease: [0.16, 1, 0.3, 1] }}
+            className="font-body text-sm sm:text-[15px] text-neutral-500 leading-relaxed mt-4 sm:mt-5 max-w-sm"
+          >
+            A sovereign intelligence engine running 100% in-memory on your physical machine.
+          </motion.p>
         </div>
 
         {/* ===================================================================
-            RIGHT COLUMN: SCROLLING MANIFESTO & KINETIC STATS
-            Scrolls freely alongside the settled left column
+            RIGHT COLUMN: EXTENDED SCROLL RUNWAY (MANIFESTO + SPACIOUS METRICS)
+            Extra top & vertical padding gives the user plenty of scroll time
+            to watch all 4 crystal parts assemble and hold on the left.
            =================================================================== */}
-        <div className="lg:col-span-7 flex flex-col lg:pl-6 pt-4 lg:pt-6 pr-6 sm:pr-0">
-          {/* Main Editorial Manifesto Paragraph with Slow Restrained Scroll Scrubbing */}
+        <div className="lg:col-span-7 flex flex-col lg:pl-8 pt-6 lg:pt-28 pr-6 sm:pr-0">
+          {/* Main Editorial Manifesto Paragraph */}
           <ScrollTextReveal
             text="With every model running local and zero data leaving your machine, your digital life moves the way you demand: predictably, transparently, and without excuses."
             className="font-body text-xl sm:text-2xl md:text-[28px] font-medium leading-[1.4] tracking-[-0.015em]"
-            offset={['start 92%', 'end 30%']}
+            offset={['start 88%', 'end 35%']}
           />
 
-          {/* Secondary Body Paragraph with Slow Kinetic Slide and Soft Unblur */}
+          {/* Secondary Body Paragraph */}
           <motion.p
             initial={{ opacity: 0, y: 28, filter: 'blur(8px)' }}
             whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -134,7 +186,7 @@ export default function AboutIntroSection() {
             Just one unified intelligence runtime, accountable directly to you.
           </motion.p>
 
-          {/* Capsule Action Button with Magnetic Pill Style */}
+          {/* Crisp Rounded-LG Action Button */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -142,33 +194,19 @@ export default function AboutIntroSection() {
             transition={{ duration: 0.9, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="mt-8 sm:mt-10"
           >
-            <a
-              href="#demo"
-              className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full border border-black/20 hover:border-black bg-white hover:bg-[#181F2F] text-[#181F2F] hover:text-white transition-all duration-300 active:scale-[0.97] shadow-2xs cursor-pointer group"
-            >
+            <ArchitecturalButton href="#demo">
               <span className="font-mono text-xs sm:text-[13px] uppercase tracking-wider font-medium">
                 Learn more about architecture
               </span>
               <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-            </a>
+            </ArchitecturalButton>
           </motion.div>
 
-          {/* Subtitle Divider with Official Amethyst Logo Icon Badge */}
-          <div className="mt-20 sm:mt-28 pt-8 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="relative flex items-center justify-center w-7 h-7 rounded-full border border-black/15 bg-white shadow-2xs p-1">
-                <img src="/logo.svg" alt="Amethyst" className="w-3.5 h-3.5 object-contain" />
-              </div>
-              <span className="font-body text-xs sm:text-sm font-semibold uppercase tracking-wider text-neutral-500">
-                From local execution, clarity emerges
-              </span>
-            </div>
-          </div>
-
           {/* =================================================================
-              KINETIC METRIC STATS TICKERS (Slow Animated Numbers & Expanding Lines)
+              EXTENDED KINETIC METRIC STATS RUNWAY
+              Generous py-20 sm:py-28 spacing gives a long, unhurried scroll track
              ================================================================= */}
-          <div className="flex flex-col divide-y divide-black/[0.08] mt-6">
+          <div className="flex flex-col divide-y divide-black/[0.08] mt-24 sm:mt-36">
             {metrics.map((item, idx) => (
               <motion.div
                 key={item.label}
@@ -176,7 +214,7 @@ export default function AboutIntroSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 1.1, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className="py-12 sm:py-16 flex flex-col group relative"
+                className="py-20 sm:py-28 flex flex-col group relative"
               >
                 {/* Kinetic Expanding Accent Line */}
                 <motion.div

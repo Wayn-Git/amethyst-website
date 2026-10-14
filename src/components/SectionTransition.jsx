@@ -66,20 +66,20 @@ const TILT = 7; // deg of rotateX at the peak
 const REACH = 104; // % of height travelled; just over 100 so cards fully clear
 const PERSPECTIVE = 1600; // px
 
-// Timeline, in seconds. Edit these to retime anything; `duration` rescales all.
+// Timeline, in seconds. Scaled to a crisp 1.0s duration for punchy, responsive section switching.
 const TL = {
-  total: 1.9,
-  recede: [0.0, 0.4],
-  travel: [0.13, 1.0],
-  tiltOut: [0.08, 0.95],
-  tiltIn: [0.25, 1.5],
-  dimOut: [0.13, 0.9],
-  dimIn: [0.4, 1.9],
-  exhale: [0.25, 1.9],
-  dock: [0.8, 1.9], // the slow landing
-  hudIn: [0.1, 0.35],
-  hudOut: [1.6, 1.9],
-  reveal: 0.95, // when the new section's own entrances may begin
+  total: 1.0,
+  recede: [0.0, 0.22],
+  travel: [0.08, 0.55],
+  tiltOut: [0.05, 0.5],
+  tiltIn: [0.15, 0.8],
+  dimOut: [0.08, 0.5],
+  dimIn: [0.22, 1.0],
+  exhale: [0.15, 1.0],
+  dock: [0.45, 1.0], // the crisp landing
+  hudIn: [0.05, 0.2],
+  hudOut: [0.8, 1.0],
+  reveal: 0.5, // when the new section's own entrances may begin
 };
 
 // ─── Math helpers ──────────────────────────────────────────────────────────
@@ -200,27 +200,23 @@ export const useLanded = () => useContext(PhaseContext) !== 'moving';
 
 // ─── One page of the deck ──────────────────────────────────────────────────
 function Layer({ role, phase, scrollY, styles, children }) {
-  const moving = role !== 'idle';
-  if (!moving) {
-    return (
-      <div className="relative w-full min-h-screen bg-[#F7F7F5]">
-        <PhaseContext.Provider value={phase}>{children}</PhaseContext.Provider>
-      </div>
-    );
-  }
-
   const isFrom = role === 'from';
   const isTo = role === 'to';
+  const moving = role !== 'idle';
   const cardStyle = isFrom ? styles.from : isTo ? styles.to : IDLE_CARD;
 
   return (
     <motion.div
-      className="absolute inset-0 isolate overflow-hidden origin-center bg-[#F7F7F5] ring-1 ring-white/10 shadow-[0_50px_140px_-30px_rgba(0,0,0,0.85)]"
+      className={
+        moving
+          ? "absolute inset-0 isolate overflow-hidden origin-center bg-[#F7F7F5] ring-1 ring-white/10 shadow-[0_50px_140px_-30px_rgba(0,0,0,0.85)]"
+          : "relative w-full min-h-screen bg-[#F7F7F5]"
+      }
       style={{
         ...cardStyle,
         zIndex: isTo ? 2 : 1,
-        willChange: 'transform',
-        backfaceVisibility: 'hidden',
+        willChange: moving ? 'transform' : undefined,
+        backfaceVisibility: moving ? 'hidden' : undefined,
       }}
     >
       {/* The outgoing page keeps showing exactly what was on screen. */}
@@ -236,14 +232,16 @@ function Layer({ role, phase, scrollY, styles, children }) {
         </motion.div>
       </div>
 
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-[999]"
-        style={{
-          background: OBSIDIAN,
-          opacity: isFrom ? styles.fromDim : styles.toDim,
-        }}
-      />
+      {moving && (
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-[999]"
+          style={{
+            background: OBSIDIAN,
+            opacity: isFrom ? styles.fromDim : styles.toDim,
+          }}
+        />
+      )}
     </motion.div>
   );
 }
@@ -258,6 +256,7 @@ export default function SectionTransition({
   accent = '#8B7CF6',
   zIndex = 30,
   onSettled,
+  onTransitionChange,
 }) {
   const reduceMotion = useReducedMotion();
   const [shown, setShown] = useState(currentSection); // what is committed
@@ -269,6 +268,10 @@ export default function SectionTransition({
   useEffect(() => {
     settledRef.current = onSettled;
   });
+
+  useEffect(() => {
+    onTransitionChange?.(run !== null);
+  }, [run, onTransitionChange]);
 
   // Master clock + direction, and every value derived from them.
   const progress = useMotionValue(0);

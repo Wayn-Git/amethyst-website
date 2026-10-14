@@ -135,7 +135,7 @@ export default function NotFound({ onNavigateHome }) {
           <button
             type="button"
             onClick={handleReturnHome}
-            className="w-full sm:w-auto h-11 px-6 rounded-full bg-white hover:bg-neutral-100 text-[#0E131F] font-heading font-medium text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg cursor-pointer"
+            className="w-full sm:w-auto h-11 px-6 rounded-xl bg-white hover:bg-neutral-100 text-[#0E131F] font-heading font-medium text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Runway</span>
