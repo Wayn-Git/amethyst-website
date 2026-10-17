@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'motion/react';
 
 // =========================================================================
 // PRYZM PROCEDURAL FILM GRAIN OVERLAY
