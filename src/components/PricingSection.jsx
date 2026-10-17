@@ -10,12 +10,11 @@ import {
   Terminal,
   Cloud,
   Users,
-  Shield,
   HelpCircle,
+  Server,
+  Zap,
 } from 'lucide-react';
 import { InViewTitle } from './ui/InViewTitle';
-import BorderBeam from './ui/BorderBeam';
-import AnimatedShinyText from './ui/AnimatedShinyText';
 import {
   LocalEngineSkeleton,
   CloudRelaySkeleton,
@@ -50,34 +49,42 @@ function PryzmTextureOverlay() {
   );
 }
 
-// Frequently Asked Questions tailored to Amethyst architecture
+// Frequently Asked Questions tailored to Amethyst's self-hosted, 100% free model
 const PRICING_FAQS = [
   {
-    q: 'Can I use Amethyst completely free forever with zero cloud connection?',
-    a: 'Yes, 100%. Amethyst is open source under the permissive MIT license. When you clone and run it locally on macOS, Linux, or Windows, you can connect it to local Ollama or LM Studio models with zero cost, zero tracking, and zero telemetry.',
+    q: 'Is Amethyst completely free and open source?',
+    a: 'Yes, 100%. Amethyst is free software licensed under the permissive MIT license. There are no paywalls, closed-source enterprise tiers, or locked features. Every single line of code is open source and runs entirely under your own control.',
   },
   {
-    q: 'Do I have to purchase an AI subscription if I upgrade to Cloud Pro?',
-    a: 'No. Cloud Pro covers the managed 24/7 Cloudflare D1 relay worker, multi-device encrypted sync, and task-aware search routing. You can continue running 100% free local models, or bring your own API keys for any of Amethyst’s 21 supported cloud model providers.',
+    q: 'How does the Always-On Relay work if Amethyst is self-hosted?',
+    a: 'The relay is a lightweight Cloudflare Worker with a D1 database (found in the relay/ folder of the repository). It runs 24/7 on Cloudflare’s generous Free Tier (100,000 requests/day, 10 GB D1 storage for $0). It buffers incoming links and notes while your machine sleeps, and syncs them as soon as you open your laptop.',
   },
   {
-    q: 'How does the Cloudflare Relay capture data while my laptop is asleep?',
-    a: 'The lightweight Cloudflare Worker buffers incoming links, notes, Instagram mentions, and mobile share-sheet items. The moment your primary machine wakes up, Amethyst pulls down the buffered items, embeds them with sqlite-vec, and commits them to your local markdown vault.',
+    q: 'Can always-on hosting incur any costs?',
+    a: 'Amethyst itself costs $0. For 99% of personal users, deploying the Cloudflare Worker costs $0 on Cloudflare’s free tier. If you prefer hosting a dedicated 24/7 Linux server or VPS instead of serverless, you only pay your chosen VPS provider (e.g. $3–$5/mo on Hetzner or DigitalOcean), or $0 if you run it on a Raspberry Pi or old home PC.',
   },
   {
-    q: 'Can I self-host the Cloudflare Relay instead of using managed Cloud Pro?',
-    a: 'Yes! The full Cloudflare Worker code and deployment scripts are in the open-source repository under the relay/ directory. Cloud Pro is simply our turn-key, managed infrastructure for users who want zero devops configuration.',
+    q: 'Do I have to pay for LLM inference or API keys?',
+    a: 'Not if you don’t want to! You can run local open-weight models (Llama 3, DeepSeek, Mistral) with Ollama or LM Studio completely offline with zero API costs. If you prefer frontier models like Claude 3.5 Sonnet or GPT-4o, you can bring your own direct API keys and pay only wholesale token rates directly to the provider.',
   },
   {
-    q: 'How does the Deterministic Permission Gate protect my files and terminal?',
-    a: 'Every mutating operation requires explicit approval before executing. In Amethyst, approving a read operation never approves a write operation. You see the exact tool, file path, and command arguments in the live streaming trace before deciding to approve or deny.',
+    q: 'Can our company run Amethyst in an air-gapped corporate network?',
+    a: 'Yes. Because Amethyst is self-hosted, you can package and deploy it inside an isolated VPC, on-premise hardware, or an intranet with no external internet access. It uses local SQLite, local vector search, and local models with zero telemetry.',
   },
 ];
 
 export default function PricingSection({ onBackHome }) {
-  const [isAnnual, setIsAnnual] = useState(true);
+  // Collapsed by default so users can choose to open cards to learn more
+  const [expandedCards, setExpandedCards] = useState({});
   const [isMatrixExpanded, setIsMatrixExpanded] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
+
+  const toggleCard = (cardId) => {
+    setExpandedCards((prev) => ({
+      ...prev,
+      [cardId]: !prev[cardId],
+    }));
+  };
 
   const toggleFaq = (index) => {
     setOpenFaqIndex((prev) => (prev === index ? null : index));
@@ -101,9 +108,9 @@ export default function PricingSection({ onBackHome }) {
           Soft celestial gradients + subtle procedural paper grain (pryzm.design/gallery)
          ===================================================================== */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[550px] bg-[radial-gradient(ellipse_at_top,rgba(135,63,255,0.08),transparent_70%)]" />
-        <div className="absolute top-[400px] -left-40 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(185,200,242,0.1),transparent_65%)]" />
-        <div className="absolute top-[800px] -right-40 w-[650px] h-[650px] bg-[radial-gradient(circle,rgba(213,242,120,0.06),transparent_65%)]" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[550px] bg-[radial-gradient(ellipse_at_top,rgba(135,63,255,0.06),transparent_70%)]" />
+        <div className="absolute top-[400px] -left-40 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(185,200,242,0.08),transparent_65%)]" />
+        <div className="absolute top-[800px] -right-40 w-[650px] h-[650px] bg-[radial-gradient(circle,rgba(213,242,120,0.05),transparent_65%)]" />
       </div>
       <PryzmTextureOverlay />
 
@@ -122,528 +129,520 @@ export default function PricingSection({ onBackHome }) {
           </button>
 
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-black/[0.06] font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#181F2F]/70 shadow-2xs">
-            <span className="w-2 h-2 rounded-[2px] bg-[#873FFF] shadow-[0_0_8px_rgba(135,63,255,0.45)] inline-block shrink-0" />
-            <span>LOCAL-FIRST · MIT OPEN SOURCE</span>
+            <span className="w-2 h-2 rounded-[2px] bg-[#873FFF] inline-block shrink-0" />
+            <span>100% FREE · FULLY SELF-HOSTED</span>
           </div>
         </div>
 
         {/* =====================================================================
-            EDITORIAL HERO TITLE + BILLING FREQUENCY TOGGLE
+            EDITORIAL HERO TITLE
            ===================================================================== */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-12 sm:pt-16 pb-14 sm:pb-20">
-          <div className="space-y-4 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#873FFF]/10 border border-[#873FFF]/20 text-[#873FFF] font-mono text-[10.5px] uppercase tracking-widest font-semibold">
-              <Sparkles className="w-3 h-3" />
-              <span>TRANSPARENT ARCHITECTURE</span>
+        <div className="pt-12 sm:pt-16 pb-12 sm:pb-16 max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#873FFF]/10 border border-[#873FFF]/20 text-[#873FFF] font-mono text-[10.5px] uppercase tracking-widest font-semibold mb-4">
+            <Sparkles className="w-3 h-3" />
+            <span>ZERO SOFTWARE COSTS</span>
+          </div>
+
+          <InViewTitle
+            as="h1"
+            variant="word"
+            initialInView={true}
+            text="100% Free and self-hosted. You own your compute."
+            className="font-heading font-normal text-3xl sm:text-5xl lg:text-6xl text-[#181F2F] tracking-tight leading-[1.08]"
+          />
+
+          <p className="font-body text-base sm:text-lg text-[#181F2F]/70 leading-relaxed pt-3">
+            Amethyst has no subscriptions, licenses, or locked tiers. Run it for $0 on your machine with Ollama, or deploy an always-on 24/7 background relay using Cloudflare’s free tier.{' '}
+            <a
+              href="#comparison-matrix"
+              onClick={scrollToComparison}
+              className="font-medium text-[#181F2F] hover:text-[#873FFF] inline-flex items-center gap-1 underline underline-offset-4 decoration-black/20 hover:decoration-[#873FFF] transition-colors cursor-pointer"
+            >
+              detailed architecture breakdown
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </p>
+        </div>
+
+        {/* =====================================================================
+            3 SELF-HOSTED DEPLOYMENT MODELS
+            Clean, collapsed cards by default with interactive expand-to-learn-more
+           ===================================================================== */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
+          {/* ================================================================
+              CARD 1: LOCAL WORKSTATION (Single Machine · $0 / mo)
+             ================================================================ */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={enter(0.65, enterAt(0, 0.1))}
+            whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
+            className="flex flex-col rounded-[22px] p-6 sm:p-7 bg-white border border-black/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.08)] transition-all duration-300 relative overflow-hidden"
+          >
+            {/* Header: Glyph, Title, Price, Summary */}
+            <div className="flex items-center justify-between mb-3">
+              <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[#181F2F]">
+                <Terminal className="w-5 h-5" />
+              </div>
+              <span className="rounded-md px-2 py-0.5 bg-neutral-100 border border-black/[0.06] text-neutral-600 font-mono text-[10px] uppercase font-medium">
+                MIT LICENSE
+              </span>
             </div>
 
-            <InViewTitle
-              as="h1"
-              variant="word"
-              initialInView={true}
-              text="Free and local-first forever. Powerful cloud scale when you want it."
-              className="font-heading font-normal text-3xl sm:text-5xl lg:text-6xl text-[#181F2F] tracking-tight leading-[1.08]"
-            />
+            <h2 className="font-heading font-semibold text-2xl text-[#181F2F] tracking-tight">
+              Local Machine
+            </h2>
 
-            <p className="font-body text-base sm:text-lg text-[#181F2F]/70 leading-relaxed pt-1">
-              Amethyst runs entirely on your machine at zero cost with Ollama, your local markdown vault, and sqlite-vec. Upgrade to Cloud Pro for 24/7 background relay, multi-device synchronization, and task-aware search.{' '}
+            <div className="flex items-baseline gap-2 mt-1">
+              <span className="font-heading font-normal sm:font-medium text-4xl text-[#181F2F] tracking-tight">
+                $0
+              </span>
+              <span className="font-mono text-xs sm:text-sm text-[#181F2F]/60">
+                · Free Forever
+              </span>
+            </div>
+
+            <div className="mt-2 py-1 px-2.5 rounded-lg bg-neutral-50 border border-black/[0.04] font-mono text-[11px] text-neutral-600 flex items-center justify-between">
+              <span>Hosting Cost:</span>
+              <strong className="text-emerald-700 font-semibold">$0.00 (On-device)</strong>
+            </div>
+
+            <p className="font-body text-xs sm:text-sm text-[#181F2F]/70 leading-relaxed mt-3">
+              Complete <strong className="text-[#181F2F] font-semibold">local AI sovereignty</strong> on your laptop or desktop. Zero cloud dependencies.
+            </p>
+
+            {/* Action CTA Button */}
+            <div className="mt-5">
               <a
-                href="#comparison-matrix"
-                onClick={scrollToComparison}
-                className="font-medium text-[#181F2F] hover:text-[#873FFF] inline-flex items-center gap-1 underline underline-offset-4 decoration-black/20 hover:decoration-[#873FFF] transition-colors cursor-pointer"
+                href="https://github.com/Wayn-Git/Amethyst"
+                target="_blank"
+                rel="noreferrer"
+                className="w-full flex items-center justify-center gap-2 rounded-xl py-3 px-4 bg-neutral-100 hover:bg-neutral-200 text-[#181F2F] font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer active:scale-[0.97]"
               >
-                detailed subsystem breakdown
+                <GitHubIcon className="w-4 h-4" />
+                <span>Clone on GitHub</span>
+              </a>
+            </div>
+
+            {/* Expand / Collapse Disclosure Button */}
+            <div className="mt-4 pt-3 border-t border-black/[0.06]">
+              <button
+                type="button"
+                onClick={() => toggleCard('local')}
+                className="w-full py-2 px-3 rounded-xl bg-neutral-50/80 hover:bg-neutral-100 border border-black/[0.04] flex items-center justify-between font-mono text-[11px] text-[#181F2F]/80 uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                <span>{expandedCards['local'] ? 'Hide Architecture' : 'View Architecture & Specs'}</span>
+                {expandedCards['local'] ? (
+                  <ChevronUp className="w-3.5 h-3.5 text-neutral-500" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
+                )}
+              </button>
+            </div>
+
+            {/* Collapsible Architecture & Features Drawer */}
+            <AnimatePresence initial={false}>
+              {expandedCards['local'] && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="pt-4 space-y-4">
+                    <LocalEngineSkeleton />
+
+                    <div className="space-y-2 pt-2">
+                      <div className="font-mono text-[10.5px] uppercase tracking-wider text-neutral-500 font-semibold">
+                        Included Core Features:
+                      </div>
+                      <ul className="space-y-2 text-xs text-[#181F2F]/80">
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>100% Local inference via Ollama & LM Studio</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Unlimited local markdown vault (`~/.amethyst`)</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>sqlite-vec hybrid semantic & keyword search</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Deterministic permission gate on all tool runs</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Embedded OpenCode live coding workspace</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Local MCP server and accessibility protocols</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+
+          {/* ================================================================
+              CARD 2: ALWAYS-ON RELAY (Cloudflare Free Tier or VPS)
+              Clean, prominent, subtle purple hairline border (NO shimmer/beam)
+             ================================================================ */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={enter(0.65, enterAt(1, 0.1))}
+            whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
+            className="flex flex-col rounded-[22px] p-6 sm:p-7 bg-white border-2 border-[#873FFF]/40 hover:border-[#873FFF]/70 shadow-[0_8px_30px_-4px_rgba(135,63,255,0.08)] transition-all duration-300 relative overflow-hidden"
+          >
+            {/* Header: Glyph, Title, Price, Summary */}
+            <div className="flex items-center justify-between mb-3">
+              <div className="w-10 h-10 rounded-xl bg-[#873FFF]/12 text-[#873FFF] flex items-center justify-center">
+                <Cloud className="w-5 h-5" />
+              </div>
+              <span className="rounded-md px-2.5 py-1 bg-[#873FFF]/12 border border-[#873FFF]/25 text-[#873FFF] font-mono text-[9.5px] uppercase tracking-wider font-semibold">
+                POPULAR SETUP
+              </span>
+            </div>
+
+            <h2 className="font-heading font-semibold text-2xl text-[#181F2F] tracking-tight flex items-center gap-2">
+              <span>Always-On Relay</span>
+              <Zap className="w-4 h-4 text-[#873FFF]" />
+            </h2>
+
+            <div className="flex items-baseline gap-2 mt-1">
+              <span className="font-heading font-normal sm:font-medium text-4xl text-[#181F2F] tracking-tight">
+                $0
+              </span>
+              <span className="font-mono text-xs sm:text-sm text-[#181F2F]/60">
+                · Free Software
+              </span>
+            </div>
+
+            <div className="mt-2 py-1 px-2.5 rounded-lg bg-[#873FFF]/8 border border-[#873FFF]/20 font-mono text-[11px] text-[#181F2F] flex items-center justify-between">
+              <span>Hosting Cost:</span>
+              <strong className="text-[#873FFF] font-semibold">$0 Cloudflare Free Tier</strong>
+            </div>
+
+            <p className="font-body text-xs sm:text-sm text-[#181F2F]/70 leading-relaxed mt-3">
+              Buffers incoming links, notes, and messages 24/7 on <strong className="text-[#181F2F] font-semibold">Cloudflare D1</strong> while your laptop sleeps.
+            </p>
+
+            {/* Action CTA Button */}
+            <div className="mt-5">
+              <a
+                href="https://github.com/Wayn-Git/Amethyst/tree/master/relay"
+                target="_blank"
+                rel="noreferrer"
+                className="w-full flex items-center justify-center gap-2 rounded-xl py-3 px-4 bg-[#18202F] hover:bg-[#0E131F] text-white font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer active:scale-[0.97] shadow-sm"
+              >
+                <span>View Relay Worker Setup</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
+            </div>
+
+            {/* Expand / Collapse Disclosure Button */}
+            <div className="mt-4 pt-3 border-t border-black/[0.06]">
+              <button
+                type="button"
+                onClick={() => toggleCard('relay')}
+                className="w-full py-2 px-3 rounded-xl bg-[#873FFF]/8 hover:bg-[#873FFF]/12 border border-[#873FFF]/20 flex items-center justify-between font-mono text-[11px] text-[#873FFF] uppercase tracking-wider transition-colors cursor-pointer font-semibold"
+              >
+                <span>{expandedCards['relay'] ? 'Hide Architecture' : 'View Architecture & Specs'}</span>
+                {expandedCards['relay'] ? (
+                  <ChevronUp className="w-3.5 h-3.5 text-[#873FFF]" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5 text-[#873FFF]" />
+                )}
+              </button>
+            </div>
+
+            {/* Collapsible Architecture & Features Drawer */}
+            <AnimatePresence initial={false}>
+              {expandedCards['relay'] && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="pt-4 space-y-4">
+                    <CloudRelaySkeleton />
+
+                    <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-600/20 text-xs text-amber-900 leading-relaxed font-body">
+                      <strong className="font-semibold block font-mono text-[10.5px] uppercase mb-1">
+                        Hosting Cost Note:
+                      </strong>
+                      Runs on Cloudflare Worker & D1 Free Tier (100k requests/day & 10 GB storage for $0). If you prefer running your own 24/7 VPS instead, server hosting typically costs ~$3–$5/mo.
+                    </div>
+
+                    <div className="space-y-2 pt-1">
+                      <div className="font-mono text-[10.5px] uppercase tracking-wider text-[#873FFF] font-semibold">
+                        Relay Capabilities:
+                      </div>
+                      <ul className="space-y-2 text-xs text-[#181F2F]">
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#873FFF]/15 text-[#873FFF] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>24/7 background capture from phone share sheet</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#873FFF]/15 text-[#873FFF] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Multi-device encrypted sync across mobile & desktop</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#873FFF]/15 text-[#873FFF] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Task-aware search router (Exa, Tavily, Firecrawl)</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#873FFF]/15 text-[#873FFF] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Whisper speech-to-text audio enrichment</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#873FFF]/15 text-[#873FFF] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Instagram webhook & browser bookmark capture</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#873FFF]/15 text-[#873FFF] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Complete open-source `relay/` deployment scripts</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+
+          {/* ================================================================
+              CARD 3: TEAM & STUDIO (Intranet / Private VPC)
+             ================================================================ */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={enter(0.65, enterAt(2, 0.1))}
+            whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
+            className="flex flex-col rounded-[22px] p-6 sm:p-7 bg-white border border-black/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.08)] transition-all duration-300 relative overflow-hidden"
+          >
+            {/* Header: Glyph, Title, Price, Summary */}
+            <div className="flex items-center justify-between mb-3">
+              <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[#181F2F]">
+                <Users className="w-5 h-5" />
+              </div>
+              <span className="rounded-md px-2 py-0.5 bg-neutral-100 border border-black/[0.06] text-neutral-600 font-mono text-[10px] uppercase font-medium">
+                MULTI-SEAT
+              </span>
+            </div>
+
+            <h2 className="font-heading font-semibold text-2xl text-[#181F2F] tracking-tight">
+              Team Enclave
+            </h2>
+
+            <div className="flex items-baseline gap-2 mt-1">
+              <span className="font-heading font-normal sm:font-medium text-4xl text-[#181F2F] tracking-tight">
+                $0
+              </span>
+              <span className="font-mono text-xs sm:text-sm text-[#181F2F]/60">
+                · Free Software
+              </span>
+            </div>
+
+            <div className="mt-2 py-1 px-2.5 rounded-lg bg-neutral-50 border border-black/[0.04] font-mono text-[11px] text-neutral-600 flex items-center justify-between">
+              <span>Hosting Cost:</span>
+              <strong className="text-blue-700 font-semibold">Your Intranet / VPC</strong>
+            </div>
+
+            <p className="font-body text-xs sm:text-sm text-[#181F2F]/70 leading-relaxed mt-3">
+              Shared <strong className="text-[#181F2F] font-semibold">team knowledge vaults</strong>, connector policy governance, and multi-user audit trails.
             </p>
-          </div>
 
-          {/* BILLING FREQUENCY TOGGLE (Squircle Pill Switch with Framer Motion spring) */}
-          <div className="flex items-center gap-3 self-start lg:self-end shrink-0">
-            <div className="p-1 rounded-xl bg-[#ECEEEA] border border-black/[0.06] flex items-center gap-1 shadow-2xs relative">
+            {/* Action CTA Button */}
+            <div className="mt-5">
               <button
                 type="button"
-                onClick={() => setIsAnnual(false)}
-                className={`relative z-10 rounded-lg px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors duration-200 cursor-pointer ${
-                  !isAnnual
-                    ? 'text-white font-semibold'
-                    : 'text-[#181F2F]/70 hover:text-[#181F2F]'
-                }`}
+                onClick={onBackHome}
+                className="w-full flex items-center justify-center gap-2 rounded-xl py-3 px-4 bg-neutral-100 hover:bg-neutral-200 text-[#181F2F] font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer active:scale-[0.97]"
               >
-                {!isAnnual && (
-                  <motion.div
-                    layoutId="pricing-billing-switch"
-                    transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                    className="absolute inset-0 bg-[#18202F] rounded-lg shadow-xs"
-                  />
-                )}
-                <span className="relative z-10">Monthly</span>
+                <span>Read Self-Hosted Guide</span>
               </button>
+            </div>
 
+            {/* Expand / Collapse Disclosure Button */}
+            <div className="mt-4 pt-3 border-t border-black/[0.06]">
               <button
                 type="button"
-                onClick={() => setIsAnnual(true)}
-                className={`relative z-10 rounded-lg px-4 py-2 font-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-colors duration-200 cursor-pointer ${
-                  isAnnual
-                    ? 'text-white font-semibold'
-                    : 'text-[#181F2F]/70 hover:text-[#181F2F]'
-                }`}
+                onClick={() => toggleCard('team')}
+                className="w-full py-2 px-3 rounded-xl bg-neutral-50/80 hover:bg-neutral-100 border border-black/[0.04] flex items-center justify-between font-mono text-[11px] text-[#181F2F]/80 uppercase tracking-wider transition-colors cursor-pointer"
               >
-                {isAnnual && (
-                  <motion.div
-                    layoutId="pricing-billing-switch"
-                    transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                    className="absolute inset-0 bg-[#18202F] rounded-lg shadow-xs"
-                  />
+                <span>{expandedCards['team'] ? 'Hide Architecture' : 'View Architecture & Specs'}</span>
+                {expandedCards['team'] ? (
+                  <ChevronUp className="w-3.5 h-3.5 text-neutral-500" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
                 )}
-                <span className="relative z-10">Annually</span>
-                <span className="relative z-10 rounded-md px-1.5 py-0.5 text-[9.5px] font-mono tracking-wide uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold">
-                  Save 20%
-                </span>
               </button>
             </div>
-          </div>
-        </div>
 
-        {/* ===================================================================
-            3 CORE AMETHYST TIERS GRID
-            Desktop: 3 columns with Cloud Pro centered and highlighted
-            Mobile: Cloud Pro card placed first via order-first
-           =================================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-          {/* ================================================================
-              TIER 1: COMMUNITY (100% Free & Open Source)
-             ================================================================ */}
-          <motion.div
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={enter(0.7, enterAt(0, 0.12))}
-            whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
-            className="flex flex-col justify-between rounded-[22px] p-6 sm:p-8 bg-white border border-black/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_38px_-8px_rgba(0,0,0,0.09)] transition-all duration-300 relative overflow-hidden"
-          >
-            <div>
-              {/* Header block (fixed height for baseline alignment) */}
-              <div className="min-h-[145px] flex flex-col justify-between mb-6">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[#181F2F]">
-                      <Terminal className="w-5 h-5" />
-                    </div>
-                    <span className="rounded-md px-2 py-0.5 bg-neutral-100 border border-black/[0.06] text-neutral-600 font-mono text-[10px] uppercase font-medium">
-                      MIT LICENSE
-                    </span>
-                  </div>
-
-                  <h2 className="font-heading font-semibold text-2xl text-[#181F2F] tracking-tight">
-                    Community
-                  </h2>
-
-                  <div className="flex items-baseline gap-2 mt-1">
-                    <span className="font-heading font-normal sm:font-medium text-4xl text-[#181F2F] tracking-tight">
-                      Free
-                    </span>
-                    <span className="font-mono text-xs sm:text-sm text-[#181F2F]/60">
-                      · $0 forever
-                    </span>
-                  </div>
-                </div>
-                <p className="font-body text-xs sm:text-sm text-[#181F2F]/70 leading-relaxed pt-2">
-                  Complete <strong className="text-[#181F2F] font-semibold">local AI sovereignty</strong> on your own hardware. Zero cloud dependencies.
-                </p>
-              </div>
-
-              {/* Action Button: Rounded-xl secondary */}
-              <div className="mb-6">
-                <a
-                  href="https://github.com/Wayn-Git/Amethyst"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full flex items-center justify-center gap-2 rounded-xl py-3 px-4 bg-neutral-100 hover:bg-neutral-200 text-[#181F2F] font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer active:scale-[0.97]"
+            {/* Collapsible Architecture & Features Drawer */}
+            <AnimatePresence initial={false}>
+              {expandedCards['team'] && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
                 >
-                  <GitHubIcon className="w-4 h-4" />
-                  <span>Clone on GitHub</span>
-                </a>
-              </div>
+                  <div className="pt-4 space-y-4">
+                    <TeamVaultSkeleton />
 
-              {/* Architectural Grey Wireframe Skeleton */}
-              <div className="mb-6">
-                <LocalEngineSkeleton />
-              </div>
-
-              {/* Feature Checklist */}
-              <div className="space-y-3 pt-4 border-t border-black/[0.06]">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-[#181F2F]/55 font-semibold">
-                  Included Core Features:
-                </div>
-                <ul className="space-y-2.5">
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>100% Local offline inference via Ollama</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Unlimited local markdown vault storage</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>sqlite-vec hybrid semantic & keyword search</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Deterministic permission gate on all operations</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Embedded OpenCode live coding session</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Local Model Context Protocol (MCP) server support</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* ================================================================
-              TIER 2: CLOUD PRO (Recommended Tier - Highlighted Amethyst Purple)
-              Elevated, BorderBeam rotating squircle, recommended badge
-             ================================================================ */}
-          <motion.div
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={enter(0.7, enterAt(1, 0.12))}
-            whileHover={{ y: -8, transition: { duration: 0.25, ease: 'easeOut' } }}
-            className="flex flex-col justify-between rounded-[22px] p-6 sm:p-8 bg-white border-2 border-[#873FFF]/50 hover:border-[#873FFF] transition-all duration-300 shadow-[0_12px_42px_-6px_rgba(135,63,255,0.14)] relative overflow-hidden order-first lg:order-none lg:-translate-y-2.5"
-          >
-            {/* Rotating Squircle Border Light Beam (MagicUI/Pryzm style) */}
-            <BorderBeam
-              size={90}
-              duration={7}
-              delay={0}
-              colorFrom="#873FFF"
-              colorTo="#B9C8F2"
-              borderWidth={2}
-            />
-
-            {/* Subtle Brand Purple Ambient Wash in Corner */}
-            <div className="absolute top-0 right-0 w-52 h-52 bg-[radial-gradient(circle_at_top_right,rgba(135,63,255,0.12),transparent_70%)] pointer-events-none" />
-
-            <div>
-              {/* Header block with Recommended Squircle Badge */}
-              <div className="min-h-[145px] flex flex-col justify-between mb-6">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#873FFF]/12 text-[#873FFF] flex items-center justify-center">
-                      <Cloud className="w-5 h-5" />
+                    <div className="space-y-2 pt-2">
+                      <div className="font-mono text-[10.5px] uppercase tracking-wider text-neutral-500 font-semibold">
+                        Team Architecture:
+                      </div>
+                      <ul className="space-y-2 text-xs text-[#181F2F]/80">
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Shared team vaults & collective organization memory</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Centralized MCP server auth (GitHub, Slack, Workspace)</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Audit compliance trails and permission decision streams</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Scheduled team morning briefings & digests</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>Role-based access controls across connected tools</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <span className="w-3.5 h-3.5 rounded-[3px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span>100% air-gappable on isolated internal networks</span>
+                        </li>
+                      </ul>
                     </div>
-                    <span className="rounded-md px-2.5 py-1 bg-[#873FFF]/12 border border-[#873FFF]/30 text-[#873FFF] font-mono text-[9.5px] uppercase tracking-wider font-semibold">
-                      RECOMMENDED
-                    </span>
                   </div>
-
-                  <h2 className="font-heading font-semibold text-2xl text-[#181F2F] tracking-tight flex items-center gap-2">
-                    <span>Cloud Pro</span>
-                    <Sparkles className="w-4 h-4 text-[#873FFF]" />
-                  </h2>
-
-                  <div className="flex items-baseline gap-2 mt-1">
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={isAnnual ? 'annual-price' : 'monthly-price'}
-                        initial={{ opacity: 0, y: -8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 8 }}
-                        transition={{ duration: 0.2 }}
-                        className="font-heading font-normal sm:font-medium text-4xl text-[#181F2F] tracking-tight inline-block"
-                      >
-                        {isAnnual ? '$15' : '$19'}
-                      </motion.span>
-                    </AnimatePresence>
-                    <span className="font-mono text-xs sm:text-sm text-[#181F2F]/60">
-                      / mo
-                    </span>
-                    {isAnnual && (
-                      <span className="font-mono text-[11px] text-[#873FFF] font-medium ml-auto">
-                        Billed $180/yr (Save $48)
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <p className="font-body text-xs sm:text-sm text-[#181F2F]/70 leading-relaxed pt-2">
-                  Always-on <strong className="text-[#181F2F] font-semibold">background relay</strong>, multi-device sync, and managed search.
-                </p>
-              </div>
-
-              {/* Action Button: Dark Primary Squircle with Purple Accent */}
-              <div className="mb-6">
-                <button
-                  type="button"
-                  onClick={onBackHome}
-                  className="w-full rounded-xl py-3.5 px-4 bg-[#18202F] hover:bg-[#0E131F] text-white font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer active:scale-[0.97] shadow-sm flex items-center justify-center gap-2 group"
-                >
-                  <AnimatedShinyText className="text-white">Start 14-Day Free Pro Trial</AnimatedShinyText>
-                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-white/80" />
-                </button>
-              </div>
-
-              {/* Architectural Grey Wireframe Skeleton */}
-              <div className="mb-6">
-                <CloudRelaySkeleton />
-              </div>
-
-              {/* Feature Checklist */}
-              <div className="space-y-3 pt-4 border-t border-black/[0.06]">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-[#873FFF] font-semibold flex items-center justify-between">
-                  <span>Pro Capabilities:</span>
-                  <span className="text-[10px] text-neutral-400 font-mono">EVERYTHING IN COMMUNITY, PLUS:</span>
-                </div>
-                <ul className="space-y-2.5">
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#873FFF]/15 border border-[#873FFF]/30 text-[#873FFF] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span className="font-medium">24/7 Managed Cloudflare Relay Worker</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#873FFF]/15 border border-[#873FFF]/30 text-[#873FFF] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Multi-device encrypted sync across laptops & mobile</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#873FFF]/15 border border-[#873FFF]/30 text-[#873FFF] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Task-Aware Search Router (Exa / Tavily / Firecrawl)</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#873FFF]/15 border border-[#873FFF]/30 text-[#873FFF] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Hosted Whisper speech-to-text audio enrichment</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#873FFF]/15 border border-[#873FFF]/30 text-[#873FFF] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Automated daily encrypted vault backups</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#873FFF]/15 border border-[#873FFF]/30 text-[#873FFF] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Priority developer Discord channel & preview builds</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* ================================================================
-              TIER 3: TEAM ($49 / seat / mo or $39 annual)
-             ================================================================ */}
-          <motion.div
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={enter(0.7, enterAt(2, 0.12))}
-            whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
-            className="flex flex-col justify-between rounded-[22px] p-6 sm:p-8 bg-white border border-black/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_38px_-8px_rgba(0,0,0,0.09)] transition-all duration-300 relative overflow-hidden"
-          >
-            <div>
-              {/* Header block (fixed height for baseline alignment) */}
-              <div className="min-h-[145px] flex flex-col justify-between mb-6">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[#181F2F]">
-                      <Users className="w-5 h-5" />
-                    </div>
-                    <span className="rounded-md px-2 py-0.5 bg-neutral-100 border border-black/[0.06] text-neutral-600 font-mono text-[10px] uppercase font-medium">
-                      MULTI-SEAT
-                    </span>
-                  </div>
-
-                  <h2 className="font-heading font-semibold text-2xl text-[#181F2F] tracking-tight">
-                    Team
-                  </h2>
-
-                  <div className="flex items-baseline gap-2 mt-1">
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={isAnnual ? 'annual-team-price' : 'monthly-team-price'}
-                        initial={{ opacity: 0, y: -8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 8 }}
-                        transition={{ duration: 0.2 }}
-                        className="font-heading font-normal sm:font-medium text-4xl text-[#181F2F] tracking-tight inline-block"
-                      >
-                        {isAnnual ? '$39' : '$49'}
-                      </motion.span>
-                    </AnimatePresence>
-                    <span className="font-mono text-xs sm:text-sm text-[#181F2F]/60">
-                      / seat / mo
-                    </span>
-                    {isAnnual && (
-                      <span className="font-mono text-[11px] text-[#181F2F]/70 ml-auto">
-                        Billed $468/yr per seat
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <p className="font-body text-xs sm:text-sm text-[#181F2F]/70 leading-relaxed pt-2">
-                  Shared <strong className="text-[#181F2F] font-semibold">team knowledge vaults</strong>, connector policy governance, and audit trails.
-                </p>
-              </div>
-
-              {/* Action Button: Rounded-xl dark */}
-              <div className="mb-6">
-                <button
-                  type="button"
-                  onClick={onBackHome}
-                  className="w-full rounded-xl py-3.5 px-4 bg-[#18202F] hover:bg-[#0E131F] text-white font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer active:scale-[0.97] shadow-2xs"
-                >
-                  Create Team Vault
-                </button>
-              </div>
-
-              {/* Architectural Grey Wireframe Skeleton */}
-              <div className="mb-6">
-                <TeamVaultSkeleton />
-              </div>
-
-              {/* Feature Checklist */}
-              <div className="space-y-3 pt-4 border-t border-black/[0.06]">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-[#181F2F]/55 font-semibold flex items-center justify-between">
-                  <span>Team Additions:</span>
-                  <span className="text-[10px] text-neutral-400 font-mono">EVERYTHING IN PRO, PLUS:</span>
-                </div>
-                <ul className="space-y-2.5">
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span className="font-medium">Shared team vaults & collective memory</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Centralized MCP server auth & OAuth management</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Organization audit trails & permission logging</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Scheduled team morning briefings & digests</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Multi-seat administration & role access controls</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-                    <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>Shared Slack engineering bridge with core team</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         </div>
 
         {/* ===================================================================
-            TIER 4: ENTERPRISE (Full Width Card matching inspiration format)
+            INFRASTRUCTURE TRANSPARENCY CARD: HOW COSTS ACTUALLY WORK
            =================================================================== */}
         <motion.div
-          initial={{ opacity: 0, y: 32 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
-          transition={enter(0.7, 0.15)}
+          transition={enter(0.65, 0.15)}
           className="mt-12 sm:mt-16 rounded-[22px] p-8 sm:p-10 bg-white border border-black/[0.08] shadow-[0_4px_24px_-4px_rgba(0,0,0,0.04)] relative overflow-hidden"
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-black/[0.06]">
             <div>
               <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-neutral-100 font-mono text-[10px] uppercase tracking-wider text-neutral-600 mb-2">
-                <Shield className="w-3 h-3 text-neutral-500" />
-                <span>SELF-HOSTED / AIR-GAPPED VPC</span>
+                <Server className="w-3 h-3 text-neutral-500" />
+                <span>TOTAL COST TRANSPARENCY</span>
               </div>
-              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#181F2F] tracking-tight">
-                Enterprise
+              <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#181F2F] tracking-tight">
+                Zero software license fees. Built on free open standards.
               </h2>
               <p className="mt-2 font-body text-sm sm:text-base text-[#181F2F]/70 max-w-2xl leading-relaxed">
-                Dedicated VPC clusters, air-gapped infrastructure, custom MCP connector development, and security review compliance.
+                We believe your operating system should never hold your knowledge hostage behind monthly subscriptions. Here is how hosting and compute costs work in practice:
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="rounded-xl px-6 py-3.5 bg-[#18202F] hover:bg-[#0E131F] text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all duration-200 cursor-pointer active:scale-[0.97] self-start lg:self-auto shrink-0 shadow-sm"
+            <a
+              href="https://github.com/Wayn-Git/Amethyst"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl px-5 py-3 bg-[#18202F] hover:bg-[#0E131F] text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all duration-200 cursor-pointer active:scale-[0.97] self-start lg:self-auto shrink-0 shadow-sm flex items-center gap-2"
             >
-              Contact Engineering Team
-            </button>
+              <GitHubIcon className="w-4 h-4" />
+              <span>Browse Open Repository</span>
+            </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-6">
-            <div className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-              <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                <Check className="w-2.5 h-2.5 stroke-[3]" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
+            <div className="p-4 rounded-xl bg-neutral-50/80 border border-black/[0.04] space-y-2">
+              <span className="font-mono text-[11px] text-[#873FFF] uppercase font-bold tracking-wider block">
+                1. Amethyst Software
               </span>
-              <span>Air-Gapped & Dedicated VPC Deployment</span>
+              <div className="font-heading font-semibold text-lg text-[#181F2F]">$0.00 / Free Forever</div>
+              <p className="font-body text-xs text-neutral-600 leading-relaxed">
+                MIT Licensed. Every feature, the Director agent, OpenCode integration, and vault is completely free.
+              </p>
             </div>
-            <div className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-              <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                <Check className="w-2.5 h-2.5 stroke-[3]" />
+
+            <div className="p-4 rounded-xl bg-neutral-50/80 border border-black/[0.04] space-y-2">
+              <span className="font-mono text-[11px] text-[#873FFF] uppercase font-bold tracking-wider block">
+                2. Background Relay
               </span>
-              <span>SSO / SAML 2.0 & Okta Integration</span>
+              <div className="font-heading font-semibold text-lg text-[#181F2F]">$0.00 Cloudflare Free Tier</div>
+              <p className="font-body text-xs text-neutral-600 leading-relaxed">
+                Cloudflare Workers & D1 provide 100k requests/day for free. If you prefer a private Linux VPS, expect ~$3–$5/mo.
+              </p>
             </div>
-            <div className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-              <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                <Check className="w-2.5 h-2.5 stroke-[3]" />
+
+            <div className="p-4 rounded-xl bg-neutral-50/80 border border-black/[0.04] space-y-2">
+              <span className="font-mono text-[11px] text-[#873FFF] uppercase font-bold tracking-wider block">
+                3. AI Compute Models
               </span>
-              <span>SOC2 Type II Compliance Documentation Pack</span>
-            </div>
-            <div className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-              <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                <Check className="w-2.5 h-2.5 stroke-[3]" />
-              </span>
-              <span>Bespoke MCP Connector Engineering</span>
-            </div>
-            <div className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-              <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                <Check className="w-2.5 h-2.5 stroke-[3]" />
-              </span>
-              <span>99.99% Uptime SLA & Custom Commercial Terms</span>
-            </div>
-            <div className="flex items-center gap-3 text-xs sm:text-sm text-[#181F2F]/85">
-              <span className="w-4 h-4 rounded-[4px] bg-[#181F2F]/8 text-[#181F2F] flex items-center justify-center shrink-0">
-                <Check className="w-2.5 h-2.5 stroke-[3]" />
-              </span>
-              <span>Direct Founder & Engineering Channel</span>
+              <div className="font-heading font-semibold text-lg text-[#181F2F]">$0.00 Local (or BYOK)</div>
+              <p className="font-body text-xs text-neutral-600 leading-relaxed">
+                Run local models via Ollama at zero cost, or bring your own direct API keys and pay only wholesale token rates.
+              </p>
             </div>
           </div>
         </motion.div>
@@ -662,12 +661,12 @@ export default function PricingSection({ onBackHome }) {
               <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-[2px] bg-[#873FFF]" />
                 <span className="font-heading font-medium text-lg sm:text-xl text-[#181F2F] tracking-tight">
-                  Detailed Capabilities & Architecture Breakdown
+                  Detailed Architecture & Subsystems Breakdown
                 </span>
               </div>
 
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#181F2F]/60">
-                <span>{isMatrixExpanded ? 'Hide Breakdown' : 'Compare All Tiers'}</span>
+                <span>{isMatrixExpanded ? 'Hide Breakdown' : 'Compare Deployments'}</span>
                 {isMatrixExpanded ? (
                   <ChevronUp className="w-4 h-4" />
                 ) : (
@@ -691,16 +690,15 @@ export default function PricingSection({ onBackHome }) {
                       <thead>
                         <tr className="border-b border-black/[0.08] text-[#181F2F]/60 font-mono text-[11px] uppercase tracking-wider">
                           <th className="py-3.5 pr-4 font-medium">Core Subsystem</th>
-                          <th className="py-3.5 px-4 font-medium">Community</th>
-                          <th className="py-3.5 px-4 font-semibold text-[#873FFF]">Cloud Pro</th>
-                          <th className="py-3.5 px-4 font-medium">Team</th>
-                          <th className="py-3.5 pl-4 font-medium">Enterprise</th>
+                          <th className="py-3.5 px-4 font-medium">Local Machine</th>
+                          <th className="py-3.5 px-4 font-semibold text-[#873FFF]">Always-On Relay</th>
+                          <th className="py-3.5 pl-4 font-medium">Team Enclave</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-black/[0.04] text-[#181F2F]/80">
                         {/* Section: Inference & AI Runtime */}
                         <tr className="bg-neutral-50">
-                          <td colSpan={5} className="py-2.5 px-2 font-mono text-[10px] uppercase tracking-widest text-[#873FFF] font-semibold">
+                          <td colSpan={4} className="py-2.5 px-2 font-mono text-[10px] uppercase tracking-widest text-[#873FFF] font-semibold">
                             AI Runtime & Inference Engine
                           </td>
                         </tr>
@@ -708,27 +706,24 @@ export default function PricingSection({ onBackHome }) {
                           <td className="py-3 pr-4 font-medium text-[#181F2F]">Local Model Support (Ollama)</td>
                           <td className="py-3 px-4">Unlimited ($0 fee)</td>
                           <td className="py-3 px-4 text-[#873FFF] font-semibold">Unlimited ($0 fee)</td>
-                          <td className="py-3 px-4">Unlimited ($0 fee)</td>
-                          <td className="py-3 pl-4">Custom Cluster / Air-gapped</td>
+                          <td className="py-3 pl-4">Unlimited ($0 fee)</td>
                         </tr>
                         <tr>
                           <td className="py-3 pr-4 font-medium text-[#181F2F]">Cloud Provider Presets</td>
                           <td className="py-3 px-4">21 Providers (BYO Keys)</td>
-                          <td className="py-3 px-4">21 Providers (BYO Keys)</td>
-                          <td className="py-3 px-4">Centralized Key Vault</td>
-                          <td className="py-3 pl-4">Dedicated Gateway & Keys</td>
+                          <td className="py-3 px-4 text-[#873FFF]">21 Providers (BYO Keys)</td>
+                          <td className="py-3 pl-4">Shared Key Vault</td>
                         </tr>
                         <tr>
                           <td className="py-3 pr-4 font-medium text-[#181F2F]">Director Loop Tracing</td>
                           <td className="py-3 px-4">Live streaming SSE</td>
                           <td className="py-3 px-4 text-[#873FFF]">Live streaming SSE</td>
-                          <td className="py-3 px-4">Live streaming SSE</td>
-                          <td className="py-3 pl-4">Live + Full Trajectory DB</td>
+                          <td className="py-3 pl-4">Live streaming SSE</td>
                         </tr>
 
                         {/* Section: Vault & Retrieval */}
                         <tr className="bg-neutral-50">
-                          <td colSpan={5} className="py-2.5 px-2 font-mono text-[10px] uppercase tracking-widest text-[#873FFF] font-semibold">
+                          <td colSpan={4} className="py-2.5 px-2 font-mono text-[10px] uppercase tracking-widest text-[#873FFF] font-semibold">
                             Vault & Knowledge Storage
                           </td>
                         </tr>
@@ -736,78 +731,63 @@ export default function PricingSection({ onBackHome }) {
                           <td className="py-3 pr-4 font-medium text-[#181F2F]">Vault Format</td>
                           <td className="py-3 px-4">Plain Markdown on disk</td>
                           <td className="py-3 px-4 text-[#873FFF]">Plain Markdown on disk</td>
-                          <td className="py-3 px-4">Shared Markdown Repos</td>
-                          <td className="py-3 pl-4">Enterprise KMS Encryption</td>
+                          <td className="py-3 pl-4">Shared Markdown Repos</td>
                         </tr>
                         <tr>
                           <td className="py-3 pr-4 font-medium text-[#181F2F]">Semantic Indexing</td>
                           <td className="py-3 px-4">sqlite-vec + FTS5</td>
                           <td className="py-3 px-4 text-[#873FFF]">sqlite-vec + FTS5</td>
-                          <td className="py-3 px-4">Multi-seat vector fusion</td>
-                          <td className="py-3 pl-4">Dedicated Vector Database</td>
+                          <td className="py-3 pl-4">sqlite-vec + FTS5</td>
                         </tr>
                         <tr>
                           <td className="py-3 pr-4 font-medium text-[#181F2F]">Permission Checkpoint</td>
                           <td className="py-3 px-4">Deterministic gate</td>
-                          <td className="py-3 px-4">Deterministic gate</td>
-                          <td className="py-3 px-4">Role-based policies (RBAC)</td>
-                          <td className="py-3 pl-4">Custom Approval Workflows</td>
+                          <td className="py-3 px-4 text-[#873FFF]">Deterministic gate</td>
+                          <td className="py-3 pl-4">Role-based policies (RBAC)</td>
                         </tr>
 
                         {/* Section: Sync & Cloud Features */}
                         <tr className="bg-neutral-50">
-                          <td colSpan={5} className="py-2.5 px-2 font-mono text-[10px] uppercase tracking-widest text-[#873FFF] font-semibold">
-                            Background Relay & Cloud Services
+                          <td colSpan={4} className="py-2.5 px-2 font-mono text-[10px] uppercase tracking-widest text-[#873FFF] font-semibold">
+                            Background Relay & Sync
                           </td>
                         </tr>
                         <tr>
                           <td className="py-3 pr-4 font-medium text-[#181F2F]">Cloudflare Relay Worker</td>
-                          <td className="py-3 px-4">Self-deployed (Free)</td>
-                          <td className="py-3 px-4 text-[#873FFF] font-semibold">Managed 24/7 Always-On</td>
-                          <td className="py-3 px-4">Dedicated Worker instance</td>
-                          <td className="py-3 pl-4">VPC Private Cloud Relay</td>
+                          <td className="py-3 px-4">Not deployed</td>
+                          <td className="py-3 px-4 text-[#873FFF] font-semibold">Free Tier (100k req/day)</td>
+                          <td className="py-3 pl-4">Dedicated Intranet Worker</td>
                         </tr>
                         <tr>
                           <td className="py-3 pr-4 font-medium text-[#181F2F]">Multi-Device Sync</td>
-                          <td className="py-3 px-4">Manual CLI / Local</td>
-                          <td className="py-3 px-4 text-[#873FFF]">Realtime encrypted sync</td>
-                          <td className="py-3 px-4">Realtime team sync</td>
-                          <td className="py-3 pl-4">Enterprise device management</td>
+                          <td className="py-3 px-4">Local only</td>
+                          <td className="py-3 px-4 text-[#873FFF]">24/7 Encrypted Sync</td>
+                          <td className="py-3 pl-4">Team Encrypted Mesh</td>
                         </tr>
                         <tr>
                           <td className="py-3 pr-4 font-medium text-[#181F2F]">Web Search Router</td>
-                          <td className="py-3 px-4">BYO API Keys</td>
-                          <td className="py-3 px-4 text-[#873FFF]">Managed (Exa / Firecrawl)</td>
-                          <td className="py-3 px-4">Managed (High Quota)</td>
-                          <td className="py-3 pl-4">Custom Enterprise Search</td>
-                        </tr>
-                        <tr>
-                          <td className="py-3 pr-4 font-medium text-[#181F2F]">Media Transcription</td>
-                          <td className="py-3 px-4">Local Whisper</td>
-                          <td className="py-3 px-4 text-[#873FFF]">Cloud Accelerated Whisper</td>
-                          <td className="py-3 px-4">Cloud Accelerated Whisper</td>
-                          <td className="py-3 pl-4">Dedicated GPU Cluster</td>
+                          <td className="py-3 px-4">BYO API Keys / Keyless</td>
+                          <td className="py-3 px-4 text-[#873FFF]">Exa / Tavily / Firecrawl</td>
+                          <td className="py-3 pl-4">Custom Search Gateway</td>
                         </tr>
 
-                        {/* Section: Developer Tooling & Support */}
+                        {/* Section: Developer Tooling */}
                         <tr className="bg-neutral-50">
-                          <td colSpan={5} className="py-2.5 px-2 font-mono text-[10px] uppercase tracking-widest text-[#873FFF] font-semibold">
-                            Developer Tooling & Support
+                          <td colSpan={4} className="py-2.5 px-2 font-mono text-[10px] uppercase tracking-widest text-[#873FFF] font-semibold">
+                            Developer Tooling & License
                           </td>
                         </tr>
                         <tr>
-                          <td className="py-3 pr-4 font-medium text-[#181F2F]">OpenCode Session Supervisor</td>
-                          <td className="py-3 px-4">Local Process</td>
-                          <td className="py-3 px-4 text-[#873FFF]">Local + Cloud Session Sync</td>
-                          <td className="py-3 px-4">Multi-seat collaborative sessions</td>
-                          <td className="py-3 pl-4">Air-gapped Code Environment</td>
+                          <td className="py-3 pr-4 font-medium text-[#181F2F]">OpenCode Integration</td>
+                          <td className="py-3 px-4">Included ($0)</td>
+                          <td className="py-3 px-4 text-[#873FFF]">Included ($0)</td>
+                          <td className="py-3 pl-4">Included ($0)</td>
                         </tr>
                         <tr>
-                          <td className="py-3 pr-4 font-medium text-[#181F2F]">Support & SLAs</td>
-                          <td className="py-3 px-4">Discord Community</td>
-                          <td className="py-3 px-4 text-[#873FFF]">Priority Developer Discord</td>
-                          <td className="py-3 px-4">Dedicated Slack Channel</td>
-                          <td className="py-3 pl-4">Founders 24/7 + 99.99% SLA</td>
+                          <td className="py-3 pr-4 font-medium text-[#181F2F]">Software License</td>
+                          <td className="py-3 px-4 font-semibold text-emerald-700">MIT Permissive</td>
+                          <td className="py-3 px-4 font-semibold text-emerald-700">MIT Permissive</td>
+                          <td className="py-3 pl-4 font-semibold text-emerald-700">MIT Permissive</td>
                         </tr>
                       </tbody>
                     </table>
@@ -829,7 +809,7 @@ export default function PricingSection({ onBackHome }) {
                 <span>FREQUENTLY ASKED QUESTIONS</span>
               </div>
               <h2 className="font-heading font-normal text-3xl sm:text-4xl text-[#181F2F] tracking-tight">
-                Common questions about Amethyst pricing
+                Self-hosting and deployment questions
               </h2>
             </div>
 
