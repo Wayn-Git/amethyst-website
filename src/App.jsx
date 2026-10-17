@@ -20,6 +20,8 @@ import 'lenis/dist/lenis.css';
 
 
 
+import PricingSection from './components/PricingSection';
+
 export default function App() {
   const lenisRef = useRef(null);
 
@@ -33,6 +35,10 @@ export default function App() {
     (window.location.hash === '#team' ||
       new URLSearchParams(window.location.search).get('section') === 'team')
       ? 'team'
+      : typeof window !== 'undefined' &&
+        (window.location.hash === '#pricing' ||
+          new URLSearchParams(window.location.search).get('section') === 'pricing')
+      ? 'pricing'
       : 'home';
 
   const [activeSection, setActiveSection] = useState(initialSection);
@@ -40,7 +46,7 @@ export default function App() {
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const [bootComplete, setBootComplete] = useState(
-    () => isDirectOpen || initialSection === 'team'
+    () => isDirectOpen || initialSection === 'team' || initialSection === 'pricing'
   );
   const [isNotFound, setIsNotFound] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -118,7 +124,9 @@ export default function App() {
   useEffect(() => {
     if (activeSection === 'team') {
       window.history.replaceState(null, '', '#team');
-    } else if (activeSection === 'home' && window.location.hash === '#team') {
+    } else if (activeSection === 'pricing') {
+      window.history.replaceState(null, '', '#pricing');
+    } else if (activeSection === 'home' && (window.location.hash === '#team' || window.location.hash === '#pricing')) {
       window.history.replaceState(null, '', window.location.pathname);
     }
   }, [activeSection]);
@@ -136,6 +144,8 @@ export default function App() {
 
       if (window.location.hash === '#team') {
         setActiveSection('team');
+      } else if (window.location.hash === '#pricing') {
+        setActiveSection('pricing');
       } else if (!window.location.hash || window.location.hash === '#') {
         setActiveSection('home');
       }
@@ -151,7 +161,7 @@ export default function App() {
       if ('scrollRestoration' in window.history) {
         window.history.scrollRestoration = 'manual';
       }
-      if (window.location.hash && window.location.hash !== '#team') {
+      if (window.location.hash && window.location.hash !== '#team' && window.location.hash !== '#pricing') {
         window.history.replaceState(null, '', window.location.pathname);
       }
       const scrollParam = new URLSearchParams(window.location.search).get('scroll');
@@ -196,6 +206,9 @@ export default function App() {
           <Footer onNavigateHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
         </div>
       );
+    }
+    if (sectionId === 'pricing') {
+      return <PricingSection onBackHome={() => handleNavigate('home')} />;
     }
     return <MeetTheTeam onBackHome={() => handleNavigate('home')} />;
   };

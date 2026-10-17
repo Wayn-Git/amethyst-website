@@ -84,6 +84,7 @@ export default function Navbar({
   const navLinks = [
     { label: 'Home', section: 'home' },
     { label: 'Contents', action: 'contents' },
+    { label: 'Pricing', section: 'pricing' },
     { label: 'Meet The Team', section: 'team' },
     { label: 'Open Source', href: 'https://github.com/Wayn-Git/Amethyst' },
   ];
@@ -109,7 +110,7 @@ export default function Navbar({
     if (item.section) {
       if (item.section !== currentSection) {
         onNavigate?.(item.section);
-      } else if (item.section === 'home') {
+      } else if (item.section === 'home' || item.section === 'pricing') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
