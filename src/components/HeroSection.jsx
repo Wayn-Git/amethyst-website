@@ -104,16 +104,16 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                     }
                   : { duration: 0 }
           }
-          className="relative w-full h-full overflow-hidden bg-gradient-to-br from-[#1E1145] via-[#0E131F] to-[#07090E]"
+          className="relative w-full h-full overflow-hidden bg-gradient-to-br from-[#351C75] via-[#211947] to-[#12172D]"
         >
           {/* Live Video / Shader Background */}
           <div className="absolute inset-0 pointer-events-none">
             <SkyGradient speed={phase === 'open' ? 90 : 120} />
           </div>
 
-          {/* Cinematic Vignette & Violet Aura */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07090E]/80 via-transparent to-[#07090E]/40 pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/25 via-transparent to-transparent pointer-events-none" />
+          {/* Soft Airy Vignette & Violet Aura */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/15 pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#873FFF]/25 via-transparent to-transparent pointer-events-none" />
         </motion.div>
 
         {/* Hero Content: Headline, Subtitle, CTA */}
