@@ -18,22 +18,21 @@ export default function AtmosphericHorizon({ className = '' }) {
     >
       {/* 1. Ambient Planetary Corona (Deep Violet/Cyan Space Glow expanding outward) */}
       <div
-        className="absolute inset-x-0 bottom-0 w-full h-[85%] pointer-events-none opacity-85"
+        className="absolute inset-x-0 bottom-0 w-full h-[85%] pointer-events-none opacity-90 will-change-transform"
         style={{
           background:
-            'radial-gradient(ellipse 80% 65% at 50% 100%, rgba(135, 63, 255, 0.45) 0%, rgba(56, 189, 248, 0.25) 45%, rgba(0, 0, 0, 0) 75%)',
-          filter: 'blur(50px)',
+            'radial-gradient(ellipse 80% 65% at 50% 100%, rgba(135, 63, 255, 0.45) 0%, rgba(56, 189, 248, 0.22) 40%, rgba(14, 19, 31, 0.08) 65%, rgba(0, 0, 0, 0) 80%)',
+          transform: 'translate3d(0, 0, 0)',
         }}
       />
 
       {/* 2. Authentic High-Res Optical Atmospheric Horizon Dome */}
       <div
-        className="absolute inset-0 w-full h-full pointer-events-none"
+        className="absolute inset-0 w-full h-full pointer-events-none will-change-transform"
         style={{
           transformOrigin: '50% 100%',
-          transform: 'scale(1.22, 0.72)',
-          filter:
-            'drop-shadow(0 -12px 35px rgba(135, 63, 255, 0.7)) drop-shadow(0 -2px 10px rgba(56, 189, 248, 0.55))',
+          transform: 'scale(1.22, 0.72) translate3d(0, 0, 0)',
+          filter: 'drop-shadow(0 -10px 24px rgba(135, 63, 255, 0.65))',
         }}
       >
         <img
@@ -47,11 +46,11 @@ export default function AtmosphericHorizon({ className = '' }) {
 
       {/* 3. Luminous Apex Highlight (Subtle orbital rim brightness along center) */}
       <div
-        className="absolute inset-x-0 bottom-[18%] sm:bottom-[22%] h-[120px] pointer-events-none opacity-60"
+        className="absolute inset-x-0 bottom-[18%] sm:bottom-[22%] h-[120px] pointer-events-none opacity-60 will-change-transform"
         style={{
           background:
-            'radial-gradient(ellipse 55% 45% at 50% 100%, rgba(255, 255, 255, 0.8) 0%, rgba(135, 63, 255, 0.2) 50%, transparent 80%)',
-          filter: 'blur(25px)',
+            'radial-gradient(ellipse 55% 45% at 50% 100%, rgba(255, 255, 255, 0.8) 0%, rgba(135, 63, 255, 0.2) 45%, transparent 75%)',
+          transform: 'translate3d(0, 0, 0)',
         }}
       />
 
