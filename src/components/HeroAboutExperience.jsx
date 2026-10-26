@@ -7,7 +7,7 @@ import {
 } from 'motion/react';
 import SkyGradient from './SkyGradient';
 import AtmosphericHorizon from './transitions/AtmosphericHorizon';
-import SerpentineAboutSection from './sections/SerpentineAboutSection';
+import SchematicAboutSection from './sections/SchematicAboutSection';
 import OrganicButton from './ui/OrganicButton';
 
 function GitHubIcon({ className = 'w-4 h-4' }) {
@@ -293,8 +293,8 @@ export default function HeroAboutExperience({
         {/* Leading Atmospheric Horizon Sunrise Arch */}
         <AtmosphericHorizon />
 
-        {/* Serpentine Editorial Scroll Section */}
-        <SerpentineAboutSection />
+        {/* Schematic Editorial Scroll Section */}
+        <SchematicAboutSection />
       </div>
     </div>
   );
