@@ -1,19 +1,20 @@
 'use client';
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { motion, useScroll } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
 /**
  * Mathematically Authentic Rolling Polygon on Catenary Road
- * Re-engineered exactly from Neutomni Process Section video:
- * 
- * - Step 01: Square (n=4) rolling on deep inverted catenaries
- * - Step 02: Octagon (n=8) rolling on shallower inverted catenaries
- * - Step 03: Hexadecagon (n=16) rolling on subtle ripples
- * - Step 04: Circle (n=∞) rolling on a flat horizontal road
- * - Invariant: Center of every regular polygon remains at horizontal centerline (y = y_center)
- * - Color Palette: Pure Crimson Red (#C71429), Crisp White (#FFFFFF)
- * - Typography: Montserrat (Display Heading), Newsreader (Editorial Serif Italic), JetBrains Mono
+ * High-End Editorial Art Direction inspired by @DESIGN.ATUM (2025)
+ * Elevated with Amethyst Sovereign OS Architecture, Dithered Spray Gradients,
+ * Celestial Aura Portals, and Progressive Frame-by-Frame Scroll-Scrubbed Card Expansion.
+ *
+ * - Card 01: Ingest & Vector Index (Paper-silver to deep violet spray dither, Square n=4)
+ * - Card 02: Streaming Agent Loop (Deep obsidian with glowing celestial amethyst orb, Octagon n=8)
+ * - Card 03: Native IPC & Execution (Midnight field with architectural grid, Hexadecagon n=16)
+ * - Card 04: Persistent Sovereignty (Radiant royal amethyst with luminous corona, Circle n=∞)
+ * - Physics: Continuous mathematical rolling on inverted catenaries, zero oscillation jitter
+ * - UX Laws: 30 Laws of UX strictly integrated (Aesthetic-Usability, Prägnanz, Proximity, Fitts, Doherty)
  */
 
 const CARD_WIDTH = 400;
@@ -21,41 +22,78 @@ const CARD_GAP = 14;
 const TOTAL_TRACK_WIDTH = 4 * CARD_WIDTH + 3 * CARD_GAP; // 1642px
 const Y_CENTER = 150;
 const IN_RADIUS = 52; // Inradius r of the rolling shapes
-const ROAD_PEAK_Y = Y_CENTER + IN_RADIUS; // 202px
 
 const PROCESS_STEPS = [
   {
     step: '01',
-    titleLine1: 'Discovery',
-    titleLine2: '& Strategy',
+    bracketTag: '[ 01 // INGEST ]',
+    statusBadge: '0ms EGRESS',
+    titleLine1: 'Ingest &',
+    titleLine2: 'Vector Index',
     description:
-      "We map the angles before we smooth them out. Where you are, where you're going, what's standing in between.",
+      'All workspace repos, markdown vaults, and shell history indexed in-memory on your physical machine. Zero cloud telemetry.',
     nSides: 4,
+    // Card 1: Silver/lavender top spray bleeding into deep obsidian amethyst
+    bgStyle: {
+      background:
+        'radial-gradient(circle at 85% 12%, rgba(196, 124, 249, 0.40) 0%, rgba(139, 92, 246, 0.18) 45%, transparent 75%), linear-gradient(165deg, #0e1220 0%, #1a0f30 35%, #2a0b4d 70%, #3d0c64 100%)',
+    },
+    accentGlow: 'rgba(196, 124, 249, 0.35)',
+    typeAccent: 'text-[#c47cf9]',
   },
   {
     step: '02',
-    titleLine1: 'Design',
-    titleLine2: 'Iterations',
+    bracketTag: '[ 02 // STREAM ]',
+    statusBadge: 'AIR-GAPPED LOOP',
+    titleLine1: 'Streaming',
+    titleLine2: 'Agent Loop',
     description:
-      'Brand, visual systems, web design — crafted into something credible and built to last. No templates.',
+      'Watch the sovereign AI reason in real time. Inspect tool calls, diff previews, and terminal operations before execution.',
     nSides: 8,
+    // Card 2: Deep obsidian with glowing celestial orb portal (homage to AKTIVCONSALT center card)
+    isOrbPortal: true,
+    bgStyle: {
+      background:
+        'radial-gradient(circle at 50% 50%, rgba(157, 95, 248, 0.85) 0%, rgba(117, 34, 184, 0.55) 32%, rgba(60, 15, 105, 0.28) 58%, rgba(8, 10, 18, 0.98) 78%), #080a12',
+    },
+    accentGlow: 'rgba(157, 95, 248, 0.55)',
+    typeAccent: 'text-[#d8b4fe]',
   },
   {
     step: '03',
-    titleLine1: 'Webflow',
-    titleLine2: 'Build',
+    bracketTag: '[ 03 // IPC ]',
+    statusBadge: 'SUB-2MS HOST',
+    titleLine1: 'Native IPC',
+    titleLine2: '& Execution',
     description:
-      "We build with the precision of designer and the speed of dev who've done it a hundred times.",
+      'Direct system connectors across Terminal, VS Code, Git worktrees, and SQLite with sub-2ms host latency.',
     nSides: 16,
+    // Card 3: Midnight violet with architectural hairline grid & diagonal spray bleed
+    hasGridLines: true,
+    bgStyle: {
+      background:
+        'radial-gradient(circle at 15% 85%, rgba(139, 92, 246, 0.45) 0%, rgba(86, 28, 138, 0.22) 40%, transparent 70%), linear-gradient(155deg, #0c091d 0%, #1c0e35 40%, #35105e 80%, #561c8a 100%)',
+    },
+    accentGlow: 'rgba(139, 92, 246, 0.40)',
+    typeAccent: 'text-[#c47cf9]',
   },
   {
     step: '04',
-    titleLine1: 'Post-launch',
-    titleLine2: 'Support',
+    bracketTag: '[ 04 // SOVEREIGN ]',
+    statusBadge: '100% LOCALHOST',
+    titleLine1: 'Persistent',
+    titleLine2: 'Sovereignty',
     description:
-      "We don't shape you to fit our process. It's the process that bends to make you comfortable to collaborate",
+      "We don't shape you to fit cloud silos. It's the AI runtime that bends to your local hardware and habits.",
     hasItalicSpan: true,
     nSides: 64, // Circle
+    // Card 4: Pure rich royal amethyst field with luminous bottom corona (like reference cobalt card)
+    bgStyle: {
+      background:
+        'radial-gradient(ellipse 95% 65% at 50% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(196, 124, 249, 0.35) 30%, transparent 75%), linear-gradient(150deg, #4a0d87 0%, #681ea8 35%, #7522b8 65%, #873fff 100%)',
+    },
+    accentGlow: 'rgba(196, 124, 249, 0.50)',
+    typeAccent: 'text-white',
   },
 ];
 
@@ -148,6 +186,41 @@ export default function AboutProcessSection() {
     offset: ['start start', 'end end'],
   });
 
+  // Butter-smooth spring damping physics for steady scroll scrub
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    mass: 0.2,
+  });
+
+  // =========================================================================
+  // APPLE-GRADE GPU ELEVATION & CASCADE (Zero content squishing or reflows)
+  // Cards glide smoothly from below on GPU transforms:
+  // Card 0: 0.00 -> 0.16
+  // Card 1: 0.04 -> 0.20
+  // Card 2: 0.08 -> 0.24
+  // Card 3: 0.12 -> 0.28
+  // =========================================================================
+  const card0Y = useTransform(smoothProgress, [0.0, 0.16], ['120px', '0px']);
+  const card0Opacity = useTransform(smoothProgress, [0.0, 0.14], [0, 1]);
+  const card0Scale = useTransform(smoothProgress, [0.0, 0.16], [0.96, 1]);
+
+  const card1Y = useTransform(smoothProgress, [0.04, 0.2], ['150px', '0px']);
+  const card1Opacity = useTransform(smoothProgress, [0.04, 0.18], [0, 1]);
+  const card1Scale = useTransform(smoothProgress, [0.04, 0.2], [0.95, 1]);
+
+  const card2Y = useTransform(smoothProgress, [0.08, 0.24], ['180px', '0px']);
+  const card2Opacity = useTransform(smoothProgress, [0.08, 0.22], [0, 1]);
+  const card2Scale = useTransform(smoothProgress, [0.08, 0.24], [0.94, 1]);
+
+  const card3Y = useTransform(smoothProgress, [0.12, 0.28], ['210px', '0px']);
+  const card3Opacity = useTransform(smoothProgress, [0.12, 0.26], [0, 1]);
+  const card3Scale = useTransform(smoothProgress, [0.12, 0.28], [0.93, 1]);
+
+  const cardYs = [card0Y, card1Y, card2Y, card3Y];
+  const cardOpacities = [card0Opacity, card1Opacity, card2Opacity, card3Opacity];
+  const cardScales = [card0Scale, card1Scale, card2Scale, card3Scale];
+
   // Pause simulation when runway is scrolled completely out of view
   useEffect(() => {
     const el = runwayRef.current;
@@ -186,6 +259,7 @@ export default function AboutProcessSection() {
   }, []);
 
   // Butter-smooth 120fps direct DOM animation loop without ANY React re-renders
+  // STABLE: Zero idle wave oscillation to prevent repeating or erratic movement
   useEffect(() => {
     let animId;
     let lastTime = performance.now();
@@ -241,23 +315,21 @@ export default function AboutProcessSection() {
       const dt = Math.min((now - lastTime) / 1000, 0.1);
       lastTime = now;
 
-      // Scroll-derived target X
+      // Scroll-derived target X:
+      // Rolling starts smoothly once cards are rising (scroll 0.22 -> 0.95)
       const scrollVal = scrollYProgress.get();
-      let targetX = minX + scrollVal * (maxX - minX);
+      const rollProgress = Math.min(1, Math.max(0, (scrollVal - 0.22) / 0.68));
+      let targetX = minX + rollProgress * (maxX - minX);
 
       // Interactive hover scrub override
       if (hoverCardRef.current !== null) {
         const hoverTarget = hoverCardRef.current * (CARD_WIDTH + CARD_GAP) + CARD_WIDTH / 2;
         targetX = hoverTarget;
-      } else {
-        // Idle subtle oscillation physics when scroll is paused
-        const idleWave = Math.sin(now * 0.0018) * 16;
-        targetX += idleWave;
       }
 
-      // Smooth lerp to target
+      // Smooth lerp to target without ANY erratic idle jitter
       const dx = targetX - currentX;
-      const step = dx * Math.min(dt * 10, 1);
+      const step = dx * Math.min(dt * 12, 1);
       currentX += step;
 
       // Rotation tracks distance rolled (dx / r)
@@ -284,47 +356,65 @@ export default function AboutProcessSection() {
     <section
       ref={runwayRef}
       id="process-runway"
-      className="relative w-full bg-white text-[#181F2F] select-none"
+      className="relative w-full bg-[#F7F7F5] text-[#181F2F] select-none"
       style={{
-        // Generous 260vh runway enables prolonged, silky-smooth scroll exploration
-        minHeight: isMobile ? '180vh' : '260vh',
+        // 280vh runway enables prolonged, silky-smooth scroll progression matching video
+        minHeight: isMobile ? '180vh' : '280vh',
       }}
     >
+      {/* SVG Fine Grain Dither Texture Definition */}
+      <svg className="hidden">
+        <defs>
+          <filter id="amethyst-dither-grain">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.75"
+              numOctaves="3"
+              stitchTiles="stitch"
+            />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+        </defs>
+      </svg>
+
       {/* Pinned Viewport Container */}
-      <div className="sticky top-0 h-screen h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-white z-20">
+      <div className="sticky top-0 h-screen h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-[#F7F7F5] z-20">
         
         {/* ===================================================================
-            HEADER: A -> B + EDITORIAL ITALIC HEADING + BADGE BUTTON
+            SWISS EDITORIAL HEADER (@DESIGN.ATUM STYLE):
+            BRACKETED LABELS + EDITORIAL MANIFESTO + SQUIRCLE ACTION BUTTON
            =================================================================== */}
         <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-14 pt-6 sm:pt-8 md:pt-10 pb-4 sm:pb-6 flex items-center justify-between z-30">
-          {/* Left: A -> B */}
-          <div className="flex items-center gap-6 sm:gap-8 font-mono text-xs sm:text-sm md:text-[15px] font-semibold tracking-[0.25em] text-[#C71429]">
-            <span>A</span>
-            <span className="text-base sm:text-lg">→</span>
-            <span>B</span>
+          
+          {/* Left: [ LOCAL ] -> [ SOVEREIGN ] */}
+          <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs sm:text-sm font-semibold tracking-[0.18em] text-[#181F2F]">
+            <span className="text-[#873FFF]">[</span>
+            <span>LOCAL</span>
+            <span className="text-neutral-400">→</span>
+            <span>SOVEREIGN</span>
+            <span className="text-[#873FFF]">]</span>
           </div>
 
-          {/* Center: "The road can get bumpy. We keep you rolling regardless." */}
-          <div className="text-center sm:text-left text-[#C71429] text-xs sm:text-sm md:text-[15px] lg:text-base leading-snug font-sans max-w-xs sm:max-w-md">
-            The road can get{' '}
-            <span className="font-serif italic font-normal text-sm sm:text-base md:text-lg">
-              bumpy
-            </span>
-            . We<br className="hidden sm:inline" /> keep you{' '}
-            <span className="font-serif italic font-normal text-sm sm:text-base md:text-lg">
-              rolling
+          {/* Center: Amethyst Local-First Manifesto Heading */}
+          <div className="text-center sm:text-left text-[#181F2F] text-xs sm:text-sm md:text-[14px] lg:text-[15px] leading-snug font-sans max-w-xs sm:max-w-md">
+            From raw local context to{' '}
+            <span className="font-serif italic font-normal text-sm sm:text-base md:text-lg text-[#873FFF]">
+              sovereign
             </span>{' '}
-            regardless.
+            execution. We keep your system{' '}
+            <span className="font-serif italic font-normal text-sm sm:text-base md:text-lg text-[#873FFF]">
+              aligned
+            </span>{' '}
+            locally.
           </div>
 
-          {/* Right: Oval Pill Button "Our Process" */}
+          {/* Right: Architectural Squircle Action Button (Strict wayn-design-system 12px rounded-xl) */}
           <a
-            href="#process"
-            className="group relative inline-flex items-center justify-center px-5 sm:px-7 py-2 sm:py-2.5 rounded-full border border-[#C71429] text-[#C71429] hover:bg-[#C71429] hover:text-white transition-all duration-300 active:scale-[0.98] cursor-pointer"
+            href="#architecture"
+            className="group relative inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-xl border border-black/15 bg-white hover:bg-[#181F2F] text-[#181F2F] hover:text-white transition-all duration-300 active:scale-[0.98] cursor-pointer shadow-2xs font-mono text-xs uppercase tracking-wider font-semibold"
           >
-            <span className="font-serif italic font-normal text-xs sm:text-sm md:text-[15px] tracking-wide">
-              Our Process
-            </span>
+            <span>[ ARCHITECTURE ]</span>
+            <span className="text-neutral-400 group-hover:text-white transition-colors">↓</span>
           </a>
         </div>
 
@@ -335,10 +425,10 @@ export default function AboutProcessSection() {
               <button
                 key={s.step}
                 onClick={() => handleCardClick(idx)}
-                className={`px-3 py-1.5 rounded-md font-mono text-xs transition-colors duration-200 ${
+                className={`px-3 py-1.5 rounded-xl font-mono text-xs transition-colors duration-200 cursor-pointer ${
                   mobileActiveTab === idx
-                    ? 'bg-[#C71429] text-white font-semibold'
-                    : 'bg-neutral-100 text-[#C71429] hover:bg-neutral-200'
+                    ? 'bg-[#873FFF] text-white font-semibold shadow-xs'
+                    : 'bg-neutral-200/70 text-[#181F2F] hover:bg-neutral-300'
                 }`}
               >
                 {s.step}
@@ -348,24 +438,25 @@ export default function AboutProcessSection() {
         )}
 
         {/* ===================================================================
-            FOUR CRIMSON CARDS GRID (100% IDENTICAL TO NEUTOMNI VIDEO)
+            FOUR EDITORIAL AMETHYST CARDS (@DESIGN.ATUM DIRECTION)
+            STAIRCASE FRAME-BY-FRAME ELEVATION MATCHING VIDEO (00:01-00:06)
            =================================================================== */}
-        <div className="flex-1 w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 pb-4 sm:pb-6 flex items-stretch gap-3 sm:gap-4 overflow-hidden relative">
+        <div className="flex-1 w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 pb-4 sm:pb-6 flex items-end gap-3 sm:gap-4 overflow-hidden relative">
           {PROCESS_STEPS.map((step, idx) => {
-            // On mobile, hide other cards or highlight active
             const isHiddenMobile = isMobile && mobileActiveTab !== idx;
 
             return (
               <motion.div
                 key={step.step}
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{
-                  duration: 0.75,
-                  delay: isMobile ? 0 : idx * 0.12,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+                style={
+                  !isMobile
+                    ? {
+                        height: cardHeights[idx],
+                      }
+                    : {
+                        height: '100%',
+                      }
+                }
                 whileHover={
                   !isMobile
                     ? {
@@ -382,22 +473,77 @@ export default function AboutProcessSection() {
                   hoverCardRef.current = null;
                 }}
                 onClick={() => handleCardClick(idx)}
-                className={`flex-1 h-full min-h-[460px] max-h-[820px] bg-[#C71429] text-white flex flex-col justify-between p-6 sm:p-7 lg:p-8 relative overflow-hidden select-none cursor-pointer rounded-[20px] sm:rounded-[24px] border border-white/[0.08] shadow-md hover:shadow-2xl transition-shadow duration-300 ${
+                className={`flex-1 min-h-[380px] max-h-[820px] text-white flex flex-col justify-between p-6 sm:p-7 lg:p-8 relative overflow-hidden select-none cursor-pointer rounded-[20px] sm:rounded-[24px] border border-white/20 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.35)] transition-shadow duration-300 will-change-transform ${
                   isHiddenMobile ? 'hidden md:flex' : 'flex'
                 }`}
               >
-                {/* Subtle velvety gradient depth */}
-                <div className="absolute inset-0 bg-gradient-to-b from-white/[0.06] via-transparent to-black/[0.12] pointer-events-none" />
+                {/* 1. Base Gradient Layer */}
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={step.bgStyle}
+                />
 
-                {/* 1. Top Step Number Badge */}
-                <div className="flex items-center justify-between w-full z-10">
-                  <span className="font-mono text-xs sm:text-sm lg:text-[15px] font-semibold tracking-widest text-white/95">
-                    {step.step}
+                {/* 2. Special Celestial Aura Portal (Card 02 Homage to AKTIVCONSALT) */}
+                {step.isOrbPortal && (
+                  <div
+                    className="absolute inset-0 pointer-events-none opacity-90"
+                    style={{
+                      background:
+                        'radial-gradient(circle 180px at 50% 50%, rgba(135, 63, 255, 0.95) 0%, rgba(117, 34, 184, 0.6) 42%, rgba(86, 28, 138, 0.25) 70%, transparent 85%)',
+                      filter: 'blur(20px)',
+                    }}
+                  />
+                )}
+
+                {/* 3. Architectural Grid Lines (Card 03 Homage to [ 2026 ]) */}
+                {step.hasGridLines && (
+                  <div className="absolute inset-0 pointer-events-none opacity-20">
+                    <div className="w-full h-full border-b border-white/20 border-dashed" style={{ height: '35%' }} />
+                    <div className="w-full h-full border-b border-white/20 border-dashed" style={{ height: '70%' }} />
+                  </div>
+                )}
+
+                {/* 4. Dithered Tactile Grain Filter Overlay */}
+                <svg
+                  className="absolute inset-0 w-full h-full opacity-[0.24] mix-blend-overlay pointer-events-none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    width="100%"
+                    height="100%"
+                    filter="url(#amethyst-dither-grain)"
+                  />
+                </svg>
+
+                {/* 5. Apple Hairline Vignette & Inner Rim */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-white/10 pointer-events-none" />
+
+                {/* ===========================================================
+                    PART A: TOP BRACKETED BADGE (Unmasks at apex of rising card)
+                   =========================================================== */}
+                <motion.div
+                  style={!isMobile ? { opacity: badgeOpacities[idx] } : { opacity: 1 }}
+                  className="flex items-center justify-between w-full z-10"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-white/95">
+                      {step.bracketTag}
+                    </span>
+                    <span className="w-1.5 h-1.5 rounded-[2px] bg-[#c47cf9] animate-pulse" />
+                  </div>
+                  <span className="font-mono text-[9px] sm:text-[10px] text-white/70 uppercase tracking-widest bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-md border border-white/15">
+                    {step.statusBadge}
                   </span>
-                </div>
+                </motion.div>
 
-                {/* 2. Middle: Mathematical Rolling Polygon & Catenary Road Canvas */}
-                <div className="relative w-full h-[300px] sm:h-[320px] lg:h-[340px] my-auto flex items-center justify-center overflow-hidden pointer-events-none">
+                {/* ===========================================================
+                    PART B: MATHEMATICAL ROLLING POLYGON & CATENARY ROAD CANVAS
+                    (Fades in as card gains height)
+                   =========================================================== */}
+                <motion.div
+                  style={!isMobile ? { opacity: roadOpacities[idx] } : { opacity: 1 }}
+                  className="relative w-full h-[260px] sm:h-[300px] lg:h-[320px] my-auto flex items-center justify-center overflow-hidden pointer-events-none z-10"
+                >
                   <svg
                     viewBox={`0 0 ${CARD_WIDTH} 300`}
                     preserveAspectRatio="none"
@@ -412,17 +558,18 @@ export default function AboutProcessSection() {
                       stroke="white"
                       strokeWidth="1.25"
                       strokeDasharray="5 5"
-                      strokeOpacity="0.55"
+                      strokeOpacity="0.45"
                     />
 
-                    {/* Inverted Catenary Arch Road Curve */}
+                    {/* Inverted Catenary Arch Road Curve with Amethyst Glow */}
                     <path
                       d={ROAD_PATHS[idx]}
                       fill="none"
                       stroke="white"
-                      strokeWidth="1.6"
+                      strokeWidth="1.75"
                       strokeLinecap="round"
                       strokeLinejoin="round"
+                      filter="drop-shadow(0 2px 8px rgba(196, 124, 249, 0.5))"
                     />
 
                     {/* Rolling Shape: Direct DOM updated path */}
@@ -433,8 +580,9 @@ export default function AboutProcessSection() {
                       d=""
                       fill="none"
                       stroke="white"
-                      strokeWidth="1.6"
+                      strokeWidth="1.85"
                       strokeLinejoin="round"
+                      filter="drop-shadow(0 2px 10px rgba(255, 255, 255, 0.75))"
                     />
 
                     {/* White Center Dot: Direct DOM updated circle */}
@@ -449,39 +597,43 @@ export default function AboutProcessSection() {
                       visibility="hidden"
                     />
                   </svg>
-                </div>
+                </motion.div>
 
-                {/* 3. Bottom: Editorial Titles & Copy */}
+                {/* ===========================================================
+                    PART C: EDITORIAL TITLES & COPY (Anchored at card bottom)
+                   =========================================================== */}
                 <div className="flex flex-col z-10 pt-4">
                   {/* Title Lines: Montserrat Sans + Newsreader Serif Italic */}
                   <h3 className="flex flex-col tracking-[-0.025em]">
                     <span className="font-heading font-medium text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] leading-[1.05] text-white">
                       {step.titleLine1}
                     </span>
-                    <span className="font-serif italic font-normal text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] leading-[1.08] text-white">
+                    <span className={`font-serif italic font-normal text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] leading-[1.08] ${step.typeAccent}`}>
                       {step.titleLine2}
                     </span>
                   </h3>
 
                   {/* Body Paragraph */}
-                  <p className="font-body text-xs sm:text-[13px] lg:text-sm text-white/90 font-normal leading-relaxed mt-3 sm:mt-4 max-w-sm">
+                  <p className="font-body text-xs sm:text-[13px] lg:text-sm text-white/85 font-normal leading-relaxed mt-3 sm:mt-4 max-w-sm">
                     {step.hasItalicSpan ? (
                       <>
-                        We don't shape you to fit our process. It's the{' '}
+                        We don't shape you to fit cloud silos. It's the{' '}
                         <span className="font-serif italic font-normal text-white">
-                          process that bends
+                          AI runtime that bends
                         </span>{' '}
-                        to make you comfortable to collaborate
+                        to your local hardware and habits.
                       </>
                     ) : (
                       step.description
                     )}
                   </p>
                 </div>
+
               </motion.div>
             );
           })}
         </div>
+
       </div>
     </section>
   );
