@@ -99,29 +99,31 @@ async function testHifiAbout() {
   console.log('Verified: Matrix visual media initialized and active.');
   await page.screenshot({ path: '/tmp/hifi_about_03_matrix.png' });
 
-  // 5. Scroll to Mission Stage
-  console.log('Scrolling to Mission Stage...');
-  await page.evaluate(() => {
-    const el = document.getElementById('mission-stage');
-    if (el) el.scrollIntoView({ behavior: 'instant', block: 'center' });
+  // 5. Verify Mission Stage ("footer thingy") is removed per user request
+  console.log('Verifying Mission Stage footer is removed...');
+  const missionStageExists = await page.evaluate(() => {
+    return !!document.getElementById('mission-stage');
   });
-  await new Promise((r) => setTimeout(r, 600));
+  if (missionStageExists) {
+    throw new Error('Mission stage footer should have been removed per user request!');
+  }
+  console.log('Verified: Mission stage footer removed cleanly.');
 
+  // Verify Matrix stage buttons strictly adhere to AGENTS.md squircle tokens
   const squircleCTAValid = await page.evaluate(() => {
-    const el = document.getElementById('mission-stage');
+    const el = document.getElementById('matrix-simulation');
     if (!el) return false;
-    const buttons = el.querySelectorAll('button, a');
+    const buttons = el.querySelectorAll('button');
     for (const b of buttons) {
       if (b.className.includes('rounded-full')) return false; // Must NEVER use rounded-full
       if (!b.className.includes('rounded-xl')) return false; // Must use rounded-xl
     }
-    return buttons.length >= 2;
+    return buttons.length >= 4;
   });
   if (!squircleCTAValid) {
-    throw new Error('Mission stage CTAs violated AGENTS.md rounded-xl squircle requirements!');
+    throw new Error('Matrix simulation milestone controls violated AGENTS.md rounded-xl squircle requirements!');
   }
-  console.log('Verified: Mission stage CTAs strictly follow rounded-xl squircle token.');
-  await page.screenshot({ path: '/tmp/hifi_about_04_mission.png' });
+  console.log('Verified: Matrix simulation interactive controls follow rounded-xl squircle token.');
 
   // 6. Mobile Responsiveness Check (375x812)
   console.log('Testing Mobile Viewport (375x812)...');

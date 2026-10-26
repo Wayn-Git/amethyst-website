@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import AnimatedCrosshair from './components/AnimatedCrosshair';
 import TypeText from './components/TypeText';
@@ -62,29 +62,13 @@ const MILESTONES = [
  */
 export default function MatrixSimulationStage() {
   const [activeIdx, setActiveIdx] = useState(3); // Default to '2040' matching HIFI
-  const [mousePos, setMousePos] = useState({ x: -500, y: -500 });
-  const [isHovered, setIsHovered] = useState(false);
-  const stageRef = useRef(null);
 
   const activeMilestone = MILESTONES[activeIdx];
 
-  const handleMouseMove = useCallback((e) => {
-    if (!stageRef.current) return;
-    const rect = stageRef.current.getBoundingClientRect();
-    setMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  }, []);
-
   return (
     <section
-      ref={stageRef}
       id="matrix-simulation"
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="relative overflow-hidden bg-black text-white cursor-crosshair select-none"
+      className="relative overflow-hidden bg-black text-white select-none"
       style={{ padding: '4em 2.15em' }}
     >
       {/* Background Looping Unicode Matrix Video */}
@@ -103,16 +87,6 @@ export default function MatrixSimulationStage() {
           objectFit: 'cover',
           left: '50%',
           transform: 'translateX(-50%)',
-        }}
-      />
-
-      {/* Interactive Cursor Flashlight Spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(circle 340px at ${mousePos.x}px ${mousePos.y}px, rgba(135, 63, 255, 0.16), rgba(213, 242, 120, 0.05) 45%, transparent 70%)`,
         }}
       />
 

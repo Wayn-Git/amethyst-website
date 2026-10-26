@@ -2,7 +2,6 @@ import React from 'react';
 import KineticHeadlineGrid from './KineticHeadlineGrid';
 import TimelineRunway from './TimelineRunway';
 import MatrixSimulationStage from './MatrixSimulationStage';
-import AmbitiousMissionStage from './AmbitiousMissionStage';
 
 /**
  * HifiAboutSection
@@ -23,9 +22,6 @@ export default function HifiAboutSection() {
 
       {/* 3. HTML5 Canvas Unicode Matrix Simulation Stage */}
       <MatrixSimulationStage />
-
-      {/* 4. Ambitious Mission Climax Stage with Atmospheric Horizon */}
-      <AmbitiousMissionStage />
     </div>
   );
 }
