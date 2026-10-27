@@ -279,27 +279,32 @@ export default function HeroAboutExperience({
       </section>
 
       {/* ===================================================================
-          RISING ABOUT EXPERIENCE (Direct UnitedCarriers Architecture)
-          Positioned with synchronized negative margin to sweep seamlessly
-          over the pinned hero, guided by the astronomical Atmospheric Horizon.
-         =================================================================== */}
-      {/* ===================================================================
-          RISING ABOUT EXPERIENCE (Direct UnitedCarriers Architecture)
-          Positioned with synchronized negative margin to sweep seamlessly
-          over the pinned hero, guided by the astronomical Atmospheric Horizon.
+          HIFI KINETIC ABOUT EXPERIENCE
+          Flows seamlessly from the dark cosmic hero canvas into deep obsidian,
+          then bridges into the orbital sunrise horizon before product stories.
          =================================================================== */}
       <div
         id="about"
         className="relative z-20 w-full"
         style={{
-          marginTop: isDesktop ? '-55vh' : '-42vh',
+          marginTop: isDesktop ? '-28vh' : '-18vh',
         }}
       >
-        {/* Leading Atmospheric Horizon Sunrise Arch blending to dark */}
-        <AtmosphericHorizon theme="dark" />
+        {/* Cosmic Twilight Aperture: Seamless optical blend from Hero into pitch-black Obsidian */}
+        <div
+          aria-hidden="true"
+          className="w-full h-36 sm:h-52 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to bottom, transparent 0%, rgba(7, 9, 14, 0.6) 35%, rgba(135, 63, 255, 0.08) 65%, #000000 100%)',
+          }}
+        />
 
         {/* HIFI-Style Kinetic About Section */}
         <HifiAboutSection />
+
+        {/* Leading Atmospheric Horizon Orbital Sunrise Arch into Daylight Product Stories */}
+        <AtmosphericHorizon />
       </div>
     </div>
   );

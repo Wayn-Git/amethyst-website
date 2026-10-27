@@ -1,103 +1,84 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import CharacterRevealText from './components/CharacterRevealText';
+import TypeText from './components/TypeText';
 
 /**
  * KineticHeadlineGrid
- * Authentic HIFI 3-column staggered headline section with vertical hairline dividers
- * scaling down on scroll and synchronized letter-by-letter text unmasking.
+ * Exact replication of HIFI company page staggered 3-column headline section
+ * with scroll-driven vertical hairline dividers and precision character-by-character unmasking.
  */
 export default function KineticHeadlineGrid() {
   const containerRef = useRef(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start 85%', 'end 40%'],
+    offset: ['start 72%', 'end 38%'],
   });
 
-  // Vertical Divider Line Scales (from 0 to 1 scaling from top down)
-  const lineScale1 = useTransform(scrollYProgress, [0.05, 0.45], [0, 1]);
-  const lineScale2 = useTransform(scrollYProgress, [0.15, 0.55], [0, 1]);
-  const lineScale3 = useTransform(scrollYProgress, [0.25, 0.65], [0, 1]);
+  const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
     <section
       ref={containerRef}
-      className="relative w-full bg-black text-white px-6 sm:px-10 lg:px-16 overflow-hidden border-t border-white/10"
+      className="bg-black px-6 text-white sm:px-10 lg:px-16"
     >
-      <div className="relative mx-auto grid min-h-[70vh] lg:min-h-screen w-full max-w-[120rem] grid-cols-1 max-lg:gap-12 max-lg:py-20 lg:grid-cols-[minmax(0,1.36fr)_minmax(14rem,0.43fr)_minmax(18rem,0.57fr)] items-stretch">
+      <div className="relative mx-auto grid min-h-dvh w-full max-w-[120rem] grid-cols-1 max-lg:gap-10 max-lg:py-20 lg:grid-cols-[minmax(0,1.36fr)_minmax(14rem,0.43fr)_minmax(18rem,0.57fr)]">
         
         {/* COLUMN 1: "Software used to follow." */}
-        <div className="relative min-h-[14rem] lg:min-h-full flex flex-col justify-start pt-8 lg:pt-[20svh]">
+        <div className="relative min-h-[18rem] lg:min-h-dvh">
           {/* Vertical Divider Hairline on Left (Desktop) */}
           <motion.span
-            style={{ scaleY: lineScale1, originY: 0 }}
+            className="absolute top-0 bottom-0 left-0 w-px origin-top bg-white max-lg:hidden lg:top-[15.2svh] lg:bottom-[16svh]"
+            style={{ scaleY }}
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-0 w-px bg-white/25 hidden lg:block"
           />
 
-          <div className="flex items-start gap-6 lg:pl-10">
+          <div className="flex items-start gap-8 pt-8 lg:pt-[23.2svh] lg:pl-[2.45rem]">
             {/* Mobile Accent Bar */}
             <span
+              className="mt-1 h-[clamp(4.4rem,8vw,7rem)] w-1 shrink-0 bg-white lg:hidden"
               aria-hidden="true"
-              className="mt-1.5 h-12 w-1 shrink-0 bg-[#D5F278] lg:hidden"
             />
-            <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-[3.8rem] xl:text-[4.5rem] leading-[1.05] tracking-[-0.035em] text-white font-normal lg:whitespace-nowrap">
-              <CharacterRevealText
-                text="Software used to follow."
-                progress={scrollYProgress}
-                range={[0.08, 0.48]}
-              />
+            <h2 className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal lg:whitespace-nowrap">
+              <TypeText text="Software used to follow." delay={0.1} />
             </h2>
           </div>
         </div>
 
         {/* COLUMN 2: "Now it" */}
-        <div className="relative min-h-[12rem] lg:min-h-full flex flex-col justify-start pt-8 lg:pt-[44svh]">
-          {/* Vertical Divider Hairline on Left (Desktop) */}
-          <motion.span
-            style={{ scaleY: lineScale2, originY: 0 }}
+        <div className="relative min-h-[18rem] lg:min-h-dvh">
+          <div
+            className="pointer-events-none absolute inset-0 hidden lg:block"
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-0 w-px bg-white/25 hidden lg:block"
-          />
-
-          <div className="flex items-start gap-6 lg:pl-10">
-            {/* Mobile Accent Bar */}
-            <span
-              aria-hidden="true"
-              className="mt-1.5 h-12 w-1 shrink-0 bg-[#D5F278] lg:hidden"
+          >
+            <motion.span
+              className="absolute left-0 w-px origin-top bg-white/45 lg:top-[15.2svh] lg:h-[39svh]"
+              style={{ scaleY }}
             />
-            <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-[3.8rem] xl:text-[4.5rem] leading-[1.05] tracking-[-0.035em] text-white font-normal lg:whitespace-nowrap">
-              <CharacterRevealText
-                text="Now it"
-                progress={scrollYProgress}
-                range={[0.25, 0.65]}
-              />
+            <motion.span
+              className="absolute right-0 w-px origin-top bg-white/35 lg:top-[15.2svh] lg:bottom-[8svh]"
+              style={{ scaleY }}
+            />
+          </div>
+
+          <div className="flex pt-8 lg:pt-[35.6svh] lg:pl-[2.15rem]">
+            <h2 className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal">
+              <TypeText text="Now it" delay={0.35} />
             </h2>
           </div>
         </div>
 
         {/* COLUMN 3: "leads." */}
-        <div className="relative min-h-[12rem] lg:min-h-full flex flex-col justify-start pt-8 lg:pt-[66svh]">
-          {/* Vertical Divider Hairline on Left (Desktop) */}
+        <div className="relative min-h-[18rem] lg:min-h-dvh">
           <motion.span
-            style={{ scaleY: lineScale3, originY: 0 }}
+            className="absolute right-0 w-px origin-top bg-white/25 max-lg:hidden lg:top-[15.2svh] lg:bottom-[8svh]"
+            style={{ scaleY }}
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-0 w-px bg-white/25 hidden lg:block"
           />
 
-          <div className="flex items-start gap-6 lg:pl-10">
-            {/* Mobile Accent Bar */}
-            <span
-              aria-hidden="true"
-              className="mt-1.5 h-12 w-1 shrink-0 bg-[#D5F278] lg:hidden"
-            />
-            <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-[3.8rem] xl:text-[4.5rem] leading-[1.05] tracking-[-0.035em] text-white font-normal lg:whitespace-nowrap">
-              <CharacterRevealText
-                text="leads."
-                progress={scrollYProgress}
-                range={[0.40, 0.82]}
-              />
+          <div className="flex pt-8 lg:pt-[57.4svh] lg:pl-[2.15rem]">
+            <h2 className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal">
+              <TypeText text="leads." delay={0.55} />
             </h2>
           </div>
         </div>

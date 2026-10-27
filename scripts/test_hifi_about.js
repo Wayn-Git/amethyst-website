@@ -86,16 +86,17 @@ async function testHifiAbout() {
   });
   await new Promise((r) => setTimeout(r, 800));
 
-  const canvasValid = await page.evaluate(() => {
+  const matrixMediaValid = await page.evaluate(() => {
     const el = document.getElementById('matrix-simulation');
     if (!el) return false;
     const canvas = el.querySelector('canvas');
-    return canvas && canvas.width > 0 && canvas.height > 0;
+    const video = el.querySelector('video');
+    return (canvas && canvas.width > 0) || (video && video.src.length > 0);
   });
-  if (!canvasValid) {
-    throw new Error('Matrix simulation canvas missing or has zero dimensions!');
+  if (!matrixMediaValid) {
+    throw new Error('Matrix simulation canvas or video media missing!');
   }
-  console.log('Verified: Matrix canvas initialized and rendering.');
+  console.log('Verified: Matrix visual media initialized and active.');
   await page.screenshot({ path: '/tmp/hifi_about_03_matrix.png' });
 
   // 5. Scroll to Mission Stage

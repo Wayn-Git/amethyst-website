@@ -1,147 +1,132 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import AnimatedCrosshair from './components/AnimatedCrosshair';
+import TypeText from './components/TypeText';
+import { fadeUp, EASE_OUT, VIEWPORT } from './components/motion-tokens';
 
-function TimelineBlockDesktop({
-  leftYear,
-  rightYear,
-  text,
-}) {
-  const blockRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: blockRef,
-    offset: ['start 75%', 'end 25%'],
-  });
+const ERAS = [
+  {
+    years: [
+      { label: '1969', position: 'first' },
+      { label: '1984', position: 'second' },
+    ],
+    copy: "For fifty years, computing was built on the assumption that software was passive. Programs could store, calculate, or fetch — but they couldn't think. So the industry built databases, compilers, and pipelines whose only job was to push instructions from one register to another.",
+  },
+  {
+    years: [
+      { label: '2007', position: 'third' },
+      { label: '2023', position: 'second' },
+    ],
+    copy: "We believe remote cloud APIs are the end of that model. They rent intelligence by the token — fragile, surveilled, and trapped behind corporate silos with zero true ownership.\n\nBut the world had no local-first runtime designed for intelligence that lives on your own metal.",
+  },
+  {
+    years: [
+      { label: '2026', position: 'fourth' },
+    ],
+    copy: "In the future, developers won't wire LLMs into separate cloud services — they will build software with sovereign agents that have local memory, native filesystem authority, and zero telemetry.\n\nThe next major operating system won't just run apps… it will think with you.\n\nThat's Amethyst.",
+  },
+];
 
-  const opacity = useTransform(scrollYProgress, [0.1, 0.45, 0.85, 1], [0.15, 1, 1, 0.25]);
-  const y = useTransform(scrollYProgress, [0.1, 0.45], [24, 0]);
-
-  return (
-    <div
-      ref={blockRef}
-      className="relative flex min-h-[46rem] items-start justify-center border-b border-white/[0.08] last:border-b-0 py-16"
-    >
-      {/* Floating Coordinate Years across Left & Right rails */}
-      <div className="pointer-events-none absolute inset-0 block w-full">
-        {/* Left Year Marker */}
-        {leftYear && (
-          <div className="flex items-center gap-4 lg:gap-6 lg:absolute lg:left-0 lg:top-12">
-            <AnimatedCrosshair active={true} color="#D5F278" />
-            <p className="font-heading font-normal text-5xl lg:text-7xl tracking-tight text-white">
-              <span className="font-mono text-sm tracking-widest text-[#D5F278] mr-2 align-middle">
-                ERA
-              </span>
-              {leftYear}
-            </p>
-          </div>
-        )}
-
-        {/* Right Year Marker */}
-        {rightYear && (
-          <div className="flex items-center gap-4 lg:gap-6 lg:absolute lg:bottom-12 lg:right-4">
-            <AnimatedCrosshair active={true} color="#D5F278" />
-            <p className="font-heading font-normal text-5xl lg:text-7xl tracking-tight text-white">
-              <span className="font-mono text-sm tracking-widest text-[#D5F278] mr-2 align-middle">
-                ERA
-              </span>
-              {rightYear}
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* Center Sticky Editorial Column */}
-      <motion.div
-        style={{ opacity, y }}
-        className="relative z-10 w-full max-w-[28rem] lg:sticky lg:top-[16em] lg:max-w-[26rem] my-auto pt-24 lg:pt-0"
-      >
-        <p className="font-body text-base lg:text-[17px] leading-[1.7] text-white/75 whitespace-pre-line tracking-normal">
-          {text}
-        </p>
-      </motion.div>
-    </div>
-  );
-}
+const POSITIONS = {
+  first: 'lg:left-0 lg:top-0',
+  second: 'lg:bottom-0 lg:right-[12em]',
+  third: 'lg:left-0 lg:top-[3em]',
+  fourth: 'lg:bottom-0 lg:left-0',
+};
 
 /**
  * TimelineRunway
- * Pinned multi-epoch sticky scroll runway mapping the evolution of computing
- * and the shift to Amethyst's local AI operating system.
+ * Exact replication of HIFI's sticky timeline architecture and floating year coordinate layout
  */
 export default function TimelineRunway() {
-  const runwayRef = useRef(null);
-
-  const eras = [
-    {
-      leftYear: '1969',
-      rightYear: '1984',
-      text: "For fifty years, computing was built on the assumption that software was passive. Programs could store, calculate, or fetch — but they couldn't think.\n\nThe industry built databases, compilers, and pipelines whose only job was to push instructions from one register to another.",
-    },
-    {
-      leftYear: '2007',
-      rightYear: '2023',
-      text: "We believe remote cloud APIs are the end of that model. They rent intelligence by the token — fragile, surveilled, and trapped behind corporate silos with zero true ownership.\n\nBut the world had no local-first runtime built for intelligence that lives on your own metal.",
-    },
-    {
-      leftYear: '2026',
-      rightYear: null,
-      text: "In the future, developers won't wire LLMs into separate cloud services — they will build software with sovereign agents that have local memory, native filesystem authority, and zero telemetry.\n\nThe next major operating system won't just run apps… it will think with you.\n\nThat's Amethyst.",
-    },
-  ];
-
   return (
     <section
       id="timeline-runway"
-      ref={runwayRef}
-      className="relative w-full bg-black px-6 sm:px-10 lg:px-16 text-white overflow-hidden border-t border-white/10"
+      className="bg-black px-6 text-white sm:px-10 lg:px-16 border-t border-white/10"
     >
-      {/* DESKTOP STICKY PINNED LAYOUT */}
-      <div className="mx-auto hidden max-w-[90rem] lg:block">
-        {eras.map((era, i) => (
-          <TimelineBlockDesktop
-            key={`era-desktop-${i}`}
-            leftYear={era.leftYear}
-            rightYear={era.rightYear}
-            text={era.text}
-            isLast={i === eras.length - 1}
-          />
+      {/* MOBILE NATURAL STACKED LAYOUT (HIFI exact responsive behavior) */}
+      <div className="mx-auto max-w-[48rem] py-14 md:py-20 lg:hidden">
+        {ERAS.map((era, eraIdx) => (
+          <article
+            key={`mobile-${eraIdx}`}
+            className="grid gap-7 py-12 first:pt-0 last:pb-0 md:gap-x-12 md:py-16 md:grid-cols-[minmax(14rem,0.75fr)_minmax(0,1fr)] border-b border-white/10 last:border-b-0"
+          >
+            <div>
+              <div className="flex flex-wrap gap-x-8 gap-y-5 justify-start">
+                {era.years.map((y, idx) => (
+                  <div key={y.label} className="flex items-center gap-5">
+                    <AnimatedCrosshair
+                      delay={0.1 * eraIdx + 0.1 * idx}
+                      className="w-10 sm:w-12"
+                    />
+                    <p className="font-heading text-4xl sm:text-5xl font-normal text-white">
+                      <TypeText
+                        text={y.label}
+                        delay={0.1 * eraIdx + 0.15 * idx}
+                      />
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <motion.p
+                className="font-body text-base text-white/70 leading-relaxed whitespace-pre-line"
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT}
+                transition={{ duration: 1, ease: EASE_OUT, delay: 0.2 }}
+              >
+                {era.copy}
+              </motion.p>
+            </div>
+          </article>
         ))}
       </div>
 
-      {/* MOBILE NATURAL STACKED LAYOUT */}
-      <div className="mx-auto max-w-[48rem] py-16 md:py-24 lg:hidden">
-        {eras.map((era, i) => (
-          <article
-            key={`era-mobile-${i}`}
-            className="grid gap-6 py-12 first:pt-0 last:pb-0 border-b border-white/10 last:border-b-0"
+      {/* DESKTOP PINNED STICKY RUNWAY (HIFI exact layout) */}
+      <div className="mx-auto hidden max-w-[90rem] lg:block">
+        {ERAS.map((era, eraIdx) => (
+          <div
+            key={`desktop-${eraIdx}`}
+            className="relative flex min-h-[50em] items-start justify-center"
           >
-            {/* Year Badges */}
-            <div className="flex flex-wrap gap-6 items-center">
-              {era.leftYear && (
-                <div className="flex items-center gap-3">
-                  <AnimatedCrosshair className="w-7 h-7 shrink-0" color="#D5F278" />
-                  <span className="font-heading text-4xl sm:text-5xl text-white font-normal">
-                    {era.leftYear}
-                  </span>
+            {/* Coordinate Years floating across Left & Right Rails */}
+            <div className="pointer-events-none absolute inset-0 block w-full">
+              {era.years.map((y, idx) => (
+                <div
+                  key={y.label}
+                  className={`flex items-center gap-[clamp(1.5rem,2.8vw,3rem)] lg:absolute ${POSITIONS[y.position]}`}
+                >
+                  <AnimatedCrosshair
+                    delay={0.1 * eraIdx + 0.1 * idx}
+                    className="w-[3.25em]"
+                  />
+                  <p className="font-heading text-5xl lg:text-[4.5rem] tracking-tight font-normal text-white">
+                    <TypeText
+                      text={y.label}
+                      delay={0.1 * eraIdx + 0.15 * idx}
+                    />
+                  </p>
                 </div>
-              )}
-              {era.rightYear && (
-                <div className="flex items-center gap-3">
-                  <AnimatedCrosshair className="w-7 h-7 shrink-0" color="#D5F278" />
-                  <span className="font-heading text-4xl sm:text-5xl text-white font-normal">
-                    {era.rightYear}
-                  </span>
-                </div>
-              )}
+              ))}
             </div>
 
-            {/* Editorial Body */}
-            <div>
-              <p className="font-body text-base text-white/75 leading-relaxed whitespace-pre-line">
-                {era.text}
-              </p>
+            {/* Sticky Center Narrative Column */}
+            <div className="relative z-10 w-full max-w-[28rem] lg:sticky lg:top-[12em] lg:max-w-[25rem]">
+              <motion.p
+                className="font-body text-base lg:text-[17px] leading-[1.7] whitespace-pre-line text-white/70"
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT}
+                transition={{ duration: 1, ease: EASE_OUT, delay: 0.2 }}
+              >
+                {era.copy}
+              </motion.p>
             </div>
-          </article>
+          </div>
         ))}
       </div>
     </section>

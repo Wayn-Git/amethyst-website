@@ -1,5 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import AnimatedCrosshair from './components/AnimatedCrosshair';
+import TypeText from './components/TypeText';
+import { fadeUp, EASE_OUT, VIEWPORT } from './components/motion-tokens';
 
 function GitHubIcon({ className = 'w-4 h-4' }) {
   return (
@@ -21,10 +24,17 @@ function ArrowDownIcon({ className = 'w-4 h-4' }) {
   );
 }
 
+const CORNER_RETICLES = [
+  'top-6 left-6 lg:top-12 lg:left-12',
+  'top-6 right-6 lg:top-12 lg:right-12',
+  'bottom-6 left-6 lg:bottom-12 lg:left-12',
+  'bottom-6 right-6 lg:bottom-12 lg:right-12',
+];
+
 /**
  * AmbitiousMissionStage
- * Climactic closing stage of the About section with warm atmospheric horizon glow,
- * mission statement, and Amethyst design-system compliant 12px squircle CTAs.
+ * Climactic closing stage of the About section using HIFI's authentic comp-bg asset,
+ * corner framing reticles, typewriter display typography, and 12px squircle CTAs.
  */
 export default function AmbitiousMissionStage() {
   const scrollToInstall = (e) => {
@@ -38,44 +48,53 @@ export default function AmbitiousMissionStage() {
   return (
     <section
       id="mission-stage"
-      className="relative grid min-h-[80vh] lg:min-h-screen place-items-center overflow-hidden bg-black px-6 py-28 text-center text-white sm:px-10 md:py-36 lg:px-16 border-t border-white/10"
+      className="relative grid min-h-dvh place-items-center overflow-hidden bg-black px-6 py-28 text-center text-white sm:px-10 md:py-36 lg:px-16"
     >
-      {/* Background Cinematic Horizon Light Streak */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {/* Soft Radial Ambient Purple Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70rem] h-[35rem] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#873FFF]/20 via-[#E85D3F]/10 to-transparent blur-3xl opacity-60" />
-        {/* Horizon Streak Bar */}
-        <div className="absolute top-1/2 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#D5F278]/40 to-transparent blur-xs" />
-        <div className="absolute top-[calc(50%+4px)] left-0 right-0 h-[30px] bg-gradient-to-r from-transparent via-[#873FFF]/15 to-transparent blur-md" />
+      {/* Authentic Atmospheric Horizon Streak Background Image */}
+      <img
+        src="/assets/about-comp-bg.webp"
+        alt=""
+        loading="lazy"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
+      />
+
+      {/* Deep Obsidian Blend Overlays */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#000000_0%,rgba(0,0,0,0)_22%,rgba(0,0,0,0)_72%,#000000_100%)]"
+      />
+
+      {/* Corner Framing Reticles */}
+      <div className="pointer-events-none absolute inset-0 max-sm:hidden" aria-hidden="true">
+        {CORNER_RETICLES.map((pos, idx) => (
+          <div key={pos} className={`absolute ${pos} opacity-60`}>
+            <AnimatedCrosshair delay={0.2 + idx * 0.1} className="w-8 h-8 lg:w-10 lg:h-10" />
+          </div>
+        ))}
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center">
-        {/* Monospace Badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/[0.06] border border-white/10 text-white/80 font-mono text-xs uppercase tracking-widest mb-8">
+      <div className="relative z-10 flex w-full max-w-[54rem] flex-col items-center gap-8 md:gap-10">
+        {/* Monospace Micro-Badge */}
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/[0.08] border border-white/10 text-white/90 font-mono text-xs uppercase tracking-widest backdrop-blur-xs">
           <span className="w-1.5 h-1.5 rounded-[1px] bg-[#D5F278]" />
           <span>Local Autonomy • Zero Cloud Egress</span>
         </div>
 
-        {/* Display H2 Headline */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="font-heading font-medium text-4xl sm:text-6xl md:text-7xl leading-[1.08] tracking-[-0.035em] text-white max-w-3xl"
-        >
-          Sovereign runtime.
+        {/* Display H2 Headline with TypeText */}
+        <h2 className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl leading-[1.08] tracking-[-0.035em] text-white">
+          <TypeText text="Sovereign runtime." delay={0.1} />
           <br />
-          <span className="text-white/85 font-light">Local intelligence.</span>
-        </motion.h2>
+          <TypeText text="Local intelligence." delay={0.4} />
+        </h2>
 
         {/* Editorial Subtext */}
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="font-body text-base sm:text-lg text-white/70 max-w-2xl mt-6 leading-relaxed"
+          className="font-body text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+          transition={{ duration: 1, ease: EASE_OUT, delay: 0.2 }}
         >
           Engineered by systems builders obsessed with local execution, cryptographic privacy,
           and deterministic AI memory. Free, open source, and built directly on your machine.
@@ -83,11 +102,12 @@ export default function AmbitiousMissionStage() {
 
         {/* 12px Squircle CTA Controls (strictly compliant with AGENTS.md) */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 mt-10"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+          transition={{ duration: 1, ease: EASE_OUT, delay: 0.4 }}
+          className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 mt-2"
         >
           {/* Primary CTA */}
           <button
@@ -103,7 +123,7 @@ export default function AmbitiousMissionStage() {
             href="https://github.com/Wayn-Git/Amethyst"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-white font-heading font-medium text-sm border border-white/15 transition-all duration-160 active:scale-[0.97]"
+            className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-white font-heading font-medium text-sm border border-white/15 transition-all duration-160 active:scale-[0.97] backdrop-blur-xs"
           >
             <GitHubIcon className="w-4 h-4 text-white" />
             <span>Explore on GitHub</span>
