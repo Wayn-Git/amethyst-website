@@ -6,6 +6,7 @@ import {
   useTransform,
 } from 'motion/react';
 import SkyGradient from './SkyGradient';
+import AtmosphericHorizon from './transitions/AtmosphericHorizon';
 import SchematicAboutSection from './sections/SchematicAboutSection';
 import OrganicButton from './ui/OrganicButton';
 
@@ -282,8 +283,22 @@ export default function HeroAboutExperience({
           Positioned with synchronized negative margin to sweep seamlessly
           over the pinned hero, guided by the astronomical Atmospheric Horizon.
          =================================================================== */}
-      {/* Schematic About Experience */}
-      <div id="about" className="relative z-20 w-full bg-[#F7F7F5]">
+      {/* ===================================================================
+          RISING ABOUT EXPERIENCE (Direct UnitedCarriers Architecture)
+          Positioned with synchronized negative margin to sweep seamlessly
+          over the pinned hero, guided by the astronomical Atmospheric Horizon.
+         =================================================================== */}
+      <div
+        id="about"
+        className="relative z-20 w-full"
+        style={{
+          marginTop: isDesktop ? '-85vh' : '-65vh',
+        }}
+      >
+        {/* Leading Atmospheric Horizon Sunrise Arch */}
+        <AtmosphericHorizon />
+
+        {/* Schematic Editorial Scroll Section */}
         <SchematicAboutSection />
       </div>
     </div>

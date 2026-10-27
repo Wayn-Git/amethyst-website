@@ -1,3 +1,6 @@
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
+
 /**
  * AtmosphericHorizon
  * Celestial curved planetary horizon dome inspired by UnitedCarriers and orbital sunrise.
@@ -6,34 +9,51 @@
  * cyan atmospheric corona, and seamless daylight fusion.
  */
 export default function AtmosphericHorizon({ className = '' }) {
+  const containerRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  // Dynamic atmospheric scale & glow based on scroll elevation
+  const domeScale = useTransform(scrollYProgress, [0, 0.6], [1.1, 1.25]);
+  const coronaOpacity = useTransform(scrollYProgress, [0, 0.45], [0.65, 1]);
+  const glowY = useTransform(scrollYProgress, [0, 0.6], [20, 0]);
+
   return (
     <div
+      ref={containerRef}
       className={`relative w-full pointer-events-none select-none overflow-hidden ${className}`}
       style={{
         // 143rem scale aligned with UnitedCarriers' 1430px astronomical light dome
-        height: 'clamp(900px, 120vh, 1440px)',
+        height: 'clamp(850px, 115vh, 1360px)',
         marginBottom: '-1px',
         isolation: 'isolate',
       }}
     >
       {/* 1. Ambient Planetary Corona (Deep Violet/Cyan Space Glow expanding outward) */}
-      <div
-        className="absolute inset-x-0 bottom-0 w-full h-[85%] pointer-events-none opacity-90 will-change-transform"
-        style={{
-          background:
-            'radial-gradient(ellipse 80% 65% at 50% 100%, rgba(135, 63, 255, 0.45) 0%, rgba(56, 189, 248, 0.22) 40%, rgba(14, 19, 31, 0.08) 65%, rgba(0, 0, 0, 0) 80%)',
-          transform: 'translate3d(0, 0, 0)',
-        }}
-      />
+      <motion.div
+        style={{ opacity: coronaOpacity, y: glowY }}
+        className="absolute inset-x-0 bottom-0 w-full h-[85%] pointer-events-none will-change-transform"
+      >
+        <div
+          className="w-full h-full"
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 65% at 50% 100%, rgba(135, 63, 255, 0.48) 0%, rgba(56, 189, 248, 0.28) 40%, rgba(14, 19, 31, 0.08) 65%, rgba(0, 0, 0, 0) 80%)',
+          }}
+        />
+      </motion.div>
 
       {/* 2. Authentic High-Res Optical Atmospheric Horizon Dome */}
-      <div
-        className="absolute inset-0 w-full h-full pointer-events-none will-change-transform"
+      <motion.div
         style={{
           transformOrigin: '50% 100%',
-          transform: 'scale(1.22, 0.72) translate3d(0, 0, 0)',
+          scale: domeScale,
           filter: 'drop-shadow(0 -10px 24px rgba(135, 63, 255, 0.65))',
         }}
+        className="absolute inset-0 w-full h-full pointer-events-none will-change-transform"
       >
         <img
           src="/hero-blur.png"
@@ -42,24 +62,28 @@ export default function AtmosphericHorizon({ className = '' }) {
           decoding="async"
           className="w-full h-full object-cover object-bottom block"
         />
-      </div>
+      </motion.div>
 
       {/* 3. Luminous Apex Highlight (Subtle orbital rim brightness along center) */}
-      <div
-        className="absolute inset-x-0 bottom-[18%] sm:bottom-[22%] h-[120px] pointer-events-none opacity-60 will-change-transform"
-        style={{
-          background:
-            'radial-gradient(ellipse 55% 45% at 50% 100%, rgba(255, 255, 255, 0.8) 0%, rgba(135, 63, 255, 0.2) 45%, transparent 75%)',
-          transform: 'translate3d(0, 0, 0)',
-        }}
-      />
+      <motion.div
+        style={{ opacity: coronaOpacity }}
+        className="absolute inset-x-0 bottom-[18%] sm:bottom-[22%] h-[130px] pointer-events-none will-change-transform"
+      >
+        <div
+          className="w-full h-full"
+          style={{
+            background:
+              'radial-gradient(ellipse 55% 45% at 50% 100%, rgba(255, 255, 255, 0.85) 0%, rgba(135, 63, 255, 0.25) 45%, transparent 75%)',
+          }}
+        />
+      </motion.div>
 
-      {/* 4. Seamless Base Fusion: Smooth blend into Amethyst daylight canvas (#F7F7F5) */}
+      {/* 4. Seamless Base Fusion: Smooth blend into Amethyst daylight canvas (#F5F6F4 / #F7F7F5) */}
       <div
-        className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
+        className="absolute inset-x-0 bottom-0 h-40 pointer-events-none"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(247, 247, 245, 0) 0%, rgba(247, 247, 245, 0.8) 70%, #F7F7F5 100%)',
+            'linear-gradient(to bottom, rgba(245, 246, 244, 0) 0%, rgba(245, 246, 244, 0.75) 60%, #F5F6F4 100%)',
         }}
       />
     </div>
