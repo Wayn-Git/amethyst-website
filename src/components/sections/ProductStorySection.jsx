@@ -16,7 +16,7 @@ export default function ProductStorySection() {
   return (
     <section
       id="product-story"
-      className="w-full text-[#181F2F] overflow-hidden relative selection:bg-[#873FFF] selection:text-white border-t border-black/[0.06]"
+      className="w-full text-[#181F2F] overflow-hidden relative selection:bg-[#873FFF] selection:text-white"
     >
       {/* =====================================================================
           STORY BLOCK 1: Proactively helps with your goals and suggests ideas

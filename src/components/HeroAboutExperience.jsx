@@ -8,6 +8,7 @@ import {
 import SkyGradient from './SkyGradient';
 import HifiAboutSection from './sections/about/HifiAboutSection';
 import BridgingTransition from './transitions/BridgingTransition';
+import PixelMatrixTransition from './transitions/PixelMatrixTransition';
 import OrganicButton from './ui/OrganicButton';
 
 function GitHubIcon({ className = 'w-4 h-4' }) {
@@ -204,7 +205,7 @@ export default function HeroAboutExperience({
                         }
                       : { duration: 0 }
               }
-              className="relative w-full h-full overflow-hidden bg-[#07090E] pointer-events-auto shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)]"
+              className="relative w-full h-full overflow-hidden bg-[#18122B] pointer-events-auto shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)]"
             >
               {/* Outer Card Bezel Border (fades in gracefully as card blooms, then fades out as canvas harmonizes) */}
               <motion.div
@@ -214,15 +215,15 @@ export default function HeroAboutExperience({
                 }`}
               />
 
-              {/* Dark Cosmic Sky WebGL Shader Layer */}
+              {/* Cosmic Sky WebGL Shader Layer */}
               <motion.div
                 style={{ opacity: stageBgOpacity, scale: stageScale }}
                 className="absolute inset-0 pointer-events-none will-change-transform origin-center"
               >
                 <SkyGradient speed={phase === 'open' ? 90 : 120} />
-                {/* Cinematic Vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/35 pointer-events-none" />
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/30 via-transparent to-transparent pointer-events-none" />
+                {/* Soft Airy Vignette */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/15 pointer-events-none" />
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#873FFF]/25 via-transparent to-transparent pointer-events-none" />
               </motion.div>
 
               {/* Hero Editorial Content & Kinetic Dissolution Typography */}
@@ -319,6 +320,8 @@ export default function HeroAboutExperience({
         {/* HIFI-Style Kinetic About Section */}
         <HifiAboutSection />
 
+        {/* Transform9-Style Kinetic Pixel Matrix Transition into Features */}
+        <PixelMatrixTransition />
       </div>
     </div>
   );
