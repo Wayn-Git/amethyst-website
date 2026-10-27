@@ -7,6 +7,7 @@ import {
 } from 'motion/react';
 import SkyGradient from './SkyGradient';
 import HifiAboutSection from './sections/about/HifiAboutSection';
+import BridgingTransition from './transitions/BridgingTransition';
 import OrganicButton from './ui/OrganicButton';
 
 function GitHubIcon({ className = 'w-4 h-4' }) {
@@ -124,12 +125,13 @@ export default function HeroAboutExperience({
   const stageBgOpacity = useTransform(scrollYProgress, [0.10, 0.55, 0.88], [1, 0.25, 0]);
   const stageScale = useTransform(scrollYProgress, [0.10, 0.60], [1, 0.96]);
 
-  // Stage 4: Seamless Hero -> About Canvas Harmonization
-  // Transitions the outer off-white canvas and card corners into seamless full-bleed pure black
-  const canvasBgColor = useTransform(scrollYProgress, [0.55, 0.88], ['#F7F7F5', '#000000']);
-  const cardBorderOpacity = useTransform(scrollYProgress, [0.60, 0.85], [1, 0]);
-  const cardCornerRadius = useTransform(scrollYProgress, [0.65, 0.90], ['20px', '0px']);
-  const cardInset = useTransform(scrollYProgress, [0.65, 0.90], ['12px', '0px']);
+  // Stage 4: Seamless Hero -> Bridging Canvas Harmonization
+  // Hero card smoothly dissolves into the off-white canvas as scroll finishes
+  const heroCardOpacity = useTransform(scrollYProgress, [0.68, 0.92], [1, 0]);
+  const heroCardScale = useTransform(scrollYProgress, [0.68, 0.92], [1, 0.96]);
+  const cardBorderOpacity = useTransform(scrollYProgress, [0.55, 0.80], [1, 0]);
+  const cardCornerRadius = useTransform(scrollYProgress, [0.60, 0.90], ['20px', '28px']);
+  const cardInset = useTransform(scrollYProgress, [0.60, 0.90], ['12px', '24px']);
 
   return (
     <div className="relative w-full bg-[#F7F7F5]">
@@ -143,9 +145,8 @@ export default function HeroAboutExperience({
         className="relative w-full h-[145vh] sm:h-[155vh]"
       >
         {/* Sticky Pinned Hero Viewport with Responsive 100dvh on mobile */}
-        <motion.div
-          style={{ backgroundColor: canvasBgColor }}
-          className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10"
+        <div
+          className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10 bg-[#F7F7F5]"
         >
           <motion.div
             style={{
@@ -154,8 +155,10 @@ export default function HeroAboutExperience({
               left: cardInset,
               right: cardInset,
               borderRadius: cardCornerRadius,
+              opacity: heroCardOpacity,
+              scale: heroCardScale,
             }}
-            className="absolute overflow-hidden pointer-events-none"
+            className="absolute overflow-hidden pointer-events-none will-change-transform"
           >
             {/* Animated Visual Canvas with hardware-accelerated clipPath opening */}
             <motion.div
@@ -294,12 +297,19 @@ export default function HeroAboutExperience({
               </AnimatePresence>
             </motion.div>
           </motion.div>
-        </motion.div>
+        </div>
       </section>
 
       {/* ===================================================================
+          KINETIC BRIDGING TRANSITION (Guillaume Zhu Inspired)
+          Smoothly bridges the Hero canvas into the dark About experience:
+          "Today" -> "We bridge" -> "the two." (dual pills -> full bloom)
+         =================================================================== */}
+      <BridgingTransition />
+
+      {/* ===================================================================
           HIFI KINETIC ABOUT EXPERIENCE
-          Flows seamlessly from the dark cosmic hero canvas into deep obsidian,
+          Flows seamlessly from the textured dark gradient into deep obsidian,
           then bridges smoothly into Product Story.
          =================================================================== */}
       <div
