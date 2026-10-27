@@ -100,7 +100,7 @@ export default function SchematicAboutSection() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full bg-[#F5F6F4] text-neutral-900 py-16 sm:py-24 lg:py-28 overflow-hidden select-none"
+      className="relative w-full bg-[#F5F6F4] text-neutral-900 pt-0 pb-20 sm:pb-28 overflow-hidden select-none -mt-44 sm:-mt-56 lg:-mt-64"
     >
       {/* Background Architectural Blueprint Elevation */}
       <ArchitecturalBackground />
@@ -109,7 +109,7 @@ export default function SchematicAboutSection() {
         {/* =================================================================
             1. THE MAIN SCHEMATIC DIAGRAM (Exact PlayerZero Architecture)
            ================================================================= */}
-        <div className="relative w-full my-6 sm:my-10">
+        <div className="relative w-full mt-2 sm:mt-4 mb-10 sm:mb-14">
           {/* TOP RAIL */}
           <div className="relative w-full flex items-center justify-between mb-8 sm:mb-12">
             {/* Full Horizontal Hairline */}
@@ -138,7 +138,7 @@ export default function SchematicAboutSection() {
           </div>
 
           {/* CENTER STAGE: FIX. LEARN. — [ CENTER EMBLEM ] — PREVENT. */}
-          <div className="relative w-full min-h-[260px] sm:min-h-[320px] lg:min-h-[360px] flex items-center justify-between px-2 sm:px-6 lg:px-12 my-4">
+          <div className="relative w-full min-h-[260px] sm:min-h-[320px] lg:min-h-[360px] flex items-center justify-between px-1 sm:px-4 lg:px-8 my-2 sm:my-4">
             {/* Background SVG S-Curve Spline Traces */}
             <div className="absolute inset-0 pointer-events-none z-0">
               <svg
@@ -223,13 +223,13 @@ export default function SchematicAboutSection() {
             </div>
 
             {/* Left Dot-Matrix: FIX. LEARN. */}
-            <div className="flex-1 flex justify-center lg:justify-end pr-2 sm:pr-8 lg:pr-14 z-10 overflow-hidden">
+            <div className="flex-1 flex justify-center lg:justify-end pr-1 sm:pr-4 lg:pr-6 z-10">
               <DotMatrixText
                 text="FIX. LEARN."
                 activeRatio={1}
-                dotSize={5.5}
-                gap={3.2}
-                className="scale-75 sm:scale-90 lg:scale-100 origin-center lg:origin-right"
+                dotSize={4.4}
+                gap={2.4}
+                className="scale-[0.70] sm:scale-[0.85] md:scale-95 lg:scale-100 origin-center lg:origin-right"
               />
             </div>
 
@@ -243,13 +243,13 @@ export default function SchematicAboutSection() {
             </div>
 
             {/* Right Dot-Matrix: PREVENT. */}
-            <div className="flex-1 flex justify-center lg:justify-start pl-2 sm:pl-8 lg:pl-14 z-10 overflow-hidden">
+            <div className="flex-1 flex justify-center lg:justify-start pl-1 sm:pl-4 lg:pl-6 z-10">
               <DotMatrixText
                 text="PREVENT."
                 activeRatio={1}
-                dotSize={5.5}
-                gap={3.2}
-                className="scale-75 sm:scale-90 lg:scale-100 origin-center lg:origin-left"
+                dotSize={4.4}
+                gap={2.4}
+                className="scale-[0.70] sm:scale-[0.85] md:scale-95 lg:scale-100 origin-center lg:origin-left"
               />
             </div>
           </div>

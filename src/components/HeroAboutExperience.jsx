@@ -134,7 +134,7 @@ export default function HeroAboutExperience({
       <section
         id="hero-runway"
         ref={heroRunwayRef}
-        className="relative w-full h-[125vh] sm:h-[135vh]"
+        className="relative w-full h-[145vh] sm:h-[155vh]"
       >
         {/* Sticky Pinned Hero Viewport with Responsive 100dvh on mobile */}
         <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10 bg-[#F7F7F5]">
@@ -292,7 +292,7 @@ export default function HeroAboutExperience({
         id="about"
         className="relative z-20 w-full"
         style={{
-          marginTop: isDesktop ? '-48vh' : '-36vh',
+          marginTop: isDesktop ? '-55vh' : '-42vh',
         }}
       >
         {/* Leading Atmospheric Horizon Sunrise Arch */}
