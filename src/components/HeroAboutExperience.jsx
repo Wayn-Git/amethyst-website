@@ -112,29 +112,29 @@ export default function HeroAboutExperience({
     offset: ['start start', 'end end'],
   });
 
-  // Stage 1: Hero Subtext & CTA Fade Out rapidly as scroll begins (0.0 -> 0.20)
-  const heroBottomOpacity = useTransform(scrollYProgress, [0, 0.20], [1, 0]);
-  const heroBottomY = useTransform(scrollYProgress, [0, 0.20], ['0px', '28px']);
+  // Stage 1: Hero Subtext & CTA Fade Out rapidly as scroll begins (0.0 -> 0.18)
+  const heroBottomOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0]);
+  const heroBottomY = useTransform(scrollYProgress, [0, 0.18], ['0px', '28px']);
 
-  // Stage 2: Hero Headline Kinetic Dissolution (0.05 -> 0.45)
-  const headlineOpacity = useTransform(scrollYProgress, [0.05, 0.45], [1, 0]);
-  const headlineY = useTransform(scrollYProgress, [0.05, 0.45], ['0px', '-44px']);
-  const headlineScale = useTransform(scrollYProgress, [0.05, 0.45], [1, 0.97]);
+  // Stage 2: Hero Headline Kinetic Dissolution (0.03 -> 0.35)
+  const headlineOpacity = useTransform(scrollYProgress, [0.03, 0.35], [1, 0]);
+  const headlineY = useTransform(scrollYProgress, [0.03, 0.35], ['0px', '-44px']);
+  const headlineScale = useTransform(scrollYProgress, [0.03, 0.35], [1, 0.97]);
 
   // Stage 3: Stage Cosmos Background Dim and 3D falloff
-  const stageBgOpacity = useTransform(scrollYProgress, [0.15, 0.75], [1, 0.15]);
-  const stageScale = useTransform(scrollYProgress, [0.15, 0.75], [1, 0.96]);
+  const stageBgOpacity = useTransform(scrollYProgress, [0.10, 0.60], [1, 0.25]);
+  const stageScale = useTransform(scrollYProgress, [0.10, 0.60], [1, 0.96]);
 
   return (
     <div className="relative w-full bg-[#F7F7F5]">
       {/* ===================================================================
           HERO STAGE RUNWAY
-          Streamlined 170vh-190vh runway ensures tight, responsive scroll transition
+          Streamlined 125vh-135vh runway ensures tight, responsive scroll transition
          =================================================================== */}
       <section
         id="hero-runway"
         ref={heroRunwayRef}
-        className="relative w-full h-[170vh] sm:h-[190vh]"
+        className="relative w-full h-[125vh] sm:h-[135vh]"
       >
         {/* Sticky Pinned Hero Viewport with Responsive 100dvh on mobile */}
         <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10 bg-[#F7F7F5]">
@@ -292,7 +292,7 @@ export default function HeroAboutExperience({
         id="about"
         className="relative z-20 w-full"
         style={{
-          marginTop: isDesktop ? '-85vh' : '-65vh',
+          marginTop: isDesktop ? '-48vh' : '-36vh',
         }}
       >
         {/* Leading Atmospheric Horizon Sunrise Arch */}

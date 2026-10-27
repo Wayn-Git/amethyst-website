@@ -1,5 +1,4 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
 import DotMatrixText from '../ui/DotMatrixText';
 import BentoProofCard from './BentoProofCard';
 import SimCoreShowcase from './SimCoreShowcase';
@@ -98,13 +97,6 @@ function OrangeDotGridIcon({ className = 'w-4 h-4' }) {
 export default function SchematicAboutSection() {
   const containerRef = useRef(null);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start 85%', 'end 15%'],
-  });
-
-  const tracePathLength = useTransform(scrollYProgress, [0.05, 0.45], [0.1, 1]);
-
   return (
     <div
       ref={containerRef}
@@ -155,45 +147,78 @@ export default function SchematicAboutSection() {
                 className="w-full h-full"
                 aria-hidden="true"
               >
-                {/* Top-Left Curve: From top rail near Customer down to center badge top-left */}
-                <motion.path
+                <defs>
+                  <filter id="pulseGlow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="2.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                {/* Base Continuous Circuit Lines */}
+                <path
                   d="M 230 0 C 230 110, 470 120, 505 120"
                   fill="none"
                   stroke="#18202F"
                   strokeWidth="1.25"
-                  strokeOpacity="0.35"
-                  style={{ pathLength: tracePathLength }}
+                  strokeOpacity="0.25"
                 />
-
-                {/* Top-Right Curve: From top rail near Code down to center badge top-right */}
-                <motion.path
+                <path
                   d="M 970 0 C 970 110, 730 120, 695 120"
                   fill="none"
                   stroke="#18202F"
                   strokeWidth="1.25"
-                  strokeOpacity="0.35"
-                  style={{ pathLength: tracePathLength }}
+                  strokeOpacity="0.25"
                 />
-
-                {/* Bottom-Left Curve: From center badge bottom-left down to bottom rail */}
-                <motion.path
+                <path
                   d="M 505 240 C 470 240, 230 250, 230 360"
                   fill="none"
                   stroke="#18202F"
                   strokeWidth="1.25"
-                  strokeOpacity="0.35"
-                  style={{ pathLength: tracePathLength }}
+                  strokeOpacity="0.25"
                 />
-
-                {/* Bottom-Right Curve: From center badge bottom-right down to bottom rail */}
-                <motion.path
+                <path
                   d="M 695 240 C 730 240, 970 250, 970 360"
                   fill="none"
                   stroke="#18202F"
                   strokeWidth="1.25"
-                  strokeOpacity="0.35"
-                  style={{ pathLength: tracePathLength }}
+                  strokeOpacity="0.25"
                 />
+
+                {/* Animated Flowing Signal Pulses (GPU accelerated, never frozen) */}
+                <circle r="3" fill="#873FFF" filter="url(#pulseGlow)">
+                  <animateMotion
+                    path="M 230 0 C 230 110, 470 120, 505 120"
+                    dur="3.6s"
+                    repeatCount="indefinite"
+                  />
+                </circle>
+                <circle r="3" fill="#873FFF" filter="url(#pulseGlow)">
+                  <animateMotion
+                    path="M 970 0 C 970 110, 730 120, 695 120"
+                    dur="4.2s"
+                    repeatCount="indefinite"
+                    begin="1s"
+                  />
+                </circle>
+                <circle r="3" fill="#873FFF" filter="url(#pulseGlow)">
+                  <animateMotion
+                    path="M 505 240 C 470 240, 230 250, 230 360"
+                    dur="3.4s"
+                    repeatCount="indefinite"
+                    begin="0.6s"
+                  />
+                </circle>
+                <circle r="3" fill="#873FFF" filter="url(#pulseGlow)">
+                  <animateMotion
+                    path="M 695 240 C 730 240, 970 250, 970 360"
+                    dur="3.9s"
+                    repeatCount="indefinite"
+                    begin="1.8s"
+                  />
+                </circle>
               </svg>
             </div>
 

@@ -17,17 +17,17 @@ export default function AtmosphericHorizon({ className = '' }) {
   });
 
   // Dynamic atmospheric scale & glow based on scroll elevation
-  const domeScale = useTransform(scrollYProgress, [0, 0.6], [1.1, 1.25]);
-  const coronaOpacity = useTransform(scrollYProgress, [0, 0.45], [0.65, 1]);
-  const glowY = useTransform(scrollYProgress, [0, 0.6], [20, 0]);
+  const domeScale = useTransform(scrollYProgress, [0, 0.7], [1.02, 1.18]);
+  const coronaOpacity = useTransform(scrollYProgress, [0, 0.4], [0.75, 1]);
+  const glowY = useTransform(scrollYProgress, [0, 0.7], [15, -10]);
 
   return (
     <div
       ref={containerRef}
       className={`relative w-full pointer-events-none select-none overflow-hidden ${className}`}
       style={{
-        // 143rem scale aligned with UnitedCarriers' 1430px astronomical light dome
-        height: 'clamp(850px, 115vh, 1360px)',
+        // Responsive compact height so the blue sunrise arch is immediately visible without dead scroll
+        height: 'clamp(440px, 55vh, 620px)',
         marginBottom: '-1px',
         isolation: 'isolate',
       }}
@@ -35,13 +35,13 @@ export default function AtmosphericHorizon({ className = '' }) {
       {/* 1. Ambient Planetary Corona (Deep Violet/Cyan Space Glow expanding outward) */}
       <motion.div
         style={{ opacity: coronaOpacity, y: glowY }}
-        className="absolute inset-x-0 bottom-0 w-full h-[85%] pointer-events-none will-change-transform"
+        className="absolute inset-x-0 bottom-0 w-full h-[95%] pointer-events-none will-change-transform"
       >
         <div
           className="w-full h-full"
           style={{
             background:
-              'radial-gradient(ellipse 80% 65% at 50% 100%, rgba(135, 63, 255, 0.48) 0%, rgba(56, 189, 248, 0.28) 40%, rgba(14, 19, 31, 0.08) 65%, rgba(0, 0, 0, 0) 80%)',
+              'radial-gradient(ellipse 85% 70% at 50% 100%, rgba(135, 63, 255, 0.55) 0%, rgba(56, 189, 248, 0.35) 42%, rgba(14, 19, 31, 0.05) 70%, transparent 85%)',
           }}
         />
       </motion.div>
@@ -51,39 +51,39 @@ export default function AtmosphericHorizon({ className = '' }) {
         style={{
           transformOrigin: '50% 100%',
           scale: domeScale,
-          filter: 'drop-shadow(0 -10px 24px rgba(135, 63, 255, 0.65))',
+          filter: 'drop-shadow(0 -12px 28px rgba(135, 63, 255, 0.75))',
         }}
-        className="absolute inset-0 w-full h-full pointer-events-none will-change-transform"
+        className="absolute inset-0 w-full h-full pointer-events-none will-change-transform flex items-end justify-center"
       >
         <img
           src="/hero-blur.png"
           alt=""
           loading="eager"
           decoding="async"
-          className="w-full h-full object-cover object-bottom block"
+          className="w-full h-[120%] object-cover object-bottom block"
         />
       </motion.div>
 
       {/* 3. Luminous Apex Highlight (Subtle orbital rim brightness along center) */}
       <motion.div
         style={{ opacity: coronaOpacity }}
-        className="absolute inset-x-0 bottom-[18%] sm:bottom-[22%] h-[130px] pointer-events-none will-change-transform"
+        className="absolute inset-x-0 bottom-[22%] sm:bottom-[28%] h-[110px] pointer-events-none will-change-transform"
       >
         <div
           className="w-full h-full"
           style={{
             background:
-              'radial-gradient(ellipse 55% 45% at 50% 100%, rgba(255, 255, 255, 0.85) 0%, rgba(135, 63, 255, 0.25) 45%, transparent 75%)',
+              'radial-gradient(ellipse 60% 50% at 50% 100%, rgba(255, 255, 255, 0.9) 0%, rgba(135, 63, 255, 0.35) 45%, transparent 75%)',
           }}
         />
       </motion.div>
 
-      {/* 4. Seamless Base Fusion: Smooth blend into Amethyst daylight canvas (#F5F6F4 / #F7F7F5) */}
+      {/* 4. Seamless Base Fusion: Smooth blend into Amethyst daylight canvas (#F5F6F4) */}
       <div
-        className="absolute inset-x-0 bottom-0 h-40 pointer-events-none"
+        className="absolute inset-x-0 bottom-0 h-36 pointer-events-none"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(245, 246, 244, 0) 0%, rgba(245, 246, 244, 0.75) 60%, #F5F6F4 100%)',
+            'linear-gradient(to bottom, rgba(245, 246, 244, 0) 0%, rgba(245, 246, 244, 0.85) 60%, #F5F6F4 100%)',
         }}
       />
     </div>
