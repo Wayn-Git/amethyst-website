@@ -42,7 +42,7 @@ export default function TimelineRunway() {
   return (
     <section
       id="timeline-runway"
-      className="bg-black px-6 text-white sm:px-10 lg:px-16 border-t border-white/10"
+      className="bg-black px-6 text-white sm:px-10 lg:px-16"
     >
       {/* MOBILE NATURAL STACKED LAYOUT (HIFI exact responsive behavior) */}
       <div className="mx-auto max-w-[48rem] py-14 md:py-20 lg:hidden">

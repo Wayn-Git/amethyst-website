@@ -13,7 +13,7 @@ export default function HifiAboutSection() {
   return (
     <div
       id="about-experience"
-      className="relative w-full bg-black text-white overflow-hidden select-none"
+      className="relative w-full bg-black text-white select-none"
     >
       {/* 1. Kinetic 3-Column Headline Grid with Vertical Line Scalers */}
       <KineticHeadlineGrid />

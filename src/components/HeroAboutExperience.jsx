@@ -6,7 +6,6 @@ import {
   useTransform,
 } from 'motion/react';
 import SkyGradient from './SkyGradient';
-import AtmosphericHorizon from './transitions/AtmosphericHorizon';
 import HifiAboutSection from './sections/about/HifiAboutSection';
 import OrganicButton from './ui/OrganicButton';
 
@@ -122,8 +121,15 @@ export default function HeroAboutExperience({
   const headlineScale = useTransform(scrollYProgress, [0.03, 0.35], [1, 0.97]);
 
   // Stage 3: Stage Cosmos Background Dim and 3D falloff
-  const stageBgOpacity = useTransform(scrollYProgress, [0.10, 0.60], [1, 0.25]);
+  const stageBgOpacity = useTransform(scrollYProgress, [0.10, 0.55, 0.88], [1, 0.25, 0]);
   const stageScale = useTransform(scrollYProgress, [0.10, 0.60], [1, 0.96]);
+
+  // Stage 4: Seamless Hero -> About Canvas Harmonization
+  // Transitions the outer off-white canvas and card corners into seamless full-bleed pure black
+  const canvasBgColor = useTransform(scrollYProgress, [0.55, 0.88], ['#F7F7F5', '#000000']);
+  const cardBorderOpacity = useTransform(scrollYProgress, [0.60, 0.85], [1, 0]);
+  const cardCornerRadius = useTransform(scrollYProgress, [0.65, 0.90], ['20px', '0px']);
+  const cardInset = useTransform(scrollYProgress, [0.65, 0.90], ['12px', '0px']);
 
   return (
     <div className="relative w-full bg-[#F7F7F5]">
@@ -137,8 +143,20 @@ export default function HeroAboutExperience({
         className="relative w-full h-[145vh] sm:h-[155vh]"
       >
         {/* Sticky Pinned Hero Viewport with Responsive 100dvh on mobile */}
-        <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10 bg-[#F7F7F5]">
-          <div className="absolute inset-2 sm:inset-2.5 md:inset-3 rounded-[16px] sm:rounded-[20px] overflow-hidden pointer-events-none">
+        <motion.div
+          style={{ backgroundColor: canvasBgColor }}
+          className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10"
+        >
+          <motion.div
+            style={{
+              top: cardInset,
+              bottom: cardInset,
+              left: cardInset,
+              right: cardInset,
+              borderRadius: cardCornerRadius,
+            }}
+            className="absolute overflow-hidden pointer-events-none"
+          >
             {/* Animated Visual Canvas with hardware-accelerated clipPath opening */}
             <motion.div
               key={replayKey}
@@ -166,7 +184,7 @@ export default function HeroAboutExperience({
                       }
                     : {
                         clipPath:
-                          'inset(calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) round 20px)',
+                          'inset(calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) round 0px)',
                         opacity: 1,
                       }
               }
@@ -185,9 +203,10 @@ export default function HeroAboutExperience({
               }
               className="relative w-full h-full overflow-hidden bg-[#07090E] pointer-events-auto shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)]"
             >
-              {/* Outer Card Bezel Border (fades in gracefully as card blooms) */}
-              <div
-                className={`absolute inset-0 pointer-events-none rounded-none sm:rounded-[20px] border border-white/10 transition-opacity duration-1000 z-30 ${
+              {/* Outer Card Bezel Border (fades in gracefully as card blooms, then fades out as canvas harmonizes) */}
+              <motion.div
+                style={{ opacity: cardBorderOpacity }}
+                className={`absolute inset-0 pointer-events-none border border-white/10 z-30 transition-opacity duration-700 ${
                   phase === 'open' ? 'opacity-100' : 'opacity-0'
                 }`}
               />
@@ -274,37 +293,22 @@ export default function HeroAboutExperience({
                 )}
               </AnimatePresence>
             </motion.div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* ===================================================================
           HIFI KINETIC ABOUT EXPERIENCE
           Flows seamlessly from the dark cosmic hero canvas into deep obsidian,
-          then bridges into the orbital sunrise horizon before product stories.
+          then bridges smoothly into Product Story.
          =================================================================== */}
       <div
         id="about"
-        className="relative z-20 w-full"
-        style={{
-          marginTop: isDesktop ? '-28vh' : '-18vh',
-        }}
+        className="relative z-20 w-full bg-black"
       >
-        {/* Cosmic Twilight Aperture: Seamless optical blend from Hero into pitch-black Obsidian */}
-        <div
-          aria-hidden="true"
-          className="w-full h-36 sm:h-52 pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(to bottom, transparent 0%, rgba(7, 9, 14, 0.6) 35%, rgba(135, 63, 255, 0.08) 65%, #000000 100%)',
-          }}
-        />
-
         {/* HIFI-Style Kinetic About Section */}
         <HifiAboutSection />
 
-        {/* Leading Atmospheric Horizon Orbital Sunrise Arch into Daylight Product Stories */}
-        <AtmosphericHorizon />
       </div>
     </div>
   );
