@@ -7,7 +7,7 @@ import {
 } from 'motion/react';
 import SkyGradient from './SkyGradient';
 import AtmosphericHorizon from './transitions/AtmosphericHorizon';
-import SchematicAboutSection from './sections/SchematicAboutSection';
+import HifiAboutSection from './sections/about/HifiAboutSection';
 import OrganicButton from './ui/OrganicButton';
 
 function GitHubIcon({ className = 'w-4 h-4' }) {
@@ -295,11 +295,11 @@ export default function HeroAboutExperience({
           marginTop: isDesktop ? '-55vh' : '-42vh',
         }}
       >
-        {/* Leading Atmospheric Horizon Sunrise Arch */}
-        <AtmosphericHorizon />
+        {/* Leading Atmospheric Horizon Sunrise Arch blending to dark */}
+        <AtmosphericHorizon theme="dark" />
 
-        {/* Schematic Editorial Scroll Section */}
-        <SchematicAboutSection />
+        {/* HIFI-Style Kinetic About Section */}
+        <HifiAboutSection />
       </div>
     </div>
   );

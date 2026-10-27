@@ -8,7 +8,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
  * enhanced with Amethyst violet (#873FFF) glowing ionosphere drop-shadow,
  * cyan atmospheric corona, and seamless daylight fusion.
  */
-export default function AtmosphericHorizon({ className = '' }) {
+export default function AtmosphericHorizon({ className = '', theme = 'light' }) {
   const containerRef = useRef(null);
 
   const { scrollYProgress } = useScroll({
@@ -78,12 +78,14 @@ export default function AtmosphericHorizon({ className = '' }) {
         />
       </motion.div>
 
-      {/* 4. Seamless Base Fusion: Smooth blend into Amethyst daylight canvas (#F5F6F4) */}
+      {/* 4. Seamless Base Fusion: Smooth blend into Amethyst canvas (light or dark) */}
       <div
         className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(245, 246, 244, 0) 0%, rgba(245, 246, 244, 0.85) 60%, #F5F6F4 100%)',
+            theme === 'dark'
+              ? 'linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.85) 60%, #000000 100%)'
+              : 'linear-gradient(to bottom, rgba(245, 246, 244, 0) 0%, rgba(245, 246, 244, 0.85) 60%, #F5F6F4 100%)',
         }}
       />
     </div>
