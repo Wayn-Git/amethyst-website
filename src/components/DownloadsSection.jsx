@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import {
   Download,
   ArrowLeft,
@@ -8,19 +8,14 @@ import {
   Copy,
   Terminal,
   Cpu,
-  Layers,
-  ShieldCheck,
   Smartphone,
   ExternalLink,
   Sparkles,
   Server,
-  Code2,
-  HardDrive,
-  RefreshCw,
   Zap,
 } from 'lucide-react';
 import Footer from './Footer';
-import { enter, SCROLL_VIEWPORT } from '../lib/reveal';
+import { enter } from '../lib/reveal';
 
 /**
  * DownloadsSection — Dedicated Full-Page Amethyst Exploration Portal
@@ -169,14 +164,10 @@ const CLI_COMMANDS = [
 ];
 
 export default function DownloadsSection({ onBackHome }) {
-  const [detectedOS, setDetectedOS] = useState({ id: 'linux', name: 'Linux', icon: LinuxTuxIcon, defaultPkg: 'Linux (.AppImage)' });
+  const [detectedOS] = useState(detectOS);
   const [activeCliTab, setActiveCliTab] = useState('sh');
   const [copiedId, setCopiedId] = useState(null);
   const [isDownloadingHero, setIsDownloadingHero] = useState(false);
-
-  useEffect(() => {
-    setDetectedOS(detectOS());
-  }, []);
 
   const handleCopy = (id, command) => {
     if (navigator?.clipboard?.writeText) {

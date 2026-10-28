@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Download, ChevronDown, Check, ArrowRight, Sparkles, Terminal } from 'lucide-react';
+import { Download, ChevronDown, Check, ArrowRight, Terminal } from 'lucide-react';
 import BotCrewIllustration from '../ui/BotCrewIllustration';
 import { enter, SCROLL_VIEWPORT } from '../../lib/reveal';
 
@@ -71,16 +71,10 @@ const PACKAGE_OPTIONS = [
 ];
 
 export default function HomeDownloadBanner({ onExploreDownloads }) {
-  const [detectedOS, setDetectedOS] = useState({ name: 'Linux', icon: LinuxTuxIcon, defaultPackage: 'Linux (.AppImage)' });
-  const [selectedPackage, setSelectedPackage] = useState('Linux (.AppImage)');
+  const [detectedOS] = useState(detectOS);
+  const [selectedPackage, setSelectedPackage] = useState(() => detectOS().defaultPackage);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
-
-  useEffect(() => {
-    const os = detectOS();
-    setDetectedOS(os);
-    setSelectedPackage(os.defaultPackage);
-  }, []);
 
   const handleDownload = () => {
     setIsDownloading(true);
