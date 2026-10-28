@@ -3,6 +3,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import FilmGrainOverlay from './FilmGrainOverlay';
+import AmethystShaderGradient from './AmethystShaderGradient';
 
 /**
  * ScrollRulerTick
@@ -24,28 +25,27 @@ export function ScrollRulerTick({ index, progress }) {
 }
 
 /**
- * Palette Definitions Aligned With Amethyst Logo & Crystalline Sheen
+ * Palette Definitions Aligned With Amethyst Sunrise-to-Twilight Transition
+ * Left Pill: Warm Sunrise Coral (#E84E36, #FF5E3A) -> Twilight Violet (#9B30FF)
+ * Right Pill: Twilight Violet (#9B30FF) -> Electric Amethyst (#873FFF) -> Deep Indigo (#4F28D9)
+ * Master: Seamless fusion across entire spectrum into Obsidian (#07090E / #000000)
  */
 
-// Left Pill: Pure crystalline white sheen bloom into light lavender/orchid (#c47cf9, #a95bef) to electric brand amethyst (#873fff)
 export const LEFT_PILL_GRADIENT = `
-  radial-gradient(ellipse 80% 80% at 25% 25%, rgba(255, 255, 255, 0.98) 0%, rgba(243, 232, 255, 0.85) 30%, rgba(196, 124, 249, 0.45) 60%, transparent 85%),
-  linear-gradient(135deg, #FFFFFF 0%, #E9D5FF 18%, #C47CF9 45%, #9D5FF8 75%, #873FFF 100%)
+  radial-gradient(ellipse 80% 80% at 20% 25%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 94, 58, 0.2) 40%, transparent 75%),
+  linear-gradient(135deg, #E84E36 0%, #FF5E3A 40%, #9B30FF 100%)
 `;
 
-// Right Pill: Electric brand amethyst (#873fff) into deep royal midnight plum (#7522b8, #561c8a, #2a0845)
 export const RIGHT_PILL_GRADIENT = `
-  radial-gradient(ellipse 80% 80% at 75% 25%, rgba(157, 95, 248, 0.95) 0%, rgba(135, 63, 255, 0.8) 45%, transparent 80%),
-  linear-gradient(135deg, #873FFF 0%, #7522B8 35%, #561C8A 70%, #2A0845 100%)
+  radial-gradient(ellipse 80% 80% at 80% 25%, rgba(155, 48, 255, 0.35) 0%, rgba(135, 63, 255, 0.2) 45%, transparent 75%),
+  linear-gradient(135deg, #9B30FF 0%, #873FFF 50%, #4F28D9 100%)
 `;
 
-// Master Full-Width Gradient (smooth seamless fusion active upon card contact)
 export const MASTER_AMETHYST_GRADIENT = `
-  radial-gradient(ellipse 65% 65% at 18% 28%, rgba(255, 255, 255, 0.95) 0%, rgba(243, 232, 255, 0.82) 25%, rgba(196, 124, 249, 0.45) 55%, transparent 80%),
-  radial-gradient(ellipse 70% 70% at 78% 22%, rgba(157, 95, 248, 0.95) 0%, rgba(135, 63, 255, 0.82) 40%, transparent 80%),
-  radial-gradient(ellipse 75% 75% at 22% 78%, rgba(169, 91, 239, 0.92) 0%, rgba(131, 52, 212, 0.75) 48%, transparent 80%),
-  radial-gradient(ellipse 85% 90% at 88% 85%, rgba(42, 8, 69, 0.98) 0%, rgba(86, 28, 138, 0.90) 45%, rgba(117, 34, 184, 0.40) 75%, transparent 95%),
-  linear-gradient(135deg, #F5EEFF 0%, #D8B4FE 18%, #A855F7 38%, #7E22CE 65%, #581C87 85%, #2E1065 100%)
+  radial-gradient(ellipse 75% 70% at 15% 25%, rgba(255, 120, 80, 0.4) 0%, transparent 65%),
+  radial-gradient(ellipse 80% 70% at 85% 65%, rgba(79, 40, 217, 0.5) 0%, transparent 75%),
+  radial-gradient(ellipse 60% 60% at 50% 50%, rgba(155, 48, 255, 0.3) 0%, transparent 70%),
+  linear-gradient(160deg, #E84E36 0%, #FF5E3A 20%, #9B30FF 55%, #873FFF 80%, #07090E 100%)
 `;
 
 export default function BridgingTransition({ bridgeText = 'I bridge' }) {
@@ -183,6 +183,12 @@ export default function BridgingTransition({ bridgeText = 'I bridge' }) {
                 className="absolute inset-0 w-full h-full"
                 style={{ background: LEFT_PILL_GRADIENT }}
               />
+              <AmethystShaderGradient
+                color1="#ff5005"
+                color2="#dbba95"
+                color3="#d0bce1"
+                positionX={-1.4}
+              />
               <FilmGrainOverlay opacity={0.34} />
               <div className="absolute inset-x-0 top-0 h-[1px] bg-white/30 pointer-events-none" />
             </motion.div>
@@ -209,6 +215,12 @@ export default function BridgingTransition({ bridgeText = 'I bridge' }) {
                 className="absolute inset-0 w-full h-full"
                 style={{ background: RIGHT_PILL_GRADIENT }}
               />
+              <AmethystShaderGradient
+                color1="#c47cf9"
+                color2="#873fff"
+                color3="#4f28d9"
+                positionX={1.4}
+              />
               <FilmGrainOverlay opacity={0.34} />
               <div className="absolute inset-x-0 top-0 h-[1px] bg-white/30 pointer-events-none" />
             </motion.div>
@@ -222,6 +234,12 @@ export default function BridgingTransition({ bridgeText = 'I bridge' }) {
             <div
               className="absolute inset-0 w-full h-full"
               style={{ background: MASTER_AMETHYST_GRADIENT }}
+            />
+            <AmethystShaderGradient
+              color1="#ff5005"
+              color2="#dbba95"
+              color3="#873fff"
+              positionX={-0.6}
             />
             <FilmGrainOverlay opacity={0.34} />
             <div className="absolute inset-x-0 top-0 h-[1.5px] bg-white/30 pointer-events-none" />
