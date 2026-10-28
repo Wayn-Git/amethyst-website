@@ -12,15 +12,14 @@ import HowItWorksSection from './components/sections/HowItWorksSection';
 import CustomerStoriesSection from './components/sections/CustomerStoriesSection';
 import FaqSection from './components/sections/FaqSection';
 import InstallSection from './components/sections/InstallSection';
-import MeetYourFirstBotSection from './components/sections/MeetYourFirstBotSection';
+import HomeDownloadBanner from './components/sections/HomeDownloadBanner';
 import ContentsPopover from './components/contents/ContentsPopover';
 import Footer from './components/Footer';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
-
-
 import PricingSection from './components/PricingSection';
+import DownloadsSection from './components/DownloadsSection';
 
 export default function App() {
   const lenisRef = useRef(null);
@@ -39,6 +38,12 @@ export default function App() {
         (window.location.hash === '#pricing' ||
           new URLSearchParams(window.location.search).get('section') === 'pricing')
       ? 'pricing'
+      : typeof window !== 'undefined' &&
+        (window.location.hash === '#download' ||
+          window.location.hash === '#downloads' ||
+          new URLSearchParams(window.location.search).get('section') === 'download' ||
+          new URLSearchParams(window.location.search).get('section') === 'downloads')
+      ? 'download'
       : 'home';
 
   const [activeSection, setActiveSection] = useState(initialSection);
@@ -46,7 +51,7 @@ export default function App() {
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const [bootComplete, setBootComplete] = useState(
-    () => isDirectOpen || initialSection === 'team' || initialSection === 'pricing'
+    () => isDirectOpen || initialSection === 'team' || initialSection === 'pricing' || initialSection === 'download'
   );
   const [isNotFound, setIsNotFound] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -126,7 +131,9 @@ export default function App() {
       window.history.replaceState(null, '', '#team');
     } else if (activeSection === 'pricing') {
       window.history.replaceState(null, '', '#pricing');
-    } else if (activeSection === 'home' && (window.location.hash === '#team' || window.location.hash === '#pricing')) {
+    } else if (activeSection === 'download') {
+      window.history.replaceState(null, '', '#download');
+    } else if (activeSection === 'home' && (window.location.hash === '#team' || window.location.hash === '#pricing' || window.location.hash === '#download' || window.location.hash === '#downloads')) {
       window.history.replaceState(null, '', window.location.pathname);
     }
   }, [activeSection]);
@@ -146,6 +153,8 @@ export default function App() {
         setActiveSection('team');
       } else if (window.location.hash === '#pricing') {
         setActiveSection('pricing');
+      } else if (window.location.hash === '#download' || window.location.hash === '#downloads') {
+        setActiveSection('download');
       } else if (!window.location.hash || window.location.hash === '#') {
         setActiveSection('home');
       }
@@ -161,7 +170,7 @@ export default function App() {
       if ('scrollRestoration' in window.history) {
         window.history.scrollRestoration = 'manual';
       }
-      if (window.location.hash && window.location.hash !== '#team' && window.location.hash !== '#pricing') {
+      if (window.location.hash && window.location.hash !== '#team' && window.location.hash !== '#pricing' && window.location.hash !== '#download' && window.location.hash !== '#downloads') {
         window.history.replaceState(null, '', window.location.pathname);
       }
       const scrollParam = new URLSearchParams(window.location.search).get('scroll');
@@ -202,10 +211,16 @@ export default function App() {
           <CustomerStoriesSection />
           <FaqSection />
           <InstallSection />
-          <MeetYourFirstBotSection />
-          <Footer onNavigateHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
+          <HomeDownloadBanner onExploreDownloads={() => handleNavigate('download')} />
+          <Footer
+            onNavigateHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onNavigateDownload={() => handleNavigate('download')}
+          />
         </div>
       );
+    }
+    if (sectionId === 'download') {
+      return <DownloadsSection onBackHome={() => handleNavigate('home')} />;
     }
     if (sectionId === 'pricing') {
       return <PricingSection onBackHome={() => handleNavigate('home')} />;

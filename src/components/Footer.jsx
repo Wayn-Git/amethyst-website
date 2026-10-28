@@ -4,12 +4,20 @@ import { ArrowRight, ArrowUp } from 'lucide-react';
 import { InViewTitle } from './ui/InViewTitle';
 import { enter, ENTER_EASE, PACE, SCROLL_VIEWPORT } from '../lib/reveal';
 
-export default function Footer({ onNavigateHome }) {
+export default function Footer({ onNavigateHome, onNavigateDownload }) {
   const handleCompanyClick = () => {
     if (onNavigateHome) {
       onNavigateHome();
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleDownloadClick = () => {
+    if (onNavigateDownload) {
+      onNavigateDownload();
+    } else {
+      window.location.hash = '#download';
     }
   };
 
@@ -95,6 +103,15 @@ export default function Footer({ onNavigateHome }) {
                     className="hover:text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors cursor-pointer"
                   >
                     Company
+                  </button>
+                </motion.li>
+                <motion.li whileHover={{ x: 4 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>
+                  <button
+                    type="button"
+                    onClick={handleDownloadClick}
+                    className="hover:text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors cursor-pointer"
+                  >
+                    Downloads
                   </button>
                 </motion.li>
                 <motion.li whileHover={{ x: 4 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>

@@ -83,6 +83,7 @@ export default function Navbar({
 
   const navLinks = [
     { label: 'Home', section: 'home' },
+    { label: 'Download', section: 'download' },
     { label: 'Contents', action: 'contents' },
     { label: 'Pricing', section: 'pricing' },
     { label: 'Meet The Team', section: 'team' },
@@ -110,7 +111,7 @@ export default function Navbar({
     if (item.section) {
       if (item.section !== currentSection) {
         onNavigate?.(item.section);
-      } else if (item.section === 'home' || item.section === 'pricing') {
+      } else if (item.section === 'home' || item.section === 'pricing' || item.section === 'download') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
