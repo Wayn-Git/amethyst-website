@@ -89,7 +89,7 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
   return (
     <section
       id="home-download"
-      className="w-full bg-[#0A0D18] text-white pt-28 sm:pt-36 lg:pt-44 pb-0 relative overflow-hidden select-none border-t border-white/10"
+      className="w-full bg-[#0A0D18] text-white pt-16 sm:pt-24 pb-0 relative overflow-hidden select-none border-t border-white/10"
     >
       {/* ===================================================================
           ATMOSPHERIC DEEP COSMIC NIGHT SKY & NEBULA
@@ -153,7 +153,7 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={enter(0.75, 0.1)}
-          className="font-body text-sm sm:text-base md:text-lg text-white/70 max-w-2xl leading-relaxed mb-10"
+          className="font-body text-sm sm:text-base md:text-lg text-white/70 max-w-2xl leading-relaxed mb-7"
         >
           Amethyst runs 100% locally on your machine. Orchestrate autonomous agent workflows,
           connect private local models, and build with total sovereignty.
@@ -165,7 +165,7 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={enter(0.8, 0.15)}
-          className="flex flex-wrap items-center justify-center gap-4 mb-14 relative z-30"
+          className="flex flex-wrap items-center justify-center gap-4 mb-6 relative z-30"
         >
           {/* Main Download Split Button */}
           <div className="relative inline-flex items-center shadow-[0_12px_36px_rgba(135,63,255,0.28)]">
@@ -246,28 +246,21 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
         </motion.div>
 
         {/* System Specs Micro-Meta */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={SCROLL_VIEWPORT}
-          transition={enter(0.8, 0.2)}
-          className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-white/50 mb-10"
-        >
+        <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-white/50 mb-6">
           <span>v0.14.2 Stable</span>
           <span className="text-white/20">·</span>
           <span>MIT License</span>
           <span className="text-white/20">·</span>
           <span>macOS, Windows, Linux, Mobile & CLI</span>
-        </motion.div>
+        </div>
 
         {/* ===================================================================
             CYBERNETIC BOT CREW ANCHORED HORIZON
            =================================================================== */}
         <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={SCROLL_VIEWPORT}
-          transition={enter(0.9, 0.25)}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="w-full flex justify-center -mb-2 relative z-10"
         >
           <BotCrewIllustration />

@@ -44,6 +44,9 @@ export default function App() {
           new URLSearchParams(window.location.search).get('section') === 'download' ||
           new URLSearchParams(window.location.search).get('section') === 'downloads')
       ? 'download'
+      : typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).get('section') === 'banner'
+      ? 'banner'
       : 'home';
 
   const [activeSection, setActiveSection] = useState(initialSection);
@@ -51,7 +54,7 @@ export default function App() {
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const [bootComplete, setBootComplete] = useState(
-    () => isDirectOpen || initialSection === 'team' || initialSection === 'pricing' || initialSection === 'download'
+    () => isDirectOpen || initialSection === 'team' || initialSection === 'pricing' || initialSection === 'download' || initialSection === 'banner'
   );
   const [isNotFound, setIsNotFound] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -221,6 +224,14 @@ export default function App() {
     }
     if (sectionId === 'download') {
       return <DownloadsSection onBackHome={() => handleNavigate('home')} />;
+    }
+    if (sectionId === 'banner') {
+      return (
+        <div className="w-full min-h-screen bg-[#0A0D18] flex flex-col justify-end">
+          <HomeDownloadBanner onExploreDownloads={() => handleNavigate('download')} />
+          <Footer onNavigateHome={() => handleNavigate('home')} onNavigateDownload={() => handleNavigate('download')} />
+        </div>
+      );
     }
     if (sectionId === 'pricing') {
       return <PricingSection onBackHome={() => handleNavigate('home')} />;

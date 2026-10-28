@@ -274,9 +274,9 @@ export default function DownloadsSection({ onBackHome }) {
 
           {/* Primary Auto-Detect CTA Button */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={enter(0.8, 0.15)}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14"
           >
             <button
@@ -300,9 +300,9 @@ export default function DownloadsSection({ onBackHome }) {
 
           {/* 3D Multi-Device Stage Preview Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={enter(0.9, 0.2)}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="w-full max-w-4xl relative rounded-[24px] bg-[#141A29]/80 border border-white/10 p-4 sm:p-6 shadow-[0_30px_90px_rgba(0,0,0,0.6)] backdrop-blur-xl"
           >
             {/* Title Bar */}
