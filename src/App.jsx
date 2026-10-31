@@ -214,7 +214,6 @@ export default function App() {
           <CustomerStoriesSection />
           <FaqSection />
           <InstallSection />
-          <HomeDownloadBanner onExploreDownloads={() => handleNavigate('download')} />
           <Footer
             onNavigateHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             onNavigateDownload={() => handleNavigate('download')}
