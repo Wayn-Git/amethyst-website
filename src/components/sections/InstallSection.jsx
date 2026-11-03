@@ -1,63 +1,65 @@
 import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { Check, Copy } from 'lucide-react';
+import { motion } from 'motion/react';
+import OrganicButton from '../ui/OrganicButton';
 import { SCROLL_VIEWPORT } from '../../lib/reveal';
 
-/**
- * Clean line-art icons matching the exact stroke geometry in the reference bento grid
- */
-function MacScreenIcon({ className = 'w-5 h-5' }) {
+function CopyIcon({ className = 'w-3.5 h-3.5' }) {
   return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-      <rect x="2.5" y="4" width="19" height="12.5" rx="2" />
-      <path strokeLinecap="round" d="M7 20h10" />
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
     </svg>
   );
 }
 
-function WindowsGridIcon({ className = 'w-5 h-5' }) {
+function CheckIcon({ className = 'w-3.5 h-3.5' }) {
   return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
-      <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-      <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
-      <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
     </svg>
   );
 }
 
-function TerminalBoxIcon({ className = 'w-5 h-5' }) {
+function QrCodeGraphic({ className = 'w-12 h-12' }) {
   return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-      <rect x="2.5" y="4" width="19" height="16" rx="3" />
-      <path strokeLinecap="round" strokeLinejoin="round" d="m7 9.5 2.5 2.5L7 14.5M12.5 14.5h4" />
-    </svg>
-  );
-}
+    <svg className={className} viewBox="0 0 48 48" fill="currentColor">
+      {/* Top Left Finder Pattern */}
+      <rect x="2" y="2" width="16" height="16" rx="3" fill="none" stroke="currentColor" strokeWidth="3.5" />
+      <rect x="6.5" y="6.5" width="7" height="7" rx="1.5" />
 
-function SmartphoneIcon({ className = 'w-5 h-5' }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-      <rect x="6" y="2.5" width="12" height="19" rx="3" />
-      <path strokeLinecap="round" d="M10.5 5.5h3" />
+      {/* Top Right Finder Pattern */}
+      <rect x="30" y="2" width="16" height="16" rx="3" fill="none" stroke="currentColor" strokeWidth="3.5" />
+      <rect x="34.5" y="6.5" width="7" height="7" rx="1.5" />
+
+      {/* Bottom Left Finder Pattern */}
+      <rect x="2" y="30" width="16" height="16" rx="3" fill="none" stroke="currentColor" strokeWidth="3.5" />
+      <rect x="6.5" y="34.5" width="7" height="7" rx="1.5" />
+
+      {/* Center & Data Modules */}
+      <rect x="22" y="4" width="4" height="4" rx="1" />
+      <rect x="22" y="14" width="4" height="4" rx="1" />
+      <rect x="4" y="22" width="4" height="4" rx="1" />
+      <rect x="14" y="22" width="4" height="4" rx="1" />
+      <rect x="22" y="22" width="4" height="4" rx="1" />
+      <rect x="30" y="22" width="4" height="4" rx="1" />
+      <rect x="40" y="22" width="4" height="4" rx="1" />
+      <rect x="22" y="30" width="4" height="4" rx="1" />
+      <rect x="34" y="30" width="5" height="5" rx="1" />
+      <rect x="22" y="40" width="4" height="4" rx="1" />
+      <rect x="30" y="40" width="4" height="4" rx="1" />
+      <rect x="40" y="38" width="6" height="6" rx="1" />
     </svg>
   );
 }
 
 export default function InstallSection() {
   const [copiedId, setCopiedId] = useState(null);
-  const [screenReaderAnnouncement, setScreenReaderAnnouncement] = useState('');
-  const shouldReduceMotion = useReducedMotion();
 
-  const handleCopy = (id, command, label) => {
+  const handleCopy = (id, text) => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(command).then(() => {
+      navigator.clipboard.writeText(text).then(() => {
         setCopiedId(id);
-        setScreenReaderAnnouncement(`Copied ${label} command to clipboard`);
-        setTimeout(() => {
-          setCopiedId(null);
-          setScreenReaderAnnouncement('');
-        }, 2000);
+        setTimeout(() => setCopiedId(null), 2000);
       }).catch(() => {
         setCopiedId(id);
         setTimeout(() => setCopiedId(null), 2000);
@@ -65,330 +67,281 @@ export default function InstallSection() {
     }
   };
 
-  const cardVariants = {
-    hidden: {
-      opacity: 0,
-      y: shouldReduceMotion ? 0 : 20,
-    },
-    visible: (customIndex) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0.2 : 0.5,
-        delay: shouldReduceMotion ? 0 : customIndex * 0.08,
-        ease: [0.16, 1, 0.3, 1],
-      },
-    }),
-  };
-
   return (
     <section
       id="install"
-      aria-label="Install Amethyst"
-      className="w-full bg-[#F7F7F5] text-[#181F2F] pt-24 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 relative select-none"
+      aria-label="Download and Install Amethyst"
+      className="w-full bg-[#F7F7F5] text-[#121316] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative select-none"
     >
-      {/* Polite live region for screen-reader clipboard feedback */}
-      <div
-        role="status"
-        aria-live="polite"
-        className="sr-only"
-      >
-        {screenReaderAnnouncement}
-      </div>
-
-      <div className="max-w-[880px] mx-auto">
-        {/* Section Heading & Subtitle */}
+      <div className="max-w-[1140px] mx-auto">
+        {/* Eyebrow & Headline */}
         <motion.div
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
-          transition={{ duration: shouldReduceMotion ? 0.2 : 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-xl mx-auto mb-14 sm:mb-16"
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center mb-14 sm:mb-16"
         >
-          <h2 className="font-heading font-bold text-4xl sm:text-5xl md:text-[50px] tracking-[-0.035em] text-[#111827] leading-[1.08] mb-4">
-            Install once. Run everywhere.
+          <div className="font-mono text-xs uppercase tracking-widest text-neutral-400 mb-4">
+            DOWNLOAD
+          </div>
+
+          <h2 className="font-heading font-semibold text-5xl sm:text-6xl md:text-[68px] tracking-[-0.035em] text-[#121316] leading-[1.05] mb-5">
+            Install once.<br />
+            Run everywhere.
           </h2>
-          <p className="font-body text-sm sm:text-base text-neutral-600 leading-relaxed max-w-md mx-auto">
-            Put Amethyst on your main machine, then pair your other devices. Native packages, with no external daemon to set up.
+
+          <p className="font-body text-sm sm:text-base text-neutral-500 max-w-xl mx-auto leading-relaxed">
+            No cloud setup, no daemons to configure. Amethyst runs<br className="hidden sm:inline" />
+            as your personal AI on any machine.
           </p>
         </motion.div>
 
-        {/* 2x2 Bento Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch mb-12 sm:mb-14">
+        {/* 12-Column Asymmetrical Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch mb-14">
           
-          {/* Card 1: macOS */}
+          {/* =================================================================
+              CARD 1: macOS (col-span-6)
+             ================================================================= */}
           <motion.div
-            custom={0}
-            variants={cardVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={SCROLL_VIEWPORT}
-            whileHover={shouldReduceMotion ? {} : { y: -2 }}
-            className="bg-white rounded-[32px] p-7 sm:p-9 border border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.02)] flex flex-col justify-between transition-shadow duration-200 hover:shadow-[0_12px_36px_rgba(0,0,0,0.05)]"
+            whileHover={{ y: -3 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="md:col-span-6 bg-white rounded-[26px] p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
           >
             <div>
-              {/* Header Badge & Icon */}
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-medium text-xs sm:text-[13px] text-[#6355F6] tracking-tight">
-                  Recommended
-                </span>
-                <MacScreenIcon className="w-5 h-5 text-neutral-400 stroke-[1.5]" />
+              <div className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider mb-2">
+                MACOS · APPLE SILICON &amp; INTEL
               </div>
 
-              {/* Title */}
-              <h3 className="font-heading font-bold text-3xl sm:text-[34px] tracking-tight text-[#111827] mb-2 sm:mb-2.5">
+              <h3 className="font-heading font-semibold text-3xl sm:text-4xl text-[#121316] tracking-tight mb-2.5">
                 macOS
               </h3>
 
-              {/* Description */}
-              <p className="font-body text-sm sm:text-[14.5px] text-neutral-600 leading-relaxed mb-6">
-                Native Cocoa and Metal runtime. Runs local models directly, using unified memory.
+              <p className="font-body text-sm text-neutral-500 leading-relaxed mb-7 max-w-sm">
+                Native Cocoa and Metal runtime. Runs open-weight models directly in unified memory.
               </p>
 
-              {/* Code snippet pill */}
-              <div className="bg-[#F4F4F6] rounded-2xl px-4 py-3.5 flex items-center justify-between font-mono text-xs sm:text-[13px] text-neutral-800 mb-6">
-                <span className="truncate mr-3 select-all">
-                  brew install --cask amethyst
-                </span>
+              {/* Code Snippet Box */}
+              <div className="bg-[#F3F3F2] rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-800 mb-6">
+                <div className="flex items-center gap-2 truncate">
+                  <span className="text-[#6828EB] font-bold select-none">$</span>
+                  <span className="truncate select-all">brew install --cask amethyst</span>
+                </div>
                 <button
                   type="button"
-                  onClick={() => handleCopy('mac', 'brew install --cask amethyst', 'Homebrew')}
-                  aria-label="Copy brew install command to clipboard"
-                  className="cursor-pointer shrink-0 p-1 rounded text-neutral-400 hover:text-neutral-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6355F6]"
+                  onClick={() => handleCopy('mac', 'brew install --cask amethyst')}
+                  aria-label="Copy macOS install command"
+                  className="p-1 text-neutral-400 hover:text-neutral-700 transition-colors cursor-pointer shrink-0 ml-2"
                 >
                   {copiedId === 'mac' ? (
-                    <Check className="w-4 h-4 text-emerald-500" aria-hidden="true" />
+                    <CheckIcon className="w-3.5 h-3.5 text-emerald-500" />
                   ) : (
-                    <Copy className="w-4 h-4" aria-hidden="true" />
+                    <CopyIcon className="w-3.5 h-3.5" />
                   )}
                 </button>
               </div>
             </div>
 
-            {/* Bottom Action Row */}
-            <div className="flex items-center gap-4 flex-wrap sm:flex-nowrap pt-1">
-              <button
-                type="button"
-                onClick={() => alert('Downloading Amethyst for macOS (Universal .dmg for Apple Silicon & Intel)...')}
-                className="cursor-pointer shrink-0 px-6 py-2.5 rounded-full bg-[#5E43F3] hover:bg-[#5035E4] text-white font-medium text-xs sm:text-[13px] tracking-wide transition-all duration-150 active:scale-[0.97] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6355F6] focus-visible:ring-offset-2"
-              >
-                Download .dmg
-              </button>
-              <span className="text-[11.5px] sm:text-xs text-neutral-500 leading-tight">
-                macOS 14 Sonoma or Sequoia, Apple Silicon and Intel
+            {/* Bottom Row */}
+            <div className="flex items-center justify-between pt-2">
+              <OrganicButton
+                onClick={() => alert('Downloading Amethyst for macOS (Universal .dmg)...')}
+                label="Download .dmg"
+                variantColor="amethyst"
+                size="sm"
+              />
+              <span className="font-mono text-xs text-neutral-400">
+                macOS 14+ · Universal
               </span>
             </div>
           </motion.div>
 
-          {/* Card 2: Windows */}
+          {/* =================================================================
+              CARD 2: Windows (col-span-6)
+             ================================================================= */}
           <motion.div
-            custom={1}
-            variants={cardVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={SCROLL_VIEWPORT}
-            whileHover={shouldReduceMotion ? {} : { y: -2 }}
-            className="bg-white rounded-[32px] p-7 sm:p-9 border border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.02)] flex flex-col justify-between transition-shadow duration-200 hover:shadow-[0_12px_36px_rgba(0,0,0,0.05)]"
+            whileHover={{ y: -3 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="md:col-span-6 bg-white rounded-[26px] p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
           >
             <div>
-              {/* Header Badge & Icon */}
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-medium text-xs sm:text-[13px] text-[#6355F6] tracking-tight">
-                  DirectML active
-                </span>
-                <WindowsGridIcon className="w-5 h-5 text-neutral-400 stroke-[1.5]" />
+              <div className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider mb-2">
+                WINDOWS · DIRECTML
               </div>
 
-              {/* Title */}
-              <h3 className="font-heading font-bold text-3xl sm:text-[34px] tracking-tight text-[#111827] mb-2 sm:mb-2.5">
+              <h3 className="font-heading font-semibold text-3xl sm:text-4xl text-[#121316] tracking-tight mb-2.5">
                 Windows
               </h3>
 
-              {/* Description */}
-              <p className="font-body text-sm sm:text-[14.5px] text-neutral-600 leading-relaxed mb-6">
-                DirectML acceleration, with a built-in WSL2 background daemon and tray controls.
+              <p className="font-body text-sm text-neutral-500 leading-relaxed mb-7 max-w-sm">
+                GPU-accelerated with DirectML, a WSL2 background daemon and native tray controls.
               </p>
 
-              {/* Code snippet pill */}
-              <div className="bg-[#F4F4F6] rounded-2xl px-4 py-3.5 flex items-center justify-between font-mono text-xs sm:text-[13px] text-neutral-800 mb-6">
-                <span className="truncate mr-3 select-all">
-                  winget install Amethyst.App
-                </span>
+              {/* Code Snippet Box */}
+              <div className="bg-[#F3F3F2] rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-800 mb-6">
+                <div className="flex items-center gap-2 truncate">
+                  <span className="text-[#6828EB] font-bold select-none">&gt;</span>
+                  <span className="truncate select-all">winget install Amethyst.App</span>
+                </div>
                 <button
                   type="button"
-                  onClick={() => handleCopy('windows', 'winget install Amethyst.App', 'winget')}
-                  aria-label="Copy winget install command to clipboard"
-                  className="cursor-pointer shrink-0 p-1 rounded text-neutral-400 hover:text-neutral-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6355F6]"
+                  onClick={() => handleCopy('win', 'winget install Amethyst.App')}
+                  aria-label="Copy Windows winget command"
+                  className="p-1 text-neutral-400 hover:text-neutral-700 transition-colors cursor-pointer shrink-0 ml-2"
                 >
-                  {copiedId === 'windows' ? (
-                    <Check className="w-4 h-4 text-emerald-500" aria-hidden="true" />
+                  {copiedId === 'win' ? (
+                    <CheckIcon className="w-3.5 h-3.5 text-emerald-500" />
                   ) : (
-                    <Copy className="w-4 h-4" aria-hidden="true" />
+                    <CopyIcon className="w-3.5 h-3.5" />
                   )}
                 </button>
               </div>
             </div>
 
-            {/* Bottom Action Row */}
-            <div className="flex items-center gap-4 flex-wrap sm:flex-nowrap pt-1">
-              <button
-                type="button"
+            {/* Bottom Row */}
+            <div className="flex items-center justify-between pt-2">
+              <OrganicButton
                 onClick={() => alert('Downloading Amethyst Installer for Windows (.exe)...')}
-                className="cursor-pointer shrink-0 px-6 py-2.5 rounded-full bg-[#5E43F3] hover:bg-[#5035E4] text-white font-medium text-xs sm:text-[13px] tracking-wide transition-all duration-150 active:scale-[0.97] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6355F6] focus-visible:ring-offset-2"
-              >
-                Download .exe
-              </button>
-              <span className="text-[11.5px] sm:text-xs text-neutral-500 leading-tight">
-                Windows 10 or 11, DirectX 12
+                label="Download .exe"
+                variantColor="amethyst"
+                size="sm"
+              />
+              <span className="font-mono text-xs text-neutral-400">
+                Win 10/11 · 64-bit
               </span>
             </div>
           </motion.div>
 
-          {/* Card 3: Linux and server (Dark card) */}
+          {/* =================================================================
+              CARD 3: Linux & Homelab (col-span-5 · Dark Obsidian)
+             ================================================================= */}
           <motion.div
-            custom={2}
-            variants={cardVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={SCROLL_VIEWPORT}
-            whileHover={shouldReduceMotion ? {} : { y: -2 }}
-            className="bg-[#18181B] text-white rounded-[32px] p-7 sm:p-9 shadow-[0_4px_24px_rgba(0,0,0,0.12)] flex flex-col justify-between transition-shadow duration-200 hover:shadow-[0_12px_36px_rgba(0,0,0,0.22)]"
+            whileHover={{ y: -3 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="md:col-span-5 bg-[#101114] text-white rounded-[26px] p-7 sm:p-9 border border-white/[0.08] shadow-[0_4px_16px_rgba(0,0,0,0.15)] flex flex-col justify-between"
           >
             <div>
-              {/* Header Badge & Icon */}
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-medium text-xs sm:text-[13px] text-[#C4B5FD] tracking-tight">
-                  Headless and GUI
-                </span>
-                <TerminalBoxIcon className="w-5 h-5 text-neutral-400 stroke-[1.5]" />
+              <div className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider mb-2">
+                HEADLESS DAEMON &amp; GUI
               </div>
 
-              {/* Title */}
-              <h3 className="font-heading font-bold text-3xl sm:text-[34px] tracking-tight text-white mb-2 sm:mb-2.5 leading-[1.05]">
-                Linux and<br />server
+              <h3 className="font-heading font-semibold text-3xl sm:text-4xl text-white tracking-tight mb-2.5">
+                Linux &amp; Homelab
               </h3>
 
-              {/* Description */}
-              <p className="font-body text-sm sm:text-[14.5px] text-neutral-300 leading-relaxed mb-6">
-                Universal AppImage, plus a headless systemd daemon for cloud VPS and homelabs.
+              <p className="font-body text-sm text-neutral-400 leading-relaxed mb-7 max-w-sm">
+                AppImage plus a headless systemd daemon for cloud VPS, private servers and Docker.
               </p>
 
-              {/* Code snippet pill */}
-              <div className="bg-[#27272A] rounded-2xl px-4 py-3.5 flex items-center justify-between font-mono text-xs sm:text-[13px] text-neutral-200 border border-white/[0.06] mb-6">
-                <span className="truncate mr-3 select-all">
-                  curl -fsSL https://get.amethyst.app
-                </span>
+              {/* Code Snippet Box */}
+              <div className="bg-[#1C1D22] rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-200 mb-6 border border-white/[0.05]">
+                <div className="flex items-center gap-2 truncate">
+                  <span className="text-[#9D68FF] font-bold select-none">$</span>
+                  <span className="truncate select-all">curl -fsSL get.amethyst.app | sh</span>
+                </div>
                 <button
                   type="button"
-                  onClick={() => handleCopy('linux', 'curl -fsSL https://get.amethyst.app', 'curl')}
-                  aria-label="Copy curl install command to clipboard"
-                  className="cursor-pointer shrink-0 p-1 rounded text-neutral-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
+                  onClick={() => handleCopy('linux', 'curl -fsSL get.amethyst.app | sh')}
+                  aria-label="Copy Linux curl command"
+                  className="p-1 text-neutral-400 hover:text-white transition-colors cursor-pointer shrink-0 ml-2"
                 >
                   {copiedId === 'linux' ? (
-                    <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                    <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />
                   ) : (
-                    <Copy className="w-4 h-4" aria-hidden="true" />
+                    <CopyIcon className="w-3.5 h-3.5" />
                   )}
                 </button>
               </div>
             </div>
 
-            {/* Bottom Action Row (Button with Footnote stacked directly below) */}
-            <div className="flex flex-col items-start gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => alert('Server Docs & CLI: Linux packages available on GitHub Releases.')}
-                className="cursor-pointer shrink-0 px-6 py-2.5 rounded-full bg-white hover:bg-neutral-100 text-neutral-900 font-medium text-xs sm:text-[13px] tracking-wide transition-all duration-150 active:scale-[0.97] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#18181B]"
-              >
-                Server docs and CLI
-              </button>
-              <span className="text-[11.5px] sm:text-xs text-neutral-400 leading-tight">
-                glibc 2.34 or newer, systemd
+            {/* Bottom Row */}
+            <div className="flex items-center justify-between pt-2">
+              <OrganicButton
+                onClick={() => alert('Opening Linux CLI packages and documentation...')}
+                label="CLI & docs"
+                variantColor="secondary"
+                size="sm"
+              />
+              <span className="font-mono text-xs text-neutral-500">
+                glibc 2.34+ · systemd
               </span>
             </div>
           </motion.div>
 
-          {/* Card 4: Mobile companion */}
+          {/* =================================================================
+              CARD 4: Pair your phone (col-span-7)
+             ================================================================= */}
           <motion.div
-            custom={3}
-            variants={cardVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={SCROLL_VIEWPORT}
-            whileHover={shouldReduceMotion ? {} : { y: -2 }}
-            className="bg-white rounded-[32px] p-7 sm:p-9 border border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.02)] flex flex-col justify-between transition-shadow duration-200 hover:shadow-[0_12px_36px_rgba(0,0,0,0.05)]"
+            whileHover={{ y: -3 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="md:col-span-7 bg-white rounded-[26px] p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
           >
             <div>
-              {/* Header Badge & Icon */}
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-medium text-xs sm:text-[13px] text-[#6355F6] tracking-tight">
-                  Peer to peer, encrypted
-                </span>
-                <SmartphoneIcon className="w-5 h-5 text-neutral-400 stroke-[1.5]" />
+              <div className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider mb-2">
+                MOBILE COMPANION · PEER-TO-PEER
               </div>
 
-              {/* Title */}
-              <h3 className="font-heading font-bold text-3xl sm:text-[34px] tracking-tight text-[#111827] mb-2 sm:mb-2.5">
-                Mobile companion
+              <h3 className="font-heading font-semibold text-3xl sm:text-4xl text-[#121316] tracking-tight mb-2.5">
+                Pair your phone
               </h3>
 
-              {/* Description */}
-              <p className="font-body text-sm sm:text-[14.5px] text-neutral-600 leading-relaxed mb-6">
-                Pair your phone over an encrypted local WireGuard loop, then prompt your agents on the go.
+              <p className="font-body text-sm text-neutral-500 leading-relaxed mb-7 max-w-md">
+                An encrypted local WireGuard loop. Get alerts when long agent runs finish and prompt your desktop models on the go.
               </p>
 
-              {/* Code snippet pill */}
-              <div className="bg-[#F4F4F6] rounded-2xl px-4 py-3.5 flex items-center justify-between font-mono text-xs sm:text-[13px] text-neutral-800 mb-2">
-                <span className="truncate mr-3 select-all">
-                  amethyst pair --qr
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handleCopy('mobile', 'amethyst pair --qr', 'pair')}
-                  aria-label="Copy pair command to clipboard"
-                  className="cursor-pointer shrink-0 p-1 rounded text-neutral-400 hover:text-neutral-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6355F6]"
-                >
-                  {copiedId === 'mobile' ? (
-                    <Check className="w-4 h-4 text-emerald-500" aria-hidden="true" />
-                  ) : (
-                    <Copy className="w-4 h-4" aria-hidden="true" />
-                  )}
-                </button>
+              {/* QR Code and Command Box Row */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 shrink-0 text-[#121316] flex items-center justify-center">
+                  <QrCodeGraphic className="w-12 h-12 text-[#121316]" />
+                </div>
+
+                <div className="flex-1 min-w-0 bg-[#F3F3F2] rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-800">
+                  <div className="flex items-center gap-2 truncate">
+                    <span className="text-[#6828EB] font-bold select-none">$</span>
+                    <span className="truncate select-all">amethyst pair --qr</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy('pair', 'amethyst pair --qr')}
+                    aria-label="Copy mobile pair command"
+                    className="p-1 text-neutral-400 hover:text-neutral-700 transition-colors cursor-pointer shrink-0 ml-2"
+                  >
+                    {copiedId === 'pair' ? (
+                      <CheckIcon className="w-3.5 h-3.5 text-emerald-500" />
+                    ) : (
+                      <CopyIcon className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
               </div>
-
-              {/* Sub-instruction under snippet */}
-              <p className="text-[11.5px] sm:text-xs text-neutral-500 mb-6">
-                Run this on your computer, then scan the code with the app.
-              </p>
             </div>
 
-            {/* Bottom Action Row */}
-            <div className="flex items-center gap-4 flex-wrap sm:flex-nowrap pt-1">
-              <button
-                type="button"
+            {/* Bottom Row */}
+            <div className="flex items-center justify-between pt-2">
+              <OrganicButton
                 onClick={() => alert('Mobile companion pairing is available in desktop app settings.')}
-                className="cursor-pointer shrink-0 px-6 py-2.5 rounded-full bg-[#5E43F3] hover:bg-[#5035E4] text-white font-medium text-xs sm:text-[13px] tracking-wide transition-all duration-150 active:scale-[0.97] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6355F6] focus-visible:ring-offset-2"
-              >
-                Get the companion app
-              </button>
-              <span className="text-[11.5px] sm:text-xs text-neutral-500 leading-tight">
-                iOS 17 or Android 14
+                label="Get companion app"
+                variantColor="amethyst"
+                size="sm"
+              />
+              <span className="font-mono text-xs text-neutral-400">
+                iOS 17+ · Android 14+
               </span>
             </div>
           </motion.div>
 
         </div>
 
-        {/* Footer Link matching reference image exactly */}
+        {/* Bottom Open Source Attribution */}
         <div className="text-center font-body text-xs sm:text-[13px] text-neutral-500">
-          Amethyst is open source.{' '}
+          Free and open source under the MIT license.{' '}
           <a
-            href="https://github.com/amethyst/amethyst"
+            href="https://github.com/Wayn-Git/Amethyst"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#6355F6] hover:underline font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6355F6] rounded"
+            className="text-[#6828EB] underline hover:text-[#5820D0] transition-colors"
           >
-            Read the code on GitHub
+            Read the source on GitHub
           </a>
         </div>
       </div>
