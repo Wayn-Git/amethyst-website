@@ -1,21 +1,78 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import TypeText from './components/TypeText';
+import React, { useRef, useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
  * KineticHeadlineGrid
- * Exact replication of HIFI company page staggered 3-column headline section
- * with scroll-driven vertical hairline dividers and precision character-by-character unmasking.
+ * Staggered 3-column headline section with GSAP ScrollTrigger vertical hairline dividers
+ * and heavy masked typography unmasking physics.
  */
 export default function KineticHeadlineGrid() {
   const containerRef = useRef(null);
+  const col1Ref = useRef(null);
+  const col2Ref = useRef(null);
+  const col3Ref = useRef(null);
+  const linesRef = useRef([]);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start 72%', 'end 38%'],
-  });
+  useEffect(() => {
+    if (!containerRef.current) return;
 
-  const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+    const ctx = gsap.context(() => {
+      // 1. Hairline dividers scaling down with physical scroll scrub
+      gsap.fromTo(
+        linesRef.current.filter(Boolean),
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top 75%',
+            end: 'bottom 40%',
+            scrub: 1.2,
+          },
+        }
+      );
+
+      // 2. Heavy kinetic text unmasking physics
+      const cols = [
+        { el: col1Ref.current, delay: 0 },
+        { el: col2Ref.current, delay: 0.18 },
+        { el: col3Ref.current, delay: 0.36 },
+      ];
+
+      cols.forEach(({ el, delay }) => {
+        if (!el) return;
+        gsap.fromTo(
+          el,
+          {
+            yPercent: 120,
+            rotateX: 20,
+            opacity: 0,
+            filter: 'blur(14px)',
+          },
+          {
+            yPercent: 0,
+            rotateX: 0,
+            opacity: 1,
+            filter: 'blur(0px)',
+            duration: 1.3,
+            ease: 'power4.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              toggleActions: 'play none none reverse',
+            },
+            delay,
+          }
+        );
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
@@ -27,9 +84,9 @@ export default function KineticHeadlineGrid() {
         {/* COLUMN 1: "Software used to follow." */}
         <div className="relative min-h-[18rem] lg:min-h-dvh">
           {/* Vertical Divider Hairline on Left (Desktop) */}
-          <motion.span
+          <span
+            ref={(el) => (linesRef.current[0] = el)}
             className="absolute top-0 bottom-0 left-0 w-px origin-top bg-white max-lg:hidden lg:top-[15.2svh] lg:bottom-[16svh]"
-            style={{ scaleY }}
             aria-hidden="true"
           />
 
@@ -39,9 +96,14 @@ export default function KineticHeadlineGrid() {
               className="mt-1 h-[clamp(4.4rem,8vw,7rem)] w-1 shrink-0 bg-white lg:hidden"
               aria-hidden="true"
             />
-            <h2 className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal lg:whitespace-nowrap">
-              <TypeText text="Software used to follow." delay={0.1} />
-            </h2>
+            <div className="overflow-hidden" style={{ perspective: '1000px' }}>
+              <h2
+                ref={col1Ref}
+                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal lg:whitespace-nowrap will-change-transform"
+              >
+                Software used to follow.
+              </h2>
+            </div>
           </div>
         </div>
 
@@ -51,35 +113,45 @@ export default function KineticHeadlineGrid() {
             className="pointer-events-none absolute inset-0 hidden lg:block"
             aria-hidden="true"
           >
-            <motion.span
+            <span
+              ref={(el) => (linesRef.current[1] = el)}
               className="absolute left-0 w-px origin-top bg-white/45 lg:top-[15.2svh] lg:h-[39svh]"
-              style={{ scaleY }}
             />
-            <motion.span
+            <span
+              ref={(el) => (linesRef.current[2] = el)}
               className="absolute right-0 w-px origin-top bg-white/35 lg:top-[15.2svh] lg:bottom-[8svh]"
-              style={{ scaleY }}
             />
           </div>
 
           <div className="flex pt-8 lg:pt-[35.6svh] lg:pl-[2.15rem]">
-            <h2 className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal">
-              <TypeText text="Now it" delay={0.35} />
-            </h2>
+            <div className="overflow-hidden" style={{ perspective: '1000px' }}>
+              <h2
+                ref={col2Ref}
+                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal will-change-transform"
+              >
+                Now it
+              </h2>
+            </div>
           </div>
         </div>
 
         {/* COLUMN 3: "leads." */}
         <div className="relative min-h-[18rem] lg:min-h-dvh">
-          <motion.span
+          <span
+            ref={(el) => (linesRef.current[3] = el)}
             className="absolute right-0 w-px origin-top bg-white/25 max-lg:hidden lg:top-[15.2svh] lg:bottom-[8svh]"
-            style={{ scaleY }}
             aria-hidden="true"
           />
 
           <div className="flex pt-8 lg:pt-[57.4svh] lg:pl-[2.15rem]">
-            <h2 className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal">
-              <TypeText text="leads." delay={0.55} />
-            </h2>
+            <div className="overflow-hidden" style={{ perspective: '1000px' }}>
+              <h2
+                ref={col3Ref}
+                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal will-change-transform"
+              >
+                leads.
+              </h2>
+            </div>
           </div>
         </div>
 

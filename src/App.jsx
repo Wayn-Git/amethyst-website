@@ -8,7 +8,6 @@ import NotFound from './components/NotFound';
 import ProductStorySection from './components/sections/ProductStorySection';
 import LiveDemoSection from './components/sections/LiveDemoSection';
 import ConnectsToAppsSection from './components/sections/ConnectsToAppsSection';
-import HowItWorksSection from './components/sections/HowItWorksSection';
 import CustomerStoriesSection from './components/sections/CustomerStoriesSection';
 import FaqSection from './components/sections/FaqSection';
 import InstallSection from './components/sections/InstallSection';
@@ -17,6 +16,10 @@ import ContentsPopover from './components/contents/ContentsPopover';
 import Footer from './components/Footer';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 import PricingSection from './components/PricingSection';
 import DownloadsSection from './components/DownloadsSection';
@@ -78,6 +81,9 @@ export default function App() {
       touchMultiplier: 1.4,
     });
     lenisRef.current = lenis;
+    window.__lenis = lenis;
+
+    lenis.on('scroll', ScrollTrigger.update);
 
     let frameId;
     function raf(time) {
@@ -90,6 +96,7 @@ export default function App() {
       cancelAnimationFrame(frameId);
       lenis.destroy();
       lenisRef.current = null;
+      window.__lenis = null;
     };
   }, []);
 
@@ -163,7 +170,11 @@ export default function App() {
       }
     };
     window.addEventListener('popstate', checkRoute);
-    return () => window.removeEventListener('popstate', checkRoute);
+    window.addEventListener('hashchange', checkRoute);
+    return () => {
+      window.removeEventListener('popstate', checkRoute);
+      window.removeEventListener('hashchange', checkRoute);
+    };
   }, []);
 
   // Always start at the top on initial load / refresh
@@ -210,7 +221,6 @@ export default function App() {
           <ProductStorySection />
           <LiveDemoSection />
           <ConnectsToAppsSection />
-          <HowItWorksSection />
           <CustomerStoriesSection />
           <FaqSection />
           <InstallSection />

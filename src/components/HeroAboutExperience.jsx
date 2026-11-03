@@ -5,6 +5,7 @@ import {
   useScroll,
   useTransform,
 } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import SkyGradient from './SkyGradient';
 import HifiAboutSection from './sections/about/HifiAboutSection';
 import BridgingTransition from './transitions/BridgingTransition';
@@ -44,7 +45,7 @@ export default function HeroAboutExperience({
   const initialPhase = isDirectOpen ? 'open' : isDirectPill ? 'pill' : 'blank';
   const [phase, setPhase] = useState(initialPhase);
   const [showContent, setShowContent] = useState(isDirectOpen);
-  const [replayKey, setReplayKey] = useState(0);
+  const [replayKey] = useState(0);
 
   const onBootCompleteRef = useRef(onBootComplete);
   useEffect(() => {
@@ -66,7 +67,7 @@ export default function HeroAboutExperience({
     return () => window.removeEventListener('resize', checkDesktop);
   }, []);
 
-  // 2. Phased Hero boot-up sequence on initial mount
+  // 2. Streamlined Hero boot-up sequence on initial mount
   useEffect(() => {
     if (isDirectOpen) {
       onBootCompleteRef.current?.();
@@ -74,27 +75,25 @@ export default function HeroAboutExperience({
     }
     if (isDirectPill) return;
 
-    // Phase 0 -> Phase 1: Blank off-white canvas to centered seed capsule (300ms)
+    // Phase 0 -> Phase 1: Clean canvas to centered seed capsule (150ms)
     const pillTimer = setTimeout(() => {
       setPhase('pill');
-    }, 300);
+    }, 150);
 
-    // Phase 1 -> Phase 2: Poised breath, then fluid clip-path blooming begins outward (850ms)
+    // Phase 1 -> Phase 2: Fluid clip-path blooming begins outward (450ms)
     const openTimer = setTimeout(() => {
       setPhase('open');
-    }, 850);
+    }, 450);
 
-    // Phase 2 -> Phase 3: Card expansion completes across 2.0s (850ms + 2000ms = 2850ms)
-    // and settles into docked squircle corners. Now trigger the headline text unmasking:
+    // Phase 2 -> Phase 3: Card settles into docked squircle corners, text unmasks (950ms)
     const contentTimer = setTimeout(() => {
       setShowContent(true);
-    }, 2850);
+    }, 950);
 
-    // Phase 3 -> Phase 4: Only after the card has docked and the headline text reveal animation
-    // has gracefully unmasked (duration 1.0s - 1.2s), notify parent so the Navbar and Contents appear.
+    // Phase 3 -> Phase 4: Notify parent by 1500ms so Navbar and Contents navigation appear seamlessly
     const bootTimer = setTimeout(() => {
       onBootCompleteRef.current?.();
-    }, 3900);
+    }, 1500);
 
     return () => {
       clearTimeout(pillTimer);
@@ -119,8 +118,9 @@ export default function HeroAboutExperience({
 
   // Stage 2: Hero Headline Kinetic Dissolution (0.03 -> 0.35)
   const headlineOpacity = useTransform(scrollYProgress, [0.03, 0.35], [1, 0]);
-  const headlineY = useTransform(scrollYProgress, [0.03, 0.35], ['0px', '-44px']);
-  const headlineScale = useTransform(scrollYProgress, [0.03, 0.35], [1, 0.97]);
+  const headlineY = useTransform(scrollYProgress, [0.03, 0.35], ['0px', '-70px']);
+  const headlineScale = useTransform(scrollYProgress, [0.03, 0.35], [1, 0.96]);
+  const headlineFilter = useTransform(scrollYProgress, [0.06, 0.35], ['blur(0px)', 'blur(10px)']);
 
   // Stage 3: Stage Cosmos Background Dim and 3D falloff
   const stageBgOpacity = useTransform(scrollYProgress, [0.10, 0.55, 0.88], [1, 0.25, 0]);
@@ -188,7 +188,7 @@ export default function HeroAboutExperience({
                       }
                     : {
                         clipPath:
-                          'inset(calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) round 0px)',
+                          'inset(calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) round 20px)',
                         opacity: 1,
                       }
               }
@@ -197,11 +197,11 @@ export default function HeroAboutExperience({
                   ? { duration: 0 }
                   : phase === 'pill'
                     ? {
-                        opacity: { duration: 0.5, ease: 'easeOut' },
+                        opacity: { duration: 0.35, ease: 'easeOut' },
                       }
                     : phase === 'open'
                       ? {
-                          clipPath: { duration: 2.0, ease: [0.76, 0, 0.24, 1] },
+                          clipPath: { duration: 1.4, ease: [0.85, 0, 0.15, 1] },
                         }
                       : { duration: 0 }
               }
@@ -233,23 +233,24 @@ export default function HeroAboutExperience({
                     initial={isDirectOpen ? false : { opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.85, ease: EASE_SMOOTH_OUT }}
+                    transition={{ duration: 0.65, ease: EASE_SMOOTH_OUT }}
                     className="absolute inset-0 z-20 w-full h-full p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col justify-between pointer-events-auto"
                   >
-                    {/* Main Editorial Headline (Montserrat, 2 lines max) */}
+                    {/* Main Editorial Headline (Montserrat, 2 lines max, balanced) */}
                     <motion.div
                       style={{
                         opacity: headlineOpacity,
                         y: headlineY,
                         scale: headlineScale,
+                        filter: headlineFilter,
                       }}
                       className="my-auto text-center mx-auto will-change-transform max-w-5xl pt-4 sm:pt-8"
                     >
-                      <h1 className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] leading-[1.04] text-white drop-shadow-md tracking-[-0.035em] flex flex-col items-center">
+                      <h1 className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] leading-[1.04] text-white drop-shadow-md tracking-[-0.035em] [text-wrap:balance] flex flex-col items-center">
                         <motion.span
                           initial={isDirectOpen ? false : { y: 20, opacity: 0 }}
                           animate={{ y: 0, opacity: 1 }}
-                          transition={{ duration: 0.9, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                          transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
                           className="inline-block"
                         >
                           One mind for your
@@ -257,15 +258,15 @@ export default function HeroAboutExperience({
                         <motion.span
                           initial={isDirectOpen ? false : { y: 20, opacity: 0 }}
                           animate={{ y: 0, opacity: 1 }}
-                          transition={{ duration: 0.9, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                          className="font-light opacity-95 inline-block mt-0.5 sm:mt-1.5"
+                          transition={{ duration: 0.7, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                          className="font-normal opacity-90 inline-block mt-0.5 sm:mt-1.5"
                         >
                           digital life.
                         </motion.span>
                       </h1>
                     </motion.div>
 
-                    {/* Bottom Row in Hero: Subtext on Left + Cult UI OrganicButton on Right */}
+                    {/* Bottom Row in Hero: Subtext on Left + Dual Action Buttons on Right */}
                     <motion.div
                       style={{
                         opacity: heroBottomOpacity,
@@ -274,18 +275,28 @@ export default function HeroAboutExperience({
                       className="w-full flex flex-col md:flex-row items-start md:items-end justify-between gap-4 sm:gap-6 pt-2 pointer-events-auto will-change-transform"
                     >
                       {/* Left: Editorial Subtext */}
-                      <div className="max-w-md">
-                        <p className="font-body text-white/90 text-xs sm:text-[15px] leading-relaxed tracking-normal font-normal drop-shadow">
+                      <div className="max-w-xl">
+                        <p className="font-body text-white/90 text-sm sm:text-[15px] leading-relaxed tracking-normal font-normal drop-shadow">
                           Multimodal intelligence datasets and AI-driven local runtime for personal operating systems.
                         </p>
                       </div>
 
                       {/* Right: Cult UI OrganicButton themed to Amethyst */}
-                      <div className="self-start md:self-auto flex items-center">
+                      <div className="self-start md:self-auto flex items-center gap-3">
+                        <OrganicButton
+                          onClick={onExploreClick}
+                          label="Discover Amethyst"
+                          variantColor="amethyst"
+                          size={isDesktop ? 'md' : 'sm'}
+                          icon={
+                            <ArrowRight className="w-4 h-4 text-white group-hover/organic:translate-x-0.5 group-hover/organic:-translate-y-0.5 transition-transform" />
+                          }
+                        />
+
                         <OrganicButton
                           href="https://github.com/Wayn-Git/Amethyst"
-                          label="Explore on GitHub"
-                          variantColor="amethyst"
+                          label="GitHub"
+                          variantColor="primary"
                           size={isDesktop ? 'md' : 'sm'}
                           icon={
                             <GitHubIcon className="w-4 h-4 text-white group-hover/organic:rotate-12 transition-transform duration-200" />
