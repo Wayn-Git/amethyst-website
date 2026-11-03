@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowUp } from 'lucide-react';
 import { InViewTitle } from './ui/InViewTitle';
+import OrganicButton from './ui/OrganicButton';
 import { enter, ENTER_EASE, PACE, SCROLL_VIEWPORT } from '../lib/reveal';
 
 export default function Footer({ onNavigateHome, onNavigateDownload }) {
@@ -51,7 +52,7 @@ export default function Footer({ onNavigateHome, onNavigateDownload }) {
               className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-[54px] font-normal tracking-tight max-w-2xl leading-[1.08] text-white"
             />
 
-            {/* Dual Button CTA - Sleek Architectural rounded-xl */}
+            {/* Dual Organic Button CTA */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -59,27 +60,13 @@ export default function Footer({ onNavigateHome, onNavigateDownload }) {
               transition={enter(0.9, 0.2)}
               className="mt-8 sm:mt-10 flex items-center gap-3"
             >
-              <motion.a
+              <OrganicButton
                 href="https://github.com/Wayn-Git/Amethyst"
-                target="_blank"
-                rel="noreferrer"
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#18202F] hover:bg-black text-white text-[11px] sm:text-xs font-mono uppercase tracking-widest font-semibold transition-colors shadow-lg border border-white/10 hover:border-white/20"
-              >
-                WORK WITH US
-              </motion.a>
-              <motion.a
-                href="https://github.com/Wayn-Git/Amethyst"
-                target="_blank"
-                rel="noreferrer"
-                whileHover={{ scale: 1.08, y: -2 }}
-                whileTap={{ scale: 0.92 }}
-                className="w-11 h-11 rounded-xl bg-[#873FFF] hover:bg-[#9B56FF] text-white flex items-center justify-center shadow-lg transition-colors"
-                aria-label="Work with us external link"
-              >
-                <ArrowRight className="w-4 h-4 stroke-[2.4]" />
-              </motion.a>
+                label="WORK WITH US"
+                variantColor="amethyst"
+                size="md"
+                icon={<ArrowRight className="w-4 h-4 text-white group-hover/organic:translate-x-1 transition-transform" />}
+              />
             </motion.div>
           </div>
 
@@ -119,11 +106,7 @@ export default function Footer({ onNavigateHome, onNavigateDownload }) {
                     Workspace
                   </a>
                 </motion.li>
-                <motion.li whileHover={{ x: 4 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>
-                  <a href="#how-it-works" className="hover:text-white hover:underline transition-colors">
-                    How It Works
-                  </a>
-                </motion.li>
+
                 <motion.li whileHover={{ x: 4 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>
                   <a
                     href="https://github.com/Wayn-Git/Amethyst"

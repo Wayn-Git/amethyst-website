@@ -21,13 +21,6 @@ export const CONTENTS_ENTRIES = [
     image: '/contents/services.png',
   },
   {
-    id: 'technology',
-    title: 'Technology',
-    subtitle: 'From imitation to intuition',
-    anchor: 'how-it-works',
-    image: '/contents/technology.png',
-  },
-  {
     id: 'stories',
     title: 'Stories',
     subtitle: 'More customer stories',
