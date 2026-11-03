@@ -15,6 +15,7 @@ import {
   Zap,
 } from 'lucide-react';
 import Footer from './Footer';
+import OrganicButton from './ui/OrganicButton';
 import { enter } from '../lib/reveal';
 
 /**
@@ -272,22 +273,20 @@ export default function DownloadsSection({ onBackHome }) {
             terminal, or mobile. Available on macOS, Windows, Linux, iOS, Android, and headless servers.
           </motion.p>
 
-          {/* Primary Auto-Detect CTA Button */}
+          {/* Primary Auto-Detect CTA Button with Cult UI OrganicButton */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14"
           >
-            <button
-              type="button"
+            <OrganicButton
               onClick={handleHeroDownload}
-              disabled={isDownloadingHero}
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-white hover:bg-neutral-100 text-[#181F2F] font-mono text-xs uppercase tracking-wider font-semibold transition-all shadow-[0_16px_40px_rgba(135,63,255,0.3)] active:scale-[0.98] cursor-pointer"
-            >
-              <Download className={`w-4 h-4 stroke-[2.4] text-[#873FFF] ${isDownloadingHero ? 'animate-bounce' : ''}`} />
-              <span>Download for {detectedOS.name}</span>
-            </button>
+              label={`Download for ${detectedOS.name}`}
+              variantColor="amethyst"
+              size="lg"
+              icon={<Download className="w-5 h-5 text-white stroke-[2.4]" />}
+            />
 
             <a
               href="#desktop"
@@ -396,9 +395,11 @@ export default function DownloadsSection({ onBackHome }) {
                 {DESKTOP_PLATFORMS.map((platform) => {
                   const Icon = platform.icon;
                   return (
-                    <div
+                    <motion.div
                       key={platform.id}
-                      className="p-5 rounded-xl bg-[#141A29] border border-white/10 hover:border-white/20 transition-all text-left"
+                      whileHover={{ y: -4, scale: 1.01 }}
+                      transition={{ type: 'spring', stiffness: 350, damping: 25 }}
+                      className="p-5 rounded-2xl bg-[#141A29] border border-white/10 hover:border-white/25 hover:shadow-[0_12px_32px_rgba(135,63,255,0.15)] transition-all text-left"
                     >
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-3">
@@ -429,7 +430,7 @@ export default function DownloadsSection({ onBackHome }) {
                           </button>
                         ))}
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -437,7 +438,7 @@ export default function DownloadsSection({ onBackHome }) {
 
             {/* Right Card: High-End Squircle Container with Visual Window */}
             <div className="w-full lg:w-1/2 flex justify-center">
-              <div className="w-full max-w-lg rounded-[28px] bg-gradient-to-br from-emerald-500/20 via-[#18202F] to-[#0E131F] p-8 border border-white/15 shadow-2xl relative overflow-hidden">
+              <div className="w-full max-w-lg rounded-[20px] bg-[#141A29] p-7 sm:p-8 border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.3)] relative overflow-hidden">
                 <div className="absolute top-4 right-4 font-mono text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-md border border-emerald-500/20">
                   DESKTOP APP v0.14.2
                 </div>
@@ -498,13 +499,13 @@ export default function DownloadsSection({ onBackHome }) {
             
             {/* Left: Mobile Phone Squircle Container */}
             <div className="w-full lg:w-1/2 flex justify-center">
-              <div className="w-full max-w-sm rounded-[36px] bg-gradient-to-b from-[#873FFF]/20 via-[#18202F] to-[#0A0D18] p-6 border border-white/15 shadow-2xl relative">
+              <div className="w-full max-w-sm rounded-[24px] bg-[#141A29] p-5 border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.3)] relative">
                 {/* Simulated Phone Bezel */}
-                <div className="w-full rounded-[28px] bg-[#0E131F] border border-white/10 p-5 font-mono text-xs space-y-4">
-                  {/* Dynamic Island / Status Bar */}
+                <div className="w-full rounded-[20px] bg-[#0E131F] border border-white/10 p-5 font-mono text-xs space-y-4">
+                  {/* Status Bar */}
                   <div className="flex justify-between items-center text-[10px] text-white/50 pb-2 border-b border-white/10">
                     <span>9:41</span>
-                    <div className="w-16 h-4 bg-black rounded-full" />
+                    <div className="w-14 h-3.5 bg-black rounded-md" />
                     <span>5G · 100%</span>
                   </div>
 
@@ -520,16 +521,16 @@ export default function DownloadsSection({ onBackHome }) {
                   <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2 text-left">
                     <div className="text-[10px] text-white/40 uppercase">RUNNING IN HOMELAB</div>
                     <div className="text-white text-xs font-medium">Scraping pricing documentation</div>
-                    <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
-                      <div className="bg-[#873FFF] h-full w-3/4 rounded-full" />
+                    <div className="w-full bg-white/10 h-1.5 rounded-[2px] overflow-hidden">
+                      <div className="bg-[#873FFF] h-full w-3/4 rounded-[2px]" />
                     </div>
                   </div>
 
-                  {/* Mobile Quick Action Pill */}
+                  {/* Mobile Quick Action */}
                   <button
                     type="button"
                     onClick={() => alert('Mobile companion pairing simulated via WireGuard loop.')}
-                    className="w-full py-2.5 rounded-xl bg-[#873FFF] text-white font-mono text-xs uppercase tracking-wider font-semibold cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-[#873FFF] text-white font-mono text-xs uppercase tracking-wider font-semibold cursor-pointer active:scale-95 transition-transform"
                   >
                     Send Quick Prompt
                   </button>
@@ -554,23 +555,23 @@ export default function DownloadsSection({ onBackHome }) {
               </p>
 
               <div className="flex flex-wrap gap-4">
-                <button
-                  type="button"
+                <OrganicButton
                   onClick={() => alert('Amethyst for iOS TestFlight link: https://testflight.apple.com/join/amethyst')}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-neutral-100 text-[#181F2F] font-mono text-xs uppercase tracking-wider font-semibold transition-colors cursor-pointer"
+                  variantColor="amethyst"
+                  size="md"
+                  icon={AppleIcon}
                 >
-                  <AppleIcon className="w-4 h-4" />
-                  <span>iOS TestFlight</span>
-                </button>
+                  iOS TestFlight
+                </OrganicButton>
 
-                <button
-                  type="button"
+                <OrganicButton
                   onClick={() => alert('Amethyst for Android APK download initiated (Universal APK v0.14.2).')}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#141A29] hover:bg-[#18202F] text-white font-mono text-xs uppercase tracking-wider font-semibold border border-white/15 transition-colors cursor-pointer"
+                  variantColor="primary"
+                  size="md"
+                  icon={AndroidIcon}
                 >
-                  <AndroidIcon className="w-4 h-4 text-emerald-400" />
-                  <span>Android (APK / Play)</span>
-                </button>
+                  Android (APK / Play)
+                </OrganicButton>
               </div>
             </div>
 
@@ -682,33 +683,32 @@ export default function DownloadsSection({ onBackHome }) {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
+            <OrganicButton
               onClick={() => alert('Downloading Amethyst Public Test Build (PTB v0.15.0-beta.1)...')}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-neutral-100 text-[#181F2F] font-mono text-xs uppercase tracking-wider font-semibold transition-colors cursor-pointer"
+              variantColor="amethyst"
+              size="md"
+              icon={Download}
             >
-              <Download className="w-4 h-4 text-[#873FFF]" />
-              <span>Download Test Build (PTB)</span>
-            </button>
+              Download Test Build (PTB)
+            </OrganicButton>
 
-            <button
-              type="button"
+            <OrganicButton
               onClick={() => alert('Downloading Amethyst Canary Nightly build...')}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#141A29] hover:bg-[#18202F] text-white font-mono text-xs uppercase tracking-wider font-medium border border-white/15 transition-colors cursor-pointer"
+              variantColor="primary"
+              size="md"
+              icon={Zap}
             >
-              <Zap className="w-4 h-4 text-yellow-400" />
-              <span>Canary / Nightly</span>
-            </button>
+              Canary / Nightly
+            </OrganicButton>
 
-            <a
+            <OrganicButton
               href="https://github.com/Wayn-Git/Amethyst/releases"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-transparent hover:bg-white/5 text-white/80 hover:text-white font-mono text-xs uppercase tracking-wider border border-white/10 transition-colors"
+              variantColor="primary"
+              size="md"
+              icon={ExternalLink}
             >
-              <span>View GitHub Releases</span>
-              <ExternalLink className="w-3.5 h-3.5 text-neutral-400" />
-            </a>
+              View GitHub Releases
+            </OrganicButton>
           </div>
 
         </div>

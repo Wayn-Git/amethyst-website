@@ -313,9 +313,9 @@ export default function Navbar({
                   {/* Window Title Bar Skeleton */}
                   <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
                     <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
+                      <span className="w-2.5 h-2.5 rounded-[3px] bg-neutral-300" />
+                      <span className="w-2.5 h-2.5 rounded-[3px] bg-neutral-300" />
+                      <span className="w-2.5 h-2.5 rounded-[3px] bg-neutral-300" />
                     </div>
                     <div className="h-4 w-28 sm:w-36 rounded-md bg-neutral-200 border border-black/[0.03]" />
                     <div className="h-4 w-10 rounded bg-neutral-200" />

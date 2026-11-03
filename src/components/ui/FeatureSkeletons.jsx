@@ -31,7 +31,7 @@ export function GoalProgressSkeleton() {
         <div className="grid grid-cols-7 gap-2">
           {Array.from({ length: 14 }).map((_, i) => (
             <div key={i} className="h-6 rounded bg-neutral-300/40 flex items-center justify-center">
-              <span className="w-2 h-2 rounded-full bg-neutral-400/50" />
+              <span className="w-2 h-2 rounded-[2px] bg-neutral-400/50" />
             </div>
           ))}
         </div>
@@ -82,7 +82,7 @@ export function GoalProgressSkeleton() {
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-2.5 h-2.5 rounded-full bg-neutral-400" />
+              <div className="w-2.5 h-2.5 rounded-[3px] bg-neutral-400" />
             </div>
           </div>
           <div className="flex-1 space-y-2">
@@ -174,7 +174,7 @@ export function VaultEnclaveSkeleton() {
               className="flex items-center justify-between p-3 rounded-lg bg-neutral-50/70 border border-black/[0.03]"
             >
               <div className="flex items-center gap-3 flex-1">
-                <div className="w-4 h-4 rounded-full bg-neutral-300 shrink-0" />
+                <div className="w-4 h-4 rounded-md bg-neutral-300 shrink-0" />
                 <div className={`h-2.5 ${item.w} rounded bg-neutral-300`} />
               </div>
               <div className="h-2 w-12 rounded bg-neutral-200 shrink-0" />
@@ -286,7 +286,7 @@ export function CommunicationRouterSkeleton() {
 
         {/* Message Thread Wireframe Bubble Left */}
         <div className="flex items-start gap-3 mb-4">
-          <div className="w-7 h-7 rounded-full bg-neutral-300 shrink-0 mt-0.5" />
+          <div className="w-7 h-7 rounded-xl bg-neutral-300 shrink-0 mt-0.5" />
           <div className="p-3.5 rounded-2xl rounded-tl-sm bg-neutral-100 border border-black/[0.04] space-y-1.5 max-w-[80%]">
             <div className="h-2.5 w-36 rounded bg-neutral-300" />
             <div className="h-2.5 w-24 rounded bg-neutral-200" />
@@ -299,7 +299,7 @@ export function CommunicationRouterSkeleton() {
             <div className="h-2.5 w-40 rounded bg-neutral-400" />
             <div className="h-2.5 w-28 rounded bg-neutral-300" />
           </div>
-          <div className="w-7 h-7 rounded-full bg-neutral-300 shrink-0 mt-0.5" />
+          <div className="w-7 h-7 rounded-xl bg-neutral-300 shrink-0 mt-0.5" />
         </div>
 
         {/* Bottom Input Area Skeleton */}
@@ -332,9 +332,9 @@ export function BrowserSandboxSkeleton() {
         {/* Browser Top Window Bar */}
         <div className="h-10 px-4 bg-neutral-50 border-b border-black/[0.06] flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
-            <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
-            <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
+            <span className="w-2.5 h-2.5 rounded-[3px] bg-neutral-300" />
+            <span className="w-2.5 h-2.5 rounded-[3px] bg-neutral-300" />
+            <span className="w-2.5 h-2.5 rounded-[3px] bg-neutral-300" />
           </div>
           <div className="h-5 w-40 rounded-md bg-neutral-200 border border-black/[0.03]" />
           <div className="w-4 h-4 rounded bg-neutral-200" />

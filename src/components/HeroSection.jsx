@@ -139,7 +139,7 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                   className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] tracking-[-0.035em] text-white leading-[1.04] drop-shadow-md"
                 >
                   One mind for your <br />
-                  <span className="font-light opacity-95">digital life.</span>
+                  <span className="font-normal opacity-90">digital life.</span>
                 </motion.h1>
               </div>
 

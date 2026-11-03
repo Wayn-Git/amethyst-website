@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { enter, SCROLL_VIEWPORT } from '../../lib/reveal';
+import OrganicButton from '../ui/OrganicButton';
 
 const FAQ_ITEMS = [
   {
@@ -97,15 +98,15 @@ export default function FaqSection() {
                 <p>Join with us to find answers.</p>
               </div>
 
-              {/* Architectural Community Button (#181F2F matching design system) */}
-              <a
-                href="https://discord.gg"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#181F2F] text-white font-body font-medium text-sm tracking-tight shadow-[0_4px_16px_rgba(24,31,47,0.18)] hover:bg-[#121622] active:scale-[0.97] transition-all duration-200 cursor-pointer"
-              >
-                Join our community
-              </a>
+              {/* Architectural Community Button using OrganicButton */}
+              <div className="pt-2">
+                <OrganicButton
+                  href="https://discord.gg"
+                  label="Join our community"
+                  variantColor="primary"
+                  size="md"
+                />
+              </div>
             </div>
           </motion.div>
 

@@ -17,7 +17,7 @@ const organicButtonVariants = cva("flex w-fit flex-col select-none", {
       amethystDark:
         "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#7C3AED] [--organic-left-surface:#7C3AED] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#873FFF] hover:[--organic-right-surface:#7C3AED] drop-shadow-[0_10px_24px_rgba(124,58,237,0.4)]",
       primary:
-        "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#0F131F] [--organic-left-surface:#0F131F] [--organic-left-fg:#ffffff] [--organic-right-surface:#171E30] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#171E30] hover:[--organic-right-surface:#0F131F]",
+        "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#18202F] [--organic-left-surface:#18202F] [--organic-left-fg:#ffffff] [--organic-right-surface:#121622] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#121622] hover:[--organic-right-surface:#18202F]",
       secondary:
         "text-[var(--organic-fg)] [--organic-fg:#181F2F] [--organic-surface:#ECEEEA] [--organic-left-surface:#ECEEEA] [--organic-left-fg:#181F2F] [--organic-right-surface:#DFE2DC] [--organic-right-fg:#181F2F] hover:[--organic-left-surface:#DFE2DC] hover:[--organic-right-surface:#ECEEEA]",
       lime:
@@ -26,10 +26,10 @@ const organicButtonVariants = cva("flex w-fit flex-col select-none", {
         "[--organic-surface:#18202F] [--organic-fg:#ffffff] [--organic-left-surface:#18202F] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#873FFF] hover:[--organic-left-fg:#ffffff] hover:[--organic-right-surface:#18202F] hover:[--organic-right-fg:#ffffff]",
     },
     size: {
-      sm: "h-9 min-h-9 [&_.organic-icon]:w-3.5 [&_.organic-icon]:h-3.5 [&_.organic-label]:text-xs",
-      md: "h-11 min-h-11 [&_.organic-icon]:w-4 [&_.organic-icon]:h-4 [&_.organic-label]:text-sm",
-      default: "h-11 min-h-11 [&_.organic-icon]:w-4 [&_.organic-icon]:h-4 [&_.organic-label]:text-sm",
-      lg: "h-14 min-h-14 [&_.organic-icon]:w-5 [&_.organic-icon]:h-5 [&_.organic-label]:text-base",
+      sm: "h-9 min-h-9 [&_.organic-icon]:w-3.5 [&_.organic-icon]:h-3.5 [&_.organic-label]:text-[11px]",
+      md: "h-11 min-h-11 [&_.organic-icon]:w-4 [&_.organic-icon]:h-4 [&_.organic-label]:text-xs",
+      default: "h-11 min-h-11 [&_.organic-icon]:w-4 [&_.organic-icon]:h-4 [&_.organic-label]:text-xs",
+      lg: "h-14 min-h-14 [&_.organic-icon]:w-5 [&_.organic-icon]:h-5 [&_.organic-label]:text-sm",
     },
     animationSpeed: {
       slow: "[--organic-duration:500ms]",
@@ -79,10 +79,10 @@ export const OrganicButton = forwardRef(
     const Comp = asChild ? Slot : href ? "a" : "button";
 
     const minWBySize = {
-      sm: "min-w-[9rem]",
-      md: "min-w-[11rem]",
-      default: "min-w-[11rem]",
-      lg: "min-w-[13rem]",
+      sm: "min-w-[7.5rem]",
+      md: "min-w-[8.5rem]",
+      default: "min-w-[8.5rem]",
+      lg: "min-w-[11rem]",
     };
     const minW = minWBySize[size] || minWBySize.md;
 
@@ -123,7 +123,7 @@ export const OrganicButton = forwardRef(
                 )}
               >
                 <span className="flex items-center justify-start pl-2 transition-[padding] duration-[var(--organic-duration,400ms)] ease-in-out">
-                  <span className="organic-label shrink-0 font-heading font-medium tracking-tight leading-none uppercase">
+                  <span className="organic-label shrink-0 font-mono font-medium tracking-wider leading-none uppercase">
                     {label}
                   </span>
                 </span>
