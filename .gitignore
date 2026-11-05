@@ -25,3 +25,6 @@ dist-ssr
 
 # Agent and tool caches
 .superpowers
+
+# Local reference media
+referenceimages/recordings/
