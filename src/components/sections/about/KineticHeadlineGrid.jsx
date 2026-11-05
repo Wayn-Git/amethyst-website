@@ -1,26 +1,24 @@
 import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ScrollFloat from '../../ui/ScrollFloat';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
  * KineticHeadlineGrid
  * Staggered 3-column headline section with GSAP ScrollTrigger vertical hairline dividers
- * and heavy masked typography unmasking physics.
+ * and weighted kinetic character heave physics powered by ScrollFloat.
  */
 export default function KineticHeadlineGrid() {
   const containerRef = useRef(null);
-  const col1Ref = useRef(null);
-  const col2Ref = useRef(null);
-  const col3Ref = useRef(null);
   const linesRef = useRef([]);
 
   useEffect(() => {
     if (!containerRef.current) return;
 
     const ctx = gsap.context(() => {
-      // 1. Hairline dividers scaling down with physical scroll scrub
+      // Hairline dividers scaling down with physical scroll scrub
       gsap.fromTo(
         linesRef.current.filter(Boolean),
         { scaleY: 0 },
@@ -35,40 +33,6 @@ export default function KineticHeadlineGrid() {
           },
         }
       );
-
-      // 2. Heavy kinetic text unmasking physics
-      const cols = [
-        { el: col1Ref.current, delay: 0 },
-        { el: col2Ref.current, delay: 0.18 },
-        { el: col3Ref.current, delay: 0.36 },
-      ];
-
-      cols.forEach(({ el, delay }) => {
-        if (!el) return;
-        gsap.fromTo(
-          el,
-          {
-            yPercent: 120,
-            rotateX: 20,
-            opacity: 0,
-            filter: 'blur(14px)',
-          },
-          {
-            yPercent: 0,
-            rotateX: 0,
-            opacity: 1,
-            filter: 'blur(0px)',
-            duration: 1.3,
-            ease: 'power4.out',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 88%',
-              toggleActions: 'play none none reverse',
-            },
-            delay,
-          }
-        );
-      });
     }, containerRef);
 
     return () => ctx.revert();
@@ -96,13 +60,23 @@ export default function KineticHeadlineGrid() {
               className="mt-1 h-[clamp(4.4rem,8vw,7rem)] w-1 shrink-0 bg-white lg:hidden"
               aria-hidden="true"
             />
-            <div className="overflow-hidden" style={{ perspective: '1000px' }}>
-              <h2
-                ref={col1Ref}
-                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal lg:whitespace-nowrap will-change-transform"
+            <div className="overflow-hidden">
+              <ScrollFloat
+                as="h2"
+                effect="heave"
+                splitBy="chars"
+                direction="up"
+                order="start"
+                animationDuration={1.3}
+                ease="power4.out"
+                scrollStart="top 88%"
+                stagger={0.024}
+                distance={130}
+                stretch={2.2}
+                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal lg:whitespace-nowrap"
               >
                 Software used to follow.
-              </h2>
+              </ScrollFloat>
             </div>
           </div>
         </div>
@@ -124,13 +98,23 @@ export default function KineticHeadlineGrid() {
           </div>
 
           <div className="flex pt-8 lg:pt-[35.6svh] lg:pl-[2.15rem]">
-            <div className="overflow-hidden" style={{ perspective: '1000px' }}>
-              <h2
-                ref={col2Ref}
-                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal will-change-transform"
+            <div className="overflow-hidden">
+              <ScrollFloat
+                as="h2"
+                effect="heave"
+                splitBy="chars"
+                direction="up"
+                order="start"
+                animationDuration={1.3}
+                ease="power4.out"
+                scrollStart="top 85%"
+                stagger={0.028}
+                distance={130}
+                stretch={2.2}
+                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal"
               >
                 Now it
-              </h2>
+              </ScrollFloat>
             </div>
           </div>
         </div>
@@ -144,13 +128,23 @@ export default function KineticHeadlineGrid() {
           />
 
           <div className="flex pt-8 lg:pt-[57.4svh] lg:pl-[2.15rem]">
-            <div className="overflow-hidden" style={{ perspective: '1000px' }}>
-              <h2
-                ref={col3Ref}
-                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal will-change-transform"
+            <div className="overflow-hidden">
+              <ScrollFloat
+                as="h2"
+                effect="heave"
+                splitBy="chars"
+                direction="up"
+                order="start"
+                animationDuration={1.3}
+                ease="power4.out"
+                scrollStart="top 80%"
+                stagger={0.032}
+                distance={130}
+                stretch={2.2}
+                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal"
               >
                 leads.
-              </h2>
+              </ScrollFloat>
             </div>
           </div>
         </div>
