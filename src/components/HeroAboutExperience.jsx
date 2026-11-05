@@ -6,7 +6,9 @@ import {
   useTransform,
 } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
+import LightbeamBackground from './LightbeamBackground';
 import SkyGradient from './SkyGradient';
+import StoredHeroBackground from './StoredHeroBackground';
 import HifiAboutSection from './sections/about/HifiAboutSection';
 import BridgingTransition from './transitions/BridgingTransition';
 import PixelMatrixTransition from './transitions/PixelMatrixTransition';
@@ -75,25 +77,25 @@ export default function HeroAboutExperience({
     }
     if (isDirectPill) return;
 
-    // Phase 0 -> Phase 1: Clean canvas to centered seed capsule (150ms)
+    // Phase 0 -> Phase 1: Clean canvas to centered seed capsule (300ms)
     const pillTimer = setTimeout(() => {
       setPhase('pill');
-    }, 150);
+    }, 300);
 
-    // Phase 1 -> Phase 2: Fluid clip-path blooming begins outward (450ms)
+    // Phase 1 -> Phase 2: Fluid clip-path blooming begins outward (800ms)
     const openTimer = setTimeout(() => {
       setPhase('open');
-    }, 450);
+    }, 800);
 
-    // Phase 2 -> Phase 3: Card settles into docked squircle corners, text unmasks (950ms)
+    // Phase 2 -> Phase 3: Card settles into docked squircle corners, text unmasks (1850ms)
     const contentTimer = setTimeout(() => {
       setShowContent(true);
-    }, 950);
+    }, 1850);
 
-    // Phase 3 -> Phase 4: Notify parent by 1500ms so Navbar and Contents navigation appear seamlessly
+    // Phase 3 -> Phase 4: Notify parent so Navbar and Contents navigation appear seamlessly (2150ms)
     const bootTimer = setTimeout(() => {
       onBootCompleteRef.current?.();
-    }, 1500);
+    }, 2150);
 
     return () => {
       clearTimeout(pillTimer);
@@ -112,58 +114,78 @@ export default function HeroAboutExperience({
     offset: ['start start', 'end end'],
   });
 
-  // Stage 1: Hero Subtext & CTA Fade Out rapidly as scroll begins (0.0 -> 0.18)
-  const heroBottomOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0]);
+  // =========================================================================
+  // 120 FPS GPU-ACCELERATED KINETIC SCROLL EXIT (Zero Layout Reflow, Pure Transforms)
+  // =========================================================================
+
+  // Stage 1: Headline 3D Perspective Lift & Smooth Ionization
+  const headlineOpacity = useTransform(scrollYProgress, [0.02, 0.22], [1, 0]);
+  const headlineY = useTransform(scrollYProgress, [0.02, 0.25], ['0px', '-65px']);
+  const headlineScale = useTransform(scrollYProgress, [0.02, 0.25], [1, 1.06]);
+  const headlineRotateX = useTransform(scrollYProgress, [0.02, 0.25], [0, 8]);
+  const headlineFilter = useTransform(scrollYProgress, [0.03, 0.22], ['blur(0px)', 'blur(8px)']);
+  const headlineLetterSpacing = useTransform(scrollYProgress, [0.02, 0.25], ['-0.035em', '0.01em']);
+
+  // Stage 2: Hero Bottom Bar (Subtext & Dual Action Buttons) Kinetic Sink
+  const heroBottomOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
   const heroBottomY = useTransform(scrollYProgress, [0, 0.18], ['0px', '28px']);
+  const heroBottomScale = useTransform(scrollYProgress, [0, 0.18], [1, 0.94]);
+  const heroBottomFilter = useTransform(scrollYProgress, [0.02, 0.16], ['blur(0px)', 'blur(6px)']);
 
-  // Stage 2: Hero Headline Kinetic Dissolution (0.03 -> 0.35)
-  const headlineOpacity = useTransform(scrollYProgress, [0.03, 0.35], [1, 0]);
-  const headlineY = useTransform(scrollYProgress, [0.03, 0.35], ['0px', '-70px']);
-  const headlineScale = useTransform(scrollYProgress, [0.03, 0.35], [1, 0.96]);
-  const headlineFilter = useTransform(scrollYProgress, [0.06, 0.35], ['blur(0px)', 'blur(10px)']);
+  // Stage 3: THE GLOW SLOWLY FADES OUT (Slow, graceful glow fade across scroll)
+  const stageBgOpacity = useTransform(scrollYProgress, [0.15, 0.65], [1, 0]);
+  const obsidianOverlayOpacity = useTransform(scrollYProgress, [0.12, 0.62], [0, 0.92]);
+  const ambientHaloOpacity = useTransform(scrollYProgress, [0.05, 0.35, 0.70], [0.55, 0.35, 0]);
 
-  // Stage 3: Stage Cosmos Background Dim and 3D falloff
-  const stageBgOpacity = useTransform(scrollYProgress, [0.10, 0.55, 0.88], [1, 0.25, 0]);
-  const stageScale = useTransform(scrollYProgress, [0.10, 0.60], [1, 0.96]);
-
-  // Stage 4: Seamless Hero -> Bridging Canvas Harmonization
-  // Hero card smoothly dissolves into the off-white canvas as scroll finishes
-  const heroCardOpacity = useTransform(scrollYProgress, [0.68, 0.92], [1, 0]);
-  const heroCardScale = useTransform(scrollYProgress, [0.68, 0.92], [1, 0.96]);
-  const cardBorderOpacity = useTransform(scrollYProgress, [0.55, 0.80], [1, 0]);
-  const cardCornerRadius = useTransform(scrollYProgress, [0.60, 0.90], ['20px', '28px']);
-  const cardInset = useTransform(scrollYProgress, [0.60, 0.90], ['12px', '24px']);
+  // Stage 4: Cinematic Card 3D Recess (Pulls back gracefully, corners round into squircle)
+  const heroCardScale = useTransform(scrollYProgress, [0.20, 0.85], [1, 0.91]);
+  const heroCardY = useTransform(scrollYProgress, [0.20, 0.85], ['0px', '-32px']);
+  const heroCardRadius = useTransform(scrollYProgress, [0.20, 0.85], ['20px', '40px']);
+  const heroCardOpacity = useTransform(scrollYProgress, [0.72, 0.96], [1, 0]);
+  const cardBorderOpacity = useTransform(scrollYProgress, [0.30, 0.75], [1, 0]);
 
   return (
     <div className="relative w-full bg-[#F7F7F5]">
       {/* ===================================================================
           HERO STAGE RUNWAY
-          Streamlined 125vh-135vh runway ensures tight, responsive scroll transition
+          Comfortable 175vh-190vh runway ensures generous, smooth glow fade
          =================================================================== */}
       <section
         id="hero-runway"
         ref={heroRunwayRef}
-        className="relative w-full h-[145vh] sm:h-[155vh]"
+        className="relative w-full h-[175vh] sm:h-[190vh]"
       >
         {/* Sticky Pinned Hero Viewport with Responsive 100dvh on mobile */}
         <div
-          className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10 bg-[#F7F7F5]"
+          className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10 bg-[#F7F7F5] flex items-center justify-center"
         >
+          {/* Ambient Amethyst Backlight Halo (radiates freely behind card onto canvas) */}
           <motion.div
             style={{
-              top: cardInset,
-              bottom: cardInset,
-              left: cardInset,
-              right: cardInset,
-              borderRadius: cardCornerRadius,
+              opacity: ambientHaloOpacity,
+              scale: heroCardScale,
+              y: heroCardY,
+            }}
+            className="absolute inset-4 sm:inset-6 md:inset-8 rounded-[48px] bg-[radial-gradient(ellipse_at_center,rgba(155,48,255,0.5),rgba(135,63,255,0.25)_45%,transparent_72%)] pointer-events-none blur-3xl -z-10 will-change-transform"
+          />
+
+          <motion.div
+            style={{
               opacity: heroCardOpacity,
               scale: heroCardScale,
+              y: heroCardY,
+              borderRadius: heroCardRadius,
             }}
-            className="absolute overflow-hidden pointer-events-none will-change-transform"
+            className={`absolute inset-2 sm:inset-2.5 md:inset-3 overflow-hidden pointer-events-none will-change-transform [isolation:isolate] transition-shadow duration-1000 ${
+              phase === 'open' ? 'shadow-[0_25px_80px_-15px_rgba(0,0,0,0.65)]' : 'shadow-none'
+            }`}
           >
-            {/* Animated Visual Canvas with hardware-accelerated clipPath opening */}
+            {/* Animated Visual Canvas with hardware-accelerated aperture opening */}
             <motion.div
               key={replayKey}
+              style={{
+                willChange: 'transform, clip-path',
+              }}
               initial={
                 isDirectOpen
                   ? false
@@ -188,7 +210,7 @@ export default function HeroAboutExperience({
                       }
                     : {
                         clipPath:
-                          'inset(calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) round 20px)',
+                          'inset(calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) round 20px)',
                         opacity: 1,
                       }
               }
@@ -201,30 +223,37 @@ export default function HeroAboutExperience({
                       }
                     : phase === 'open'
                       ? {
-                          clipPath: { duration: 1.4, ease: [0.85, 0, 0.15, 1] },
+                          clipPath: { duration: 1.4, ease: [0.76, 0, 0.24, 1] },
                         }
                       : { duration: 0 }
               }
-              className="relative w-full h-full overflow-hidden bg-[#18122B] pointer-events-auto shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)]"
+              className="relative w-full h-full overflow-hidden rounded-[inherit] bg-[#020512] [isolation:isolate] pointer-events-auto will-change-transform"
             >
-              {/* Outer Card Bezel Border (fades in gracefully as card blooms, then fades out as canvas harmonizes) */}
+              {/* Outer Card Bezel Border */}
               <motion.div
-                style={{ opacity: cardBorderOpacity }}
-                className={`absolute inset-0 pointer-events-none border border-white/10 z-30 transition-opacity duration-700 ${
+                style={{
+                  opacity: cardBorderOpacity,
+                }}
+                className={`absolute inset-0 pointer-events-none rounded-[inherit] border border-white/10 z-30 transition-opacity duration-700 ${
                   phase === 'open' ? 'opacity-100' : 'opacity-0'
                 }`}
               />
 
-              {/* Cosmic Sky WebGL Shader Layer */}
+              {/* High-Fidelity Flowing Lightbeam Gradient Background */}
               <motion.div
-                style={{ opacity: stageBgOpacity, scale: stageScale }}
-                className="absolute inset-0 pointer-events-none will-change-transform origin-center"
+                style={{
+                  opacity: stageBgOpacity,
+                }}
+                className="absolute inset-0 will-change-transform origin-center overflow-hidden pointer-events-none rounded-[inherit]"
               >
-                <SkyGradient speed={phase === 'open' ? 90 : 120} />
-                {/* Soft Airy Vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/15 pointer-events-none" />
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#873FFF]/25 via-transparent to-transparent pointer-events-none" />
+                <LightbeamBackground className="w-full h-full rounded-[inherit]" />
               </motion.div>
+
+              {/* Velvet Obsidian Dimming Layer (deepens smoothly as glow fades out) */}
+              <motion.div
+                style={{ opacity: obsidianOverlayOpacity }}
+                className="absolute inset-0 bg-[#020512] pointer-events-none rounded-[inherit]"
+              />
 
               {/* Hero Editorial Content & Kinetic Dissolution Typography */}
               <AnimatePresence>
@@ -234,19 +263,24 @@ export default function HeroAboutExperience({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.65, ease: EASE_SMOOTH_OUT }}
-                    className="absolute inset-0 z-20 w-full h-full p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col justify-between pointer-events-auto"
+                    className="absolute inset-0 z-20 w-full h-full p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col justify-between pointer-events-none [perspective:1200px]"
                   >
-                    {/* Main Editorial Headline (Montserrat, 2 lines max, balanced) */}
+                    {/* Main Editorial Headline (3D Perspective Lift & Violet Ionization Dissolution) */}
                     <motion.div
                       style={{
                         opacity: headlineOpacity,
                         y: headlineY,
                         scale: headlineScale,
+                        rotateX: headlineRotateX,
                         filter: headlineFilter,
+                        transformStyle: 'preserve-3d',
                       }}
                       className="my-auto text-center mx-auto will-change-transform max-w-5xl pt-4 sm:pt-8"
                     >
-                      <h1 className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] leading-[1.04] text-white drop-shadow-md tracking-[-0.035em] [text-wrap:balance] flex flex-col items-center">
+                      <motion.h1
+                        style={{ letterSpacing: headlineLetterSpacing }}
+                        className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] leading-[1.04] text-white drop-shadow-md [text-wrap:balance] flex flex-col items-center"
+                      >
                         <motion.span
                           initial={isDirectOpen ? false : { y: 20, opacity: 0 }}
                           animate={{ y: 0, opacity: 1 }}
@@ -263,14 +297,16 @@ export default function HeroAboutExperience({
                         >
                           digital life.
                         </motion.span>
-                      </h1>
+                      </motion.h1>
                     </motion.div>
 
-                    {/* Bottom Row in Hero: Subtext on Left + Dual Action Buttons on Right */}
+                    {/* Bottom Row in Hero: Subtext on Left + Dual Action Buttons on Right (Kinetic Sink) */}
                     <motion.div
                       style={{
                         opacity: heroBottomOpacity,
                         y: heroBottomY,
+                        scale: heroBottomScale,
+                        filter: heroBottomFilter,
                       }}
                       className="w-full flex flex-col md:flex-row items-start md:items-end justify-between gap-4 sm:gap-6 pt-2 pointer-events-auto will-change-transform"
                     >
