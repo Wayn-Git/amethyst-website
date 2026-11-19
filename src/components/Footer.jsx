@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowUp } from 'lucide-react';
 import { InViewTitle } from './ui/InViewTitle';
-import OrganicButton from './ui/OrganicButton';
 import { enter, ENTER_EASE, PACE, SCROLL_VIEWPORT } from '../lib/reveal';
 
 export default function Footer({ onNavigateHome, onNavigateDownload }) {
