@@ -6,16 +6,16 @@ import { enter, SCROLL_VIEWPORT } from '../../lib/reveal';
 // Architectural First Bot Runtime Skeleton Wireframe
 function FirstBotRuntimeSkeleton() {
   return (
-    <div className="relative w-full max-w-[520px] rounded-2xl bg-white border border-black/[0.08] shadow-[0_20px_50px_rgba(18,22,33,0.06)] overflow-hidden select-none text-left">
+    <div className="relative w-full max-w-[520px] rounded-card bg-white border border-black/[0.08] shadow-[0_20px_50px_rgba(18,22,33,0.06)] overflow-hidden select-none text-left">
       {/* Subtle Ambient Shimmer */}
       <div className="absolute inset-0 pointer-events-none shimmer-effect opacity-35 z-10" />
 
       {/* Title Bar */}
       <div className="h-10 px-4 bg-neutral-50 border-b border-black/[0.06] flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
-          <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
-          <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
+          <span className="w-2.5 h-2.5 rounded-indicator bg-neutral-300" />
+          <span className="w-2.5 h-2.5 rounded-indicator bg-neutral-300" />
+          <span className="w-2.5 h-2.5 rounded-indicator bg-neutral-300" />
         </div>
         <div className="h-4 w-32 rounded bg-neutral-200" />
         <div className="h-4 w-12 rounded bg-neutral-200" />
@@ -31,7 +31,7 @@ function FirstBotRuntimeSkeleton() {
         <div className="space-y-2 pt-2 border-t border-black/[0.04]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-[1px] bg-neutral-400" />
+              <div className="w-1.5 h-1.5 rounded-indicator bg-neutral-400" />
               <div className="h-2.5 w-36 rounded bg-neutral-300" />
             </div>
             <div className="h-2 w-16 rounded bg-neutral-200" />
@@ -39,7 +39,7 @@ function FirstBotRuntimeSkeleton() {
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-[1px] bg-neutral-400" />
+              <div className="w-1.5 h-1.5 rounded-indicator bg-neutral-400" />
               <div className="h-2.5 w-44 rounded bg-neutral-300" />
             </div>
             <div className="h-2 w-12 rounded bg-neutral-200" />
@@ -47,7 +47,7 @@ function FirstBotRuntimeSkeleton() {
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-[1px] bg-neutral-400" />
+              <div className="w-1.5 h-1.5 rounded-indicator bg-neutral-400" />
               <div className="h-2.5 w-40 rounded bg-neutral-300" />
             </div>
             <div className="h-2 w-14 rounded bg-neutral-200" />
@@ -55,7 +55,7 @@ function FirstBotRuntimeSkeleton() {
         </div>
 
         {/* Status Box */}
-        <div className="p-3 rounded-xl bg-neutral-50 border border-black/[0.04] flex items-center justify-between mt-4">
+        <div className="p-3 rounded-control bg-neutral-50 border border-black/[0.04] flex items-center justify-between mt-4">
           <div className="flex items-center gap-2.5">
             <div className="w-3.5 h-3.5 rounded bg-neutral-300" />
             <div className="h-2.5 w-32 rounded bg-neutral-300" />
@@ -142,7 +142,7 @@ export default function MeetYourFirstBotSection() {
                   initial={{ opacity: 0, y: 8, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                  className="absolute left-0 top-full mt-2 w-64 rounded-xl bg-surface border border-white/10 p-2 shadow-2xl text-left z-30 font-body text-xs text-white"
+                  className="absolute left-0 top-full mt-2 w-64 rounded-control bg-surface border border-white/10 p-2 shadow-2xl text-left z-30 font-body text-xs text-white"
                 >
                   <div className="px-3 py-1.5 text-micro font-mono uppercase text-neutral-400 border-b border-white/10 mb-1">
                     Select Target OS
@@ -175,7 +175,7 @@ export default function MeetYourFirstBotSection() {
             href="https://github.com/Wayn-Git/Amethyst"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-black/15 bg-white hover:bg-neutral-50 text-ink font-mono text-xs uppercase tracking-wider transition-colors shadow-2xs"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-control border border-black/15 bg-white hover:bg-neutral-50 text-ink font-mono text-xs uppercase tracking-wider transition-colors shadow-2xs"
           >
             <span>View Source on GitHub</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500" />

@@ -19,7 +19,7 @@ export function CandyButton({
     <button
       className={cn(
         'relative inline-flex items-center justify-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider',
-        'px-6 py-3 rounded-full cursor-pointer transition-all duration-200 ease-out select-none',
+        'px-6 py-3 rounded-control cursor-pointer transition-all duration-200 ease-out select-none',
         'border active:scale-[0.96] active:translate-y-[1px]',
         'after:absolute after:top-[1px] after:right-[15%] after:w-[70%] after:h-[1px]',
         'after:bg-gradient-to-r after:from-transparent after:via-white/40 after:to-transparent',

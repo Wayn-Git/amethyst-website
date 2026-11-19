@@ -60,7 +60,7 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
 
 
       {/* IntegratedBio-accurate Stage Frame */}
-      <div className={`absolute inset-2 sm:inset-2.5 md:inset-3 rounded-[20px] overflow-hidden pointer-events-none [isolation:isolate] transition-shadow duration-1000 ${
+      <div className={`absolute inset-2 sm:inset-2.5 md:inset-3 rounded-card overflow-hidden pointer-events-none [isolation:isolate] transition-shadow duration-1000 ${
         phase === 'open' ? 'shadow-[0_25px_80px_-15px_rgba(0,0,0,0.65)]' : 'shadow-none'
       }`}>
         {/* Animated Visual Canvas with hardware-accelerated clipPath blooming */}
@@ -107,10 +107,10 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                     }
                   : { duration: 0 }
           }
-          className="relative w-full h-full overflow-hidden rounded-[20px] bg-obsidian [isolation:isolate] will-change-transform"
+          className="relative w-full h-full overflow-hidden rounded-card bg-obsidian [isolation:isolate] will-change-transform"
         >
           {/* Outer Card Bezel Border */}
-          <div className="absolute inset-0 pointer-events-none rounded-[20px] border border-white/10 z-30" />
+          <div className="absolute inset-0 pointer-events-none rounded-card border border-white/10 z-30" />
 
           {/* High-Fidelity Flowing Lightbeam Gradient Background */}
           <div className="absolute inset-0 pointer-events-none rounded-[inherit]">
@@ -179,7 +179,7 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                   <button
                     type="button"
                     onClick={onExploreClick}
-                    className="bg-surface hover:bg-surface text-white text-micro sm:text-xs font-mono tracking-widest uppercase px-6 py-3.5 rounded-xl shadow-lg border border-white/10 transition-all duration-200 active:scale-[0.97] cursor-pointer"
+                    className="bg-surface hover:bg-surface text-white text-micro sm:text-xs font-mono tracking-widest uppercase px-6 py-3.5 rounded-control shadow-lg border border-white/10 transition-all duration-200 active:scale-[0.97] cursor-pointer"
                   >
                     Discover Amethyst
                   </button>

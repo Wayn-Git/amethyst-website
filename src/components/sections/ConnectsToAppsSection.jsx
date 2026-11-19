@@ -421,7 +421,7 @@ export default function ConnectsToAppsSection() {
             </motion.p>
 
             {/* Smoothly Animated Active App Details Card */}
-            <div className="rounded-2xl p-6 bg-white border border-black/[0.08] shadow-[0_12px_36px_rgba(18,22,33,0.05)] min-h-[148px] flex flex-col justify-center relative overflow-hidden">
+            <div className="rounded-card p-6 bg-white border border-black/[0.08] shadow-[0_12px_36px_rgba(18,22,33,0.05)] min-h-[148px] flex flex-col justify-center relative overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={selectedApp.id}
@@ -433,7 +433,7 @@ export default function ConnectsToAppsSection() {
                 >
                   <div className="flex items-center gap-3.5">
                     <div
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center shadow-xs shrink-0 ${
+                      className={`w-11 h-11 rounded-control flex items-center justify-center shadow-xs shrink-0 ${
                         selectedApp.bg || 'bg-black'
                       }`}
                     >
@@ -492,7 +492,7 @@ export default function ConnectsToAppsSection() {
                         whileHover={{ scale: 1.08, y: -2 }}
                         whileTap={{ scale: 0.94 }}
                         transition={snappySpring}
-                        className={`relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-[18px] sm:rounded-[20px] flex items-center justify-center cursor-pointer shadow-[0_4px_14px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.04)] border border-black/[0.04] transition-shadow duration-200 ${app.bg}`}
+                        className={`relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-card sm:rounded-card flex items-center justify-center cursor-pointer shadow-[0_4px_14px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.04)] border border-black/[0.04] transition-shadow duration-200 ${app.bg}`}
                         aria-label={`Select ${app.name}`}
                         title={app.name}
                       >
@@ -502,7 +502,7 @@ export default function ConnectsToAppsSection() {
                         {isSelected && (
                           <motion.div
                             layoutId="activeAppRing"
-                            className="absolute -inset-1.5 rounded-[22px] sm:rounded-[24px] border-2 border-brand shadow-[0_0_16px_rgba(135,63,255,0.28)] pointer-events-none"
+                            className="absolute -inset-1.5 rounded-card sm:rounded-card border-2 border-brand shadow-[0_0_16px_rgba(135,63,255,0.28)] pointer-events-none"
                             transition={{ type: 'spring', stiffness: 500, damping: 32 }}
                           />
                         )}

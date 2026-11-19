@@ -44,7 +44,7 @@ function ScrollRulerTick({ index, progress }) {
   return (
     <motion.div
       style={{ width, opacity, backgroundColor }}
-      className="h-[1.5px] rounded-[1px] transition-all duration-200"
+      className="h-[1.5px] rounded-indicator transition-all duration-200"
     />
   );
 }

@@ -26,6 +26,13 @@
   --text-display-wordmark: clamp(6rem, 16vw, 16rem);
   --text-display-wordmark--line-height: 0.9;
 
+  /* Radius Tokens */
+  --radius-indicator: 2px;
+  --radius-tag: 6px;
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-footer-top: 40px;
+
   /* Brand Tokens */
   --color-brand: #873FFF;
   --color-brand-hover: #752fe6;

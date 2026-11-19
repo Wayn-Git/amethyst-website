@@ -116,12 +116,12 @@ export default function MatrixSimulationStage() {
           </AnimatePresence>
         </div>
 
-        {/* Bottom Interactive Milestone Switcher Bar (Strictly 12px squircle rounded-xl per AGENTS.md) */}
+        {/* Bottom Interactive Milestone Switcher Bar (Strictly 12px squircle rounded-control per AGENTS.md) */}
         <div className="relative z-20 w-full flex flex-col items-center">
           <div
             role="tablist"
             aria-label="Cognitive Era Milestones"
-            className="relative flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-2xl bg-obsidian/90 border border-white/10 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+            className="relative flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-card bg-obsidian/90 border border-white/10 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.06)]"
           >
             {MILESTONES.map((m, idx) => {
               const isSelected = idx === activeIdx;
@@ -132,7 +132,7 @@ export default function MatrixSimulationStage() {
                   aria-selected={isSelected}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`relative group inline-flex items-center justify-center px-5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-mono tracking-wider transition-all duration-200 cursor-pointer select-none active:scale-[0.98] ${
+                  className={`relative group inline-flex items-center justify-center px-5 sm:px-6 py-2 sm:py-2.5 rounded-control text-xs sm:text-sm font-mono tracking-wider transition-all duration-200 cursor-pointer select-none active:scale-[0.98] ${
                     isSelected
                       ? 'text-obsidian font-semibold'
                       : 'text-white/60 hover:text-white hover:bg-white/[0.05]'
@@ -141,7 +141,7 @@ export default function MatrixSimulationStage() {
                   {isSelected && (
                     <motion.div
                       layoutId="activeMilestoneIndicator"
-                      className="absolute inset-0 rounded-xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.4)]"
+                      className="absolute inset-0 rounded-control bg-white shadow-[0_2px_12px_rgba(0,0,0,0.4)]"
                       transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                     />
                   )}

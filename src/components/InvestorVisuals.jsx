@@ -27,7 +27,7 @@ export function SutterHillLogo({ className = 'text-white' }) {
         {[...Array(8)].map((_, i) => (
           <span
             key={i}
-            className="w-2.5 h-1.5 rounded-[2px] bg-current transition-opacity duration-200"
+            className="w-2.5 h-1.5 rounded-indicator bg-current transition-opacity duration-200"
           />
         ))}
       </div>
@@ -163,7 +163,7 @@ export function AppleLogo({ className = 'text-white' }) {
 export function LinuxLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2.5 select-none ${className}`}>
-      <div className="w-6 h-6 rounded-md bg-white/10 border border-white/20 flex items-center justify-center font-mono text-xs font-bold text-brand-tint">
+      <div className="w-6 h-6 rounded-tag bg-white/10 border border-white/20 flex items-center justify-center font-mono text-xs font-bold text-brand-tint">
         &gt;_
       </div>
       <span className="font-mono text-xs sm:text-sm tracking-wider">
@@ -252,7 +252,7 @@ export function LifespanLogo({ className = 'text-white' }) {
 export function PolymathLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2.5 select-none ${className}`}>
-      <div className="w-6 h-6 bg-white text-[#1C2627] font-heading font-bold text-xs flex items-center justify-center rounded-[3px]">
+      <div className="w-6 h-6 bg-white text-[#1C2627] font-heading font-bold text-xs flex items-center justify-center rounded-indicator">
         <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
           <path d="M4 4h16v4l-8 8h8v4H4v-4l8-8H4V4z" />
         </svg>
@@ -340,7 +340,7 @@ export function PyTorchLogo({ className = 'text-white' }) {
 export function OllamaLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2 select-none ${className}`}>
-      <div className="w-5 h-5 rounded-md bg-white/10 border border-white/20 flex items-center justify-center text-micro font-mono font-bold text-brand-tint">
+      <div className="w-5 h-5 rounded-tag bg-white/10 border border-white/20 flex items-center justify-center text-micro font-mono font-bold text-brand-tint">
         ⚡
       </div>
       <span className="font-heading font-semibold text-xs sm:text-sm tracking-wide text-white">
@@ -408,21 +408,21 @@ export function SutterHillVisual() {
     <div className="w-full h-full flex items-center justify-center p-4">
       <div className="grid grid-cols-4 gap-2.5 w-full max-w-[210px]">
         {/* Row 1: 4 white capsules */}
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
 
         {/* Row 2: 3 white capsules + 1 shaded capsule */}
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white/60 shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white/60 shadow-xs" />
 
         {/* Row 3: 2 white capsules + 1 double-width capsule */}
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="col-span-2 h-4 rounded-[4px] bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="col-span-2 h-4 rounded-tag bg-white shadow-xs" />
       </div>
     </div>
   );
@@ -450,7 +450,7 @@ export function IlluminaVisual() {
               delay: i * 0.1,
               ease: 'easeInOut',
             }}
-            className={`w-2 rounded-full ${
+            className={`w-2 rounded-indicator ${
               i % 4 === 0 ? 'bg-brand-tint' : 'bg-white/70'
             }`}
           />
@@ -561,7 +561,7 @@ export function OpenAIVisual() {
               delay: (i * 0.08) % 1.2,
               ease: 'easeInOut',
             }}
-            className="h-3 rounded-[2px]"
+            className="h-3 rounded-indicator"
           />
         ))}
       </div>
@@ -588,7 +588,7 @@ export function AnthropicVisual() {
         {['INPUT', 'AUDIT', 'GUARD', 'PASS'].map((step, idx) => (
           <div key={step} className="flex items-center gap-2">
             <div className="flex flex-col items-center">
-              <span className="w-2.5 h-2.5 rounded-full bg-brand-tint" />
+              <span className="w-2.5 h-2.5 rounded-indicator bg-brand-tint" />
               <span className="font-mono text-micro text-white/70 mt-1">{step}</span>
             </div>
             {idx < 3 && <div className="w-3 h-0.5 bg-white/30 -mt-3" />}
@@ -626,7 +626,7 @@ export function AppleVisual() {
               repeat: Infinity,
               delay: i * 0.15,
             }}
-            className="h-6 rounded-md border border-white/20 bg-white/5 flex items-center justify-center font-mono text-micro text-white"
+            className="h-6 rounded-tag border border-white/20 bg-white/5 flex items-center justify-center font-mono text-micro text-white"
           >
             N{i + 1}
           </motion.div>
@@ -661,7 +661,7 @@ export function LinuxVisual() {
               repeat: Infinity,
               delay: i * 0.07,
             }}
-            className={`flex-1 rounded-t-[1px] ${
+            className={`flex-1 rounded-t-indicator ${
               i === 13 ? 'bg-brand-tint' : 'bg-white/60'
             }`}
           />
@@ -699,7 +699,7 @@ export function DeepMindVisual() {
               repeat: Infinity,
               delay: (i % 5) * 0.12,
             }}
-            className="h-3 rounded-[2px]"
+            className="h-3 rounded-indicator"
           />
         ))}
       </div>
@@ -725,7 +725,7 @@ export function HuggingFaceVisual() {
       <div className="flex items-center justify-center gap-2 w-full">
         {['Q4_K_M', 'FP16', 'KV_CACHE'].map((tag, idx) => (
           <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-micro font-mono text-white flex items-center gap-1.5">
-            <span className={`w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-brand-tint' : 'bg-white/50'}`} />
+            <span className={`w-1.5 h-1.5 rounded-indicator ${idx === 0 ? 'bg-brand-tint' : 'bg-white/50'}`} />
             <span>{tag}</span>
           </div>
         ))}
@@ -753,7 +753,7 @@ export function MITVisual() {
         {['SPEC', 'SMT_SOLVE', 'COQ_PROOF'].map((step, idx) => (
           <div key={step} className="flex items-center gap-2">
             <div className="flex flex-col items-center">
-              <span className={`w-2 h-2 rounded-[2px] ${idx === 2 ? 'bg-brand-tint' : 'bg-white'}`} />
+              <span className={`w-2 h-2 rounded-indicator ${idx === 2 ? 'bg-brand-tint' : 'bg-white'}`} />
               <span className="font-mono text-micro text-white/70 mt-1">{step}</span>
             </div>
             {idx < 2 && <div className="w-2.5 h-0.5 bg-white/30 -mt-3" />}
@@ -782,7 +782,7 @@ export function PyTorchVisual() {
       <div className="flex items-center justify-center gap-2 w-full">
         {['[B, 4096]', 'MATMUL', 'FUSED_KERNEL'].map((tag, idx) => (
           <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-micro font-mono text-white flex items-center gap-1.5">
-            <span className={`w-1.5 h-1.5 rounded-full ${idx === 1 ? 'bg-[#EE4C2C]' : 'bg-brand-tint'}`} />
+            <span className={`w-1.5 h-1.5 rounded-indicator ${idx === 1 ? 'bg-[#EE4C2C]' : 'bg-brand-tint'}`} />
             <span>{tag}</span>
           </div>
         ))}
@@ -809,7 +809,7 @@ export function OllamaVisual() {
       <div className="flex items-center justify-center gap-2 w-full">
         {['LLAMA-3.3', 'Q4_K_M', 'METAL / CUDA'].map((tag, idx) => (
           <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-micro font-mono text-white flex items-center gap-1.5">
-            <span className={`w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-brand-tint' : 'bg-white/60'}`} />
+            <span className={`w-1.5 h-1.5 rounded-indicator ${idx === 0 ? 'bg-brand-tint' : 'bg-white/60'}`} />
             <span>{tag}</span>
           </div>
         ))}

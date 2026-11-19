@@ -12,7 +12,7 @@ function TestimonialCard({ children, className = '' }) {
       whileHover={{ y: -3 }}
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       whileTap={{ scale: 0.98 }}
-      className={`p-6 sm:p-7 rounded-[20px] bg-white border border-black/[0.06] hover:border-black/15 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-colors duration-200 select-none ${className}`}
+      className={`p-6 sm:p-7 rounded-card bg-white border border-black/[0.06] hover:border-black/15 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-colors duration-200 select-none ${className}`}
     >
       {children}
     </motion.div>
@@ -34,7 +34,7 @@ export default function CustomerStoriesSection() {
           transition={enter(0.7)}
           className="text-center mb-12 sm:mb-16 max-w-2xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-medium tracking-widest uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-tag bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-medium tracking-widest uppercase mb-3">
             <span>TRUSTED BY BUILDERS</span>
           </div>
           <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight">
@@ -51,7 +51,7 @@ export default function CustomerStoriesSection() {
             {/* Card 1.1: Brand Logo & Person Card */}
             <TestimonialCard>
               <div className="flex items-center gap-3.5 mb-4">
-                <div className="w-11 h-11 rounded-xl bg-surface text-white flex items-center justify-center font-heading font-bold text-xs tracking-wider shrink-0 shadow-xs">
+                <div className="w-11 h-11 rounded-control bg-surface text-white flex items-center justify-center font-heading font-bold text-xs tracking-wider shrink-0 shadow-xs">
                   SOBI
                 </div>
                 <div>
@@ -73,7 +73,7 @@ export default function CustomerStoriesSection() {
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               whileTap={{ scale: 0.98 }}
-              className="relative rounded-[20px] overflow-hidden min-h-[220px] bg-neutral-900 border border-black/[0.06] shadow-xs group cursor-pointer flex flex-col justify-between p-6 transition-colors duration-200"
+              className="relative rounded-card overflow-hidden min-h-[220px] bg-neutral-900 border border-black/[0.06] shadow-xs group cursor-pointer flex flex-col justify-between p-6 transition-colors duration-200"
             >
               <img
                 src="/contents/robot-gripper.jpg"
@@ -85,7 +85,7 @@ export default function CustomerStoriesSection() {
                 <div className="px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-sm border border-white/20 text-white font-heading font-bold text-micro tracking-wider">
                   SOBI
                 </div>
-                <div className="w-8 h-8 rounded-xl bg-brand text-white flex items-center justify-center shadow-md">
+                <div className="w-8 h-8 rounded-control bg-brand text-white flex items-center justify-center shadow-md">
                   <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
                 </div>
               </div>
@@ -140,7 +140,7 @@ export default function CustomerStoriesSection() {
                 <img
                   src="/team/david.jpg"
                   alt="Philip Luu"
-                  className="w-9 h-9 rounded-xl object-cover shrink-0"
+                  className="w-9 h-9 rounded-control object-cover shrink-0"
                 />
                 <div>
                   <h4 className="font-heading font-semibold text-sm text-ink">
@@ -158,7 +158,7 @@ export default function CustomerStoriesSection() {
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               whileTap={{ scale: 0.98 }}
-              className="relative rounded-[20px] overflow-hidden min-h-[210px] bg-surface border border-black/[0.06] shadow-xs group cursor-pointer flex flex-col justify-between p-6 text-white transition-colors duration-200"
+              className="relative rounded-card overflow-hidden min-h-[210px] bg-surface border border-black/[0.06] shadow-xs group cursor-pointer flex flex-col justify-between p-6 text-white transition-colors duration-200"
             >
               <div
                 className="absolute inset-0 bg-cover bg-center opacity-45 group-hover:scale-105 transition-transform duration-500 ease-out"
@@ -181,7 +181,7 @@ export default function CustomerStoriesSection() {
                     Read customer story
                   </p>
                 </div>
-                <div className="w-8 h-8 rounded-xl bg-brand text-white flex items-center justify-center shadow-md shrink-0">
+                <div className="w-8 h-8 rounded-control bg-brand text-white flex items-center justify-center shadow-md shrink-0">
                   <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
                 </div>
               </div>
@@ -211,7 +211,7 @@ export default function CustomerStoriesSection() {
                 <img
                   src="/team/kunal_bagate.png"
                   alt="Security Analyst"
-                  className="w-9 h-9 rounded-xl object-cover shrink-0"
+                  className="w-9 h-9 rounded-control object-cover shrink-0"
                 />
                 <div>
                   <h4 className="font-heading font-semibold text-sm text-ink">
@@ -253,7 +253,7 @@ export default function CustomerStoriesSection() {
                 <img
                   src="/team/zuzanna.jpg"
                   alt="Ronja Jännebring"
-                  className="w-9 h-9 rounded-xl object-cover shrink-0"
+                  className="w-9 h-9 rounded-control object-cover shrink-0"
                 />
                 <div>
                   <h4 className="font-heading font-semibold text-sm text-ink">
@@ -308,7 +308,7 @@ export default function CustomerStoriesSection() {
                 <img
                   src="/team/felix.jpg"
                   alt="Felix S."
-                  className="w-9 h-9 rounded-xl object-cover shrink-0"
+                  className="w-9 h-9 rounded-control object-cover shrink-0"
                 />
                 <div>
                   <h4 className="font-heading font-semibold text-sm text-ink">
@@ -326,13 +326,13 @@ export default function CustomerStoriesSection() {
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               whileTap={{ scale: 0.98 }}
-              className="relative rounded-[20px] overflow-hidden min-h-[175px] bg-surface border border-black/[0.06] shadow-xs group cursor-pointer flex flex-col justify-between p-6 text-white transition-colors duration-200"
+              className="relative rounded-card overflow-hidden min-h-[175px] bg-surface border border-black/[0.06] shadow-xs group cursor-pointer flex flex-col justify-between p-6 text-white transition-colors duration-200"
             >
               <div className="flex items-center justify-between">
                 <span className="font-heading font-semibold text-xs sm:text-sm text-white/95">
                   Nexus Labs Case Study
                 </span>
-                <div className="w-8 h-8 rounded-xl bg-brand text-white flex items-center justify-center shadow-md">
+                <div className="w-8 h-8 rounded-control bg-brand text-white flex items-center justify-center shadow-md">
                   <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
                 </div>
               </div>
@@ -350,7 +350,7 @@ export default function CustomerStoriesSection() {
                 <img
                   src="/team/bilal_rukundi.png"
                   alt="Bilal Rukundi"
-                  className="w-9 h-9 rounded-xl object-cover shrink-0"
+                  className="w-9 h-9 rounded-control object-cover shrink-0"
                 />
                 <div>
                   <h4 className="font-heading font-semibold text-sm text-ink">

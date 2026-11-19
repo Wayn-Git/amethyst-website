@@ -111,7 +111,7 @@ function TexturedAmethystBackground() {
 
       {/* 2. Secondary Luminous Apex Light Pool */}
       <div
-        className="absolute -top-16 -right-16 w-80 h-80 rounded-full opacity-60 blur-3xl pointer-events-none"
+        className="absolute -top-16 -right-16 w-80 h-80 rounded-indicator opacity-60 blur-3xl pointer-events-none"
         style={{
           background:
             'radial-gradient(circle, rgba(196, 124, 249, 0.55) 0%, rgba(135, 63, 255, 0.3) 50%, transparent 80%)',
@@ -120,7 +120,7 @@ function TexturedAmethystBackground() {
 
       {/* 3. Deep Base Violet Counter-Glow */}
       <div
-        className="absolute -bottom-20 -left-20 w-88 h-88 rounded-full opacity-50 blur-3xl pointer-events-none"
+        className="absolute -bottom-20 -left-20 w-88 h-88 rounded-indicator opacity-50 blur-3xl pointer-events-none"
         style={{
           background:
             'radial-gradient(circle, rgba(86, 28, 138, 0.55) 0%, rgba(117, 34, 184, 0.25) 50%, transparent 80%)',
@@ -154,7 +154,7 @@ function TexturedAmethystBackground() {
       </svg>
 
       {/* 6. Apple Hairline Inner Rim Border */}
-      <div className="absolute inset-0 rounded-[20px] border border-white/20 pointer-events-none shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]" />
+      <div className="absolute inset-0 rounded-card border border-white/20 pointer-events-none shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]" />
     </div>
   );
 }
@@ -186,19 +186,19 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
       }`}
     >
       {/* Apple Glass Main Chassis */}
-      <div className="relative rounded-[20px] bg-white/[0.10] backdrop-blur-2xl border border-white/[0.22] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.3)] p-4 sm:p-5 flex flex-col gap-3 text-white overflow-hidden">
+      <div className="relative rounded-card bg-white/[0.10] backdrop-blur-2xl border border-white/[0.22] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.3)] p-4 sm:p-5 flex flex-col gap-3 text-white overflow-hidden">
         
         {/* Top macOS Micro Chrome & Isolation Badge */}
         <div className="flex items-center justify-between pb-2 border-b border-white/[0.12]">
           {/* macOS Window Squircle Dots (Zero circular pills, 12px squircle philosophy) */}
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-[2px] bg-white/25 hover:bg-white/40 transition-colors" />
-            <span className="w-2.5 h-2.5 rounded-[2px] bg-white/25 hover:bg-white/40 transition-colors" />
-            <span className="w-2.5 h-2.5 rounded-[2px] bg-white/25 hover:bg-white/40 transition-colors" />
+            <span className="w-2.5 h-2.5 rounded-indicator bg-white/25 hover:bg-white/40 transition-colors" />
+            <span className="w-2.5 h-2.5 rounded-indicator bg-white/25 hover:bg-white/40 transition-colors" />
+            <span className="w-2.5 h-2.5 rounded-indicator bg-white/25 hover:bg-white/40 transition-colors" />
           </div>
 
           {/* Engine Title Capsule */}
-          <div className="bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-xl border border-white/15 flex items-center gap-1.5 shadow-xs">
+          <div className="bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-control border border-white/15 flex items-center gap-1.5 shadow-xs">
             <Terminal className="w-3 h-3 text-[#c47cf9]" />
             <span className="text-micro sm:text-micro font-mono tracking-wider text-white/95 uppercase font-medium">
               Amethyst Agent · v1.4
@@ -206,8 +206,8 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
           </div>
 
           {/* Air-Gapped Micro Status */}
-          <div className="flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded-md">
-            <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-400 animate-pulse" />
+          <div className="flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded-tag">
+            <span className="w-1.5 h-1.5 rounded-indicator bg-emerald-400 animate-pulse" />
             <span className="text-micro font-mono text-emerald-300 font-medium">
               ISOLATED
             </span>
@@ -220,10 +220,10 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
             opacity: p2,
             transform: `translateY(${(1 - p2) * 12}px)`,
           }}
-          className="bg-white/[0.08] backdrop-blur-md rounded-xl p-3 border border-white/15 shadow-sm transition-all duration-300"
+          className="bg-white/[0.08] backdrop-blur-md rounded-control p-3 border border-white/15 shadow-sm transition-all duration-300"
         >
           <div className="flex items-start gap-2.5">
-            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-gradient-to-br from-[#c47cf9] via-[#8b5cf6] to-[#561c8a] text-white flex items-center justify-center text-micro font-bold shrink-0 shadow-xs border border-white/30">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-control bg-gradient-to-br from-[#c47cf9] via-[#8b5cf6] to-[#561c8a] text-white flex items-center justify-center text-micro font-bold shrink-0 shadow-xs border border-white/30">
               W
             </div>
             <div className="flex-1 min-w-0">
@@ -250,7 +250,7 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
           }}
           className="flex justify-end transition-all duration-300"
         >
-          <span className="inline-flex items-center gap-1.5 text-micro sm:text-micro font-mono bg-white/10 backdrop-blur-md text-[#c47cf9] px-2.5 py-1 rounded-md border border-white/15 shadow-xs">
+          <span className="inline-flex items-center gap-1.5 text-micro sm:text-micro font-mono bg-white/10 backdrop-blur-md text-[#c47cf9] px-2.5 py-1 rounded-tag border border-white/15 shadow-xs">
             <Command className="w-3 h-3 text-[#c47cf9]" />
             <span>&lt;&gt; git log | oxlint | llama-3.3</span>
           </span>
@@ -262,14 +262,14 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
             opacity: p4,
             transform: `translateY(${(1 - p4) * 12}px)`,
           }}
-          className="bg-gradient-to-b from-white/[0.14] via-emerald-500/[0.06] to-white/[0.08] backdrop-blur-xl rounded-xl p-3 sm:p-3.5 border border-emerald-400/35 shadow-[0_12px_30px_-6px_rgba(16,185,129,0.18)] transition-all duration-300"
+          className="bg-gradient-to-b from-white/[0.14] via-emerald-500/[0.06] to-white/[0.08] backdrop-blur-xl rounded-control p-3 sm:p-3.5 border border-emerald-400/35 shadow-[0_12px_30px_-6px_rgba(16,185,129,0.18)] transition-all duration-300"
         >
           <div className="flex items-center justify-between mb-1">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300 font-heading">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               <span>Execution Verified · 0ms Egress</span>
             </div>
-            <span className="text-micro font-mono text-white/50 bg-white/10 px-1.5 py-0.5 rounded-[2px]">
+            <span className="text-micro font-mono text-white/50 bg-white/10 px-1.5 py-0.5 rounded-indicator">
               184ms
             </span>
           </div>
@@ -367,10 +367,10 @@ function IntegrationsStage({ progress = 1, isMobile = false }) {
                 opacity: pItem,
                 transform: `translateY(${(1 - pItem) * 12}px)`,
               }}
-              className="bg-white/[0.10] backdrop-blur-2xl rounded-xl p-2.5 sm:p-3 border border-white/[0.20] shadow-[0_12px_30px_-6px_rgba(0,0,0,0.35)] flex items-center gap-2.5 hover:bg-white/[0.14] transition-all group"
+              className="bg-white/[0.10] backdrop-blur-2xl rounded-control p-2.5 sm:p-3 border border-white/[0.20] shadow-[0_12px_30px_-6px_rgba(0,0,0,0.35)] flex items-center gap-2.5 hover:bg-white/[0.14] transition-all group"
             >
               <div
-                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center shrink-0 border ${item.color}`}
+                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-control flex items-center justify-center shrink-0 border ${item.color}`}
               >
                 <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
@@ -393,10 +393,10 @@ function IntegrationsStage({ progress = 1, isMobile = false }) {
           opacity: pBottom,
           transform: `translateY(${(1 - pBottom) * 10}px)`,
         }}
-        className="w-full bg-white/[0.10] backdrop-blur-2xl rounded-xl px-4 py-2 border border-white/[0.18] shadow-md flex items-center justify-between font-mono text-micro sm:text-micro text-white/90"
+        className="w-full bg-white/[0.10] backdrop-blur-2xl rounded-control px-4 py-2 border border-white/[0.18] shadow-md flex items-center justify-between font-mono text-micro sm:text-micro text-white/90"
       >
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-[2px] bg-emerald-400 animate-pulse" />
+          <span className="w-2 h-2 rounded-indicator bg-emerald-400 animate-pulse" />
           <span className="font-semibold text-white">6 Native Connectors</span>
         </div>
         <span className="text-white/30">|</span>
@@ -469,7 +469,7 @@ function ModelsStage({ progress = 1, isMobile = false }) {
         isMobile ? 'max-w-[340px]' : 'max-w-[440px]'
       }`}
     >
-      <div className="bg-white/[0.10] backdrop-blur-2xl rounded-[20px] p-3.5 sm:p-4 border border-white/[0.22] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45)] flex flex-col gap-2.5">
+      <div className="bg-white/[0.10] backdrop-blur-2xl rounded-card p-3.5 sm:p-4 border border-white/[0.22] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45)] flex flex-col gap-2.5">
         
         {/* Header Strip */}
         <div className="flex items-center justify-between pb-2 border-b border-white/[0.12]">
@@ -480,7 +480,7 @@ function ModelsStage({ progress = 1, isMobile = false }) {
             </span>
           </div>
           <span className="text-micro sm:text-micro font-mono bg-purple-500/20 text-[#c47cf9] border border-purple-400/30 px-2 py-0.5 rounded-full flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-[2px] bg-[#c47cf9] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-indicator bg-[#c47cf9] animate-pulse" />
             <span>Zero Lock-In</span>
           </span>
         </div>
@@ -497,7 +497,7 @@ function ModelsStage({ progress = 1, isMobile = false }) {
                   opacity: pItem,
                   transform: `translateY(${(1 - pItem) * 10}px)`,
                 }}
-                className={`rounded-xl p-2 sm:p-2.5 border flex items-center gap-2 transition-all ${
+                className={`rounded-control p-2 sm:p-2.5 border flex items-center gap-2 transition-all ${
                   item.isCustom
                     ? 'border-dashed border-white/25 bg-white/5'
                     : 'bg-white/[0.08] backdrop-blur-md border-white/15'
@@ -527,7 +527,7 @@ function ModelsStage({ progress = 1, isMobile = false }) {
             opacity: pBottom,
             transform: `translateY(${(1 - pBottom) * 8}px)`,
           }}
-          className="bg-white/5 rounded-xl px-3 py-1.5 border border-white/10 flex items-center justify-between font-mono text-micro sm:text-micro text-white/80"
+          className="bg-white/5 rounded-control px-3 py-1.5 border border-white/10 flex items-center justify-between font-mono text-micro sm:text-micro text-white/80"
         >
           <span className="text-emerald-300 font-medium">Automatic Fallover</span>
           <span className="text-white/40">·</span>
@@ -584,7 +584,7 @@ function MemoryStage({ progress = 1, isMobile = false }) {
         isMobile ? 'max-w-[340px]' : 'max-w-[440px]'
       }`}
     >
-      <div className="bg-white/[0.10] backdrop-blur-2xl rounded-[20px] p-3.5 sm:p-4 border border-white/[0.22] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45)] flex flex-col gap-2.5">
+      <div className="bg-white/[0.10] backdrop-blur-2xl rounded-card p-3.5 sm:p-4 border border-white/[0.22] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45)] flex flex-col gap-2.5">
         
         {/* Header with Encryption Status */}
         <div className="flex items-center justify-between pb-2 border-b border-white/[0.12]">
@@ -595,7 +595,7 @@ function MemoryStage({ progress = 1, isMobile = false }) {
             </span>
           </div>
           <span className="text-micro sm:text-micro font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-indicator bg-emerald-400 animate-pulse" />
             <span>Air-Gapped</span>
           </span>
         </div>
@@ -606,7 +606,7 @@ function MemoryStage({ progress = 1, isMobile = false }) {
             opacity: pSearch,
             transform: `translateY(${(1 - pSearch) * 10}px)`,
           }}
-          className="flex items-center gap-2 bg-white/[0.08] backdrop-blur-md rounded-xl px-2.5 py-1.5 border border-white/15"
+          className="flex items-center gap-2 bg-white/[0.08] backdrop-blur-md rounded-control px-2.5 py-1.5 border border-white/15"
         >
           <Search className="w-3.5 h-3.5 text-white/50 shrink-0" />
           <span className="font-body text-micro sm:text-micro text-white/80 truncate">
@@ -626,7 +626,7 @@ function MemoryStage({ progress = 1, isMobile = false }) {
                   opacity: pItem,
                   transform: `translateY(${(1 - pItem) * 8}px)`,
                 }}
-                className="bg-white/[0.08] backdrop-blur-md rounded-xl p-2 sm:p-2.5 border border-white/15 flex items-center justify-between gap-2"
+                className="bg-white/[0.08] backdrop-blur-md rounded-control p-2 sm:p-2.5 border border-white/15 flex items-center justify-between gap-2"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <div
@@ -783,7 +783,7 @@ export default function AboutSection() {
             {/* ========================================================
                 LEFT BENTO CARD: TABS & EDITORIAL NARRATIVE
                ======================================================== */}
-            <div className="col-span-6 bg-white rounded-[20px] border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-8 md:p-10 flex flex-col justify-between overflow-hidden">
+            <div className="col-span-6 bg-white rounded-card border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-8 md:p-10 flex flex-col justify-between overflow-hidden">
               <div>
                 {/* 4 Tabs Bar at Top */}
                 <div className="grid grid-cols-4 gap-2 border-b border-black/[0.06] pb-3">
@@ -816,7 +816,7 @@ export default function AboutSection() {
                           <motion.div
                             layoutId="active-about-indicator-line"
                             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                            className="absolute -bottom-[13px] left-0 right-0 h-[2.5px] bg-brand rounded-[2px]"
+                            className="absolute -bottom-[13px] left-0 right-0 h-[2.5px] bg-brand rounded-indicator"
                           />
                         )}
                       </button>
@@ -876,7 +876,7 @@ export default function AboutSection() {
             {/* ========================================================
                 RIGHT BENTO CARD: 3D TEXTURED AMETHYST GRADIENT & APPLE GLASS STAGE
                ======================================================== */}
-            <div className="col-span-6 rounded-[20px] overflow-hidden relative h-full border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex items-center justify-center p-6 md:p-8">
+            <div className="col-span-6 rounded-card overflow-hidden relative h-full border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex items-center justify-center p-6 md:p-8">
               
               {/* Textured Amethyst Logo Gradient Backdrop */}
               <TexturedAmethystBackground />
@@ -944,10 +944,10 @@ export default function AboutSection() {
             MOBILE VIEWPORT BENTO CARD (< 1024px)
            ======================================================== */
         <div className="w-full px-2 sm:px-3">
-          <div className="w-full max-w-xl mx-auto bg-white rounded-[20px] border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-4 sm:p-5 flex flex-col gap-3.5 overflow-hidden">
+          <div className="w-full max-w-xl mx-auto bg-white rounded-card border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-4 sm:p-5 flex flex-col gap-3.5 overflow-hidden">
             
             {/* Top: Sleek Segmented Squircle Tab Bar */}
-            <div className="w-full bg-canvas p-1 rounded-xl flex items-center gap-1 border border-black/[0.04]">
+            <div className="w-full bg-canvas p-1 rounded-control flex items-center gap-1 border border-black/[0.04]">
               {ABOUT_TABS.map((tab, idx) => {
                 const isActive = activeTab === idx;
                 return (
@@ -980,7 +980,7 @@ export default function AboutSection() {
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.2}
               onDragEnd={handleDragEnd}
-              className="relative w-full min-h-[340px] rounded-2xl overflow-hidden border border-black/[0.08] shadow-inner flex items-center justify-center p-3 sm:p-4 select-none cursor-grab active:cursor-grabbing"
+              className="relative w-full min-h-[340px] rounded-card overflow-hidden border border-black/[0.08] shadow-inner flex items-center justify-center p-3 sm:p-4 select-none cursor-grab active:cursor-grabbing"
             >
               <TexturedAmethystBackground />
 
@@ -996,18 +996,18 @@ export default function AboutSection() {
 
               {/* Step Badge & Progress Indicators */}
               <div className="absolute bottom-2 inset-x-0 flex items-center justify-between px-3 pointer-events-none z-20">
-                <span className="text-micro font-mono font-medium text-white/90 bg-white/10 backdrop-blur-md px-2 py-0.5 rounded-md border border-white/15 shadow-xs">
+                <span className="text-micro font-mono font-medium text-white/90 bg-white/10 backdrop-blur-md px-2 py-0.5 rounded-tag border border-white/15 shadow-xs">
                   {activeTab + 1} / {ABOUT_TABS.length}
                 </span>
 
                 {/* Progress Indicators (Strict Squircle Dashes per wayn-design-system) */}
-                <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2 py-1 rounded-md border border-white/10">
+                <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2 py-1 rounded-tag border border-white/10">
                   {ABOUT_TABS.map((_, i) => (
                     <button
                       key={i}
                       type="button"
                       onClick={() => setActiveTab(i)}
-                      className={`h-1.5 rounded-[2px] transition-all duration-300 pointer-events-auto cursor-pointer ${
+                      className={`h-1.5 rounded-indicator transition-all duration-300 pointer-events-auto cursor-pointer ${
                         activeTab === i ? 'w-4 bg-[#c47cf9]' : 'w-1.5 bg-white/40'
                       }`}
                       aria-label={`Jump to tab ${i + 1}`}
@@ -1045,7 +1045,7 @@ export default function AboutSection() {
               <div className="pt-2 flex items-center justify-between gap-3 border-t border-black/[0.05]">
                 <a
                   href={ABOUT_TABS[activeTab].href}
-                  className="bg-surface hover:bg-surface text-white px-5 py-2.5 rounded-xl font-heading text-xs font-semibold tracking-wide flex items-center gap-2 shadow-xs transition-all active:scale-95 cursor-pointer"
+                  className="bg-surface hover:bg-surface text-white px-5 py-2.5 rounded-control font-heading text-xs font-semibold tracking-wide flex items-center gap-2 shadow-xs transition-all active:scale-95 cursor-pointer"
                 >
                   <span>{ABOUT_TABS[activeTab].cta}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-white/70" />
@@ -1058,7 +1058,7 @@ export default function AboutSection() {
                     onClick={() => setActiveTab((prev) => Math.max(0, prev - 1))}
                     disabled={activeTab === 0}
                     aria-label="Previous tab"
-                    className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-ink transition-all cursor-pointer active:scale-95"
+                    className="w-8 h-8 rounded-control bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-ink transition-all cursor-pointer active:scale-95"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -1071,7 +1071,7 @@ export default function AboutSection() {
                     }
                     disabled={activeTab === ABOUT_TABS.length - 1}
                     aria-label="Next tab"
-                    className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-ink transition-all cursor-pointer active:scale-95"
+                    className="w-8 h-8 rounded-control bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-ink transition-all cursor-pointer active:scale-95"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>

@@ -10,7 +10,7 @@ import { motion } from 'motion/react';
  *   - Law of Common Region: Crew is grounded on the shared horizon ledge.
  *   - Sensory Adaptation: Gentle 60fps micro-floating motions (sub-6px) that never fatigue the eyes.
  *   - Law of Prägnanz: Clear geometric silhouettes (spheres, rounded squircles, smooth cylinders).
- * - Wayn Design System: 12px squircle geometry (`rounded-xl`), authentic Amethyst brand violet `#873FFF`,
+ * - Wayn Design System: 12px squircle geometry (`rounded-control`), authentic Amethyst brand violet `#873FFF`,
  *   zero circular dot indicators, no generic stock placeholders.
  */
 export default function BotCrewIllustration({ className = '' }) {
@@ -18,7 +18,7 @@ export default function BotCrewIllustration({ className = '' }) {
     <div className={`relative w-full max-w-5xl mx-auto flex items-end justify-center select-none pointer-events-none ${className}`}>
       
       {/* Background Soft Purple Backlight Horizon */}
-      <div className="absolute bottom-0 inset-x-8 h-28 bg-gradient-to-t from-brand/20 via-brand/5 to-transparent blur-2xl rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 inset-x-8 h-28 bg-gradient-to-t from-brand/20 via-brand/5 to-transparent blur-2xl rounded-indicator pointer-events-none" />
 
       {/* SVG Container holding all 5 animated bot crew characters */}
       <svg

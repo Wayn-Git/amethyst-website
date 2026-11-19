@@ -337,7 +337,7 @@ export default function MeetTheTeam({ onBackHome }) {
           >
             <div className="flex items-center gap-2.5">
               <span
-                className="w-2.5 h-2.5 rounded-[2px] bg-brand-tint shrink-0"
+                className="w-2.5 h-2.5 rounded-indicator bg-brand-tint shrink-0"
               />
               <span className="font-mono text-xs uppercase tracking-wider text-ink/70">
                 AMETHYST TEAM & ADVISORY
@@ -384,7 +384,7 @@ export default function MeetTheTeam({ onBackHome }) {
               type="button"
               onClick={handleScrollToWhatWeDo}
               aria-label="Scroll to What We Do"
-              className="w-12 h-12 rounded-xl bg-[#1C262B] text-white flex items-center justify-center hover:bg-brand transition-all duration-300 cursor-pointer shadow-md shrink-0 group"
+              className="w-12 h-12 rounded-control bg-[#1C262B] text-white flex items-center justify-center hover:bg-brand transition-all duration-300 cursor-pointer shadow-md shrink-0 group"
             >
               <motion.div
                 animate={{ y: [0, 4, 0] }}
@@ -413,7 +413,7 @@ export default function MeetTheTeam({ onBackHome }) {
               clipPath: 'inset(0% 0% 0% 0% round 20px)',
               WebkitClipPath: 'inset(0% 0% 0% 0% round 20px)',
             }}
-            className="w-full aspect-[16/9] sm:aspect-[2.1/1] md:aspect-[2.35/1] max-h-[520px] rounded-[20px] overflow-hidden border border-black/[0.08] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.18)] relative [isolation:isolate] [transform:translateZ(0)] bg-obsidian"
+            className="w-full aspect-[16/9] sm:aspect-[2.1/1] md:aspect-[2.35/1] max-h-[520px] rounded-card overflow-hidden border border-black/[0.08] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.18)] relative [isolation:isolate] [transform:translateZ(0)] bg-obsidian"
           >
             <video
               src="/background/Night sky (1).mp4"
@@ -443,10 +443,10 @@ export default function MeetTheTeam({ onBackHome }) {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={SCROLL_VIEWPORT}
                 transition={enter(0.85)}
-                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-black/[0.06] text-ink text-xs font-mono uppercase tracking-wider shadow-2xs"
+                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-control bg-white border border-black/[0.06] text-ink text-xs font-mono uppercase tracking-wider shadow-2xs"
               >
                 <span
-                  className="w-2.5 h-2.5 rounded-[2px] bg-brand-tint shrink-0"
+                  className="w-2.5 h-2.5 rounded-indicator bg-brand-tint shrink-0"
                 />
                 <InViewTitle text="WHAT WE DO" variant="tracking" as="span" />
               </motion.div>
@@ -534,9 +534,9 @@ export default function MeetTheTeam({ onBackHome }) {
               transition={enter(0.95)}
               className="lg:col-span-4 lg:sticky lg:top-36"
             >
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-black/[0.06] text-ink text-xs font-mono uppercase tracking-wider shadow-2xs mb-6">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-control bg-white border border-black/[0.06] text-ink text-xs font-mono uppercase tracking-wider shadow-2xs mb-6">
                 <span
-                  className="w-2.5 h-2.5 rounded-[2px] bg-brand-tint shrink-0"
+                  className="w-2.5 h-2.5 rounded-indicator bg-brand-tint shrink-0"
                 />
                 <InViewTitle text="WHO BUILDS THIS" variant="tracking" as="span" />
               </div>
@@ -579,8 +579,8 @@ export default function MeetTheTeam({ onBackHome }) {
                   >
                     <OrganicCardBody>
                       <div>
-                        <div className="w-full aspect-[4/4.5] rounded-[22px] overflow-hidden relative border border-black/[0.08] bg-[#EAECE9] mb-5 p-1.5 shadow-xs">
-                          <div className="w-full h-full rounded-[18px] overflow-hidden transition-transform duration-700 ease-out group-hover/organic-card:scale-105">
+                        <div className="w-full aspect-[4/4.5] rounded-card overflow-hidden relative border border-black/[0.08] bg-[#EAECE9] mb-5 p-1.5 shadow-xs">
+                          <div className="w-full h-full rounded-card overflow-hidden transition-transform duration-700 ease-out group-hover/organic-card:scale-105">
                             <PersonPortrait
                               image={member.image}
                               name={member.name}
@@ -641,9 +641,9 @@ export default function MeetTheTeam({ onBackHome }) {
           transition={enter(0.85)}
           className="w-full max-w-[1524px] mx-auto px-4 sm:px-8 lg:px-12 mb-10 flex items-center justify-between"
         >
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-black/[0.06] text-ink text-xs font-mono uppercase tracking-wider shadow-2xs">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-control bg-white border border-black/[0.06] text-ink text-xs font-mono uppercase tracking-wider shadow-2xs">
             <span
-              className="w-2.5 h-2.5 rounded-[2px] bg-brand-tint shrink-0"
+              className="w-2.5 h-2.5 rounded-indicator bg-brand-tint shrink-0"
             />
             <span>MENTORS & CONTRIBUTORS</span>
           </div>
@@ -681,9 +681,9 @@ export default function MeetTheTeam({ onBackHome }) {
                     <motion.div
                       animate={{ scale: isHovered ? 1.06 : 1 }}
                       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                      className="w-18 h-18 sm:w-22 sm:h-22 rounded-[20px] overflow-hidden bg-white shrink-0 border border-black/10 shadow-sm p-1.5"
+                      className="w-18 h-18 sm:w-22 sm:h-22 rounded-card overflow-hidden bg-white shrink-0 border border-black/10 shadow-sm p-1.5"
                     >
-                      <div className="w-full h-full rounded-[14px] overflow-hidden">
+                      <div className="w-full h-full rounded-control overflow-hidden">
                         <PersonPortrait
                           image={advisor.image}
                           name={advisor.name}
@@ -726,7 +726,7 @@ export default function MeetTheTeam({ onBackHome }) {
                         rotate: isHovered ? -5 : 0,
                       }}
                       transition={{ type: 'spring', stiffness: 420, damping: 26 }}
-                      className="w-11 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-colors duration-200 bg-brand text-white"
+                      className="w-11 h-9 rounded-control flex items-center justify-center shrink-0 shadow-sm transition-colors duration-200 bg-brand text-white"
                     >
                       <ArrowRight className="w-4 h-4 stroke-[2.2]" />
                     </motion.div>
@@ -747,7 +747,7 @@ export default function MeetTheTeam({ onBackHome }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.08, margin: '0px 0px -80px 0px' }}
         transition={enter(1.05)}
-        className="w-full bg-gradient-to-br from-[#1a1035] via-[#241547] to-[#0E131F] text-white rounded-t-[32px] sm:rounded-t-[48px] rounded-b-[28px] sm:rounded-b-[44px] -mb-20 sm:-mb-24 md:-mb-28 relative z-20 shadow-[0_30px_80px_rgba(0,0,0,0.6)] border-t border-white/10 px-6 sm:px-12 lg:px-20 pt-12 sm:pt-16 pb-12 sm:pb-16 mt-16 sm:mt-24"
+        className="w-full bg-gradient-to-br from-[#1a1035] via-[#241547] to-[#0E131F] text-white rounded-t-footer-top rounded-b-card -mb-20 sm:-mb-24 md:-mb-28 relative z-20 shadow-[0_30px_80px_rgba(0,0,0,0.6)] border-t border-white/10 px-6 sm:px-12 lg:px-20 pt-12 sm:pt-16 pb-12 sm:pb-16 mt-16 sm:mt-24"
       >
         <div className="w-full max-w-[1600px] mx-auto">
           {/* Eyebrow Tag: [ ■ OUR INSPIRATIONS ] */}
@@ -756,10 +756,10 @@ export default function MeetTheTeam({ onBackHome }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={SCROLL_VIEWPORT}
             transition={enter(0.7)}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white/[0.08] border border-white/10 text-white text-xs font-mono uppercase tracking-wider backdrop-blur-md mb-8"
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-control bg-white/[0.08] border border-white/10 text-white text-xs font-mono uppercase tracking-wider backdrop-blur-md mb-8"
           >
             <span
-              className="w-2.5 h-2.5 rounded-[2px] bg-brand-tint shrink-0"
+              className="w-2.5 h-2.5 rounded-indicator bg-brand-tint shrink-0"
             />
             <span>OUR INSPIRATIONS</span>
           </motion.div>
@@ -775,7 +775,7 @@ export default function MeetTheTeam({ onBackHome }) {
           />
 
           {/* WHITE FEATURED CARD with exact 3-column layout matching Reference Screenshot */}
-          <div className="relative min-h-[220px] sm:min-h-[200px] overflow-hidden rounded-[24px] sm:rounded-[28px] w-full">
+          <div className="relative min-h-[220px] sm:min-h-[200px] overflow-hidden rounded-card sm:rounded-card w-full">
             <AnimatePresence mode="wait" custom={inspirationDirection}>
               <motion.div
                 key={activeInspiration.id}
@@ -805,7 +805,7 @@ export default function MeetTheTeam({ onBackHome }) {
                   stiffness: 300,
                   damping: 32,
                 }}
-                className="bg-white text-ink rounded-[24px] sm:rounded-[28px] p-8 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 shadow-2xl w-full"
+                className="bg-white text-ink rounded-card sm:rounded-card p-8 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 shadow-2xl w-full"
               >
                 {/* Col 1: Clean Display Title */}
                 <div className="w-full lg:w-[320px] shrink-0">
@@ -841,7 +841,7 @@ export default function MeetTheTeam({ onBackHome }) {
                       <span className="font-mono text-micro sm:text-xs uppercase tracking-widest text-ink/80 group-hover:text-black transition-colors font-semibold">
                         VISIT WEBSITE
                       </span>
-                      <span className="w-6 h-6 rounded-[6px] bg-brand text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 shadow-2xs">
+                      <span className="w-6 h-6 rounded-tag bg-brand text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 shadow-2xs">
                         <ArrowRight className="w-3.5 h-3.5 stroke-[2.4]" />
                       </span>
                     </motion.a>
@@ -853,7 +853,7 @@ export default function MeetTheTeam({ onBackHome }) {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.45 }}
-                  className="w-full lg:w-[340px] h-[175px] sm:h-[185px] bg-[#241547] rounded-[18px] flex items-center justify-center p-6 shrink-0 relative overflow-hidden shadow-inner"
+                  className="w-full lg:w-[340px] h-[175px] sm:h-[185px] bg-[#241547] rounded-card flex items-center justify-center p-6 shrink-0 relative overflow-hidden shadow-inner"
                 >
                   <PartnerVisual partnerId={activeInspiration.id} />
                 </motion.div>
@@ -881,7 +881,7 @@ export default function MeetTheTeam({ onBackHome }) {
                   transition={enter(0.75, enterAt(index, 0.04))}
                   whileHover={{ y: -4, scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
-                  className={`relative p-5 sm:p-7 rounded-2xl cursor-pointer transition-colors duration-300 flex flex-col items-center justify-center text-center select-none min-h-[140px] sm:min-h-[155px] group/item ${
+                  className={`relative p-5 sm:p-7 rounded-card cursor-pointer transition-colors duration-300 flex flex-col items-center justify-center text-center select-none min-h-[140px] sm:min-h-[155px] group/item ${
                     isActive
                       ? 'bg-[#2a1c4a] shadow-xl'
                       : 'hover:bg-white/[0.04]'
@@ -986,12 +986,12 @@ export default function MeetTheTeam({ onBackHome }) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 32, stiffness: 240 }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-[480px] sm:max-w-[540px] bg-surface text-white p-7 sm:p-9 flex flex-col justify-between overflow-y-auto shadow-2xl border-l border-white/10 rounded-l-[32px]"
+              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-[480px] sm:max-w-[540px] bg-surface text-white p-7 sm:p-9 flex flex-col justify-between overflow-y-auto shadow-2xl border-l border-white/10 rounded-l-card"
             >
               {/* Top Row: Squircle Close Button */}
               <div className="flex items-center justify-between pb-6 border-b border-white/10">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-[2px] bg-brand-tint shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-indicator bg-brand-tint shrink-0" />
                   <span className="font-mono text-xs uppercase tracking-wider text-white/60">
                     PROFILE DETAILS
                   </span>
@@ -1003,7 +1003,7 @@ export default function MeetTheTeam({ onBackHome }) {
                   type="button"
                   onClick={() => setSelectedTeammate(null)}
                   aria-label="Close profile drawer"
-                  className="w-9 h-9 rounded-xl bg-brand text-white hover:bg-brand transition-all flex items-center justify-center cursor-pointer shadow-md"
+                  className="w-9 h-9 rounded-control bg-brand text-white hover:bg-brand transition-all flex items-center justify-center cursor-pointer shadow-md"
                 >
                   <X className="w-5 h-5" />
                 </motion.button>
@@ -1014,9 +1014,9 @@ export default function MeetTheTeam({ onBackHome }) {
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="w-full aspect-[4/4.5] rounded-2xl overflow-hidden relative border border-white/15 bg-[#1B2234] shadow-xl p-1.5 mt-6"
+                className="w-full aspect-[4/4.5] rounded-card overflow-hidden relative border border-white/15 bg-[#1B2234] shadow-xl p-1.5 mt-6"
               >
-                <div className="w-full h-full rounded-[12px] overflow-hidden">
+                <div className="w-full h-full rounded-control overflow-hidden">
                   <PersonPortrait
                     image={selectedTeammate.image}
                     name={selectedTeammate.name}

@@ -45,7 +45,7 @@ function ArchitecturalButton({ href, children }) {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={{ x: springX, y: springY }}
-      className="group relative inline-flex items-center gap-3 rounded-xl border border-black/20 hover:border-surface bg-white hover:bg-surface px-6 sm:px-7 py-3 sm:py-3.5 text-ink hover:text-white shadow-2xs transition-colors duration-300 active:scale-[0.98] cursor-pointer"
+      className="group relative inline-flex items-center gap-3 rounded-control border border-black/20 hover:border-surface bg-white hover:bg-surface px-6 sm:px-7 py-3 sm:py-3.5 text-ink hover:text-white shadow-2xs transition-colors duration-300 active:scale-[0.98] cursor-pointer"
     >
       {children}
     </motion.a>

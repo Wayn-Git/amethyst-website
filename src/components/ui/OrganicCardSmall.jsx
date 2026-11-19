@@ -37,7 +37,7 @@ export function OrganicCardSmall({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        'group/organic-card-small relative flex h-full w-full flex-col rounded-[22px] select-none',
+        'group/organic-card-small relative flex h-full w-full flex-col rounded-card select-none',
         'cursor-pointer outline-none transition-all duration-500 ease-out',
         className
       )}
@@ -47,12 +47,12 @@ export function OrganicCardSmall({
     >
       {/* Top Body */}
       <div
-        className="flex w-full flex-1 flex-col justify-between rounded-t-[22px] p-5 sm:p-6 text-ink"
+        className="flex w-full flex-1 flex-col justify-between rounded-t-card p-5 sm:p-6 text-ink"
         style={{ backgroundColor: surfaceColor }}
       >
         <div>
           {media && (
-            <div className="relative mb-4 overflow-hidden rounded-xl border border-black/5 bg-[#E5E9E7]">
+            <div className="relative mb-4 overflow-hidden rounded-control border border-black/5 bg-[#E5E9E7]">
               {media}
             </div>
           )}
@@ -99,7 +99,7 @@ export function OrganicCardSmall({
 
         <div
           className={cn(
-            'w-9 h-7 sm:w-10 sm:h-8 rounded-xl flex items-center justify-center transition-all duration-300',
+            'w-9 h-7 sm:w-10 sm:h-8 rounded-control flex items-center justify-center transition-all duration-300',
             'group-hover/organic-card-small:scale-105 group-hover/organic-card-small:translate-x-0.5',
             buttonTheme === 'dark'
               ? 'bg-surface text-white'

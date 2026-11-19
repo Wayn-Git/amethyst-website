@@ -335,7 +335,7 @@ export default function SerpentineAboutSection() {
         <div className="absolute inset-0 pointer-events-none opacity-[0.035] bg-[radial-gradient(#181F2F_1.2px,transparent_1.2px)] [background-size:28px_28px]" />
 
         {/* Outer Bezel Border Framing the Screen */}
-        <div className="absolute inset-2 sm:inset-3 rounded-2xl pointer-events-none border border-black/[0.07] z-30" />
+        <div className="absolute inset-2 sm:inset-3 rounded-card pointer-events-none border border-black/[0.07] z-30" />
 
         {/* Center Camera Targeting Reticle (Frames the traveling point) */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-30 flex items-center justify-center">
@@ -352,15 +352,15 @@ export default function SerpentineAboutSection() {
            ================================================================= */}
         <header className="absolute top-5 sm:top-8 inset-x-5 sm:inset-x-8 z-40 flex items-center justify-between pointer-events-none">
           {/* Top-Left: System Label */}
-          <div className="pointer-events-auto flex items-center gap-2.5 bg-white/70 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-black/[0.06] shadow-sm">
-            <span className="w-2 h-2 rounded-[2px] bg-brand animate-pulse" />
+          <div className="pointer-events-auto flex items-center gap-2.5 bg-white/70 backdrop-blur-md px-3.5 py-1.5 rounded-control border border-black/[0.06] shadow-sm">
+            <span className="w-2 h-2 rounded-indicator bg-brand animate-pulse" />
             <span className="font-mono text-micro sm:text-xs font-semibold tracking-wider text-ink uppercase">
               A—M [ ARCHITECTURE // 2026 ]
             </span>
           </div>
 
           {/* Top-Center / Right: Interactive Viewpoint Quick-Jump Pills (Fitts's Law) */}
-          <nav className="pointer-events-auto flex items-center gap-1 sm:gap-1.5 bg-white/80 backdrop-blur-md p-1 rounded-xl border border-black/[0.06] shadow-sm">
+          <nav className="pointer-events-auto flex items-center gap-1 sm:gap-1.5 bg-white/80 backdrop-blur-md p-1 rounded-control border border-black/[0.06] shadow-sm">
             {MILESTONES.map((m, i) => {
               const isSelected = activeIdx === i + 1;
               return (
@@ -387,7 +387,7 @@ export default function SerpentineAboutSection() {
         {/* HUD Bottom Bar: Live Focal Coordinates & Subsystem Progress */}
         <footer className="absolute bottom-5 sm:bottom-8 inset-x-5 sm:inset-x-8 z-40 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 pointer-events-none">
           {/* Bottom-Left: Live Viewpoint Metadata */}
-          <div className="pointer-events-auto bg-white/85 backdrop-blur-md px-4 py-2.5 rounded-xl border border-black/[0.06] shadow-sm flex items-center gap-3">
+          <div className="pointer-events-auto bg-white/85 backdrop-blur-md px-4 py-2.5 rounded-control border border-black/[0.06] shadow-sm flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center text-brand">
               <Compass className="w-4 h-4 animate-spin [animation-duration:12s]" />
             </div>
@@ -402,7 +402,7 @@ export default function SerpentineAboutSection() {
           </div>
 
           {/* Bottom-Right: Camera Telemetry & Progress Scrub */}
-          <div className="pointer-events-auto flex flex-col items-start sm:items-end bg-white/85 backdrop-blur-md px-4 py-2.5 rounded-xl border border-black/[0.06] shadow-sm">
+          <div className="pointer-events-auto flex flex-col items-start sm:items-end bg-white/85 backdrop-blur-md px-4 py-2.5 rounded-control border border-black/[0.06] shadow-sm">
             <div className="flex items-center gap-2">
               <Activity className="w-3.5 h-3.5 text-brand" />
               <span className="font-mono text-micro sm:text-micro uppercase tracking-wider text-ink/70">
@@ -410,9 +410,9 @@ export default function SerpentineAboutSection() {
               </span>
             </div>
             {/* Progress Bar */}
-            <div className="w-36 sm:w-48 h-1.5 bg-black/[0.06] rounded-full mt-2 overflow-hidden">
+            <div className="w-36 sm:w-48 h-1.5 bg-black/[0.06] rounded-indicator mt-2 overflow-hidden">
               <div
-                className="h-full bg-brand rounded-full transition-all duration-150 shadow-[0_0_10px_rgba(135,63,255,0.7)]"
+                className="h-full bg-brand rounded-indicator transition-all duration-150 shadow-[0_0_10px_rgba(135,63,255,0.7)]"
                 style={{ width: `${Math.round(progressVal * 100)}%` }}
               />
             </div>
@@ -627,7 +627,7 @@ function CinematicMilestoneCard({
   return (
     <motion.div
       onClick={onToggle}
-      className={`relative cursor-pointer rounded-2xl p-6 transition-all duration-500 select-none ${
+      className={`relative cursor-pointer rounded-card p-6 transition-all duration-500 select-none ${
         isCurrent
           ? 'bg-white/95 backdrop-blur-xl shadow-[0_24px_60px_-12px_rgba(135,63,255,0.28)] border-2 border-brand scale-[1.04] opacity-100'
           : isActivated
@@ -667,7 +667,7 @@ function CinematicMilestoneCard({
 
         {/* Micro Status Chip */}
         <span
-          className={`font-mono text-micro px-2 py-0.5 rounded-[4px] uppercase tracking-wider font-medium transition-colors duration-300 ${
+          className={`font-mono text-micro px-2 py-0.5 rounded-tag uppercase tracking-wider font-medium transition-colors duration-300 ${
             isCurrent
               ? 'bg-brand text-white shadow-sm'
               : 'bg-black/[0.05] text-ink/60'
@@ -699,7 +699,7 @@ function CinematicMilestoneCard({
             className="flex items-start gap-2.5 font-body text-xs sm:text-sm text-ink/80 leading-snug"
           >
             <span
-              className={`w-1.5 h-1.5 rounded-[2px] mt-1.5 shrink-0 transition-colors duration-300 ${
+              className={`w-1.5 h-1.5 rounded-indicator mt-1.5 shrink-0 transition-colors duration-300 ${
                 isCurrent ? 'bg-brand' : 'bg-black/20'
               }`}
             />
@@ -712,7 +712,7 @@ function CinematicMilestoneCard({
       {isCurrent && (
         <div className="mt-4 pt-3 border-t border-black/[0.06] flex items-center justify-between text-micro font-mono text-ink/70">
           <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-indicator bg-emerald-500 animate-pulse" />
             <span>{milestone.telemetry.speed}</span>
           </div>
           <span className="text-brand font-semibold">
@@ -747,7 +747,7 @@ function CinematicMilestoneCard({
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
-          className="mt-3 pt-3 border-t border-dashed border-brand/30 bg-brand/[0.03] -mx-2 px-3 py-2.5 rounded-xl text-micro font-mono"
+          className="mt-3 pt-3 border-t border-dashed border-brand/30 bg-brand/[0.03] -mx-2 px-3 py-2.5 rounded-control text-micro font-mono"
         >
           <div className="grid grid-cols-2 gap-2">
             <div>

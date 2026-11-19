@@ -9,7 +9,7 @@ import AmethystShaderGradient from '../transitions/AmethystShaderGradient';
  */
 export function LocalCardGraphic({ isHovered = false }) {
   return (
-    <div className="relative w-full h-[148px] sm:h-[156px] rounded-2xl overflow-hidden mb-6 flex items-end justify-center select-none bg-gradient-to-b from-[#E2E8F0] via-[#CBD5E1] to-[#94A3B8]">
+    <div className="relative w-full h-[148px] sm:h-[156px] rounded-card overflow-hidden mb-6 flex items-end justify-center select-none bg-gradient-to-b from-[#E2E8F0] via-[#CBD5E1] to-[#94A3B8]">
       {/* 3D WebGL ShaderGradient Canvas (Morning mist wave) */}
       <div className="absolute inset-0 pointer-events-none">
         <AmethystShaderGradient
@@ -38,9 +38,9 @@ export function LocalCardGraphic({ isHovered = false }) {
         {/* Browser Top Bar: 3 monochrome dots + address pill */}
         <div className="flex items-center gap-2 pb-1.5 border-b border-black/[0.04]">
           <div className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-neutral-300" />
-            <span className="w-1.5 h-1.5 rounded-full bg-neutral-300" />
-            <span className="w-1.5 h-1.5 rounded-full bg-neutral-300" />
+            <span className="w-1.5 h-1.5 rounded-indicator bg-neutral-300" />
+            <span className="w-1.5 h-1.5 rounded-indicator bg-neutral-300" />
+            <span className="w-1.5 h-1.5 rounded-indicator bg-neutral-300" />
           </div>
           <div className="flex-1 h-4 rounded bg-neutral-100/90 flex items-center px-2">
             <span className="font-mono text-micro text-neutral-400 tracking-wider">
@@ -67,7 +67,7 @@ export function LocalCardGraphic({ isHovered = false }) {
  */
 export function RelayCardGraphic({ isHovered = false }) {
   return (
-    <div className="relative w-full h-[148px] sm:h-[156px] rounded-2xl overflow-hidden mb-6 flex items-end justify-center select-none bg-gradient-to-b from-[#FF5005] via-[#DBBA95] to-[#D0BCE1]">
+    <div className="relative w-full h-[148px] sm:h-[156px] rounded-card overflow-hidden mb-6 flex items-end justify-center select-none bg-gradient-to-b from-[#FF5005] via-[#DBBA95] to-[#D0BCE1]">
       {/* 3D WebGL ShaderGradient Canvas (Warm sunset twilight wave) */}
       <div className="absolute inset-0 pointer-events-none">
         <AmethystShaderGradient
@@ -94,11 +94,11 @@ export function RelayCardGraphic({ isHovered = false }) {
         }`}
       >
         {/* Minimalist search/prompt bar */}
-        <div className="h-5 rounded-md bg-neutral-100/90 flex items-center px-2.5 justify-between">
+        <div className="h-5 rounded-tag bg-neutral-100/90 flex items-center px-2.5 justify-between">
           <span className="font-mono text-micro text-neutral-400">
             relay ⇄ background sync
           </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-neutral-300" />
+          <span className="w-1.5 h-1.5 rounded-indicator bg-neutral-300" />
         </div>
 
         {/* Minimalist Architectural Content Lines */}
@@ -119,7 +119,7 @@ export function RelayCardGraphic({ isHovered = false }) {
  */
 export function ClusterCardGraphic({ isHovered = false }) {
   return (
-    <div className="relative w-full h-[148px] sm:h-[156px] rounded-2xl overflow-hidden mb-6 flex items-end justify-center select-none bg-gradient-to-b from-[#38BDF8] via-[#873FFF] to-brand">
+    <div className="relative w-full h-[148px] sm:h-[156px] rounded-card overflow-hidden mb-6 flex items-end justify-center select-none bg-gradient-to-b from-[#38BDF8] via-[#873FFF] to-brand">
       {/* 3D WebGL ShaderGradient Canvas (Cerulean azure sky wave) */}
       <div className="absolute inset-0 pointer-events-none">
         <AmethystShaderGradient

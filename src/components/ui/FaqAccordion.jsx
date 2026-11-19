@@ -18,7 +18,7 @@ export function FaqAccordion({ items = [], className }) {
           <div
             key={item.id || idx}
             className={cn(
-              'rounded-2xl transition-all duration-200 border',
+              'rounded-card transition-all duration-200 border',
               isOpen
                 ? 'bg-white border-brand/30 shadow-[0_8px_30px_-10px_rgba(135,63,255,0.12)]'
                 : 'bg-white/60 hover:bg-white border-black/[0.06] hover:border-black/[0.12]'
@@ -35,7 +35,7 @@ export function FaqAccordion({ items = [], className }) {
               </span>
               <span
                 className={cn(
-                  'w-8 h-8 rounded-full flex items-center justify-center transition-colors flex-shrink-0',
+                  'w-8 h-8 rounded-indicator flex items-center justify-center transition-colors flex-shrink-0',
                   isOpen
                     ? 'bg-brand text-white'
                     : 'bg-black/[0.05] text-ink hover:bg-black/[0.1]'

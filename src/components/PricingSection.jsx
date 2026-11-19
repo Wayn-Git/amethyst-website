@@ -177,14 +177,14 @@ export default function PricingSection({ onBackHome }) {
           <button
             type="button"
             onClick={onBackHome}
-            className="group flex items-center gap-2.5 rounded-xl px-4 py-2.5 bg-white/90 backdrop-blur-md border border-black/[0.08] text-ink/80 hover:text-ink hover:bg-white shadow-2xs font-mono text-micro sm:text-xs tracking-wider uppercase transition-all duration-200 cursor-pointer active:scale-[0.97]"
+            className="group flex items-center gap-2.5 rounded-control px-4 py-2.5 bg-white/90 backdrop-blur-md border border-black/[0.08] text-ink/80 hover:text-ink hover:bg-white shadow-2xs font-mono text-micro sm:text-xs tracking-wider uppercase transition-all duration-200 cursor-pointer active:scale-[0.97]"
           >
             <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
             <span>Back to Home</span>
           </button>
 
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-black/[0.06] font-mono text-micro uppercase tracking-wider text-ink/70 shadow-2xs">
-            <span className="w-2 h-2 rounded-[2px] bg-brand inline-block shrink-0" />
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-control bg-white/90 backdrop-blur-md border border-black/[0.06] font-mono text-micro uppercase tracking-wider text-ink/70 shadow-2xs">
+            <span className="w-2 h-2 rounded-indicator bg-brand inline-block shrink-0" />
             <span>100% Free · Fully Self-Hosted</span>
           </div>
         </div>
@@ -249,7 +249,7 @@ export default function PricingSection({ onBackHome }) {
                 onClick={() => setActiveTierIndex(idx)}
                 whileHover={{ y: -6 }}
                 data-tier-index={idx}
-                className={`relative rounded-[24px] p-7 sm:p-8 lg:p-9 flex flex-col justify-between transition-all duration-300 cursor-pointer ${
+                className={`relative rounded-card p-7 sm:p-8 lg:p-9 flex flex-col justify-between transition-all duration-300 cursor-pointer ${
                   isHovered || isSelected
                     ? 'bg-white/95 backdrop-blur-2xl border border-white shadow-[0_24px_60px_-10px_rgba(0,0,0,0.12)] z-10'
                     : 'bg-white/80 backdrop-blur-xl border border-white/60 shadow-[0_12px_36px_rgba(18,22,33,0.04)]'
@@ -264,7 +264,7 @@ export default function PricingSection({ onBackHome }) {
                     <span className="font-heading font-medium text-lg sm:text-xl text-ink tracking-tight">
                       {tier.name}
                     </span>
-                    <span className="font-mono text-micro uppercase tracking-wider text-neutral-500 font-medium px-2 py-0.5 rounded-md bg-neutral-100/80 border border-black/[0.04]">
+                    <span className="font-mono text-micro uppercase tracking-wider text-neutral-500 font-medium px-2 py-0.5 rounded-tag bg-neutral-100/80 border border-black/[0.04]">
                       {tier.badge}
                     </span>
                   </div>
@@ -284,13 +284,13 @@ export default function PricingSection({ onBackHome }) {
                     {tier.description}
                   </p>
 
-                  {/* Action CTA Button (Strict 12px squircle token: rounded-xl) */}
+                  {/* Action CTA Button (Strict 12px squircle token: rounded-control) */}
                   <div className="mb-8">
                     <a
                       href={tier.ctaLink}
                       target={tier.ctaLink.startsWith('http') ? '_blank' : '_self'}
                       rel="noreferrer"
-                      className={`w-full py-3.5 px-4 rounded-xl font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer active:scale-[0.98] ${tier.ctaStyle}`}
+                      className={`w-full py-3.5 px-4 rounded-control font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer active:scale-[0.98] ${tier.ctaStyle}`}
                     >
                       <span>{tier.ctaText}</span>
                       <CtaIcon className="w-3.5 h-3.5 shrink-0" />
@@ -348,7 +348,7 @@ export default function PricingSection({ onBackHome }) {
               return (
                 <div
                   key={idx}
-                  className="rounded-[20px] border border-black/[0.07] bg-white/90 backdrop-blur-md overflow-hidden shadow-2xs transition-colors"
+                  className="rounded-card border border-black/[0.07] bg-white/90 backdrop-blur-md overflow-hidden shadow-2xs transition-colors"
                 >
                   <button
                     type="button"

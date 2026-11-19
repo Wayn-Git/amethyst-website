@@ -50,7 +50,7 @@ export default function NotFound({ onNavigateHome }) {
         <a
           href="/"
           onClick={handleReturnHome}
-          className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+          className="flex items-center gap-2.5 px-3 py-1.5 rounded-control bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-md transition-all active:scale-95 cursor-pointer"
         >
           <img src="/logo.svg" alt="Amethyst Logo" className="w-5 h-5 object-contain" />
           <span className="font-heading font-semibold text-xs tracking-tight text-white uppercase">
@@ -58,8 +58,8 @@ export default function NotFound({ onNavigateHome }) {
           </span>
         </a>
 
-        <div className="flex items-center gap-2 text-micro font-mono text-white/60 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
-          <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />
+        <div className="flex items-center gap-2 text-micro font-mono text-white/60 bg-white/5 border border-white/10 px-3 py-1 rounded-tag">
+          <span className="w-2 h-2 rounded-indicator bg-red-400 animate-pulse" />
           <span>VAULT ERROR 404</span>
         </div>
       </header>
@@ -77,7 +77,7 @@ export default function NotFound({ onNavigateHome }) {
             404
           </span>
           <div className="absolute inset-x-0 bottom-4 flex justify-center">
-            <span className="px-3 py-1 rounded-full bg-brand/20 border border-brand/50 text-white font-mono text-xs uppercase tracking-widest backdrop-blur-md">
+            <span className="px-3 py-1 rounded-tag bg-brand/20 border border-brand/50 text-white font-mono text-xs uppercase tracking-widest backdrop-blur-md">
               Node Missing
             </span>
           </div>
@@ -103,13 +103,13 @@ export default function NotFound({ onNavigateHome }) {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full rounded-2xl bg-obsidian/90 border border-white/10 p-4 font-mono text-xs text-left mb-8 shadow-2xl backdrop-blur-md overflow-hidden"
+          className="w-full rounded-card bg-obsidian/90 border border-white/10 p-4 font-mono text-xs text-left mb-8 shadow-2xl backdrop-blur-md overflow-hidden"
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-chrome-red/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-chrome-yellow/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-chrome-green/80" />
+              <span className="w-2.5 h-2.5 rounded-indicator bg-chrome-red/80" />
+              <span className="w-2.5 h-2.5 rounded-indicator bg-chrome-yellow/80" />
+              <span className="w-2.5 h-2.5 rounded-indicator bg-chrome-green/80" />
               <span className="text-white/40 text-micro ml-2">amethyst ~ path-resolver</span>
             </div>
             <span className="text-micro text-red-400">STATUS_NON_ZERO</span>
@@ -135,7 +135,7 @@ export default function NotFound({ onNavigateHome }) {
           <button
             type="button"
             onClick={handleReturnHome}
-            className="w-full sm:w-auto h-11 px-6 rounded-xl bg-white hover:bg-neutral-100 text-obsidian font-heading font-medium text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg cursor-pointer"
+            className="w-full sm:w-auto h-11 px-6 rounded-control bg-white hover:bg-neutral-100 text-obsidian font-heading font-medium text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Runway</span>

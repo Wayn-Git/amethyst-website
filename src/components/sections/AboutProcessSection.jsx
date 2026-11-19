@@ -408,10 +408,10 @@ export default function AboutProcessSection() {
             locally.
           </div>
 
-          {/* Right: Architectural Squircle Action Button (Strict wayn-design-system 12px rounded-xl) */}
+          {/* Right: Architectural Squircle Action Button (Strict wayn-design-system 12px rounded-control) */}
           <a
             href="#architecture"
-            className="group relative inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-xl border border-black/15 bg-white hover:bg-surface text-ink hover:text-white transition-all duration-300 active:scale-[0.98] cursor-pointer shadow-2xs font-mono text-xs uppercase tracking-wider font-semibold"
+            className="group relative inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-control border border-black/15 bg-white hover:bg-surface text-ink hover:text-white transition-all duration-300 active:scale-[0.98] cursor-pointer shadow-2xs font-mono text-xs uppercase tracking-wider font-semibold"
           >
             <span>[ ARCHITECTURE ]</span>
             <span className="text-neutral-400 group-hover:text-white transition-colors">↓</span>
@@ -425,7 +425,7 @@ export default function AboutProcessSection() {
               <button
                 key={s.step}
                 onClick={() => handleCardClick(idx)}
-                className={`px-3 py-1.5 rounded-xl font-mono text-xs transition-colors duration-200 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-control font-mono text-xs transition-colors duration-200 cursor-pointer ${
                   mobileActiveTab === idx
                     ? 'bg-brand text-white font-semibold shadow-xs'
                     : 'bg-neutral-200/70 text-ink hover:bg-neutral-300'
@@ -473,7 +473,7 @@ export default function AboutProcessSection() {
                   hoverCardRef.current = null;
                 }}
                 onClick={() => handleCardClick(idx)}
-                className={`flex-1 min-h-[380px] max-h-[820px] text-white flex flex-col justify-between p-6 sm:p-7 lg:p-8 relative overflow-hidden select-none cursor-pointer rounded-[20px] sm:rounded-[24px] border border-white/20 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.35)] transition-shadow duration-300 will-change-transform ${
+                className={`flex-1 min-h-[380px] max-h-[820px] text-white flex flex-col justify-between p-6 sm:p-7 lg:p-8 relative overflow-hidden select-none cursor-pointer rounded-card sm:rounded-card border border-white/20 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.35)] transition-shadow duration-300 will-change-transform ${
                   isHiddenMobile ? 'hidden md:flex' : 'flex'
                 }`}
               >
@@ -529,9 +529,9 @@ export default function AboutProcessSection() {
                     <span className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-white/95">
                       {step.bracketTag}
                     </span>
-                    <span className="w-1.5 h-1.5 rounded-[2px] bg-[#c47cf9] animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-indicator bg-[#c47cf9] animate-pulse" />
                   </div>
-                  <span className="font-mono text-micro sm:text-micro text-white/70 uppercase tracking-widest bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-md border border-white/15">
+                  <span className="font-mono text-micro sm:text-micro text-white/70 uppercase tracking-widest bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-tag border border-white/15">
                     {step.statusBadge}
                   </span>
                 </motion.div>

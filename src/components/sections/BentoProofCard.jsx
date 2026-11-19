@@ -6,10 +6,10 @@ function KeydataLogo({ className = 'h-5' }) {
   return (
     <div className={`flex items-center gap-2 select-none ${className}`}>
       <div className="flex items-center gap-0.5">
-        <span className="w-[3px] h-3 bg-neutral-900 rounded-full" />
-        <span className="w-[3px] h-4.5 bg-neutral-900 rounded-full" />
-        <span className="w-[3px] h-3 bg-neutral-900 rounded-full" />
-        <span className="w-[3px] h-2 bg-neutral-900 rounded-full" />
+        <span className="w-[3px] h-3 bg-neutral-900 rounded-indicator" />
+        <span className="w-[3px] h-4.5 bg-neutral-900 rounded-indicator" />
+        <span className="w-[3px] h-3 bg-neutral-900 rounded-indicator" />
+        <span className="w-[3px] h-2 bg-neutral-900 rounded-indicator" />
       </div>
       <span className="font-heading font-bold text-sm tracking-widest text-neutral-900 uppercase">
         KEYDATA
@@ -72,7 +72,7 @@ function DotMatrixIcon({ className = 'w-4 h-4' }) {
 export default function BentoProofCard({ className = '' }) {
   return (
     <div className={`w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>
-      <div className="bg-white rounded-[32px] sm:rounded-[40px] border border-black/[0.06] shadow-[0_12px_44px_-16px_rgba(0,0,0,0.06)] p-8 sm:p-12 lg:p-14">
+      <div className="bg-white rounded-card sm:rounded-card border border-black/[0.06] shadow-[0_12px_44px_-16px_rgba(0,0,0,0.06)] p-8 sm:p-12 lg:p-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {/* Column 1: Keydata & 3x */}
           <div className="flex flex-col justify-between space-y-6">
@@ -131,7 +131,7 @@ export default function BentoProofCard({ className = '' }) {
                 href="https://github.com/Wayn-Git/Amethyst"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-4.5 py-2.5 bg-surface hover:bg-black text-white rounded-xl font-body text-xs font-medium transition-all active:scale-[0.97] shadow-sm"
+                className="inline-flex items-center gap-2.5 px-4.5 py-2.5 bg-surface hover:bg-black text-white rounded-control font-body text-xs font-medium transition-all active:scale-[0.97] shadow-sm"
               >
                 <DotMatrixIcon className="w-4 h-4 text-white/90" />
                 <span>Sign up</span>

@@ -117,23 +117,23 @@ export default function SchematicAboutSection() {
 
             {/* Left Cluster: [ ● --- Customer --- ● ] */}
             <div className="relative z-10 flex items-center gap-3 sm:gap-6 pl-4 sm:pl-12 lg:pl-20 bg-canvas pr-4">
-              <span className="w-2 h-2 rounded-full bg-neutral-900 flex-shrink-0" />
-              <div className="px-4 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
+              <span className="w-2 h-2 rounded-indicator bg-neutral-900 flex-shrink-0" />
+              <div className="px-4 py-1.5 rounded-control bg-white border border-black/10 shadow-xs flex items-center justify-center">
                 <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   Customer
                 </span>
               </div>
-              <span className="w-2 h-2 rounded-full bg-neutral-900 flex-shrink-0" />
+              <span className="w-2 h-2 rounded-indicator bg-neutral-900 flex-shrink-0" />
             </div>
 
             {/* Right Cluster: [ Code --- ● ] */}
             <div className="relative z-10 flex items-center gap-3 sm:gap-6 pr-4 sm:pr-12 lg:pr-20 bg-canvas pl-4">
-              <div className="px-4 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
+              <div className="px-4 py-1.5 rounded-control bg-white border border-black/10 shadow-xs flex items-center justify-center">
                 <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   Code
                 </span>
               </div>
-              <span className="w-2 h-2 rounded-full bg-neutral-900 flex-shrink-0" />
+              <span className="w-2 h-2 rounded-indicator bg-neutral-900 flex-shrink-0" />
             </div>
           </div>
 
@@ -235,8 +235,8 @@ export default function SchematicAboutSection() {
 
             {/* Center Squircle Badge with Exact Geometric 4-Lobe Cross */}
             <div className="flex-shrink-0 z-10 px-2 sm:px-6">
-              <div className="w-36 h-36 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-[32px] sm:rounded-[38px] lg:rounded-[44px] bg-[#E3E6DF] p-3 sm:p-4.5 lg:p-5 shadow-xs border border-black/[0.04] flex items-center justify-center transition-transform duration-300 hover:scale-[1.02]">
-                <div className="w-full h-full rounded-[24px] sm:rounded-[28px] lg:rounded-[32px] bg-white border border-black/[0.05] shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex items-center justify-center p-4 sm:p-6 lg:p-8">
+              <div className="w-36 h-36 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-card sm:rounded-card lg:rounded-card bg-[#E3E6DF] p-3 sm:p-4.5 lg:p-5 shadow-xs border border-black/[0.04] flex items-center justify-center transition-transform duration-300 hover:scale-[1.02]">
+                <div className="w-full h-full rounded-card sm:rounded-card lg:rounded-card bg-white border border-black/[0.05] shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex items-center justify-center p-4 sm:p-6 lg:p-8">
                   <GeometricCrossEmblem className="w-16 h-16 sm:w-22 sm:h-22 lg:w-26 lg:h-26 text-neutral-900" />
                 </div>
               </div>
@@ -261,33 +261,33 @@ export default function SchematicAboutSection() {
 
             {/* Left Cluster: [ Bug --- Issues --- ● ] */}
             <div className="relative z-10 flex items-center gap-2.5 sm:gap-4 pl-4 sm:pl-12 lg:pl-20 bg-canvas pr-4">
-              <div className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
+              <div className="px-3.5 py-1.5 rounded-control bg-white border border-black/10 shadow-xs flex items-center justify-center">
                 <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   Bug
                 </span>
               </div>
-              <div className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
+              <div className="px-3.5 py-1.5 rounded-control bg-white border border-black/10 shadow-xs flex items-center justify-center">
                 <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   Issues
                 </span>
               </div>
-              <span className="w-2 h-2 rounded-full bg-neutral-900 flex-shrink-0 ml-1" />
+              <span className="w-2 h-2 rounded-indicator bg-neutral-900 flex-shrink-0 ml-1" />
             </div>
 
             {/* Right Cluster: [ ● --- Ticket --- Commit --- PR ] */}
             <div className="relative z-10 flex items-center gap-2 sm:gap-3.5 pr-4 sm:pr-12 lg:pr-20 bg-canvas pl-4">
-              <span className="w-2 h-2 rounded-full bg-neutral-900 flex-shrink-0 mr-1" />
-              <div className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
+              <span className="w-2 h-2 rounded-indicator bg-neutral-900 flex-shrink-0 mr-1" />
+              <div className="px-3.5 py-1.5 rounded-control bg-white border border-black/10 shadow-xs flex items-center justify-center">
                 <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   Ticket
                 </span>
               </div>
-              <div className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
+              <div className="px-3.5 py-1.5 rounded-control bg-white border border-black/10 shadow-xs flex items-center justify-center">
                 <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   Commit
                 </span>
               </div>
-              <div className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
+              <div className="px-3.5 py-1.5 rounded-control bg-white border border-black/10 shadow-xs flex items-center justify-center">
                 <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   PR
                 </span>
@@ -305,7 +305,7 @@ export default function SchematicAboutSection() {
               href="https://github.com/Wayn-Git/Amethyst"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-surface hover:bg-black text-white font-body text-sm font-medium shadow-md transition-all duration-160 active:scale-[0.97]"
+              className="inline-flex items-center gap-3 px-5 py-3 rounded-card bg-surface hover:bg-black text-white font-body text-sm font-medium shadow-md transition-all duration-160 active:scale-[0.97]"
             >
               <span className="w-6 h-6 rounded-lg bg-[#E85D3F] flex items-center justify-center flex-shrink-0">
                 <OrangeDotGridIcon className="w-3.5 h-3.5" />

@@ -10,11 +10,11 @@ import { enter, SCROLL_VIEWPORT } from '../../lib/reveal';
  * Implements:
  * - 30 Laws of UX:
  *   - Peak-End Rule: Atmospheric character stage and starry cosmic night sky capping the home runway.
- *   - Fitts's Law: 48px `rounded-xl` primary hit targets with generous margins.
+ *   - Fitts's Law: 48px `rounded-control` primary hit targets with generous margins.
  *   - Hick's Law: Pre-selected recommended binary per client OS, reducing cognitive load.
  *   - Doherty Threshold: 60fps GPU compositor transforms and sub-16ms interactive feedback.
  *   - Law of Common Region: Isolated dark stage grouping download triggers and bot crew.
- * - Wayn Design System: 12px squircle geometry (`rounded-xl`), zero circular pills or dots.
+ * - Wayn Design System: 12px squircle geometry (`rounded-control`), zero circular pills or dots.
  */
 
 // Authentic Brand SVG Icons
@@ -124,9 +124,9 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={enter(0.6)}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white/5 border border-white/10 mb-6 backdrop-blur-md"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-tag bg-white/5 border border-white/10 mb-6 backdrop-blur-md"
         >
-          <span className="w-1.5 h-1.5 rounded-[2px] bg-brand animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-indicator bg-brand animate-pulse" />
           <span className="font-mono text-micro uppercase tracking-widest text-neutral-300">
             LOCAL ENGINE · ZERO SUBSCRIPTION
           </span>
@@ -197,7 +197,7 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
                   initial={{ opacity: 0, y: 8, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                  className="absolute left-0 top-full mt-2.5 w-72 rounded-xl bg-surface-raised border border-white/15 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)] text-left z-40 font-body text-xs text-white backdrop-blur-xl"
+                  className="absolute left-0 top-full mt-2.5 w-72 rounded-control bg-surface-raised border border-white/15 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)] text-left z-40 font-body text-xs text-white backdrop-blur-xl"
                 >
                   <div className="px-3 py-1.5 text-micro font-mono uppercase text-neutral-400 border-b border-white/10 mb-1 flex items-center justify-between">
                     <span>Target Build</span>
@@ -238,7 +238,7 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
           <button
             type="button"
             onClick={() => onExploreDownloads?.()}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-surface hover:bg-black text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all border border-white/15 hover:border-white/30 shadow-lg active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-control bg-surface hover:bg-black text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all border border-white/15 hover:border-white/30 shadow-lg active:scale-[0.98] cursor-pointer"
           >
             <span>Explore All Downloads</span>
             <ArrowRight className="w-4 h-4 stroke-[2.2] text-brand" />

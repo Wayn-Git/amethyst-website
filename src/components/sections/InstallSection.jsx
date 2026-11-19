@@ -106,7 +106,7 @@ export default function InstallSection() {
           <motion.div
             whileHover={{ y: -3 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-6 bg-white rounded-[26px] p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
+            className="md:col-span-6 bg-white rounded-card p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
           >
             <div>
               <div className="font-mono text-micro text-neutral-400 uppercase tracking-wider mb-2">
@@ -122,7 +122,7 @@ export default function InstallSection() {
               </p>
 
               {/* Code Snippet Box */}
-              <div className="bg-[#F3F3F2] rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-800 mb-6">
+              <div className="bg-[#F3F3F2] rounded-control px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-800 mb-6">
                 <div className="flex items-center gap-2 truncate">
                   <span className="text-brand font-bold select-none">$</span>
                   <span className="truncate select-all">brew install --cask amethyst</span>
@@ -162,7 +162,7 @@ export default function InstallSection() {
           <motion.div
             whileHover={{ y: -3 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-6 bg-white rounded-[26px] p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
+            className="md:col-span-6 bg-white rounded-card p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
           >
             <div>
               <div className="font-mono text-micro text-neutral-400 uppercase tracking-wider mb-2">
@@ -178,7 +178,7 @@ export default function InstallSection() {
               </p>
 
               {/* Code Snippet Box */}
-              <div className="bg-[#F3F3F2] rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-800 mb-6">
+              <div className="bg-[#F3F3F2] rounded-control px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-800 mb-6">
                 <div className="flex items-center gap-2 truncate">
                   <span className="text-brand font-bold select-none">&gt;</span>
                   <span className="truncate select-all">winget install Amethyst.App</span>
@@ -218,7 +218,7 @@ export default function InstallSection() {
           <motion.div
             whileHover={{ y: -3 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 bg-obsidian text-white rounded-[26px] p-7 sm:p-9 border border-white/[0.08] shadow-[0_4px_16px_rgba(0,0,0,0.15)] flex flex-col justify-between"
+            className="md:col-span-5 bg-obsidian text-white rounded-card p-7 sm:p-9 border border-white/[0.08] shadow-[0_4px_16px_rgba(0,0,0,0.15)] flex flex-col justify-between"
           >
             <div>
               <div className="font-mono text-micro text-neutral-400 uppercase tracking-wider mb-2">
@@ -234,7 +234,7 @@ export default function InstallSection() {
               </p>
 
               {/* Code Snippet Box */}
-              <div className="bg-surface rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-200 mb-6 border border-white/[0.05]">
+              <div className="bg-surface rounded-control px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-200 mb-6 border border-white/[0.05]">
                 <div className="flex items-center gap-2 truncate">
                   <span className="text-[#9D68FF] font-bold select-none">$</span>
                   <span className="truncate select-all">curl -fsSL get.amethyst.app | sh</span>
@@ -274,7 +274,7 @@ export default function InstallSection() {
           <motion.div
             whileHover={{ y: -3 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-7 bg-white rounded-[26px] p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
+            className="md:col-span-7 bg-white rounded-card p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
           >
             <div>
               <div className="font-mono text-micro text-neutral-400 uppercase tracking-wider mb-2">
@@ -295,7 +295,7 @@ export default function InstallSection() {
                   <QrCodeGraphic className="w-12 h-12 text-ink" />
                 </div>
 
-                <div className="flex-1 min-w-0 bg-[#F3F3F2] rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-800">
+                <div className="flex-1 min-w-0 bg-[#F3F3F2] rounded-control px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-800">
                   <div className="flex items-center gap-2 truncate">
                     <span className="text-brand font-bold select-none">$</span>
                     <span className="truncate select-all">amethyst pair --qr</span>

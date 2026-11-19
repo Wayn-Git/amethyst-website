@@ -179,10 +179,10 @@ export default function FaqSection() {
                       {isOpen ? (
                         <motion.span
                           layoutId={`indicator-${item.id}`}
-                          className="w-2.5 h-2.5 rounded-[3px] bg-brand shadow-[0_0_8px_rgba(135,63,255,0.4)] block"
+                          className="w-2.5 h-2.5 rounded-indicator bg-brand shadow-[0_0_8px_rgba(135,63,255,0.4)] block"
                         />
                       ) : (
-                        <span className="w-2.5 h-2.5 rounded-[3px] border border-black/30 block group-hover:border-black/60 transition-colors" />
+                        <span className="w-2.5 h-2.5 rounded-indicator border border-black/30 block group-hover:border-black/60 transition-colors" />
                       )}
                     </div>
                   </button>

@@ -211,7 +211,7 @@ export function AgentThoughtEngine() {
       <div className="lg:col-span-5 flex flex-col justify-center">
         {/* Micro Badge */}
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-mono text-micro sm:text-micro uppercase tracking-wider text-brand bg-brand/10 px-3 py-1 rounded-md border border-brand/20 font-semibold inline-flex items-center gap-1.5">
+          <span className="font-mono text-micro sm:text-micro uppercase tracking-wider text-brand bg-brand/10 px-3 py-1 rounded-tag border border-brand/20 font-semibold inline-flex items-center gap-1.5">
             <Brain className="w-3.5 h-3.5" />
             <span>Autonomous Execution</span>
           </span>
@@ -243,13 +243,13 @@ export function AgentThoughtEngine() {
                   key={sc.id}
                   type="button"
                   onClick={() => handleSelectScenario(idx)}
-                  className={`px-3 py-1.5 rounded-xl font-heading text-xs font-semibold tracking-tight transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-control font-heading text-xs font-semibold tracking-tight transition-all cursor-pointer flex items-center gap-1.5 ${
                     isSelected
                       ? 'bg-surface text-white shadow-sm'
                       : 'bg-white hover:bg-neutral-100 text-ink border border-black/[0.08]'
                   }`}
                 >
-                  <span className={`w-1.5 h-1.5 rounded-[2px] ${isSelected ? 'bg-lime' : 'bg-neutral-300'}`} />
+                  <span className={`w-1.5 h-1.5 rounded-indicator ${isSelected ? 'bg-lime' : 'bg-neutral-300'}`} />
                   <span>{sc.label}</span>
                 </button>
               );
@@ -263,7 +263,7 @@ export function AgentThoughtEngine() {
             <button
               type="button"
               onClick={() => setIsPlaying(!isPlaying)}
-              className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-ink flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-control bg-neutral-100 hover:bg-neutral-200 text-ink flex items-center justify-center transition-colors cursor-pointer"
               aria-label={isPlaying ? 'Pause' : 'Play'}
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />}
@@ -271,7 +271,7 @@ export function AgentThoughtEngine() {
             <button
               type="button"
               onClick={handleStepPrev}
-              className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-ink flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-control bg-neutral-100 hover:bg-neutral-200 text-ink flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Previous Step"
             >
               <SkipBack className="w-3.5 h-3.5" />
@@ -279,7 +279,7 @@ export function AgentThoughtEngine() {
             <button
               type="button"
               onClick={handleStepNext}
-              className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-ink flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-control bg-neutral-100 hover:bg-neutral-200 text-ink flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Next Step"
             >
               <SkipForward className="w-3.5 h-3.5" />
@@ -287,7 +287,7 @@ export function AgentThoughtEngine() {
             <button
               type="button"
               onClick={handleReset}
-              className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-ink flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-control bg-neutral-100 hover:bg-neutral-200 text-ink flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Restart Scenario"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -306,7 +306,7 @@ export function AgentThoughtEngine() {
                     setIsPlaying(false);
                     setCurrentStep(i);
                   }}
-                  className={`h-1.5 rounded-[2px] transition-all duration-300 cursor-pointer ${
+                  className={`h-1.5 rounded-indicator transition-all duration-300 cursor-pointer ${
                     currentStep === i ? 'w-4 bg-brand' : 'w-1.5 bg-neutral-200 hover:bg-neutral-400'
                   }`}
                   aria-label={`Jump to step ${i + 1}`}
@@ -325,11 +325,11 @@ export function AgentThoughtEngine() {
         transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
         className="lg:col-span-7"
       >
-        <div className="bg-white rounded-[20px] p-5 sm:p-7 border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.06)] relative overflow-hidden">
+        <div className="bg-white rounded-card p-5 sm:p-7 border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.06)] relative overflow-hidden">
           {/* Card Top Title Bar */}
           <div className="flex items-center justify-between pb-4 border-b border-black/[0.06] mb-5">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-md bg-brand/10 text-brand flex items-center justify-center">
+              <div className="w-6 h-6 rounded-tag bg-brand/10 text-brand flex items-center justify-center">
                 <Workflow className="w-3.5 h-3.5" />
               </div>
               <div>
@@ -342,8 +342,8 @@ export function AgentThoughtEngine() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md border border-emerald-200/60 font-mono text-micro">
-              <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-500 animate-pulse" />
+            <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-tag border border-emerald-200/60 font-mono text-micro">
+              <span className="w-1.5 h-1.5 rounded-indicator bg-emerald-500 animate-pulse" />
               <span>Live Tool Trace</span>
             </div>
           </div>
@@ -372,7 +372,7 @@ export function AgentThoughtEngine() {
                   layout
                   transition={{ duration: 0.25 }}
                   onClick={() => setExpandedStep(isExpanded ? null : idx)}
-                  className={`rounded-xl p-3.5 border transition-all cursor-pointer ${cardBorder} ${
+                  className={`rounded-control p-3.5 border transition-all cursor-pointer ${cardBorder} ${
                     isCurrent
                       ? 'ring-2 ring-brand/30 shadow-xs'
                       : isPassed
@@ -459,7 +459,7 @@ export function AgentPillarsGrid() {
     <div className="w-full flex flex-col items-center">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand/10 border border-brand/20 text-brand text-micro sm:text-micro font-mono font-semibold uppercase tracking-wider mb-3">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-tag bg-brand/10 border border-brand/20 text-brand text-micro sm:text-micro font-mono font-semibold uppercase tracking-wider mb-3">
           <Layers className="w-3.5 h-3.5" />
           <InViewTitle text="Core Agent Capabilities" variant="tracking" as="span" />
         </div>
@@ -483,12 +483,12 @@ export function AgentPillarsGrid() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-white rounded-[20px] p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform"
+          className="bg-white rounded-card p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform"
         >
           {/* Visual Interactive Sandbox */}
-          <div className="bg-[#FAFBF9] rounded-xl p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
+          <div className="bg-[#FAFBF9] rounded-control p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
             {/* Ambient subtle glow */}
-            <div className="absolute -top-12 -right-12 w-32 h-32 bg-purple-200/40 rounded-full blur-2xl pointer-events-none" />
+            <div className="absolute -top-12 -right-12 w-32 h-32 bg-purple-200/40 rounded-indicator blur-2xl pointer-events-none" />
 
             <div className="flex items-center justify-between text-micro font-mono text-neutral-400 mb-2">
               <span className="flex items-center gap-1">
@@ -516,7 +516,7 @@ export function AgentPillarsGrid() {
                   initial={{ opacity: 0, y: 6, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.96 }}
-                  className="bg-white rounded-xl p-3 shadow-lg border border-black/[0.08] mt-3 relative z-10"
+                  className="bg-white rounded-control p-3 shadow-lg border border-black/[0.08] mt-3 relative z-10"
                 >
                   <div className="flex items-center gap-1.5 text-micro font-mono font-semibold text-brand mb-1">
                     <Search className="w-3 h-3" />
@@ -547,10 +547,10 @@ export function AgentPillarsGrid() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-white rounded-[20px] p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform"
+          className="bg-white rounded-card p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform"
         >
           {/* Visual Interactive Sandbox */}
-          <div className="bg-[#FAFBF9] rounded-xl p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
+          <div className="bg-[#FAFBF9] rounded-control p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
             <div className="flex items-center justify-between mb-2">
               <span className="font-mono text-micro text-neutral-400 flex items-center gap-1">
                 <Database className="w-3 h-3 text-brand" />
@@ -577,7 +577,7 @@ export function AgentPillarsGrid() {
             {/* Chat & Synthesis Bubble */}
             <div className="bg-white rounded-lg p-2.5 border border-black/[0.06] shadow-xs">
               <div className="flex items-center gap-1.5 text-micro font-semibold text-ink">
-                <div className="w-4 h-4 rounded-full bg-surface text-white flex items-center justify-center text-micro">
+                <div className="w-4 h-4 rounded-indicator bg-surface text-white flex items-center justify-center text-micro">
                   A
                 </div>
                 <span>Prepping 1:1 with Cyrus</span>
@@ -607,10 +607,10 @@ export function AgentPillarsGrid() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-white rounded-[20px] p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform"
+          className="bg-white rounded-card p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform"
         >
           {/* Visual Interactive Sandbox */}
-          <div className="bg-[#FAFBF9] rounded-xl p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
+          <div className="bg-[#FAFBF9] rounded-control p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
             <div className="flex items-center justify-between text-micro font-mono text-neutral-400 mb-2">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3 text-emerald-600" />
@@ -704,16 +704,16 @@ export function AgentWorkspaceStage() {
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-6xl mx-auto rounded-[20px] sm:rounded-[24px] overflow-hidden border border-black/[0.12] shadow-[0_24px_70px_-12px_rgba(0,0,0,0.18)] bg-obsidian relative"
+        className="w-full max-w-6xl mx-auto rounded-card sm:rounded-card overflow-hidden border border-black/[0.12] shadow-[0_24px_70px_-12px_rgba(0,0,0,0.18)] bg-obsidian relative"
       >
         
         {/* macOS Desktop Top Title Bar */}
         <div className="h-10 bg-surface px-4 flex items-center justify-between border-b border-white/[0.08] select-none">
           {/* Traffic Light Buttons */}
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E]/50" />
-            <span className="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]/50" />
-            <span className="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29]/50" />
+            <span className="w-3 h-3 rounded-indicator bg-[#FF5F56] border border-[#E0443E]/50" />
+            <span className="w-3 h-3 rounded-indicator bg-[#FFBD2E] border border-[#DEA123]/50" />
+            <span className="w-3 h-3 rounded-indicator bg-[#27C93F] border border-[#1AAB29]/50" />
           </div>
 
           {/* Centered Window Title */}
@@ -742,7 +742,7 @@ export function AgentWorkspaceStage() {
           }`} />
 
           {/* Flanking Floating Mini Tool Window 1: Terminal (Top Left) */}
-          <div className="hidden lg:block absolute top-8 left-8 w-56 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 p-3 shadow-2xl font-mono text-micro text-white/80 pointer-events-none">
+          <div className="hidden lg:block absolute top-8 left-8 w-56 rounded-control bg-black/60 backdrop-blur-md border border-white/10 p-3 shadow-2xl font-mono text-micro text-white/80 pointer-events-none">
             <div className="flex items-center gap-1.5 text-white/40 mb-2 border-b border-white/10 pb-1">
               <Terminal className="w-3 h-3" />
               <span>terminal — zsh</span>
@@ -753,7 +753,7 @@ export function AgentWorkspaceStage() {
           </div>
 
           {/* Flanking Floating Mini Tool Window 2: Task Kanban (Top Right) */}
-          <div className="hidden lg:block absolute top-8 right-8 w-56 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 p-3 shadow-2xl font-mono text-micro text-white/80 pointer-events-none">
+          <div className="hidden lg:block absolute top-8 right-8 w-56 rounded-control bg-black/60 backdrop-blur-md border border-white/10 p-3 shadow-2xl font-mono text-micro text-white/80 pointer-events-none">
             <div className="flex items-center justify-between text-white/40 mb-2 border-b border-white/10 pb-1">
               <span>Task Board</span>
               <span className="text-emerald-400">3 Done</span>
@@ -769,28 +769,28 @@ export function AgentWorkspaceStage() {
           </div>
 
           {/* Centerpiece 16:9 Video Player Container */}
-          <div className="relative z-10 w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black/80 aspect-video flex flex-col justify-between group">
+          <div className="relative z-10 w-full max-w-3xl rounded-card overflow-hidden shadow-2xl border border-white/15 bg-black/80 aspect-video flex flex-col justify-between group">
             
             {/* Elegant Skeleton Grey Workspace Canvas */}
             <div className="absolute inset-0 bg-[#0B0F19] p-4 sm:p-6 flex flex-col justify-between overflow-hidden select-none">
               {/* Skeleton Top Window Header */}
               <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-2">
                 <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-white/20 animate-pulse" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-white/15 animate-pulse" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-white/15 animate-pulse" />
-                  <div className="h-3 w-28 bg-white/15 rounded-md ml-2 animate-pulse" />
+                  <div className="w-2.5 h-2.5 rounded-indicator bg-white/20 animate-pulse" />
+                  <div className="w-2.5 h-2.5 rounded-indicator bg-white/15 animate-pulse" />
+                  <div className="w-2.5 h-2.5 rounded-indicator bg-white/15 animate-pulse" />
+                  <div className="h-3 w-28 bg-white/15 rounded-tag ml-2 animate-pulse" />
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="h-3 w-16 bg-white/10 rounded-md animate-pulse" />
-                  <div className="h-3 w-20 bg-white/15 rounded-full animate-pulse" />
+                  <div className="h-3 w-16 bg-white/10 rounded-tag animate-pulse" />
+                  <div className="h-3 w-20 bg-white/15 rounded-indicator animate-pulse" />
                 </div>
               </div>
 
               {/* Skeleton Multi-Column Workspace Layout */}
               <div className="flex-1 grid grid-cols-12 gap-3 min-h-0">
                 {/* Left Mini Sidebar Skeleton */}
-                <div className="col-span-3 hidden sm:flex flex-col gap-2 p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                <div className="col-span-3 hidden sm:flex flex-col gap-2 p-2.5 rounded-control bg-white/[0.03] border border-white/[0.06]">
                   <div className="h-2.5 w-16 bg-white/20 rounded animate-pulse" />
                   <div className="h-2 w-full bg-white/10 rounded animate-pulse mt-1" />
                   <div className="h-2 w-4/5 bg-white/10 rounded animate-pulse" />
@@ -802,7 +802,7 @@ export function AgentWorkspaceStage() {
                 </div>
 
                 {/* Center Editor / Execution Buffer Skeleton */}
-                <div className="col-span-12 sm:col-span-6 flex flex-col gap-2 p-3 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+                <div className="col-span-12 sm:col-span-6 flex flex-col gap-2 p-3 rounded-control bg-white/[0.04] border border-white/[0.08]">
                   <div className="flex items-center justify-between border-b border-white/[0.06] pb-1.5">
                     <div className="h-2.5 w-24 bg-white/20 rounded animate-pulse" />
                     <div className="h-2 w-12 bg-brand/40 rounded animate-pulse" />
@@ -815,13 +815,13 @@ export function AgentWorkspaceStage() {
                     <div className="h-2 w-4/5 bg-white/10 rounded animate-pulse" />
                   </div>
                   <div className="mt-auto p-2 rounded-lg bg-black/40 border border-white/[0.06] flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-chrome-green/80 animate-ping" />
+                    <div className="w-2 h-2 rounded-indicator bg-chrome-green/80 animate-ping" />
                     <div className="h-2 w-32 bg-white/20 rounded animate-pulse" />
                   </div>
                 </div>
 
                 {/* Right Inspector / Vault Panel Skeleton */}
-                <div className="col-span-3 hidden sm:flex flex-col gap-2 p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                <div className="col-span-3 hidden sm:flex flex-col gap-2 p-2.5 rounded-control bg-white/[0.03] border border-white/[0.06]">
                   <div className="h-2.5 w-20 bg-white/20 rounded animate-pulse" />
                   <div className="h-10 w-full rounded-lg bg-white/[0.04] border border-white/[0.06] p-1.5 flex flex-col justify-between">
                     <div className="h-1.5 w-12 bg-white/20 rounded" />
@@ -842,7 +842,7 @@ export function AgentWorkspaceStage() {
                 <button
                   type="button"
                   onClick={handlePlayToggle}
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-lime hover:bg-[#c6e667] text-ink flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_35px_rgba(213,242,120,0.45)] cursor-pointer pointer-events-auto"
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-card bg-lime hover:bg-[#c6e667] text-ink flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_35px_rgba(213,242,120,0.45)] cursor-pointer pointer-events-auto"
                   aria-label={isPlaying ? 'Pause Demo Video' : 'Play Demo Video'}
                 >
                   {isPlaying ? (
@@ -851,7 +851,7 @@ export function AgentWorkspaceStage() {
                     <Play className="w-6 h-6 ml-0.5 fill-current" />
                   )}
                 </button>
-                <span className="font-mono text-micro text-white/80 tracking-wide mt-3 drop-shadow bg-black/60 px-3 py-1 rounded-md border border-white/10 backdrop-blur-sm">
+                <span className="font-mono text-micro text-white/80 tracking-wide mt-3 drop-shadow bg-black/60 px-3 py-1 rounded-tag border border-white/10 backdrop-blur-sm">
                   {isPlaying ? 'Active Sandbox Live' : 'Click to Preview Amethyst Workspace'}
                 </span>
               </div>
@@ -859,10 +859,10 @@ export function AgentWorkspaceStage() {
 
             {/* Top Video Header Tag */}
             <div className="relative z-10 p-3 sm:p-4 flex items-center justify-between text-white/70 font-mono text-micro">
-              <span className="bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
+              <span className="bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-tag border border-white/10">
                 Amethyst OS 1.0 Demo
               </span>
-              <span className="bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 text-emerald-400">
+              <span className="bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-tag border border-white/10 text-emerald-400">
                 4K 60FPS
               </span>
             </div>

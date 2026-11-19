@@ -12,7 +12,7 @@ export default function LiveDemoSection() {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Heading & Subtext */}
         <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-medium tracking-widest uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-tag bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-medium tracking-widest uppercase mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             <span>LOCAL RUNTIME CHECKPOINT</span>
           </div>
@@ -50,7 +50,7 @@ export default function LiveDemoSection() {
           viewport={SCROLL_VIEWPORT}
           whileHover={{ y: -4 }}
           transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-          className="relative max-w-5xl mx-auto rounded-[20px] bg-white border border-black/[0.08] shadow-[0_12px_40px_rgba(18,22,33,0.04)] overflow-hidden select-none"
+          className="relative max-w-5xl mx-auto rounded-card bg-white border border-black/[0.08] shadow-[0_12px_40px_rgba(18,22,33,0.04)] overflow-hidden select-none"
         >
           {/* Subtle Ambient Shimmer */}
           <div className="absolute inset-0 pointer-events-none shimmer-effect opacity-35 z-10" />
@@ -59,14 +59,14 @@ export default function LiveDemoSection() {
           <div className="h-11 px-5 bg-neutral-50/90 border-b border-black/[0.06] flex items-center justify-between">
             {/* 3 Grey Window Controls */}
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-[3px] bg-chrome-red/80" />
-              <span className="w-2.5 h-2.5 rounded-[3px] bg-chrome-yellow/80" />
-              <span className="w-2.5 h-2.5 rounded-[3px] bg-chrome-green/80" />
+              <span className="w-2.5 h-2.5 rounded-indicator bg-chrome-red/80" />
+              <span className="w-2.5 h-2.5 rounded-indicator bg-chrome-yellow/80" />
+              <span className="w-2.5 h-2.5 rounded-indicator bg-chrome-green/80" />
             </div>
 
             {/* Centered URL Bar with Live Status */}
-            <div className="h-6 px-4 rounded-md bg-white border border-black/[0.06] flex items-center gap-2 font-mono text-micro text-neutral-600 shadow-2xs">
-              <span className="w-2 h-2 rounded-[2px] bg-emerald-500" />
+            <div className="h-6 px-4 rounded-tag bg-white border border-black/[0.06] flex items-center gap-2 font-mono text-micro text-neutral-600 shadow-2xs">
+              <span className="w-2 h-2 rounded-indicator bg-emerald-500" />
               <span>amethyst://workspace · local sandbox</span>
             </div>
 
@@ -82,7 +82,7 @@ export default function LiveDemoSection() {
             {/* 1. Header Row */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-black/[0.06]">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-brand/10 border border-brand/20 flex items-center justify-center text-brand shrink-0">
+                <div className="w-12 h-12 rounded-control bg-brand/10 border border-brand/20 flex items-center justify-center text-brand shrink-0">
                   <Terminal className="w-6 h-6 stroke-[2]" />
                 </div>
                 <div>
@@ -95,8 +95,8 @@ export default function LiveDemoSection() {
                 </div>
               </div>
               
-              <div className="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-xs font-medium flex items-center gap-2">
-                <span className="w-2 h-2 rounded-[2px] bg-emerald-500" />
+              <div className="px-3.5 py-1.5 rounded-control bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-xs font-medium flex items-center gap-2">
+                <span className="w-2 h-2 rounded-indicator bg-emerald-500" />
                 <span>Deterministic Safety Gate: Armed</span>
               </div>
             </div>
@@ -125,9 +125,9 @@ export default function LiveDemoSection() {
                   whileHover={{ y: -3 }}
                   transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                   whileTap={{ scale: 0.98 }}
-                  className="rounded-xl border border-black/[0.06] hover:border-black/15 bg-neutral-50/80 p-5 space-y-3 hover:bg-white transition-colors duration-200 cursor-pointer shadow-2xs"
+                  className="rounded-control border border-black/[0.06] hover:border-black/15 bg-neutral-50/80 p-5 space-y-3 hover:bg-white transition-colors duration-200 cursor-pointer shadow-2xs"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-white border border-black/[0.05] flex items-center justify-center shadow-2xs">
+                  <div className="w-9 h-9 rounded-control bg-white border border-black/[0.05] flex items-center justify-center shadow-2xs">
                     {card.icon}
                   </div>
                   <h5 className="font-heading font-semibold text-sm text-ink">
@@ -153,10 +153,10 @@ export default function LiveDemoSection() {
                   <motion.div
                     key={idx}
                     whileHover={{ x: 4, transition: { duration: 0.15 } }}
-                    className="p-3 rounded-xl bg-neutral-50/90 border border-black/[0.04] flex items-center justify-between font-mono text-xs cursor-pointer hover:bg-neutral-100 transition-colors"
+                    className="p-3 rounded-control bg-neutral-50/90 border border-black/[0.04] flex items-center justify-between font-mono text-xs cursor-pointer hover:bg-neutral-100 transition-colors"
                   >
                     <span className="truncate text-neutral-700">{item.name}</span>
-                    <span className={`text-micro px-2 py-0.5 rounded-md font-semibold ${item.color}`}>
+                    <span className={`text-micro px-2 py-0.5 rounded-tag font-semibold ${item.color}`}>
                       {item.status}
                     </span>
                   </motion.div>
@@ -164,7 +164,7 @@ export default function LiveDemoSection() {
               </div>
 
               {/* Right Content Area: Terminal Stream */}
-              <div className="flex-1 rounded-2xl bg-obsidian text-white p-5 font-mono text-xs space-y-3 border border-white/10 shadow-inner">
+              <div className="flex-1 rounded-card bg-obsidian text-white p-5 font-mono text-xs space-y-3 border border-white/10 shadow-inner">
                 <div className="flex items-center justify-between pb-2 border-b border-white/10 text-neutral-400 text-micro">
                   <span>AMETHYST RUNTIME LOG</span>
                   <span className="text-emerald-400">0s LATENCY</span>
@@ -179,7 +179,7 @@ export default function LiveDemoSection() {
                     <span className="text-cyan-400">➜</span>
                     <span>Running 3 worker agents across local GPU cores</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-brand-tint text-micro leading-relaxed">
+                  <div className="p-3 rounded-control bg-white/5 border border-white/10 text-brand-tint text-micro leading-relaxed">
                     [TASK] Executed deterministic state transition without cloud telemetry egress.
                   </div>
                 </div>

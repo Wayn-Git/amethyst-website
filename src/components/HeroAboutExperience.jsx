@@ -166,7 +166,7 @@ export default function HeroAboutExperience({
               scale: heroCardScale,
               y: heroCardY,
             }}
-            className="absolute inset-4 sm:inset-6 md:inset-8 rounded-[48px] bg-[radial-gradient(ellipse_at_center,rgba(155,48,255,0.5),rgba(135,63,255,0.25)_45%,transparent_72%)] pointer-events-none blur-3xl -z-10 will-change-transform"
+            className="absolute inset-4 sm:inset-6 md:inset-8 rounded-card bg-[radial-gradient(ellipse_at_center,rgba(155,48,255,0.5),rgba(135,63,255,0.25)_45%,transparent_72%)] pointer-events-none blur-3xl -z-10 will-change-transform"
           />
 
           <motion.div

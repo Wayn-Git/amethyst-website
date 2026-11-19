@@ -39,16 +39,16 @@ const cardVariants = {
 // Modern Grey Skeleton 1: Autonomous Agent Daemon Runtime Wireframe
 function AgentRuntimeWireframe() {
   return (
-    <div className="w-full h-48 bg-neutral-100/80 rounded-xl p-4 flex flex-col justify-between border border-black/[0.06] relative overflow-hidden select-none">
+    <div className="w-full h-48 bg-neutral-100/80 rounded-control p-4 flex flex-col justify-between border border-black/[0.06] relative overflow-hidden select-none">
       {/* Header bar */}
       <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-[3px] bg-chrome-red/80" />
-          <span className="w-2.5 h-2.5 rounded-[3px] bg-chrome-yellow/80" />
-          <span className="w-2.5 h-2.5 rounded-[3px] bg-chrome-green/80" />
+          <span className="w-2.5 h-2.5 rounded-indicator bg-chrome-red/80" />
+          <span className="w-2.5 h-2.5 rounded-indicator bg-chrome-yellow/80" />
+          <span className="w-2.5 h-2.5 rounded-indicator bg-chrome-green/80" />
         </div>
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-500" />
+          <span className="w-1.5 h-1.5 rounded-indicator bg-emerald-500" />
           <span className="font-mono text-micro text-neutral-500 uppercase tracking-wider">amethystd · active</span>
         </div>
       </div>
@@ -63,8 +63,8 @@ function AgentRuntimeWireframe() {
           <span className="text-emerald-600 font-semibold text-micro">60 FPS</span>
         </div>
 
-        <div className="w-full bg-neutral-200/80 h-1.5 rounded-[2px] overflow-hidden">
-          <div className="h-full bg-brand w-[84%] rounded-[2px]" />
+        <div className="w-full bg-neutral-200/80 h-1.5 rounded-indicator overflow-hidden">
+          <div className="h-full bg-brand w-[84%] rounded-indicator" />
         </div>
 
         <div className="flex items-center justify-between text-micro text-neutral-400">
@@ -88,7 +88,7 @@ function AgentRuntimeWireframe() {
 // Modern Grey Skeleton 2: Unified Local Event Bus Wireframe (127.0.0.1)
 function LocalHarnessWireframe() {
   return (
-    <div className="w-full h-48 bg-neutral-100/80 rounded-xl p-4 flex flex-col justify-between border border-black/[0.06] relative overflow-hidden select-none">
+    <div className="w-full h-48 bg-neutral-100/80 rounded-control p-4 flex flex-col justify-between border border-black/[0.06] relative overflow-hidden select-none">
       {/* Header bar */}
       <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
         <span className="font-mono text-micro font-semibold text-neutral-700">127.0.0.1 · LOCAL BUS</span>
@@ -106,7 +106,7 @@ function LocalHarnessWireframe() {
             key={i}
             className="p-3 rounded-lg bg-white/95 border border-black/[0.06] flex flex-col items-center text-center shadow-2xs"
           >
-            <div className="w-6 h-6 rounded-md bg-neutral-100 flex items-center justify-center mb-1.5">
+            <div className="w-6 h-6 rounded-tag bg-neutral-100 flex items-center justify-center mb-1.5">
               <Cpu className="w-3.5 h-3.5 text-neutral-700" />
             </div>
             <span className="font-mono text-micro text-neutral-800 font-medium">{node.label}</span>
@@ -130,7 +130,7 @@ function LocalHarnessWireframe() {
 // Modern Grey Skeleton 3: Air-Gapped Local Storage Partition Wireframe
 function StorageVaultWireframe() {
   return (
-    <div className="w-full h-48 bg-neutral-100/80 rounded-xl p-4 flex flex-col justify-between border border-black/[0.06] relative overflow-hidden select-none">
+    <div className="w-full h-48 bg-neutral-100/80 rounded-control p-4 flex flex-col justify-between border border-black/[0.06] relative overflow-hidden select-none">
       {/* Header bar */}
       <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
         <div className="flex items-center gap-2">
@@ -144,7 +144,7 @@ function StorageVaultWireframe() {
       <div className="space-y-2 py-1 font-mono text-micro">
         <div className="flex items-center justify-between p-2 rounded-lg bg-white/95 border border-black/[0.04] shadow-2xs">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-500" />
+            <span className="w-1.5 h-1.5 rounded-indicator bg-emerald-500" />
             <span className="text-neutral-700 text-xs">sqlite-vec vector index</span>
           </div>
           <span className="text-neutral-400 text-micro">LOCAL SSD</span>
@@ -152,7 +152,7 @@ function StorageVaultWireframe() {
 
         <div className="flex items-center justify-between p-2 rounded-lg bg-white/95 border border-black/[0.04] shadow-2xs">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-[2px] bg-brand" />
+            <span className="w-1.5 h-1.5 rounded-indicator bg-brand" />
             <span className="text-neutral-700 text-xs">OS Keychain API keys</span>
           </div>
           <span className="text-neutral-400 text-micro">ENCRYPTED</span>
@@ -207,7 +207,7 @@ export default function HowItWorksSection() {
           transition={{ duration: 0.7, ease: motionTokens.ease.enter }}
           className="mb-14 sm:mb-18 text-center max-w-3xl mx-auto transform-gpu"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-medium tracking-widest uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-tag bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-medium tracking-widest uppercase mb-3">
             <span>DETERMINISTIC CONTROL</span>
           </div>
           <h2 className="font-heading font-medium text-3xl sm:text-5xl tracking-tight text-ink mb-4">
@@ -233,7 +233,7 @@ export default function HowItWorksSection() {
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               whileTap={{ scale: 0.98 }}
-              className="flex flex-col group p-6 sm:p-7 rounded-[20px] bg-white border border-black/[0.06] hover:border-black/15 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] cursor-pointer transition-colors duration-200"
+              className="flex flex-col group p-6 sm:p-7 rounded-card bg-white border border-black/[0.06] hover:border-black/15 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] cursor-pointer transition-colors duration-200"
             >
               {/* Wireframe Stage */}
               <div className="w-full mb-6">
@@ -242,7 +242,7 @@ export default function HowItWorksSection() {
 
               {/* Title with Icon */}
               <div className="flex items-center gap-3 mb-2.5">
-                <span className="p-2 rounded-xl bg-brand/10 shrink-0">
+                <span className="p-2 rounded-control bg-brand/10 shrink-0">
                   {card.icon}
                 </span>
                 <h3 className="font-heading font-semibold text-lg text-ink tracking-tight">

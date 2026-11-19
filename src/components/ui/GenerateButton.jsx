@@ -24,7 +24,7 @@ export function GenerateButton({
       onClick={handleClick}
       className={cn(
         'group relative inline-flex items-center justify-center gap-3',
-        'px-8 py-4 rounded-full font-mono text-xs sm:text-sm font-semibold tracking-wider uppercase select-none cursor-pointer',
+        'px-8 py-4 rounded-control font-mono text-xs sm:text-sm font-semibold tracking-wider uppercase select-none cursor-pointer',
         'bg-surface text-white border border-white/10 shadow-[0_12px_40px_-12px_rgba(135,63,255,0.45)]',
         'hover:border-brand/50 hover:shadow-[0_16px_50px_-8px_rgba(135,63,255,0.7)]',
         'active:scale-[0.97] transition-all duration-300 ease-out overflow-hidden',

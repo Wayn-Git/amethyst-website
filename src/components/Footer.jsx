@@ -23,7 +23,7 @@ export default function Footer({ onNavigateHome, onNavigateDownload }) {
   };
 
   return (
-    <footer className="w-full bg-obsidian text-white overflow-hidden relative shadow-[0_-30px_90px_rgba(0,0,0,0.4)] min-h-[780px] sm:min-h-[880px] lg:min-h-[960px] pt-32 sm:pt-40 md:pt-48 px-6 sm:px-12 lg:px-20 pb-12 sm:pb-16 isolate relative z-10 mb-0 flex flex-col justify-between rounded-t-[40px] sm:rounded-t-[56px] lg:rounded-t-[64px] rounded-b-none border-t border-white/10 [transform:translateZ(0)]">
+    <footer className="w-full bg-obsidian text-white overflow-hidden relative shadow-[0_-30px_90px_rgba(0,0,0,0.4)] min-h-[780px] sm:min-h-[880px] lg:min-h-[960px] pt-32 sm:pt-40 md:pt-48 px-6 sm:px-12 lg:px-20 pb-12 sm:pb-16 isolate relative z-10 mb-0 flex flex-col justify-between rounded-t-footer-top rounded-b-none border-t border-white/10 [transform:translateZ(0)]">
       {/* Night Sky Video Background spanning 100% of the entire page width */}
       <video
         src="/background/Night sky (1).mp4"
@@ -31,7 +31,7 @@ export default function Footer({ onNavigateHome, onNavigateDownload }) {
         loop
         muted
         playsInline
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none opacity-80 rounded-t-[40px] sm:rounded-t-[56px] lg:rounded-t-[64px] rounded-b-none"
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none opacity-80 rounded-t-footer-top rounded-b-none"
       />
 
       {/* Cinematic Atmospheric Vignettes & Deep Purple Glow */}
@@ -177,7 +177,7 @@ export default function Footer({ onNavigateHome, onNavigateDownload }) {
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 aria-label="Scroll to top"
-                className="w-11 h-11 rounded-xl border border-white/20 bg-white/10 text-white flex items-center justify-center transition-all cursor-pointer shadow-lg"
+                className="w-11 h-11 rounded-control border border-white/20 bg-white/10 text-white flex items-center justify-center transition-all cursor-pointer shadow-lg"
               >
                 <ArrowUp className="w-4 h-4 stroke-[2.2]" />
               </motion.button>

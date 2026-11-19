@@ -33,7 +33,7 @@ const fontClassRegex = /\bfont-(heading|body|mono|sans|serif|montserrat|inter)\b
 const standardSizeRegex = /\btext-(xs|sm|base|lg|xl|2xl|3xl|4xl|5xl|6xl|7xl|8xl|9xl)\b/g;
 const arbitrarySizeRegex = /\btext-\[([^\]]+)\]/g;
 const hexRegex = /#([0-9a-fA-F]{3,8})\b/g;
-const radiusRegex = /\brounded(-[a-z0-9_\[\]\/\.\-]+)?\b/g;
+const radiusRegex = /\brounded(?:-[a-z0-9_.\-]+|-(?:[a-z]+-)?\[[^\]]+\])?/g;
 
 for (const file of files) {
   const content = fs.readFileSync(file, 'utf8');
@@ -71,6 +71,8 @@ for (const file of files) {
     radii.set(r, (radii.get(r) || 0) + 1);
     if (r === 'rounded-full') {
       roundedFullUsages.push(rel);
+    } else if (r === 'rounded-[inherit]') {
+      // Standard CSS property inheritance
     } else if (r.startsWith('rounded-[') || r.startsWith('rounded-t-[') || r.startsWith('rounded-b-[') || r.startsWith('rounded-l-[') || r.startsWith('rounded-r-[')) {
       arbitraryRadii.set(r, (arbitraryRadii.get(r) || 0) + 1);
     }

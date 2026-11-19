@@ -160,7 +160,7 @@ export default function Navbar({
             damping: 24,
             mass: 0.85,
           }}
-          className="pointer-events-auto bg-canvas rounded-[24px] border border-black/[0.08] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] overflow-hidden"
+          className="pointer-events-auto bg-canvas rounded-card border border-black/[0.08] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] overflow-hidden"
         >
           {/* TOP BAR ROW: Logo, Product Name, Hamburger / Close Button */}
           <div
@@ -237,7 +237,7 @@ export default function Navbar({
                 aria-expanded={isOpen}
                 className="group relative h-[60px] w-[60px] -mr-2 cursor-pointer flex items-center justify-center select-none"
               >
-                <div className="absolute inset-0 m-2.5 flex items-center justify-center rounded-xl transition-colors duration-200 group-hover:bg-black/5" />
+                <div className="absolute inset-0 m-2.5 flex items-center justify-center rounded-control transition-colors duration-200 group-hover:bg-black/5" />
                 <motion.span
                   initial={isPreOpened ? { rotate: 45, y: 0 } : { rotate: 0, y: -4.5 }}
                   animate={
@@ -246,7 +246,7 @@ export default function Navbar({
                       : { rotate: 0, y: -4.5 }
                   }
                   transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                  className="absolute h-[1.8px] w-[19px] rounded-full bg-surface"
+                  className="absolute h-[1.8px] w-[19px] rounded-indicator bg-surface"
                 />
                 <motion.span
                   initial={isPreOpened ? { rotate: -45, y: 0 } : { rotate: 0, y: 4.5 }}
@@ -256,7 +256,7 @@ export default function Navbar({
                       : { rotate: 0, y: 4.5 }
                   }
                   transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                  className="absolute h-[1.8px] w-[19px] rounded-full bg-surface"
+                  className="absolute h-[1.8px] w-[19px] rounded-indicator bg-surface"
                 />
               </button>
             </motion.div>
@@ -297,7 +297,7 @@ export default function Navbar({
                     >
                       {item.label}
                       {isActive && (
-                        <span className="w-2 h-2 rounded-[2px] bg-brand shrink-0" />
+                        <span className="w-2 h-2 rounded-indicator bg-brand shrink-0" />
                       )}
                     </a>
                   );
@@ -306,18 +306,18 @@ export default function Navbar({
 
               {/* Right Column: Architectural Grey Desktop App Skeleton */}
               <div className="md:col-span-7">
-                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-xs bg-white border border-black/[0.08] flex flex-col justify-between p-4 select-none">
+                <div className="relative w-full aspect-[16/10] rounded-card overflow-hidden shadow-xs bg-white border border-black/[0.08] flex flex-col justify-between p-4 select-none">
                   {/* Subtle Shimmer */}
                   <div className="absolute inset-0 pointer-events-none shimmer-effect opacity-35 z-10" />
 
                   {/* Window Title Bar Skeleton */}
                   <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
                     <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-[3px] bg-neutral-300" />
-                      <span className="w-2.5 h-2.5 rounded-[3px] bg-neutral-300" />
-                      <span className="w-2.5 h-2.5 rounded-[3px] bg-neutral-300" />
+                      <span className="w-2.5 h-2.5 rounded-indicator bg-neutral-300" />
+                      <span className="w-2.5 h-2.5 rounded-indicator bg-neutral-300" />
+                      <span className="w-2.5 h-2.5 rounded-indicator bg-neutral-300" />
                     </div>
-                    <div className="h-4 w-28 sm:w-36 rounded-md bg-neutral-200 border border-black/[0.03]" />
+                    <div className="h-4 w-28 sm:w-36 rounded-tag bg-neutral-200 border border-black/[0.03]" />
                     <div className="h-4 w-10 rounded bg-neutral-200" />
                   </div>
 
@@ -331,7 +331,7 @@ export default function Navbar({
                     </div>
 
                     {/* Right Main Viewport */}
-                    <div className="col-span-8 p-3 rounded-xl bg-neutral-50 border border-black/[0.04] space-y-2">
+                    <div className="col-span-8 p-3 rounded-control bg-neutral-50 border border-black/[0.04] space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="h-3 w-24 rounded bg-neutral-300" />
                         <div className="h-5 w-12 rounded bg-neutral-200" />
@@ -364,7 +364,7 @@ export default function Navbar({
                 className="flex items-center gap-2 hover:text-brand transition-colors cursor-pointer group"
               >
                 <span className="uppercase text-ink group-hover:text-brand transition-colors">BETA APPLICATION</span>
-                <span className="w-2 h-2 rounded-[3px] bg-brand shadow-[0_0_8px_rgba(135,63,255,0.45)] inline-block shrink-0 group-hover:scale-110 transition-transform" />
+                <span className="w-2 h-2 rounded-indicator bg-brand shadow-[0_0_8px_rgba(135,63,255,0.45)] inline-block shrink-0 group-hover:scale-110 transition-transform" />
               </a>
             </div>
           </motion.div>

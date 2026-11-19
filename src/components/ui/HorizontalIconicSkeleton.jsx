@@ -12,7 +12,7 @@ export default function HorizontalIconicSkeleton({
 }) {
   return (
     <div
-      className={`relative w-full ${aspectRatio} rounded-2xl overflow-hidden bg-[#181920] border border-white/[0.12] shadow-[0_8px_24px_rgba(0,0,0,0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)] flex flex-col justify-between p-3.5 sm:p-4 select-none group transition-all duration-300 hover:border-white/20 ${className}`}
+      className={`relative w-full ${aspectRatio} rounded-card overflow-hidden bg-[#181920] border border-white/[0.12] shadow-[0_8px_24px_rgba(0,0,0,0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)] flex flex-col justify-between p-3.5 sm:p-4 select-none group transition-all duration-300 hover:border-white/20 ${className}`}
       style={{
         backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px)',
         backgroundSize: '16px 16px',
@@ -43,9 +43,9 @@ export default function HorizontalIconicSkeleton({
         <div className="flex items-center gap-2.5">
           {/* macOS Style Traffic Dots */}
           <div className="flex items-center gap-1.5 mr-1">
-            <span className="w-2 h-2 rounded-full bg-white/20 border border-white/10" />
-            <span className="w-2 h-2 rounded-full bg-white/15 border border-white/10" />
-            <span className="w-2 h-2 rounded-full bg-white/15 border border-white/10" />
+            <span className="w-2 h-2 rounded-indicator bg-white/20 border border-white/10" />
+            <span className="w-2 h-2 rounded-indicator bg-white/15 border border-white/10" />
+            <span className="w-2 h-2 rounded-indicator bg-white/15 border border-white/10" />
           </div>
 
           <div className="w-6 h-6 rounded-lg bg-white/[0.08] border border-white/10 flex items-center justify-center text-white/80 shadow-xs">
@@ -57,8 +57,8 @@ export default function HorizontalIconicSkeleton({
         </div>
 
         {badge && (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-micro font-mono uppercase tracking-widest text-lime">
-            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-tag bg-white/[0.06] border border-white/10 text-micro font-mono uppercase tracking-widest text-lime">
+            <span className="w-1.5 h-1.5 rounded-indicator bg-lime animate-pulse" />
             <span>{badge}</span>
           </span>
         )}
@@ -72,16 +72,16 @@ export default function HorizontalIconicSkeleton({
           <div className="w-full space-y-2.5 px-2">
             {/* Visual Placeholder Wireframe Bars */}
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0 shadow-inner">
+              <div className="w-12 h-12 rounded-control bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0 shadow-inner">
                 <Layers className="w-5 h-5 text-white/40" />
               </div>
               <div className="flex-1 space-y-2">
-                <div className="h-3 w-4/5 rounded-md bg-white/15" />
-                <div className="h-2 w-3/5 rounded-md bg-white/10" />
+                <div className="h-3 w-4/5 rounded-tag bg-white/15" />
+                <div className="h-2 w-3/5 rounded-tag bg-white/10" />
                 <div className="flex items-center gap-1.5 pt-0.5">
-                  <div className="h-1.5 w-6 rounded-full bg-lime/50" />
-                  <div className="h-1.5 w-6 rounded-full bg-[#1D8CF8]/50" />
-                  <div className="h-1.5 w-6 rounded-full bg-white/15" />
+                  <div className="h-1.5 w-6 rounded-indicator bg-lime/50" />
+                  <div className="h-1.5 w-6 rounded-indicator bg-[#1D8CF8]/50" />
+                  <div className="h-1.5 w-6 rounded-indicator bg-white/15" />
                 </div>
               </div>
             </div>

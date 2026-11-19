@@ -294,7 +294,7 @@ export default function AmethystCoreSculpture({
         {/* Scroll-Growing Floor Shadow */}
         <motion.div
           style={{ scaleX: shadowScaleX, opacity: shadowOpacity }}
-          className="pointer-events-none absolute -bottom-4 w-40 h-3.5 rounded-full bg-brand/25 blur-xl"
+          className="pointer-events-none absolute -bottom-4 w-40 h-3.5 rounded-indicator bg-brand/25 blur-xl"
         />
       </motion.div>
     </div>

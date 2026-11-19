@@ -22,7 +22,7 @@ export function GoalProgressSkeleton() {
         whileInView={{ opacity: 1, y: 0, rotate: -2 }}
         viewport={{ once: true }}
         transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute -top-3 -left-2 sm:left-2 w-[280px] sm:w-[320px] rounded-2xl bg-neutral-200/60 border border-black/[0.05] p-5 shadow-xs blur-[0.2px]"
+        className="absolute -top-3 -left-2 sm:left-2 w-[280px] sm:w-[320px] rounded-card bg-neutral-200/60 border border-black/[0.05] p-5 shadow-xs blur-[0.2px]"
       >
         <div className="flex items-center justify-between mb-4">
           <div className="h-3 w-24 rounded bg-neutral-300" />
@@ -31,7 +31,7 @@ export function GoalProgressSkeleton() {
         <div className="grid grid-cols-7 gap-2">
           {Array.from({ length: 14 }).map((_, i) => (
             <div key={i} className="h-6 rounded bg-neutral-300/40 flex items-center justify-center">
-              <span className="w-2 h-2 rounded-[2px] bg-neutral-400/50" />
+              <span className="w-2 h-2 rounded-indicator bg-neutral-400/50" />
             </div>
           ))}
         </div>
@@ -44,7 +44,7 @@ export function GoalProgressSkeleton() {
         viewport={{ once: true }}
         whileHover={{ y: -4, transition: { duration: 0.3 } }}
         transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full rounded-2xl bg-white border border-black/[0.08] p-6 shadow-[0_20px_50px_rgba(18,22,33,0.06)] overflow-hidden"
+        className="relative z-10 w-full rounded-card bg-white border border-black/[0.08] p-6 shadow-[0_20px_50px_rgba(18,22,33,0.06)] overflow-hidden"
       >
         <ShimmerOverlay />
 
@@ -61,7 +61,7 @@ export function GoalProgressSkeleton() {
         </div>
 
         {/* Circular Progress Gauge & Summary Metric Wireframe in Neutral Grey */}
-        <div className="flex items-center gap-5 p-4 rounded-xl bg-neutral-50 border border-black/[0.04] mb-5">
+        <div className="flex items-center gap-5 p-4 rounded-control bg-neutral-50 border border-black/[0.04] mb-5">
           <div className="relative w-12 h-12 shrink-0 flex items-center justify-center">
             <svg className="w-12 h-12 -rotate-90" viewBox="0 0 36 36">
               <path
@@ -82,7 +82,7 @@ export function GoalProgressSkeleton() {
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-2.5 h-2.5 rounded-[3px] bg-neutral-400" />
+              <div className="w-2.5 h-2.5 rounded-indicator bg-neutral-400" />
             </div>
           </div>
           <div className="flex-1 space-y-2">
@@ -128,7 +128,7 @@ export function VaultEnclaveSkeleton() {
         viewport={{ once: true }}
         whileHover={{ y: -4, transition: { duration: 0.3 } }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full rounded-2xl bg-white border border-black/[0.08] p-6 shadow-[0_20px_50px_rgba(18,22,33,0.06)] overflow-hidden"
+        className="relative z-10 w-full rounded-card bg-white border border-black/[0.08] p-6 shadow-[0_20px_50px_rgba(18,22,33,0.06)] overflow-hidden"
       >
         <ShimmerOverlay />
 
@@ -145,7 +145,7 @@ export function VaultEnclaveSkeleton() {
         </div>
 
         {/* Central Credential Card Blueprint */}
-        <div className="p-5 rounded-xl bg-neutral-50 border border-black/[0.04] mb-5 space-y-4">
+        <div className="p-5 rounded-control bg-neutral-50 border border-black/[0.04] mb-5 space-y-4">
           <div className="flex items-center justify-between">
             <div className="h-3 w-28 rounded bg-neutral-300" />
             <div className="w-7 h-4 rounded bg-neutral-300" />
@@ -174,7 +174,7 @@ export function VaultEnclaveSkeleton() {
               className="flex items-center justify-between p-3 rounded-lg bg-neutral-50/70 border border-black/[0.03]"
             >
               <div className="flex items-center gap-3 flex-1">
-                <div className="w-4 h-4 rounded-md bg-neutral-300 shrink-0" />
+                <div className="w-4 h-4 rounded-tag bg-neutral-300 shrink-0" />
                 <div className={`h-2.5 ${item.w} rounded bg-neutral-300`} />
               </div>
               <div className="h-2 w-12 rounded bg-neutral-200 shrink-0" />
@@ -199,7 +199,7 @@ export function ExecutionPolicySkeleton() {
         viewport={{ once: true }}
         whileHover={{ y: -4, transition: { duration: 0.3 } }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full rounded-2xl bg-white border border-black/[0.08] p-6 shadow-[0_20px_50px_rgba(18,22,33,0.06)] overflow-hidden"
+        className="relative z-10 w-full rounded-card bg-white border border-black/[0.08] p-6 shadow-[0_20px_50px_rgba(18,22,33,0.06)] overflow-hidden"
       >
         <ShimmerOverlay />
 
@@ -216,7 +216,7 @@ export function ExecutionPolicySkeleton() {
         </div>
 
         {/* Sandbox Gate Blueprint */}
-        <div className="p-4 rounded-xl bg-neutral-50 border border-black/[0.04] mb-5 space-y-3">
+        <div className="p-4 rounded-control bg-neutral-50 border border-black/[0.04] mb-5 space-y-3">
           <div className="flex items-center justify-between">
             <div className="h-3 w-36 rounded bg-neutral-300" />
             <div className="h-3 w-16 rounded bg-neutral-200" />
@@ -268,7 +268,7 @@ export function CommunicationRouterSkeleton() {
         viewport={{ once: true }}
         whileHover={{ y: -4, transition: { duration: 0.3 } }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full rounded-2xl bg-white border border-black/[0.08] p-6 shadow-[0_20px_50px_rgba(18,22,33,0.06)] overflow-hidden"
+        className="relative z-10 w-full rounded-card bg-white border border-black/[0.08] p-6 shadow-[0_20px_50px_rgba(18,22,33,0.06)] overflow-hidden"
       >
         <ShimmerOverlay />
 
@@ -286,8 +286,8 @@ export function CommunicationRouterSkeleton() {
 
         {/* Message Thread Wireframe Bubble Left */}
         <div className="flex items-start gap-3 mb-4">
-          <div className="w-7 h-7 rounded-xl bg-neutral-300 shrink-0 mt-0.5" />
-          <div className="p-3.5 rounded-2xl rounded-tl-sm bg-neutral-100 border border-black/[0.04] space-y-1.5 max-w-[80%]">
+          <div className="w-7 h-7 rounded-control bg-neutral-300 shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-card rounded-tl-sm bg-neutral-100 border border-black/[0.04] space-y-1.5 max-w-[80%]">
             <div className="h-2.5 w-36 rounded bg-neutral-300" />
             <div className="h-2.5 w-24 rounded bg-neutral-200" />
           </div>
@@ -295,15 +295,15 @@ export function CommunicationRouterSkeleton() {
 
         {/* Message Thread Wireframe Bubble Right */}
         <div className="flex items-start justify-end gap-3 mb-5">
-          <div className="p-3.5 rounded-2xl rounded-tr-sm bg-neutral-200/80 border border-black/[0.04] space-y-1.5 max-w-[80%]">
+          <div className="p-3.5 rounded-card rounded-tr-sm bg-neutral-200/80 border border-black/[0.04] space-y-1.5 max-w-[80%]">
             <div className="h-2.5 w-40 rounded bg-neutral-400" />
             <div className="h-2.5 w-28 rounded bg-neutral-300" />
           </div>
-          <div className="w-7 h-7 rounded-xl bg-neutral-300 shrink-0 mt-0.5" />
+          <div className="w-7 h-7 rounded-control bg-neutral-300 shrink-0 mt-0.5" />
         </div>
 
         {/* Bottom Input Area Skeleton */}
-        <div className="flex items-center gap-3 p-2.5 rounded-xl bg-neutral-50 border border-black/[0.05]">
+        <div className="flex items-center gap-3 p-2.5 rounded-control bg-neutral-50 border border-black/[0.05]">
           <div className="h-3 flex-1 rounded bg-neutral-200" />
           <div className="w-7 h-7 rounded-lg bg-neutral-300 shrink-0" />
         </div>
@@ -325,18 +325,18 @@ export function BrowserSandboxSkeleton() {
         viewport={{ once: true }}
         whileHover={{ y: -4, transition: { duration: 0.3 } }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full rounded-2xl bg-white border border-black/[0.08] shadow-[0_20px_50px_rgba(18,22,33,0.06)] overflow-hidden"
+        className="relative z-10 w-full rounded-card bg-white border border-black/[0.08] shadow-[0_20px_50px_rgba(18,22,33,0.06)] overflow-hidden"
       >
         <ShimmerOverlay />
 
         {/* Browser Top Window Bar */}
         <div className="h-10 px-4 bg-neutral-50 border-b border-black/[0.06] flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-[3px] bg-neutral-300" />
-            <span className="w-2.5 h-2.5 rounded-[3px] bg-neutral-300" />
-            <span className="w-2.5 h-2.5 rounded-[3px] bg-neutral-300" />
+            <span className="w-2.5 h-2.5 rounded-indicator bg-neutral-300" />
+            <span className="w-2.5 h-2.5 rounded-indicator bg-neutral-300" />
+            <span className="w-2.5 h-2.5 rounded-indicator bg-neutral-300" />
           </div>
-          <div className="h-5 w-40 rounded-md bg-neutral-200 border border-black/[0.03]" />
+          <div className="h-5 w-40 rounded-tag bg-neutral-200 border border-black/[0.03]" />
           <div className="w-4 h-4 rounded bg-neutral-200" />
         </div>
 

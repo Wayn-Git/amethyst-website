@@ -24,15 +24,15 @@ import { enter } from '../lib/reveal';
  * Implements:
  * - 30 Laws of UX:
  *   - Hick's Law: Recommended binary pre-selected by auto-detecting client OS.
- *   - Fitts's Law: Standardized 48px `rounded-xl` primary CTA touch targets.
+ *   - Fitts's Law: Standardized 48px `rounded-control` primary CTA touch targets.
  *   - Miller's Law: Chunked into 4 scannable stages: Desktop, Mobile, CLI/Server, and Experimental.
  *   - Jakob's Law: Follows familiar developer portal layout (Hero -> Desktop -> Mobile -> CLI -> Canary).
  *   - Law of Common Region: Elevated squircle containers isolate platform features.
  *   - Doherty Threshold: Sub-16ms GPU compositor transforms and instant copy feedback.
  *   - Von Restorff Effect: Contrasting primary action buttons against deep obsidian surfaces.
  * - Wayn Design System:
- *   - 100% `rounded-xl` (12px) squircle button curvature. Zero circular pills (`rounded-full`).
- *   - Micro-squircle badges (`rounded-[2px]`, `rounded-md`). Zero circular dot indicators.
+ *   - 100% `rounded-control` (12px) squircle button curvature. Zero circular pills (`rounded-indicator`).
+ *   - Micro-squircle badges (`rounded-indicator`, `rounded-tag`). Zero circular dot indicators.
  *   - Authentic brand SVGs (Apple, Windows, Linux Tux, Android, Docker).
  */
 
@@ -207,7 +207,7 @@ export default function DownloadsSection({ onBackHome }) {
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-control bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5 stroke-[2.2]" />
             <span>Back to Home</span>
@@ -231,7 +231,7 @@ export default function DownloadsSection({ onBackHome }) {
       <section className="relative w-full pt-20 sm:pt-28 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">
         {/* Ambient Radial Lights */}
         <div className="absolute top-0 inset-x-0 h-[500px] bg-[radial-gradient(ellipse_70%_50%_at_50%_15%,rgba(135,63,255,0.25),transparent_70%)] pointer-events-none" />
-        <div className="absolute -top-24 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-indicator blur-3xl pointer-events-none" />
 
         <div className="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center">
           
@@ -240,9 +240,9 @@ export default function DownloadsSection({ onBackHome }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={enter(0.6)}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white/5 border border-white/10 mb-6 backdrop-blur-md"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-tag bg-white/5 border border-white/10 mb-6 backdrop-blur-md"
           >
-            <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-indicator bg-emerald-400 animate-pulse" />
             <span className="font-mono text-micro uppercase tracking-widest text-neutral-300">
               STABLE RELEASE · v0.14.2 · MIT LICENSE
             </span>
@@ -290,7 +290,7 @@ export default function DownloadsSection({ onBackHome }) {
 
             <a
               href="#desktop"
-              className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-surface hover:bg-black text-white font-mono text-xs uppercase tracking-wider font-medium border border-white/15 transition-all active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-control bg-surface hover:bg-black text-white font-mono text-xs uppercase tracking-wider font-medium border border-white/15 transition-all active:scale-[0.98] cursor-pointer"
             >
               <span>Other Platforms</span>
               <ChevronDown className="w-3.5 h-3.5 text-neutral-400" />
@@ -302,14 +302,14 @@ export default function DownloadsSection({ onBackHome }) {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-4xl relative rounded-[24px] bg-surface-raised/80 border border-white/10 p-4 sm:p-6 shadow-[0_30px_90px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+            className="w-full max-w-4xl relative rounded-card bg-surface-raised/80 border border-white/10 p-4 sm:p-6 shadow-[0_30px_90px_rgba(0,0,0,0.6)] backdrop-blur-xl"
           >
             {/* Title Bar */}
             <div className="flex items-center justify-between pb-4 border-b border-white/10 text-xs font-mono text-white/50 mb-4">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-[3px] bg-chrome-red/80" />
-                <span className="w-3 h-3 rounded-[3px] bg-chrome-yellow/80" />
-                <span className="w-3 h-3 rounded-[3px] bg-chrome-green/80" />
+                <span className="w-3 h-3 rounded-indicator bg-chrome-red/80" />
+                <span className="w-3 h-3 rounded-indicator bg-chrome-yellow/80" />
+                <span className="w-3 h-3 rounded-indicator bg-chrome-green/80" />
                 <span className="ml-2 text-white/70">amethyst-runtime · active session</span>
               </div>
               <div className="flex items-center gap-3">
@@ -321,7 +321,7 @@ export default function DownloadsSection({ onBackHome }) {
             {/* Split Mockup Content: Workspace + Companion Stream */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 text-left">
               {/* Left: Agent Planner Stage */}
-              <div className="md:col-span-8 rounded-xl bg-obsidian border border-white/10 p-5 font-mono text-xs space-y-3">
+              <div className="md:col-span-8 rounded-control bg-obsidian border border-white/10 p-5 font-mono text-xs space-y-3">
                 <div className="flex items-center justify-between text-neutral-400 text-micro pb-2 border-b border-white/10">
                   <span className="text-brand font-semibold">AGENT 01: AUTONOMOUS RESEARCH LOOP</span>
                   <span>PID 41920 · MEM: 384 MB</span>
@@ -341,7 +341,7 @@ export default function DownloadsSection({ onBackHome }) {
               </div>
 
               {/* Right: Telemetry Rail */}
-              <div className="md:col-span-4 rounded-xl bg-obsidian border border-white/10 p-5 font-mono text-xs flex flex-col justify-between">
+              <div className="md:col-span-4 rounded-control bg-obsidian border border-white/10 p-5 font-mono text-xs flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="text-white/50 text-micro uppercase tracking-wider">HARDWARE METRICS</div>
                   <div className="flex justify-between items-center text-white/80">
@@ -376,7 +376,7 @@ export default function DownloadsSection({ onBackHome }) {
             
             {/* Left Content */}
             <div className="w-full lg:w-1/2 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 mb-4 text-micro font-mono uppercase text-brand">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-tag bg-white/5 border border-white/10 mb-4 text-micro font-mono uppercase text-brand">
                 <Cpu className="w-3.5 h-3.5" />
                 <span>NATIVE DESKTOP RUNTIME</span>
               </div>
@@ -399,11 +399,11 @@ export default function DownloadsSection({ onBackHome }) {
                       key={platform.id}
                       whileHover={{ y: -4, scale: 1.01 }}
                       transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-                      className="p-5 rounded-2xl bg-surface-raised border border-white/10 hover:border-white/25 hover:shadow-[0_12px_32px_rgba(135,63,255,0.15)] transition-all text-left"
+                      className="p-5 rounded-card bg-surface-raised border border-white/10 hover:border-white/25 hover:shadow-[0_12px_32px_rgba(135,63,255,0.15)] transition-all text-left"
                     >
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white">
+                          <div className="w-9 h-9 rounded-control bg-white/10 flex items-center justify-center text-white">
                             <Icon className="w-5 h-5" />
                           </div>
                           <div>
@@ -411,7 +411,7 @@ export default function DownloadsSection({ onBackHome }) {
                             <div className="font-mono text-micro text-white/50">{platform.subtext}</div>
                           </div>
                         </div>
-                        <span className="font-mono text-micro uppercase px-2 py-0.5 rounded-md bg-white/10 text-white/70">
+                        <span className="font-mono text-micro uppercase px-2 py-0.5 rounded-tag bg-white/10 text-white/70">
                           {platform.badge}
                         </span>
                       </div>
@@ -423,7 +423,7 @@ export default function DownloadsSection({ onBackHome }) {
                             key={i}
                             type="button"
                             onClick={() => alert(`Starting download for Amethyst on ${platform.name}: ${opt.label}`)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white text-white hover:text-ink font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-control bg-white/10 hover:bg-white text-white hover:text-ink font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
                           >
                             <Download className="w-3.5 h-3.5" />
                             <span>{opt.label}</span>
@@ -438,8 +438,8 @@ export default function DownloadsSection({ onBackHome }) {
 
             {/* Right Card: High-End Squircle Container with Visual Window */}
             <div className="w-full lg:w-1/2 flex justify-center">
-              <div className="w-full max-w-lg rounded-[20px] bg-surface-raised p-7 sm:p-8 border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.3)] relative overflow-hidden">
-                <div className="absolute top-4 right-4 font-mono text-micro text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-md border border-emerald-500/20">
+              <div className="w-full max-w-lg rounded-card bg-surface-raised p-7 sm:p-8 border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.3)] relative overflow-hidden">
+                <div className="absolute top-4 right-4 font-mono text-micro text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-tag border border-emerald-500/20">
                   DESKTOP APP v0.14.2
                 </div>
 
@@ -467,7 +467,7 @@ export default function DownloadsSection({ onBackHome }) {
                   </div>
 
                   {/* Wireframe Screenshot representation */}
-                  <div className="rounded-xl bg-obsidian border border-white/10 p-4 font-mono text-micro text-neutral-300 space-y-2 shadow-inner">
+                  <div className="rounded-control bg-obsidian border border-white/10 p-4 font-mono text-micro text-neutral-300 space-y-2 shadow-inner">
                     <div className="text-white/40 pb-2 border-b border-white/10 flex justify-between">
                       <span>~/vault/projects/alpha</span>
                       <span className="text-emerald-400">READY</span>
@@ -499,30 +499,30 @@ export default function DownloadsSection({ onBackHome }) {
             
             {/* Left: Mobile Phone Squircle Container */}
             <div className="w-full lg:w-1/2 flex justify-center">
-              <div className="w-full max-w-sm rounded-[24px] bg-surface-raised p-5 border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.3)] relative">
+              <div className="w-full max-w-sm rounded-card bg-surface-raised p-5 border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.3)] relative">
                 {/* Simulated Phone Bezel */}
-                <div className="w-full rounded-[20px] bg-obsidian border border-white/10 p-5 font-mono text-xs space-y-4">
+                <div className="w-full rounded-card bg-obsidian border border-white/10 p-5 font-mono text-xs space-y-4">
                   {/* Status Bar */}
                   <div className="flex justify-between items-center text-micro text-white/50 pb-2 border-b border-white/10">
                     <span>9:41</span>
-                    <div className="w-14 h-3.5 bg-black rounded-md" />
+                    <div className="w-14 h-3.5 bg-black rounded-tag" />
                     <span>5G · 100%</span>
                   </div>
 
                   {/* Mobile App Header */}
                   <div className="flex items-center justify-between">
                     <span className="font-heading font-medium text-white">Amethyst Mobile</span>
-                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 text-micro">
+                    <span className="px-2 py-0.5 rounded-tag bg-emerald-500/10 text-emerald-400 text-micro">
                       P2P SYNCED
                     </span>
                   </div>
 
                   {/* Mobile Task Stream */}
-                  <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2 text-left">
+                  <div className="p-3.5 rounded-control bg-white/5 border border-white/10 space-y-2 text-left">
                     <div className="text-micro text-white/40 uppercase">RUNNING IN HOMELAB</div>
                     <div className="text-white text-xs font-medium">Scraping pricing documentation</div>
-                    <div className="w-full bg-white/10 h-1.5 rounded-[2px] overflow-hidden">
-                      <div className="bg-brand h-full w-3/4 rounded-[2px]" />
+                    <div className="w-full bg-white/10 h-1.5 rounded-indicator overflow-hidden">
+                      <div className="bg-brand h-full w-3/4 rounded-indicator" />
                     </div>
                   </div>
 
@@ -530,7 +530,7 @@ export default function DownloadsSection({ onBackHome }) {
                   <button
                     type="button"
                     onClick={() => alert('Mobile companion pairing simulated via WireGuard loop.')}
-                    className="w-full py-2.5 rounded-xl bg-brand text-white font-mono text-xs uppercase tracking-wider font-semibold cursor-pointer active:scale-95 transition-transform"
+                    className="w-full py-2.5 rounded-control bg-brand text-white font-mono text-xs uppercase tracking-wider font-semibold cursor-pointer active:scale-95 transition-transform"
                   >
                     Send Quick Prompt
                   </button>
@@ -540,7 +540,7 @@ export default function DownloadsSection({ onBackHome }) {
 
             {/* Right: Copy & CTA */}
             <div className="w-full lg:w-1/2 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 mb-4 text-micro font-mono uppercase text-brand">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-tag bg-white/5 border border-white/10 mb-4 text-micro font-mono uppercase text-brand">
                 <Smartphone className="w-3.5 h-3.5" />
                 <span>MOBILE COMPANION</span>
               </div>
@@ -585,7 +585,7 @@ export default function DownloadsSection({ onBackHome }) {
       <section id="cli" className="w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-obsidian">
         <div className="max-w-4xl mx-auto text-center">
           
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 mb-4 text-micro font-mono uppercase text-brand">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-tag bg-white/5 border border-white/10 mb-4 text-micro font-mono uppercase text-brand">
             <Server className="w-3.5 h-3.5" />
             <span>HEADLESS SERVERS & CLUSTER</span>
           </div>
@@ -600,7 +600,7 @@ export default function DownloadsSection({ onBackHome }) {
           </p>
 
           {/* Tabbed Command Selector */}
-          <div className="w-full rounded-2xl bg-surface-raised border border-white/10 overflow-hidden shadow-2xl text-left">
+          <div className="w-full rounded-card bg-surface-raised border border-white/10 overflow-hidden shadow-2xl text-left">
             
             {/* Tabs */}
             <div className="flex border-b border-white/10 overflow-x-auto bg-obsidian/60">
@@ -629,7 +629,7 @@ export default function DownloadsSection({ onBackHome }) {
             <div className="p-6 font-mono text-xs sm:text-sm">
               <div className="text-white/40 text-micro mb-3">{ActiveCli.meta}</div>
               
-              <div className="p-4 rounded-xl bg-obsidian border border-white/10 flex items-center justify-between gap-4">
+              <div className="p-4 rounded-control bg-obsidian border border-white/10 flex items-center justify-between gap-4">
                 <code className="text-emerald-400 select-all overflow-x-auto whitespace-nowrap">
                   {ActiveCli.command}
                 </code>
@@ -664,11 +664,11 @@ export default function DownloadsSection({ onBackHome }) {
          =================================================================== */}
       <section id="experimental" className="w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-obsidian relative overflow-hidden">
         {/* Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand/15 rounded-indicator blur-3xl pointer-events-none" />
 
         <div className="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
           
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 mb-4 text-micro font-mono uppercase text-brand">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-tag bg-white/5 border border-white/10 mb-4 text-micro font-mono uppercase text-brand">
             <Sparkles className="w-3.5 h-3.5" />
             <span>BLEEDING EDGE</span>
           </div>
