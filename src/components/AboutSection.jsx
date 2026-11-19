@@ -769,7 +769,7 @@ export default function AboutSection() {
     <section
       ref={containerRef}
       id="about-experience"
-      className={`relative w-full bg-[#F7F7F5] select-none ${
+      className={`relative w-full bg-canvas select-none ${
         isDesktop ? 'h-[280vh]' : 'py-6'
       }`}
     >
@@ -800,7 +800,7 @@ export default function AboutSection() {
                           <span
                             className={`font-heading text-xs sm:text-sm tracking-tight transition-colors ${
                               isActive
-                                ? 'font-semibold text-[#181F2F]'
+                                ? 'font-semibold text-ink'
                                 : 'font-normal text-neutral-400 group-hover:text-neutral-700'
                             }`}
                           >
@@ -816,7 +816,7 @@ export default function AboutSection() {
                           <motion.div
                             layoutId="active-about-indicator-line"
                             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                            className="absolute -bottom-[13px] left-0 right-0 h-[2.5px] bg-[#873FFF] rounded-[2px]"
+                            className="absolute -bottom-[13px] left-0 right-0 h-[2.5px] bg-brand rounded-[2px]"
                           />
                         )}
                       </button>
@@ -834,10 +834,10 @@ export default function AboutSection() {
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <h2 className="font-heading font-medium text-4xl sm:text-5xl md:text-[52px] text-[#181F2F] tracking-tight leading-[1.04]">
+                      <h2 className="font-heading font-medium text-4xl sm:text-5xl md:text-[52px] text-ink tracking-tight leading-[1.04]">
                         {ABOUT_TABS[activeTab].heading}
                       </h2>
-                      <p className="font-body text-sm sm:text-base text-[#181F2F]/80 leading-relaxed max-w-lg mt-5">
+                      <p className="font-body text-sm sm:text-base text-ink/80 leading-relaxed max-w-lg mt-5">
                         {ABOUT_TABS[activeTab].description}
                       </p>
 
@@ -845,7 +845,7 @@ export default function AboutSection() {
                       <div className="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-black/[0.06] max-w-lg">
                         {ABOUT_TABS[activeTab].metrics.map((m) => (
                           <div key={m.label} className="flex flex-col">
-                            <span className="font-heading font-bold text-base sm:text-lg text-[#181F2F]">
+                            <span className="font-heading font-bold text-base sm:text-lg text-ink">
                               {m.value}
                             </span>
                             <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-wider mt-0.5">
@@ -947,7 +947,7 @@ export default function AboutSection() {
           <div className="w-full max-w-xl mx-auto bg-white rounded-[20px] border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-4 sm:p-5 flex flex-col gap-3.5 overflow-hidden">
             
             {/* Top: Sleek Segmented Squircle Tab Bar */}
-            <div className="w-full bg-[#F5F6F4] p-1 rounded-xl flex items-center gap-1 border border-black/[0.04]">
+            <div className="w-full bg-canvas p-1 rounded-xl flex items-center gap-1 border border-black/[0.04]">
               {ABOUT_TABS.map((tab, idx) => {
                 const isActive = activeTab === idx;
                 return (
@@ -956,7 +956,7 @@ export default function AboutSection() {
                     type="button"
                     onClick={() => setActiveTab(idx)}
                     className={`relative flex-1 py-1.5 px-1 rounded-lg text-center transition-all cursor-pointer focus:outline-none ${
-                      isActive ? 'text-[#181F2F]' : 'text-neutral-500 hover:text-neutral-800'
+                      isActive ? 'text-ink' : 'text-neutral-500 hover:text-neutral-800'
                     }`}
                   >
                     {isActive && (
@@ -1028,14 +1028,14 @@ export default function AboutSection() {
                   transition={{ duration: 0.25 }}
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-heading font-medium text-2xl sm:text-3xl text-[#181F2F] tracking-tight">
+                    <h3 className="font-heading font-medium text-2xl sm:text-3xl text-ink tracking-tight">
                       {ABOUT_TABS[activeTab].heading}
                     </h3>
-                    <span className="text-[11px] font-mono text-[#873FFF] font-medium shrink-0">
+                    <span className="text-[11px] font-mono text-brand font-medium shrink-0">
                       {ABOUT_TABS[activeTab].tabSublabel}
                     </span>
                   </div>
-                  <p className="font-body text-xs sm:text-sm text-[#181F2F]/75 leading-relaxed mt-1.5">
+                  <p className="font-body text-xs sm:text-sm text-ink/75 leading-relaxed mt-1.5">
                     {ABOUT_TABS[activeTab].description}
                   </p>
                 </motion.div>
@@ -1045,7 +1045,7 @@ export default function AboutSection() {
               <div className="pt-2 flex items-center justify-between gap-3 border-t border-black/[0.05]">
                 <a
                   href={ABOUT_TABS[activeTab].href}
-                  className="bg-[#181F2F] hover:bg-[#121622] text-white px-5 py-2.5 rounded-xl font-heading text-xs font-semibold tracking-wide flex items-center gap-2 shadow-xs transition-all active:scale-95 cursor-pointer"
+                  className="bg-surface hover:bg-surface text-white px-5 py-2.5 rounded-xl font-heading text-xs font-semibold tracking-wide flex items-center gap-2 shadow-xs transition-all active:scale-95 cursor-pointer"
                 >
                   <span>{ABOUT_TABS[activeTab].cta}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-white/70" />
@@ -1058,7 +1058,7 @@ export default function AboutSection() {
                     onClick={() => setActiveTab((prev) => Math.max(0, prev - 1))}
                     disabled={activeTab === 0}
                     aria-label="Previous tab"
-                    className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-[#181F2F] transition-all cursor-pointer active:scale-95"
+                    className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-ink transition-all cursor-pointer active:scale-95"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -1071,7 +1071,7 @@ export default function AboutSection() {
                     }
                     disabled={activeTab === ABOUT_TABS.length - 1}
                     aria-label="Next tab"
-                    className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-[#181F2F] transition-all cursor-pointer active:scale-95"
+                    className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center text-ink transition-all cursor-pointer active:scale-95"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>

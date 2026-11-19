@@ -71,7 +71,7 @@ export default function InstallSection() {
     <section
       id="install"
       aria-label="Download and Install Amethyst"
-      className="w-full bg-[#F7F7F5] text-[#121316] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative select-none"
+      className="w-full bg-canvas text-ink py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative select-none"
     >
       <div className="max-w-[1140px] mx-auto">
         {/* Eyebrow & Headline */}
@@ -86,7 +86,7 @@ export default function InstallSection() {
             DOWNLOAD
           </div>
 
-          <h2 className="font-heading font-semibold text-5xl sm:text-6xl md:text-[68px] tracking-[-0.035em] text-[#121316] leading-[1.05] mb-5">
+          <h2 className="font-heading font-semibold text-5xl sm:text-6xl md:text-[68px] tracking-[-0.035em] text-ink leading-[1.05] mb-5">
             Install once.<br />
             Run everywhere.
           </h2>
@@ -113,7 +113,7 @@ export default function InstallSection() {
                 MACOS · APPLE SILICON &amp; INTEL
               </div>
 
-              <h3 className="font-heading font-semibold text-3xl sm:text-4xl text-[#121316] tracking-tight mb-2.5">
+              <h3 className="font-heading font-semibold text-3xl sm:text-4xl text-ink tracking-tight mb-2.5">
                 macOS
               </h3>
 
@@ -124,7 +124,7 @@ export default function InstallSection() {
               {/* Code Snippet Box */}
               <div className="bg-[#F3F3F2] rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-800 mb-6">
                 <div className="flex items-center gap-2 truncate">
-                  <span className="text-[#6828EB] font-bold select-none">$</span>
+                  <span className="text-brand font-bold select-none">$</span>
                   <span className="truncate select-all">brew install --cask amethyst</span>
                 </div>
                 <button
@@ -169,7 +169,7 @@ export default function InstallSection() {
                 WINDOWS · DIRECTML
               </div>
 
-              <h3 className="font-heading font-semibold text-3xl sm:text-4xl text-[#121316] tracking-tight mb-2.5">
+              <h3 className="font-heading font-semibold text-3xl sm:text-4xl text-ink tracking-tight mb-2.5">
                 Windows
               </h3>
 
@@ -180,7 +180,7 @@ export default function InstallSection() {
               {/* Code Snippet Box */}
               <div className="bg-[#F3F3F2] rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-800 mb-6">
                 <div className="flex items-center gap-2 truncate">
-                  <span className="text-[#6828EB] font-bold select-none">&gt;</span>
+                  <span className="text-brand font-bold select-none">&gt;</span>
                   <span className="truncate select-all">winget install Amethyst.App</span>
                 </div>
                 <button
@@ -218,7 +218,7 @@ export default function InstallSection() {
           <motion.div
             whileHover={{ y: -3 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 bg-[#101114] text-white rounded-[26px] p-7 sm:p-9 border border-white/[0.08] shadow-[0_4px_16px_rgba(0,0,0,0.15)] flex flex-col justify-between"
+            className="md:col-span-5 bg-obsidian text-white rounded-[26px] p-7 sm:p-9 border border-white/[0.08] shadow-[0_4px_16px_rgba(0,0,0,0.15)] flex flex-col justify-between"
           >
             <div>
               <div className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider mb-2">
@@ -234,7 +234,7 @@ export default function InstallSection() {
               </p>
 
               {/* Code Snippet Box */}
-              <div className="bg-[#1C1D22] rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-200 mb-6 border border-white/[0.05]">
+              <div className="bg-surface rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-200 mb-6 border border-white/[0.05]">
                 <div className="flex items-center gap-2 truncate">
                   <span className="text-[#9D68FF] font-bold select-none">$</span>
                   <span className="truncate select-all">curl -fsSL get.amethyst.app | sh</span>
@@ -281,7 +281,7 @@ export default function InstallSection() {
                 MOBILE COMPANION · PEER-TO-PEER
               </div>
 
-              <h3 className="font-heading font-semibold text-3xl sm:text-4xl text-[#121316] tracking-tight mb-2.5">
+              <h3 className="font-heading font-semibold text-3xl sm:text-4xl text-ink tracking-tight mb-2.5">
                 Pair your phone
               </h3>
 
@@ -291,13 +291,13 @@ export default function InstallSection() {
 
               {/* QR Code and Command Box Row */}
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-12 h-12 shrink-0 text-[#121316] flex items-center justify-center">
-                  <QrCodeGraphic className="w-12 h-12 text-[#121316]" />
+                <div className="w-12 h-12 shrink-0 text-ink flex items-center justify-center">
+                  <QrCodeGraphic className="w-12 h-12 text-ink" />
                 </div>
 
                 <div className="flex-1 min-w-0 bg-[#F3F3F2] rounded-xl px-4 py-3 flex items-center justify-between font-mono text-xs text-neutral-800">
                   <div className="flex items-center gap-2 truncate">
-                    <span className="text-[#6828EB] font-bold select-none">$</span>
+                    <span className="text-brand font-bold select-none">$</span>
                     <span className="truncate select-all">amethyst pair --qr</span>
                   </div>
                   <button
@@ -339,7 +339,7 @@ export default function InstallSection() {
             href="https://github.com/Wayn-Git/Amethyst"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#6828EB] underline hover:text-[#5820D0] transition-colors"
+            className="text-brand underline hover:text-[#5820D0] transition-colors"
           >
             Read the source on GitHub
           </a>

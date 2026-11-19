@@ -43,9 +43,9 @@ function AgentRuntimeWireframe() {
       {/* Header bar */}
       <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-[3px] bg-red-400/80" />
-          <span className="w-2.5 h-2.5 rounded-[3px] bg-yellow-400/80" />
-          <span className="w-2.5 h-2.5 rounded-[3px] bg-emerald-400/80" />
+          <span className="w-2.5 h-2.5 rounded-[3px] bg-chrome-red/80" />
+          <span className="w-2.5 h-2.5 rounded-[3px] bg-chrome-yellow/80" />
+          <span className="w-2.5 h-2.5 rounded-[3px] bg-chrome-green/80" />
         </div>
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-500" />
@@ -57,14 +57,14 @@ function AgentRuntimeWireframe() {
       <div className="space-y-2 py-1 font-mono text-[11px]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-[#873FFF] font-bold">➜</span>
+            <span className="text-brand font-bold">➜</span>
             <span className="text-neutral-700 font-medium">daemon --local-ipc</span>
           </div>
           <span className="text-emerald-600 font-semibold text-[10px]">60 FPS</span>
         </div>
 
         <div className="w-full bg-neutral-200/80 h-1.5 rounded-[2px] overflow-hidden">
-          <div className="h-full bg-[#873FFF] w-[84%] rounded-[2px]" />
+          <div className="h-full bg-brand w-[84%] rounded-[2px]" />
         </div>
 
         <div className="flex items-center justify-between text-[10px] text-neutral-400">
@@ -118,7 +118,7 @@ function LocalHarnessWireframe() {
       {/* Footer Status */}
       <div className="p-2.5 rounded-lg bg-white/95 border border-black/[0.05] flex items-center justify-between shadow-2xs font-mono text-[11px]">
         <div className="flex items-center gap-2">
-          <Zap className="w-3 h-3 text-[#873FFF]" />
+          <Zap className="w-3 h-3 text-brand" />
           <span className="text-neutral-600">Zero proxy in middle</span>
         </div>
         <span className="text-neutral-400 text-[10px]">IPC FAST</span>
@@ -134,7 +134,7 @@ function StorageVaultWireframe() {
       {/* Header bar */}
       <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#873FFF]" />
+          <ShieldCheck className="w-3.5 h-3.5 text-brand" />
           <span className="font-mono text-[11px] font-semibold text-neutral-700">~/.amethyst/vault</span>
         </div>
         <span className="font-mono text-[10px] text-emerald-600 font-medium">AIR-GAPPED</span>
@@ -152,7 +152,7 @@ function StorageVaultWireframe() {
 
         <div className="flex items-center justify-between p-2 rounded-lg bg-white/95 border border-black/[0.04] shadow-2xs">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-[2px] bg-[#873FFF]" />
+            <span className="w-1.5 h-1.5 rounded-[2px] bg-brand" />
             <span className="text-neutral-700 text-xs">OS Keychain API keys</span>
           </div>
           <span className="text-neutral-400 text-[10px]">ENCRYPTED</span>
@@ -172,21 +172,21 @@ export default function HowItWorksSection() {
   const cards = [
     {
       id: 'machine',
-      icon: <Cpu className="w-4 h-4 text-[#873FFF]" />,
+      icon: <Cpu className="w-4 h-4 text-brand" />,
       title: 'Your agents, your machine',
       text: 'Bots run on the claude, codex, and grok CLIs already installed on your computer, using your logins and subscriptions, with zero proxy in the middle.',
       illustration: <AgentRuntimeWireframe />,
     },
     {
       id: 'harness',
-      icon: <Terminal className="w-4 h-4 text-[#873FFF]" />,
+      icon: <Terminal className="w-4 h-4 text-brand" />,
       title: 'One local harness',
       text: 'A single lightweight daemon on 127.0.0.1 orchestrates every agent process and normalizes provider APIs into a unified reactive stream.',
       illustration: <LocalHarnessWireframe />,
     },
     {
       id: 'storage',
-      icon: <HardDrive className="w-4 h-4 text-[#873FFF]" />,
+      icon: <HardDrive className="w-4 h-4 text-brand" />,
       title: 'Nothing leaves unless you send it',
       text: 'Transcripts, keys, and events live in ~/.amethyst on your own SSD. Local-first is the architecture, not an optional toggle.',
       illustration: <StorageVaultWireframe />,
@@ -196,7 +196,7 @@ export default function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="w-full bg-[#F7F7F5] text-[#181F2F] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative"
+      className="w-full bg-canvas text-ink py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative"
     >
       <div className="max-w-6xl mx-auto">
         {/* Section Heading */}
@@ -207,10 +207,10 @@ export default function HowItWorksSection() {
           transition={{ duration: 0.7, ease: motionTokens.ease.enter }}
           className="mb-14 sm:mb-18 text-center max-w-3xl mx-auto transform-gpu"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#873FFF]/10 border border-[#873FFF]/20 text-[#873FFF] text-xs font-mono font-medium tracking-widest uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-medium tracking-widest uppercase mb-3">
             <span>DETERMINISTIC CONTROL</span>
           </div>
-          <h2 className="font-heading font-medium text-3xl sm:text-5xl tracking-tight text-[#181F2F] mb-4">
+          <h2 className="font-heading font-medium text-3xl sm:text-5xl tracking-tight text-ink mb-4">
             Ask in one line. It picks the tools. You see what it did.
           </h2>
           <p className="font-body text-base text-neutral-600 leading-relaxed">
@@ -242,10 +242,10 @@ export default function HowItWorksSection() {
 
               {/* Title with Icon */}
               <div className="flex items-center gap-3 mb-2.5">
-                <span className="p-2 rounded-xl bg-[#873FFF]/10 shrink-0">
+                <span className="p-2 rounded-xl bg-brand/10 shrink-0">
                   {card.icon}
                 </span>
-                <h3 className="font-heading font-semibold text-lg text-[#181F2F] tracking-tight">
+                <h3 className="font-heading font-semibold text-lg text-ink tracking-tight">
                   {card.title}
                 </h3>
               </div>

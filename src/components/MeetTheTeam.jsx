@@ -273,7 +273,7 @@ function PersonPortrait({
   }
 
   return (
-    <div className={`w-full h-full flex items-center justify-center bg-[#E5E9E7] text-[#181F2F] ${className}`}>
+    <div className={`w-full h-full flex items-center justify-center bg-[#E5E9E7] text-ink ${className}`}>
       <span className="font-heading font-semibold text-lg uppercase tracking-wider">
         {name?.slice(0, 2)}
       </span>
@@ -311,7 +311,7 @@ export default function MeetTheTeam({ onBackHome }) {
   };
 
   return (
-    <div className="w-full bg-[#F7F7F5] min-h-screen text-[#181F2F] font-body selection:bg-[#873FFF] selection:text-white pb-0">
+    <div className="w-full bg-canvas min-h-screen text-ink font-body selection:bg-brand selection:text-white pb-0">
       {/* =========================================================================
           1. HEADER & HERO CANVAS (Spacious IntegratedBio Layout & Color Curtain TextReveal)
           ========================================================================= */}
@@ -337,13 +337,13 @@ export default function MeetTheTeam({ onBackHome }) {
           >
             <div className="flex items-center gap-2.5">
               <span
-                className="w-2.5 h-2.5 rounded-[2px] bg-[#A78BFA] shrink-0"
+                className="w-2.5 h-2.5 rounded-[2px] bg-brand-tint shrink-0"
               />
-              <span className="font-mono text-xs uppercase tracking-wider text-[#181F2F]/70">
+              <span className="font-mono text-xs uppercase tracking-wider text-ink/70">
                 AMETHYST TEAM & ADVISORY
               </span>
             </div>
-            <span className="text-xs font-mono text-[#181F2F]/50 tracking-wider"> · 2026</span>
+            <span className="text-xs font-mono text-ink/50 tracking-wider"> · 2026</span>
           </motion.div>
 
           {/* Display Typography: "About the Team" */}
@@ -353,7 +353,7 @@ export default function MeetTheTeam({ onBackHome }) {
             transition={enter(1.0, 0.15)}
             className="pb-8 sm:pb-12"
           >
-            <h1 className="font-heading text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-normal tracking-[-0.035em] leading-[1.02] text-[#181F2F]">
+            <h1 className="font-heading text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-normal tracking-[-0.035em] leading-[1.02] text-ink">
               <TextReveal
                 text="About the Team"
                 as="span"
@@ -384,7 +384,7 @@ export default function MeetTheTeam({ onBackHome }) {
               type="button"
               onClick={handleScrollToWhatWeDo}
               aria-label="Scroll to What We Do"
-              className="w-12 h-12 rounded-xl bg-[#1C262B] text-white flex items-center justify-center hover:bg-[#873FFF] transition-all duration-300 cursor-pointer shadow-md shrink-0 group"
+              className="w-12 h-12 rounded-xl bg-[#1C262B] text-white flex items-center justify-center hover:bg-brand transition-all duration-300 cursor-pointer shadow-md shrink-0 group"
             >
               <motion.div
                 animate={{ y: [0, 4, 0] }}
@@ -399,7 +399,7 @@ export default function MeetTheTeam({ onBackHome }) {
               variant="blur"
               as="p"
               duration={1.8}
-              className="font-body text-base sm:text-lg text-[#181F2F]/75 max-w-xl leading-relaxed text-left sm:text-right"
+              className="font-body text-base sm:text-lg text-ink/75 max-w-xl leading-relaxed text-left sm:text-right"
             />
           </motion.div>
 
@@ -413,7 +413,7 @@ export default function MeetTheTeam({ onBackHome }) {
               clipPath: 'inset(0% 0% 0% 0% round 20px)',
               WebkitClipPath: 'inset(0% 0% 0% 0% round 20px)',
             }}
-            className="w-full aspect-[16/9] sm:aspect-[2.1/1] md:aspect-[2.35/1] max-h-[520px] rounded-[20px] overflow-hidden border border-black/[0.08] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.18)] relative [isolation:isolate] [transform:translateZ(0)] bg-[#0E131F]"
+            className="w-full aspect-[16/9] sm:aspect-[2.1/1] md:aspect-[2.35/1] max-h-[520px] rounded-[20px] overflow-hidden border border-black/[0.08] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.18)] relative [isolation:isolate] [transform:translateZ(0)] bg-obsidian"
           >
             <video
               src="/background/Night sky (1).mp4"
@@ -443,10 +443,10 @@ export default function MeetTheTeam({ onBackHome }) {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={SCROLL_VIEWPORT}
                 transition={enter(0.85)}
-                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-black/[0.06] text-[#181F2F] text-xs font-mono uppercase tracking-wider shadow-2xs"
+                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-black/[0.06] text-ink text-xs font-mono uppercase tracking-wider shadow-2xs"
               >
                 <span
-                  className="w-2.5 h-2.5 rounded-[2px] bg-[#A78BFA] shrink-0"
+                  className="w-2.5 h-2.5 rounded-[2px] bg-brand-tint shrink-0"
                 />
                 <InViewTitle text="WHAT WE DO" variant="tracking" as="span" />
               </motion.div>
@@ -464,7 +464,7 @@ export default function MeetTheTeam({ onBackHome }) {
                   "searchable, inspectable, and never locked behind someone else's server."
                 ]}
                 as="h2"
-                className="font-heading text-2xl sm:text-4xl md:text-5xl lg:text-[46px] font-normal text-[#181F2F] leading-[1.18] tracking-tight w-full mb-12 sm:mb-16"
+                className="font-heading text-2xl sm:text-4xl md:text-5xl lg:text-[46px] font-normal text-ink leading-[1.18] tracking-tight w-full mb-12 sm:mb-16"
               />
 
               {/* Two-Column Editorial Copy & Connected Pill Button */}
@@ -478,7 +478,7 @@ export default function MeetTheTeam({ onBackHome }) {
               />
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start pt-8">
-                <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 font-body text-sm sm:text-base text-[#181F2F]/70 leading-relaxed">
+                <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 font-body text-sm sm:text-base text-ink/70 leading-relaxed">
                   <motion.p
                     initial={{ opacity: 0, y: 24, filter: 'blur(3px)' }}
                     whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -534,9 +534,9 @@ export default function MeetTheTeam({ onBackHome }) {
               transition={enter(0.95)}
               className="lg:col-span-4 lg:sticky lg:top-36"
             >
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-black/[0.06] text-[#181F2F] text-xs font-mono uppercase tracking-wider shadow-2xs mb-6">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-black/[0.06] text-ink text-xs font-mono uppercase tracking-wider shadow-2xs mb-6">
                 <span
-                  className="w-2.5 h-2.5 rounded-[2px] bg-[#A78BFA] shrink-0"
+                  className="w-2.5 h-2.5 rounded-[2px] bg-brand-tint shrink-0"
                 />
                 <InViewTitle text="WHO BUILDS THIS" variant="tracking" as="span" />
               </div>
@@ -546,7 +546,7 @@ export default function MeetTheTeam({ onBackHome }) {
                 variant="word"
                 duration={1.8}
                 as="h2"
-                className="font-heading font-medium text-2xl sm:text-3xl lg:text-[2.2rem] text-[#181F2F] leading-[1.2] tracking-tight mb-6"
+                className="font-heading font-medium text-2xl sm:text-3xl lg:text-[2.2rem] text-ink leading-[1.2] tracking-tight mb-6"
               />
 
               <motion.p
@@ -554,7 +554,7 @@ export default function MeetTheTeam({ onBackHome }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={SCROLL_VIEWPORT}
                 transition={enter(0.85, 0.15)}
-                className="font-body text-sm sm:text-[15px] text-[#181F2F]/65 leading-relaxed"
+                className="font-body text-sm sm:text-[15px] text-ink/65 leading-relaxed"
               >
                 Built in the open, end to end. Every line runs on your machine, and the source is there for you to read.
               </motion.p>
@@ -595,20 +595,20 @@ export default function MeetTheTeam({ onBackHome }) {
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="absolute bottom-3.5 right-3.5 z-10 w-8 h-8 rounded-lg bg-[#181F2F]/85 text-white flex items-center justify-center hover:bg-[#873FFF] transition-colors shadow-sm"
+                            className="absolute bottom-3.5 right-3.5 z-10 w-8 h-8 rounded-lg bg-surface/85 text-white flex items-center justify-center hover:bg-brand transition-colors shadow-sm"
                             title={`${member.name} LinkedIn`}
                           >
                             <LinkedInIcon className="w-4 h-4" />
                           </motion.a>
                         </div>
 
-                        <p className="font-mono text-[11px] uppercase tracking-wider text-[#181F2F]/55 mb-1.5 transition-colors group-hover/organic-card:text-[#873FFF]">
+                        <p className="font-mono text-[11px] uppercase tracking-wider text-ink/55 mb-1.5 transition-colors group-hover/organic-card:text-brand">
                           {member.role}
                         </p>
-                        <h3 className="font-heading font-semibold text-xl sm:text-[22px] tracking-tight text-[#181F2F] group-hover/organic-card:text-[#873FFF] transition-colors duration-300">
+                        <h3 className="font-heading font-semibold text-xl sm:text-[22px] tracking-tight text-ink group-hover/organic-card:text-brand transition-colors duration-300">
                           {member.name}
                         </h3>
-                        <p className="font-body text-xs sm:text-[14px] text-[#181F2F]/65 leading-relaxed mt-2.5 line-clamp-3">
+                        <p className="font-body text-xs sm:text-[14px] text-ink/65 leading-relaxed mt-2.5 line-clamp-3">
                           {member.shortBio}
                         </p>
                       </div>
@@ -641,13 +641,13 @@ export default function MeetTheTeam({ onBackHome }) {
           transition={enter(0.85)}
           className="w-full max-w-[1524px] mx-auto px-4 sm:px-8 lg:px-12 mb-10 flex items-center justify-between"
         >
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-black/[0.06] text-[#181F2F] text-xs font-mono uppercase tracking-wider shadow-2xs">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-black/[0.06] text-ink text-xs font-mono uppercase tracking-wider shadow-2xs">
             <span
-              className="w-2.5 h-2.5 rounded-[2px] bg-[#A78BFA] shrink-0"
+              className="w-2.5 h-2.5 rounded-[2px] bg-brand-tint shrink-0"
             />
             <span>MENTORS & CONTRIBUTORS</span>
           </div>
-          <span className="font-mono text-xs text-[#181F2F]/40 tracking-wider">3 FELLOWS</span>
+          <span className="font-mono text-xs text-ink/40 tracking-wider">3 FELLOWS</span>
         </motion.div>
 
         {/* 100% Edge-to-Edge Full-Bleed Table matching Screenshot 3 */}
@@ -693,13 +693,13 @@ export default function MeetTheTeam({ onBackHome }) {
                     </motion.div>
                     <div>
                       <span
-                        className={`font-heading font-semibold text-lg sm:text-[21px] tracking-tight block transition-colors duration-200 ${isHovered ? 'text-white' : 'text-[#181F2F]'
+                        className={`font-heading font-semibold text-lg sm:text-[21px] tracking-tight block transition-colors duration-200 ${isHovered ? 'text-white' : 'text-ink'
                           }`}
                       >
                         {advisor.name}
                       </span>
                       <span
-                        className={`text-xs font-mono transition-colors duration-200 block md:hidden mt-0.5 ${isHovered ? 'text-[#C4B5FD]' : 'text-neutral-500'
+                        className={`text-xs font-mono transition-colors duration-200 block md:hidden mt-0.5 ${isHovered ? 'text-brand-tint' : 'text-neutral-500'
                           }`}
                       >
                         {advisor.affiliation}
@@ -726,7 +726,7 @@ export default function MeetTheTeam({ onBackHome }) {
                         rotate: isHovered ? -5 : 0,
                       }}
                       transition={{ type: 'spring', stiffness: 420, damping: 26 }}
-                      className="w-11 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-colors duration-200 bg-[#873FFF] text-white"
+                      className="w-11 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-colors duration-200 bg-brand text-white"
                     >
                       <ArrowRight className="w-4 h-4 stroke-[2.2]" />
                     </motion.div>
@@ -759,7 +759,7 @@ export default function MeetTheTeam({ onBackHome }) {
             className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white/[0.08] border border-white/10 text-white text-xs font-mono uppercase tracking-wider backdrop-blur-md mb-8"
           >
             <span
-              className="w-2.5 h-2.5 rounded-[2px] bg-[#A78BFA] shrink-0"
+              className="w-2.5 h-2.5 rounded-[2px] bg-brand-tint shrink-0"
             />
             <span>OUR INSPIRATIONS</span>
           </motion.div>
@@ -805,7 +805,7 @@ export default function MeetTheTeam({ onBackHome }) {
                   stiffness: 300,
                   damping: 32,
                 }}
-                className="bg-white text-[#181F2F] rounded-[24px] sm:rounded-[28px] p-8 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 shadow-2xl w-full"
+                className="bg-white text-ink rounded-[24px] sm:rounded-[28px] p-8 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 shadow-2xl w-full"
               >
                 {/* Col 1: Clean Display Title */}
                 <div className="w-full lg:w-[320px] shrink-0">
@@ -813,7 +813,7 @@ export default function MeetTheTeam({ onBackHome }) {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4 }}
-                    className="font-heading font-medium text-2xl sm:text-3xl lg:text-[34px] tracking-tight text-[#181F2F] leading-tight"
+                    className="font-heading font-medium text-2xl sm:text-3xl lg:text-[34px] tracking-tight text-ink leading-tight"
                   >
                     {activeInspiration.name}
                   </motion.h3>
@@ -825,7 +825,7 @@ export default function MeetTheTeam({ onBackHome }) {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: 0.08 }}
-                    className="font-body text-[#181F2F]/80 text-xs sm:text-[13px] leading-relaxed max-w-xl"
+                    className="font-body text-ink/80 text-xs sm:text-[13px] leading-relaxed max-w-xl"
                   >
                     {activeInspiration.description}
                   </motion.p>
@@ -838,10 +838,10 @@ export default function MeetTheTeam({ onBackHome }) {
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 group cursor-pointer"
                     >
-                      <span className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#181F2F]/80 group-hover:text-black transition-colors font-semibold">
+                      <span className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-ink/80 group-hover:text-black transition-colors font-semibold">
                         VISIT WEBSITE
                       </span>
-                      <span className="w-6 h-6 rounded-[6px] bg-[#873FFF] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 shadow-2xs">
+                      <span className="w-6 h-6 rounded-[6px] bg-brand text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 shadow-2xs">
                         <ArrowRight className="w-3.5 h-3.5 stroke-[2.4]" />
                       </span>
                     </motion.a>
@@ -986,12 +986,12 @@ export default function MeetTheTeam({ onBackHome }) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 32, stiffness: 240 }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-[480px] sm:max-w-[540px] bg-[#18202F] text-white p-7 sm:p-9 flex flex-col justify-between overflow-y-auto shadow-2xl border-l border-white/10 rounded-l-[32px]"
+              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-[480px] sm:max-w-[540px] bg-surface text-white p-7 sm:p-9 flex flex-col justify-between overflow-y-auto shadow-2xl border-l border-white/10 rounded-l-[32px]"
             >
               {/* Top Row: Squircle Close Button */}
               <div className="flex items-center justify-between pb-6 border-b border-white/10">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-[2px] bg-[#A78BFA] shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-[2px] bg-brand-tint shrink-0" />
                   <span className="font-mono text-xs uppercase tracking-wider text-white/60">
                     PROFILE DETAILS
                   </span>
@@ -1003,7 +1003,7 @@ export default function MeetTheTeam({ onBackHome }) {
                   type="button"
                   onClick={() => setSelectedTeammate(null)}
                   aria-label="Close profile drawer"
-                  className="w-9 h-9 rounded-xl bg-[#873FFF] text-white hover:bg-[#9B56FF] transition-all flex items-center justify-center cursor-pointer shadow-md"
+                  className="w-9 h-9 rounded-xl bg-brand text-white hover:bg-brand transition-all flex items-center justify-center cursor-pointer shadow-md"
                 >
                   <X className="w-5 h-5" />
                 </motion.button>
@@ -1039,7 +1039,7 @@ export default function MeetTheTeam({ onBackHome }) {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.2 }}
-                  className="font-mono text-xs uppercase tracking-wider text-[#C4B5FD] mt-1.5 mb-6"
+                  className="font-mono text-xs uppercase tracking-wider text-brand-tint mt-1.5 mb-6"
                 >
                   {selectedTeammate.role}
                 </motion.p>

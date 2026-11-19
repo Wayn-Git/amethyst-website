@@ -85,7 +85,7 @@ export default function AtmosphericHorizon({ className = '', theme = 'light' }) 
           background:
             theme === 'dark'
               ? 'linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.85) 60%, #000000 100%)'
-              : 'linear-gradient(to bottom, rgba(245, 246, 244, 0) 0%, rgba(245, 246, 244, 0.85) 60%, #F5F6F4 100%)',
+              : 'linear-gradient(to bottom, rgba(245, 246, 244, 0) 0%, rgba(245, 246, 244, 0.85) 60%, #F7F7F5 100%)',
         }}
       />
     </div>

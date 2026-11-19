@@ -113,18 +113,18 @@ export function RelayCardGraphic({ isHovered = false }) {
 
 /**
  * 3. ClusterCardGraphic
- * Clean Dia Browser-inspired cerulean sky gradient (#38BDF8, #4F28D9, #873FFF)
+ * Clean Dia Browser-inspired cerulean sky gradient (#38BDF8, #873FFF, #873FFF)
  * with overlapping pristine minimalist document/report cards rising from the bottom edge.
  * Zero noisy colored indicators or harsh borders.
  */
 export function ClusterCardGraphic({ isHovered = false }) {
   return (
-    <div className="relative w-full h-[148px] sm:h-[156px] rounded-2xl overflow-hidden mb-6 flex items-end justify-center select-none bg-gradient-to-b from-[#38BDF8] via-[#4F28D9] to-[#873FFF]">
+    <div className="relative w-full h-[148px] sm:h-[156px] rounded-2xl overflow-hidden mb-6 flex items-end justify-center select-none bg-gradient-to-b from-[#38BDF8] via-[#873FFF] to-brand">
       {/* 3D WebGL ShaderGradient Canvas (Cerulean azure sky wave) */}
       <div className="absolute inset-0 pointer-events-none">
         <AmethystShaderGradient
           color1="#38BDF8"
-          color2="#4F28D9"
+          color2="#873FFF"
           color3="#873FFF"
           bgColor1="#0C1D38"
           bgColor2="#060E1C"
@@ -152,7 +152,7 @@ export function ClusterCardGraphic({ isHovered = false }) {
       >
         {/* Report Title */}
         <div className="flex items-center justify-between pb-1.5 border-b border-black/[0.04]">
-          <span className="font-heading font-medium text-[10px] text-[#181F2F] tracking-tight">
+          <span className="font-heading font-medium text-[10px] text-ink tracking-tight">
             The Morning Brief
           </span>
           <span className="font-mono text-[8px] text-neutral-400 uppercase tracking-wider">

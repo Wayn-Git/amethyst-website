@@ -89,7 +89,7 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
   return (
     <section
       id="home-download"
-      className="w-full bg-[#0A0D18] text-white pt-16 sm:pt-24 pb-0 relative overflow-hidden select-none border-t border-white/10"
+      className="w-full bg-obsidian text-white pt-16 sm:pt-24 pb-0 relative overflow-hidden select-none border-t border-white/10"
     >
       {/* ===================================================================
           ATMOSPHERIC DEEP COSMIC NIGHT SKY & NEBULA
@@ -126,7 +126,7 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
           transition={enter(0.6)}
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white/5 border border-white/10 mb-6 backdrop-blur-md"
         >
-          <span className="w-1.5 h-1.5 rounded-[2px] bg-[#873FFF] animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-[2px] bg-brand animate-pulse" />
           <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-300">
             LOCAL ENGINE · ZERO SUBSCRIPTION
           </span>
@@ -173,9 +173,9 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
               type="button"
               onClick={handleDownload}
               disabled={isDownloading}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-l-xl bg-white hover:bg-neutral-100 text-[#181F2F] font-mono text-xs uppercase tracking-wider font-semibold transition-all active:scale-[0.98] cursor-pointer border-r border-neutral-300"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-l-xl bg-white hover:bg-neutral-100 text-ink font-mono text-xs uppercase tracking-wider font-semibold transition-all active:scale-[0.98] cursor-pointer border-r border-neutral-300"
             >
-              <Download className={`w-4 h-4 stroke-[2.4] text-[#873FFF] ${isDownloading ? 'animate-bounce' : ''}`} />
+              <Download className={`w-4 h-4 stroke-[2.4] text-brand ${isDownloading ? 'animate-bounce' : ''}`} />
               <span>Download for {detectedOS.name}</span>
             </button>
 
@@ -183,7 +183,7 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
             <button
               type="button"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="px-3.5 py-3.5 rounded-r-xl bg-white hover:bg-neutral-100 text-[#181F2F] cursor-pointer flex items-center justify-center transition-colors border-l-0"
+              className="px-3.5 py-3.5 rounded-r-xl bg-white hover:bg-neutral-100 text-ink cursor-pointer flex items-center justify-center transition-colors border-l-0"
               title="Choose package format"
               aria-expanded={isDropdownOpen}
             >
@@ -197,11 +197,11 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
                   initial={{ opacity: 0, y: 8, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                  className="absolute left-0 top-full mt-2.5 w-72 rounded-xl bg-[#141A29] border border-white/15 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)] text-left z-40 font-body text-xs text-white backdrop-blur-xl"
+                  className="absolute left-0 top-full mt-2.5 w-72 rounded-xl bg-surface-raised border border-white/15 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)] text-left z-40 font-body text-xs text-white backdrop-blur-xl"
                 >
                   <div className="px-3 py-1.5 text-[10px] font-mono uppercase text-neutral-400 border-b border-white/10 mb-1 flex items-center justify-between">
                     <span>Target Build</span>
-                    <span className="text-[#873FFF]">v0.14.2</span>
+                    <span className="text-brand">v0.14.2</span>
                   </div>
                   {PACKAGE_OPTIONS.map((pkg) => {
                     const PkgIcon = pkg.icon;
@@ -222,7 +222,7 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
                         }`}
                       >
                         <div className="flex items-center gap-2.5 truncate">
-                          <PkgIcon className="w-3.5 h-3.5 shrink-0 text-[#873FFF]" />
+                          <PkgIcon className="w-3.5 h-3.5 shrink-0 text-brand" />
                           <span className="truncate">{pkg.label}</span>
                         </div>
                         {isSelected && <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 ml-2" />}
@@ -238,10 +238,10 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
           <button
             type="button"
             onClick={() => onExploreDownloads?.()}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#18202F] hover:bg-black text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all border border-white/15 hover:border-white/30 shadow-lg active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-surface hover:bg-black text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all border border-white/15 hover:border-white/30 shadow-lg active:scale-[0.98] cursor-pointer"
           >
             <span>Explore All Downloads</span>
-            <ArrowRight className="w-4 h-4 stroke-[2.2] text-[#873FFF]" />
+            <ArrowRight className="w-4 h-4 stroke-[2.2] text-brand" />
           </button>
         </motion.div>
 

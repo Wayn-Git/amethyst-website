@@ -163,7 +163,7 @@ export function AppleLogo({ className = 'text-white' }) {
 export function LinuxLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2.5 select-none ${className}`}>
-      <div className="w-6 h-6 rounded-md bg-white/10 border border-white/20 flex items-center justify-center font-mono text-xs font-bold text-[#C4B5FD]">
+      <div className="w-6 h-6 rounded-md bg-white/10 border border-white/20 flex items-center justify-center font-mono text-xs font-bold text-brand-tint">
         &gt;_
       </div>
       <span className="font-mono text-xs sm:text-sm tracking-wider">
@@ -209,7 +209,7 @@ export function MITLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2 select-none ${className}`}>
       <div className="flex items-center gap-1 font-mono font-bold text-xs sm:text-sm tracking-wider">
-        <span className="text-[#C4B5FD]">MIT</span>
+        <span className="text-brand-tint">MIT</span>
         <span className="text-white/80">CSAIL</span>
       </div>
     </div>
@@ -340,7 +340,7 @@ export function PyTorchLogo({ className = 'text-white' }) {
 export function OllamaLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2 select-none ${className}`}>
-      <div className="w-5 h-5 rounded-md bg-white/10 border border-white/20 flex items-center justify-center text-[10px] font-mono font-bold text-[#C4B5FD]">
+      <div className="w-5 h-5 rounded-md bg-white/10 border border-white/20 flex items-center justify-center text-[10px] font-mono font-bold text-brand-tint">
         ⚡
       </div>
       <span className="font-heading font-semibold text-xs sm:text-sm tracking-wide text-white">
@@ -436,7 +436,7 @@ export function IlluminaVisual() {
         <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
           BIOMODEL RUNTIME
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">99.98% FIDELITY</span>
+        <span className="text-[10px] font-mono text-brand-tint">99.98% FIDELITY</span>
       </div>
 
       <div className="w-full flex items-center justify-center gap-1.5 h-16">
@@ -451,7 +451,7 @@ export function IlluminaVisual() {
               ease: 'easeInOut',
             }}
             className={`w-2 rounded-full ${
-              i % 4 === 0 ? 'bg-[#C4B5FD]' : 'bg-white/70'
+              i % 4 === 0 ? 'bg-brand-tint' : 'bg-white/70'
             }`}
           />
         ))}
@@ -472,7 +472,7 @@ export function CivilizationVisual() {
         <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
           TOPOLOGY LATTICE
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">SEED LAYER</span>
+        <span className="text-[10px] font-mono text-brand-tint">SEED LAYER</span>
       </div>
 
       <motion.div
@@ -509,7 +509,7 @@ export function RootVisual() {
         <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
           COMPILER TRUNK
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">ZERO OVERHEAD</span>
+        <span className="text-[10px] font-mono text-brand-tint">ZERO OVERHEAD</span>
       </div>
 
       <div className="w-full max-w-[180px] h-16 flex items-center justify-center relative">
@@ -544,7 +544,7 @@ export function OpenAIVisual() {
         <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
           ATTENTION MATRIX
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">128K TOKENS/S</span>
+        <span className="text-[10px] font-mono text-brand-tint">128K TOKENS/S</span>
       </div>
 
       <div className="grid grid-cols-6 gap-1 w-full max-w-[200px]">
@@ -581,14 +581,14 @@ export function AnthropicVisual() {
         <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
           CONSTITUTIONAL TREE
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">100% VERIFIED</span>
+        <span className="text-[10px] font-mono text-brand-tint">100% VERIFIED</span>
       </div>
 
       <div className="flex items-center justify-center gap-3 w-full">
         {['INPUT', 'AUDIT', 'GUARD', 'PASS'].map((step, idx) => (
           <div key={step} className="flex items-center gap-2">
             <div className="flex flex-col items-center">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#C4B5FD]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-brand-tint" />
               <span className="font-mono text-[8px] text-white/70 mt-1">{step}</span>
             </div>
             {idx < 3 && <div className="w-3 h-0.5 bg-white/30 -mt-3" />}
@@ -611,7 +611,7 @@ export function AppleVisual() {
         <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
           16-CORE NEURAL ENGINE
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">0.00ms LEAK</span>
+        <span className="text-[10px] font-mono text-brand-tint">0.00ms LEAK</span>
       </div>
 
       <div className="grid grid-cols-4 gap-2 w-full max-w-[160px]">
@@ -648,7 +648,7 @@ export function LinuxVisual() {
         <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
           eBPF TELEMETRY
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">0.08ms IPC</span>
+        <span className="text-[10px] font-mono text-brand-tint">0.08ms IPC</span>
       </div>
 
       <div className="w-full max-w-[200px] h-12 flex items-end gap-1 px-2 border-b border-white/20">
@@ -662,7 +662,7 @@ export function LinuxVisual() {
               delay: i * 0.07,
             }}
             className={`flex-1 rounded-t-[1px] ${
-              i === 13 ? 'bg-[#C4B5FD]' : 'bg-white/60'
+              i === 13 ? 'bg-brand-tint' : 'bg-white/60'
             }`}
           />
         ))}
@@ -683,7 +683,7 @@ export function DeepMindVisual() {
         <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
           REASONING SYNTHESIS
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">AUTONOMOUS</span>
+        <span className="text-[10px] font-mono text-brand-tint">AUTONOMOUS</span>
       </div>
 
       <div className="grid grid-cols-5 gap-1.5 w-full max-w-[180px]">
@@ -719,13 +719,13 @@ export function HuggingFaceVisual() {
         <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
           EDGE QUANTIZATION
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">4-BIT AWQ</span>
+        <span className="text-[10px] font-mono text-brand-tint">4-BIT AWQ</span>
       </div>
 
       <div className="flex items-center justify-center gap-2 w-full">
         {['Q4_K_M', 'FP16', 'KV_CACHE'].map((tag, idx) => (
           <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-[9px] font-mono text-white flex items-center gap-1.5">
-            <span className={`w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-[#C4B5FD]' : 'bg-white/50'}`} />
+            <span className={`w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-brand-tint' : 'bg-white/50'}`} />
             <span>{tag}</span>
           </div>
         ))}
@@ -746,14 +746,14 @@ export function MITVisual() {
         <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
           FORMAL VERIFICATION
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">PROVEN 100%</span>
+        <span className="text-[10px] font-mono text-brand-tint">PROVEN 100%</span>
       </div>
 
       <div className="flex items-center justify-center gap-3 w-full">
         {['SPEC', 'SMT_SOLVE', 'COQ_PROOF'].map((step, idx) => (
           <div key={step} className="flex items-center gap-2">
             <div className="flex flex-col items-center">
-              <span className={`w-2 h-2 rounded-[2px] ${idx === 2 ? 'bg-[#C4B5FD]' : 'bg-white'}`} />
+              <span className={`w-2 h-2 rounded-[2px] ${idx === 2 ? 'bg-brand-tint' : 'bg-white'}`} />
               <span className="font-mono text-[8px] text-white/70 mt-1">{step}</span>
             </div>
             {idx < 2 && <div className="w-2.5 h-0.5 bg-white/30 -mt-3" />}
@@ -776,13 +776,13 @@ export function PyTorchVisual() {
         <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
           AUTOGRAD TENSOR
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">CUDA JIT</span>
+        <span className="text-[10px] font-mono text-brand-tint">CUDA JIT</span>
       </div>
 
       <div className="flex items-center justify-center gap-2 w-full">
         {['[B, 4096]', 'MATMUL', 'FUSED_KERNEL'].map((tag, idx) => (
           <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-[9px] font-mono text-white flex items-center gap-1.5">
-            <span className={`w-1.5 h-1.5 rounded-full ${idx === 1 ? 'bg-[#EE4C2C]' : 'bg-[#C4B5FD]'}`} />
+            <span className={`w-1.5 h-1.5 rounded-full ${idx === 1 ? 'bg-[#EE4C2C]' : 'bg-brand-tint'}`} />
             <span>{tag}</span>
           </div>
         ))}
@@ -803,13 +803,13 @@ export function OllamaVisual() {
         <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
           LOCAL INFERENCE
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">14.2 TOK/S</span>
+        <span className="text-[10px] font-mono text-brand-tint">14.2 TOK/S</span>
       </div>
 
       <div className="flex items-center justify-center gap-2 w-full">
         {['LLAMA-3.3', 'Q4_K_M', 'METAL / CUDA'].map((tag, idx) => (
           <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-[9px] font-mono text-white flex items-center gap-1.5">
-            <span className={`w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-[#C4B5FD]' : 'bg-white/60'}`} />
+            <span className={`w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-brand-tint' : 'bg-white/60'}`} />
             <span>{tag}</span>
           </div>
         ))}

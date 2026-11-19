@@ -17,7 +17,7 @@ export default function LightbeamBackground({
 
   return (
     <div
-      className={`relative w-full h-full overflow-hidden rounded-[inherit] bg-[#020512] [isolation:isolate] transform-gpu ${className}`}
+      className={`relative w-full h-full overflow-hidden rounded-[inherit] bg-obsidian [isolation:isolate] transform-gpu ${className}`}
       style={style}
     >
       {/* Exact Match Vibrant Amethyst Lightbeam Atmosphere (Zero Initial Black Flash) */}

@@ -25,7 +25,7 @@ export function MorphText({
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           exit={{ opacity: 0, y: -16, filter: 'blur(8px)' }}
           transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-          className="bg-gradient-to-r from-[#873FFF] via-[#B886FF] to-[#D5F278] bg-clip-text text-transparent font-heading font-medium tracking-tight"
+          className="bg-gradient-to-r from-brand via-[#B886FF] to-lime bg-clip-text text-transparent font-heading font-medium tracking-tight"
         >
           {words[index]}
         </motion.span>

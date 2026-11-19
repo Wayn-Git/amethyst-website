@@ -236,7 +236,7 @@ export default function App() {
     }
     if (sectionId === 'banner') {
       return (
-        <div className="w-full min-h-screen bg-[#0A0D18] flex flex-col justify-end">
+        <div className="w-full min-h-screen bg-obsidian flex flex-col justify-end">
           <HomeDownloadBanner onExploreDownloads={() => handleNavigate('download')} />
           <Footer onNavigateHome={() => handleNavigate('home')} onNavigateDownload={() => handleNavigate('download')} />
         </div>
@@ -249,7 +249,7 @@ export default function App() {
   };
 
   return (
-    <main className="w-full min-h-screen bg-[#F7F7F5] text-[#181F2F] selection:bg-[#873FFF] selection:text-white font-body flex flex-col">
+    <main className="w-full min-h-screen bg-canvas text-ink selection:bg-brand selection:text-white font-body flex flex-col">
       {/* FIXED MORPHING NAVBAR WITH LOGO-FIRST ENTER ANIMATION */}
       <Navbar
         bootComplete={bootComplete}

@@ -322,14 +322,14 @@ export default function SerpentineAboutSection() {
     <div
       id="about-runway"
       ref={runwayRef}
-      className="relative w-full h-[460vh] bg-[#F7F7F5]"
+      className="relative w-full h-[460vh] bg-canvas"
     >
       {/* ===================================================================
           STICKY PINNED CAMERA VIEWPORT (Law of Common Region & Focused Attention)
          =================================================================== */}
       <div
         id="about"
-        className="sticky top-0 h-screen w-full overflow-hidden select-none bg-[#F7F7F5] flex items-center justify-center"
+        className="sticky top-0 h-screen w-full overflow-hidden select-none bg-canvas flex items-center justify-center"
       >
         {/* Subtle Background Architectural Blueprint Grid */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.035] bg-[radial-gradient(#181F2F_1.2px,transparent_1.2px)] [background-size:28px_28px]" />
@@ -340,10 +340,10 @@ export default function SerpentineAboutSection() {
         {/* Center Camera Targeting Reticle (Frames the traveling point) */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-30 flex items-center justify-center">
           <div className="relative w-20 h-20 sm:w-24 sm:h-24">
-            <span className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-[#873FFF]/40 rounded-tl-sm" />
-            <span className="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-[#873FFF]/40 rounded-tr-sm" />
-            <span className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-[#873FFF]/40 rounded-bl-sm" />
-            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-[#873FFF]/40 rounded-br-sm" />
+            <span className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-brand/40 rounded-tl-sm" />
+            <span className="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-brand/40 rounded-tr-sm" />
+            <span className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-brand/40 rounded-bl-sm" />
+            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-brand/40 rounded-br-sm" />
           </div>
         </div>
 
@@ -353,8 +353,8 @@ export default function SerpentineAboutSection() {
         <header className="absolute top-5 sm:top-8 inset-x-5 sm:inset-x-8 z-40 flex items-center justify-between pointer-events-none">
           {/* Top-Left: System Label */}
           <div className="pointer-events-auto flex items-center gap-2.5 bg-white/70 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-black/[0.06] shadow-sm">
-            <span className="w-2 h-2 rounded-[2px] bg-[#873FFF] animate-pulse" />
-            <span className="font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-[#181F2F] uppercase">
+            <span className="w-2 h-2 rounded-[2px] bg-brand animate-pulse" />
+            <span className="font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-ink uppercase">
               A—M [ ARCHITECTURE // 2026 ]
             </span>
           </div>
@@ -370,8 +370,8 @@ export default function SerpentineAboutSection() {
                   onClick={() => jumpToMilestone(i + 1)}
                   className={`px-2.5 sm:px-3 py-1 rounded-lg font-mono text-[10px] sm:text-[11px] font-semibold transition-all duration-200 uppercase flex items-center gap-1 ${
                     isSelected
-                      ? 'bg-[#873FFF] text-white shadow-[0_0_14px_rgba(135,63,255,0.4)]'
-                      : 'text-[#181F2F]/60 hover:text-[#181F2F] hover:bg-black/[0.04]'
+                      ? 'bg-brand text-white shadow-[0_0_14px_rgba(135,63,255,0.4)]'
+                      : 'text-ink/60 hover:text-ink hover:bg-black/[0.04]'
                   }`}
                 >
                   <span>{m.step}</span>
@@ -388,14 +388,14 @@ export default function SerpentineAboutSection() {
         <footer className="absolute bottom-5 sm:bottom-8 inset-x-5 sm:inset-x-8 z-40 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 pointer-events-none">
           {/* Bottom-Left: Live Viewpoint Metadata */}
           <div className="pointer-events-auto bg-white/85 backdrop-blur-md px-4 py-2.5 rounded-xl border border-black/[0.06] shadow-sm flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#873FFF]/10 flex items-center justify-center text-[#873FFF]">
+            <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center text-brand">
               <Compass className="w-4 h-4 animate-spin [animation-duration:12s]" />
             </div>
             <div>
-              <div className="font-mono text-[10px] uppercase text-[#181F2F]/50 tracking-wider">
+              <div className="font-mono text-[10px] uppercase text-ink/50 tracking-wider">
                 ACTIVE VIEWPOINT // 0{activeIdx} OF 05
               </div>
-              <div className="font-heading font-semibold text-sm sm:text-base text-[#181F2F]">
+              <div className="font-heading font-semibold text-sm sm:text-base text-ink">
                 {MILESTONES[activeIdx - 1]?.title}
               </div>
             </div>
@@ -404,15 +404,15 @@ export default function SerpentineAboutSection() {
           {/* Bottom-Right: Camera Telemetry & Progress Scrub */}
           <div className="pointer-events-auto flex flex-col items-start sm:items-end bg-white/85 backdrop-blur-md px-4 py-2.5 rounded-xl border border-black/[0.06] shadow-sm">
             <div className="flex items-center gap-2">
-              <Activity className="w-3.5 h-3.5 text-[#873FFF]" />
-              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#181F2F]/70">
+              <Activity className="w-3.5 h-3.5 text-brand" />
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-ink/70">
                 FOV {camTransform.scale.toFixed(2)}x • [ X: {camTransform.focusX} // Y: {camTransform.focusY} ]
               </span>
             </div>
             {/* Progress Bar */}
             <div className="w-36 sm:w-48 h-1.5 bg-black/[0.06] rounded-full mt-2 overflow-hidden">
               <div
-                className="h-full bg-[#873FFF] rounded-full transition-all duration-150 shadow-[0_0_10px_rgba(135,63,255,0.7)]"
+                className="h-full bg-brand rounded-full transition-all duration-150 shadow-[0_0_10px_rgba(135,63,255,0.7)]"
                 style={{ width: `${Math.round(progressVal * 100)}%` }}
               />
             </div>
@@ -629,7 +629,7 @@ function CinematicMilestoneCard({
       onClick={onToggle}
       className={`relative cursor-pointer rounded-2xl p-6 transition-all duration-500 select-none ${
         isCurrent
-          ? 'bg-white/95 backdrop-blur-xl shadow-[0_24px_60px_-12px_rgba(135,63,255,0.28)] border-2 border-[#873FFF] scale-[1.04] opacity-100'
+          ? 'bg-white/95 backdrop-blur-xl shadow-[0_24px_60px_-12px_rgba(135,63,255,0.28)] border-2 border-brand scale-[1.04] opacity-100'
           : isActivated
             ? 'bg-white/75 backdrop-blur-md shadow-sm border border-black/[0.08] opacity-75 hover:opacity-100 scale-100'
             : 'bg-white/35 backdrop-blur-sm border border-black/[0.04] opacity-40 hover:opacity-70 scale-[0.98]'
@@ -650,15 +650,15 @@ function CinematicMilestoneCard({
           <div
             className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors duration-300 ${
               isCurrent
-                ? 'bg-[#873FFF] text-white shadow-sm'
-                : 'bg-black/[0.05] text-[#181F2F]/60'
+                ? 'bg-brand text-white shadow-sm'
+                : 'bg-black/[0.05] text-ink/60'
             }`}
           >
             <IconComponent className="w-3.5 h-3.5" />
           </div>
           <span
             className={`font-mono text-[11px] font-semibold tracking-wider uppercase transition-colors duration-300 ${
-              isCurrent ? 'text-[#873FFF]' : 'text-[#181F2F]/50'
+              isCurrent ? 'text-brand' : 'text-ink/50'
             }`}
           >
             [ {milestone.step} // {milestone.category} ]
@@ -669,8 +669,8 @@ function CinematicMilestoneCard({
         <span
           className={`font-mono text-[10px] px-2 py-0.5 rounded-[4px] uppercase tracking-wider font-medium transition-colors duration-300 ${
             isCurrent
-              ? 'bg-[#873FFF] text-white shadow-sm'
-              : 'bg-black/[0.05] text-[#181F2F]/60'
+              ? 'bg-brand text-white shadow-sm'
+              : 'bg-black/[0.05] text-ink/60'
           }`}
         >
           {milestone.metric.status}
@@ -680,14 +680,14 @@ function CinematicMilestoneCard({
       {/* Milestone Title (Editorial Display Heading) */}
       <h3
         className={`font-heading font-semibold text-2xl sm:text-3xl tracking-tight uppercase transition-colors duration-300 ${
-          isCurrent ? 'text-[#873FFF]' : 'text-[#181F2F]'
+          isCurrent ? 'text-brand' : 'text-ink'
         }`}
       >
         {milestone.title}
       </h3>
 
       {/* Subtitle */}
-      <div className="font-body text-xs sm:text-[13px] font-medium text-[#181F2F]/75 mt-1 mb-3">
+      <div className="font-body text-xs sm:text-[13px] font-medium text-ink/75 mt-1 mb-3">
         {milestone.subtitle}
       </div>
 
@@ -696,11 +696,11 @@ function CinematicMilestoneCard({
         {milestone.bullets.map((bullet, i) => (
           <li
             key={i}
-            className="flex items-start gap-2.5 font-body text-xs sm:text-[13px] text-[#181F2F]/80 leading-snug"
+            className="flex items-start gap-2.5 font-body text-xs sm:text-[13px] text-ink/80 leading-snug"
           >
             <span
               className={`w-1.5 h-1.5 rounded-[2px] mt-1.5 shrink-0 transition-colors duration-300 ${
-                isCurrent ? 'bg-[#873FFF]' : 'bg-black/20'
+                isCurrent ? 'bg-brand' : 'bg-black/20'
               }`}
             />
             <span>{bullet}</span>
@@ -710,12 +710,12 @@ function CinematicMilestoneCard({
 
       {/* Live Micro-Telemetry Gauge (Visible on Current Milestone) */}
       {isCurrent && (
-        <div className="mt-4 pt-3 border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono text-[#181F2F]/70">
+        <div className="mt-4 pt-3 border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono text-ink/70">
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>{milestone.telemetry.speed}</span>
           </div>
-          <span className="text-[#873FFF] font-semibold">
+          <span className="text-brand font-semibold">
             {milestone.telemetry.enclave}
           </span>
         </div>
@@ -723,14 +723,14 @@ function CinematicMilestoneCard({
 
       {/* Expandable Technical Enclave Drawer */}
       <div className="mt-3 pt-2.5 border-t border-black/[0.06] flex items-center justify-between">
-        <div className="flex items-center gap-2 font-mono text-[10px] text-[#181F2F]/60">
+        <div className="flex items-center gap-2 font-mono text-[10px] text-ink/60">
           <span>{milestone.metric.label}:</span>
-          <span className="font-semibold text-[#181F2F]">{milestone.metric.value}</span>
+          <span className="font-semibold text-ink">{milestone.metric.value}</span>
         </div>
 
         <button
           type="button"
-          className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#873FFF] hover:underline"
+          className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-brand hover:underline"
         >
           <span>{isExpanded ? 'Hide Specs' : 'Inspect Specs'}</span>
           <ChevronRight
@@ -747,16 +747,16 @@ function CinematicMilestoneCard({
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
-          className="mt-3 pt-3 border-t border-dashed border-[#873FFF]/30 bg-[#873FFF]/[0.03] -mx-2 px-3 py-2.5 rounded-xl text-[10px] font-mono"
+          className="mt-3 pt-3 border-t border-dashed border-brand/30 bg-brand/[0.03] -mx-2 px-3 py-2.5 rounded-xl text-[10px] font-mono"
         >
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <span className="text-[#181F2F]/50 block">SECURITY ENCLAVE</span>
-              <span className="font-semibold text-[#181F2F]">{milestone.telemetry.enclave}</span>
+              <span className="text-ink/50 block">SECURITY ENCLAVE</span>
+              <span className="font-semibold text-ink">{milestone.telemetry.enclave}</span>
             </div>
             <div>
-              <span className="text-[#181F2F]/50 block">REALTIME SYNC</span>
-              <span className="font-semibold text-[#873FFF]">{milestone.telemetry.sync}</span>
+              <span className="text-ink/50 block">REALTIME SYNC</span>
+              <span className="font-semibold text-brand">{milestone.telemetry.sync}</span>
             </div>
           </div>
         </motion.div>

@@ -45,7 +45,7 @@ function ArchitecturalButton({ href, children }) {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={{ x: springX, y: springY }}
-      className="group relative inline-flex items-center gap-3 rounded-xl border border-black/20 hover:border-[#181F2F] bg-white hover:bg-[#181F2F] px-6 sm:px-7 py-3 sm:py-3.5 text-[#181F2F] hover:text-white shadow-2xs transition-colors duration-300 active:scale-[0.98] cursor-pointer"
+      className="group relative inline-flex items-center gap-3 rounded-xl border border-black/20 hover:border-surface bg-white hover:bg-surface px-6 sm:px-7 py-3 sm:py-3.5 text-ink hover:text-white shadow-2xs transition-colors duration-300 active:scale-[0.98] cursor-pointer"
     >
       {children}
     </motion.a>
@@ -97,14 +97,14 @@ export default function AboutIntroSection() {
   const headlineLines = [
     { text: 'Autonomous', color: 'text-[#8E95A5]', weight: 'font-medium', delay: 0.12 },
     { text: 'Core.', color: 'text-[#8E95A5]', weight: 'font-medium', delay: 0.26 },
-    { text: 'You Own', color: 'text-[#181F2F]', weight: 'font-bold', delay: 0.40, extraTop: true },
-    { text: 'The Intelligence.', color: 'text-[#181F2F]', weight: 'font-bold', delay: 0.54 },
+    { text: 'You Own', color: 'text-ink', weight: 'font-bold', delay: 0.40, extraTop: true },
+    { text: 'The Intelligence.', color: 'text-ink', weight: 'font-bold', delay: 0.54 },
   ];
 
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#F7F7F5] text-[#181F2F] pt-20 sm:pt-28 pb-36 sm:pb-48 md:pb-60 px-4 sm:px-8 md:px-12 lg:px-16"
+      className="relative w-full bg-canvas text-ink pt-20 sm:pt-28 pb-36 sm:pb-48 md:pb-60 px-4 sm:px-8 md:px-12 lg:px-16"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start relative">
         {/* ===================================================================
@@ -222,18 +222,18 @@ export default function AboutIntroSection() {
                   whileInView={{ scaleX: 1 }}
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{ duration: 1.35, delay: idx * 0.15, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-[#873FFF]/50 via-black/15 to-transparent origin-left"
+                  className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-brand/50 via-black/15 to-transparent origin-left"
                 />
 
                 <div className="flex items-baseline gap-2">
-                  <span className="font-heading font-bold text-6xl sm:text-8xl lg:text-[7.5rem] tracking-[-0.04em] text-[#181F2F] leading-none group-hover:text-[#873FFF] transition-colors duration-400">
+                  <span className="font-heading font-bold text-6xl sm:text-8xl lg:text-[7.5rem] tracking-[-0.04em] text-ink leading-none group-hover:text-brand transition-colors duration-400">
                     <StatsCounter
                       value={item.value}
                       duration={2.4}
                       decimals={item.decimals}
                     />
                   </span>
-                  <span className="font-heading font-medium text-4xl sm:text-6xl text-[#873FFF]">
+                  <span className="font-heading font-medium text-4xl sm:text-6xl text-brand">
                     {item.unit}
                   </span>
                 </div>

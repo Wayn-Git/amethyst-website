@@ -18,7 +18,7 @@ export default function BotCrewIllustration({ className = '' }) {
     <div className={`relative w-full max-w-5xl mx-auto flex items-end justify-center select-none pointer-events-none ${className}`}>
       
       {/* Background Soft Purple Backlight Horizon */}
-      <div className="absolute bottom-0 inset-x-8 h-28 bg-gradient-to-t from-[#873FFF]/20 via-[#873FFF]/5 to-transparent blur-2xl rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 inset-x-8 h-28 bg-gradient-to-t from-brand/20 via-brand/5 to-transparent blur-2xl rounded-full pointer-events-none" />
 
       {/* SVG Container holding all 5 animated bot crew characters */}
       <svg
@@ -93,13 +93,13 @@ export default function BotCrewIllustration({ className = '' }) {
           {/* Floating Halo Ring Drone */}
           <g transform="translate(130, 80)">
             <ellipse cx="0" cy="0" rx="28" ry="12" fill="none" stroke="#22D3EE" strokeWidth="2.5" opacity="0.8" />
-            <circle cx="0" cy="0" r="8" fill="#18202F" stroke="#22D3EE" strokeWidth="2" />
+            <circle cx="0" cy="0" r="8" fill="#181F2F" stroke="#22D3EE" strokeWidth="2" />
             <circle cx="0" cy="0" r="3" fill="#67E8F9" />
           </g>
 
           {/* Legs & Platform Boots */}
-          <rect x="142" y="270" width="16" height="70" rx="8" fill="#18202F" />
-          <rect x="176" y="270" width="16" height="70" rx="8" fill="#18202F" />
+          <rect x="142" y="270" width="16" height="70" rx="8" fill="#181F2F" />
+          <rect x="176" y="270" width="16" height="70" rx="8" fill="#181F2F" />
           <rect x="136" y="325" width="28" height="18" rx="6" fill="#873FFF" />
           <rect x="172" y="325" width="28" height="18" rx="6" fill="#873FFF" />
 
@@ -146,17 +146,17 @@ export default function BotCrewIllustration({ className = '' }) {
           {/* Chunky Golden Chassis */}
           <rect x="290" y="240" width="70" height="72" rx="14" fill="url(#goldBrass)" filter="url(#botShadow)" />
           {/* Belly Gauge */}
-          <rect x="306" y="255" width="38" height="22" rx="6" fill="#18202F" />
+          <rect x="306" y="255" width="38" height="22" rx="6" fill="#181F2F" />
           <line x1="312" y1="266" x2="338" y2="266" stroke="#4ADE80" strokeWidth="2.5" strokeDasharray="3 2" />
 
           {/* Left/Right Pivot Arms */}
-          <rect x="274" y="250" width="14" height="42" rx="6" fill="#18202F" />
+          <rect x="274" y="250" width="14" height="42" rx="6" fill="#181F2F" />
           <circle cx="281" cy="292" r="7" fill="url(#goldBrass)" />
-          <rect x="362" y="250" width="14" height="42" rx="6" fill="#18202F" />
+          <rect x="362" y="250" width="14" height="42" rx="6" fill="#181F2F" />
           <circle cx="369" cy="292" r="7" fill="url(#goldBrass)" />
 
           {/* Monitor CRT Head (Large 12px squircle) */}
-          <rect x="270" y="160" width="110" height="82" rx="20" fill="#18202F" stroke="#2D3748" strokeWidth="3" filter="url(#botShadow)" />
+          <rect x="270" y="160" width="110" height="82" rx="20" fill="#181F2F" stroke="#2D3748" strokeWidth="3" filter="url(#botShadow)" />
           <rect x="280" y="168" width="90" height="66" rx="14" fill="url(#screenGaze)" />
 
           {/* Cute Digital ASCII Face (Yellow/Gold CRT Phosphor) */}
@@ -205,7 +205,7 @@ export default function BotCrewIllustration({ className = '' }) {
           {/* Quilt stitching */}
           <path d="M455 258 L545 258 M452 284 L548 284 M455 306 L545 306" stroke="#94A3B8" strokeWidth="1.5" strokeDasharray="4 2" />
           {/* Center Zipper */}
-          <line x1="500" y1="230" x2="500" y2="326" stroke="#18202F" strokeWidth="3" />
+          <line x1="500" y1="230" x2="500" y2="326" stroke="#181F2F" strokeWidth="3" />
           {/* Amethyst Zipper Pull Pill */}
           <rect x="494" y="270" width="12" height="16" rx="4" fill="#873FFF" />
 
@@ -250,8 +250,8 @@ export default function BotCrewIllustration({ className = '' }) {
           <ellipse cx="680" cy="340" rx="42" ry="11" fill="#0E131F" opacity="0.65" />
 
           {/* Long slender dark legs */}
-          <rect x="664" y="250" width="12" height="85" rx="6" fill="#18202F" />
-          <rect x="686" y="250" width="12" height="85" rx="6" fill="#18202F" />
+          <rect x="664" y="250" width="12" height="85" rx="6" fill="#181F2F" />
+          <rect x="686" y="250" width="12" height="85" rx="6" fill="#181F2F" />
           <rect x="658" y="328" width="22" height="12" rx="4" fill="#334155" />
           <rect x="684" y="328" width="22" height="12" rx="4" fill="#334155" />
 
@@ -312,14 +312,14 @@ export default function BotCrewIllustration({ className = '' }) {
           <line x1="855" y1="172" x2="873" y2="174" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" />
 
           {/* Glowing Eyes */}
-          <circle cx="824" cy="160" r="6" fill="#18202F" />
+          <circle cx="824" cy="160" r="6" fill="#181F2F" />
           <circle cx="822" cy="158" r="2.5" fill="#FFFFFF" />
-          <circle cx="846" cy="160" r="6" fill="#18202F" />
+          <circle cx="846" cy="160" r="6" fill="#181F2F" />
           <circle cx="844" cy="158" r="2.5" fill="#FFFFFF" />
 
           {/* Nose & Smile */}
           <polygon points="835,166 838,171 832,171" fill="#EC4899" />
-          <path d="M831 173 Q835 177 839 173" stroke="#18202F" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+          <path d="M831 173 Q835 177 839 173" stroke="#181F2F" strokeWidth="1.8" strokeLinecap="round" fill="none" />
 
           {/* Floating Propulsion Jet Flare */}
           <ellipse cx="835" cy="208" rx="14" ry="6" fill="#873FFF" opacity="0.8" />

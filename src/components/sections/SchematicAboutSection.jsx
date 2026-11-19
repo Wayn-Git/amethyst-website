@@ -100,7 +100,7 @@ export default function SchematicAboutSection() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full bg-[#F5F6F4] text-neutral-900 pt-0 pb-20 sm:pb-28 overflow-hidden select-none -mt-44 sm:-mt-56 lg:-mt-64"
+      className="relative w-full bg-canvas text-neutral-900 pt-0 pb-20 sm:pb-28 overflow-hidden select-none -mt-44 sm:-mt-56 lg:-mt-64"
     >
       {/* Background Architectural Blueprint Elevation */}
       <ArchitecturalBackground />
@@ -116,7 +116,7 @@ export default function SchematicAboutSection() {
             <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-black/[0.12] z-0" />
 
             {/* Left Cluster: [ ● --- Customer --- ● ] */}
-            <div className="relative z-10 flex items-center gap-3 sm:gap-6 pl-4 sm:pl-12 lg:pl-20 bg-[#F5F6F4] pr-4">
+            <div className="relative z-10 flex items-center gap-3 sm:gap-6 pl-4 sm:pl-12 lg:pl-20 bg-canvas pr-4">
               <span className="w-2 h-2 rounded-full bg-neutral-900 flex-shrink-0" />
               <div className="px-4 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
                 <span className="font-body text-xs sm:text-[13px] font-medium text-neutral-800 tracking-tight">
@@ -127,7 +127,7 @@ export default function SchematicAboutSection() {
             </div>
 
             {/* Right Cluster: [ Code --- ● ] */}
-            <div className="relative z-10 flex items-center gap-3 sm:gap-6 pr-4 sm:pr-12 lg:pr-20 bg-[#F5F6F4] pl-4">
+            <div className="relative z-10 flex items-center gap-3 sm:gap-6 pr-4 sm:pr-12 lg:pr-20 bg-canvas pl-4">
               <div className="px-4 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
                 <span className="font-body text-xs sm:text-[13px] font-medium text-neutral-800 tracking-tight">
                   Code
@@ -161,28 +161,28 @@ export default function SchematicAboutSection() {
                 <path
                   d="M 230 0 C 230 110, 470 120, 505 120"
                   fill="none"
-                  stroke="#18202F"
+                  stroke="#181F2F"
                   strokeWidth="1.25"
                   strokeOpacity="0.25"
                 />
                 <path
                   d="M 970 0 C 970 110, 730 120, 695 120"
                   fill="none"
-                  stroke="#18202F"
+                  stroke="#181F2F"
                   strokeWidth="1.25"
                   strokeOpacity="0.25"
                 />
                 <path
                   d="M 505 240 C 470 240, 230 250, 230 360"
                   fill="none"
-                  stroke="#18202F"
+                  stroke="#181F2F"
                   strokeWidth="1.25"
                   strokeOpacity="0.25"
                 />
                 <path
                   d="M 695 240 C 730 240, 970 250, 970 360"
                   fill="none"
-                  stroke="#18202F"
+                  stroke="#181F2F"
                   strokeWidth="1.25"
                   strokeOpacity="0.25"
                 />
@@ -260,7 +260,7 @@ export default function SchematicAboutSection() {
             <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-black/[0.12] z-0" />
 
             {/* Left Cluster: [ Bug --- Issues --- ● ] */}
-            <div className="relative z-10 flex items-center gap-2.5 sm:gap-4 pl-4 sm:pl-12 lg:pl-20 bg-[#F5F6F4] pr-4">
+            <div className="relative z-10 flex items-center gap-2.5 sm:gap-4 pl-4 sm:pl-12 lg:pl-20 bg-canvas pr-4">
               <div className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
                 <span className="font-body text-xs sm:text-[13px] font-medium text-neutral-800 tracking-tight">
                   Bug
@@ -275,7 +275,7 @@ export default function SchematicAboutSection() {
             </div>
 
             {/* Right Cluster: [ ● --- Ticket --- Commit --- PR ] */}
-            <div className="relative z-10 flex items-center gap-2 sm:gap-3.5 pr-4 sm:pr-12 lg:pr-20 bg-[#F5F6F4] pl-4">
+            <div className="relative z-10 flex items-center gap-2 sm:gap-3.5 pr-4 sm:pr-12 lg:pr-20 bg-canvas pl-4">
               <span className="w-2 h-2 rounded-full bg-neutral-900 flex-shrink-0 mr-1" />
               <div className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
                 <span className="font-body text-xs sm:text-[13px] font-medium text-neutral-800 tracking-tight">
@@ -305,7 +305,7 @@ export default function SchematicAboutSection() {
               href="https://github.com/Wayn-Git/Amethyst"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-[#111622] hover:bg-black text-white font-body text-sm font-medium shadow-md transition-all duration-160 active:scale-[0.97]"
+              className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-surface hover:bg-black text-white font-body text-sm font-medium shadow-md transition-all duration-160 active:scale-[0.97]"
             >
               <span className="w-6 h-6 rounded-lg bg-[#E85D3F] flex items-center justify-center flex-shrink-0">
                 <OrangeDotGridIcon className="w-3.5 h-3.5" />

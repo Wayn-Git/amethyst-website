@@ -121,7 +121,7 @@ export default function AmethystCoreSculpture({
         {/* Scroll-Awakening Soft Violet Aura */}
         <motion.div
           style={{ scale: auraScale, opacity: auraOpacity }}
-          className="pointer-events-none absolute inset-4 rounded-full bg-gradient-to-tr from-[#873FFF]/22 via-[#A855F7]/12 to-transparent blur-3xl"
+          className="pointer-events-none absolute inset-4 rounded-full bg-gradient-to-tr from-brand/22 via-[#A855F7]/12 to-transparent blur-3xl"
         />
 
         {/* Original Amethyst Logo Decomposed into 4 Sequentially Growing Crystal Parts */}
@@ -294,7 +294,7 @@ export default function AmethystCoreSculpture({
         {/* Scroll-Growing Floor Shadow */}
         <motion.div
           style={{ scaleX: shadowScaleX, opacity: shadowOpacity }}
-          className="pointer-events-none absolute -bottom-4 w-40 h-3.5 rounded-full bg-[#873FFF]/25 blur-xl"
+          className="pointer-events-none absolute -bottom-4 w-40 h-3.5 rounded-full bg-brand/25 blur-xl"
         />
       </motion.div>
     </div>

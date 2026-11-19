@@ -356,7 +356,7 @@ export default function AboutProcessSection() {
     <section
       ref={runwayRef}
       id="process-runway"
-      className="relative w-full bg-[#F7F7F5] text-[#181F2F] select-none"
+      className="relative w-full bg-canvas text-ink select-none"
       style={{
         // 280vh runway enables prolonged, silky-smooth scroll progression matching video
         minHeight: isMobile ? '180vh' : '280vh',
@@ -378,7 +378,7 @@ export default function AboutProcessSection() {
       </svg>
 
       {/* Pinned Viewport Container */}
-      <div className="sticky top-0 h-screen h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-[#F7F7F5] z-20">
+      <div className="sticky top-0 h-screen h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-canvas z-20">
         
         {/* ===================================================================
             SWISS EDITORIAL HEADER (@DESIGN.ATUM STYLE):
@@ -387,22 +387,22 @@ export default function AboutProcessSection() {
         <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-14 pt-6 sm:pt-8 md:pt-10 pb-4 sm:pb-6 flex items-center justify-between z-30">
           
           {/* Left: [ LOCAL ] -> [ SOVEREIGN ] */}
-          <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs sm:text-sm font-semibold tracking-[0.18em] text-[#181F2F]">
-            <span className="text-[#873FFF]">[</span>
+          <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs sm:text-sm font-semibold tracking-[0.18em] text-ink">
+            <span className="text-brand">[</span>
             <span>LOCAL</span>
             <span className="text-neutral-400">→</span>
             <span>SOVEREIGN</span>
-            <span className="text-[#873FFF]">]</span>
+            <span className="text-brand">]</span>
           </div>
 
           {/* Center: Amethyst Local-First Manifesto Heading */}
-          <div className="text-center sm:text-left text-[#181F2F] text-xs sm:text-sm md:text-[14px] lg:text-[15px] leading-snug font-sans max-w-xs sm:max-w-md">
+          <div className="text-center sm:text-left text-ink text-xs sm:text-sm md:text-[14px] lg:text-[15px] leading-snug font-sans max-w-xs sm:max-w-md">
             From raw local context to{' '}
-            <span className="font-serif italic font-normal text-sm sm:text-base md:text-lg text-[#873FFF]">
+            <span className="font-serif italic font-normal text-sm sm:text-base md:text-lg text-brand">
               sovereign
             </span>{' '}
             execution. We keep your system{' '}
-            <span className="font-serif italic font-normal text-sm sm:text-base md:text-lg text-[#873FFF]">
+            <span className="font-serif italic font-normal text-sm sm:text-base md:text-lg text-brand">
               aligned
             </span>{' '}
             locally.
@@ -411,7 +411,7 @@ export default function AboutProcessSection() {
           {/* Right: Architectural Squircle Action Button (Strict wayn-design-system 12px rounded-xl) */}
           <a
             href="#architecture"
-            className="group relative inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-xl border border-black/15 bg-white hover:bg-[#181F2F] text-[#181F2F] hover:text-white transition-all duration-300 active:scale-[0.98] cursor-pointer shadow-2xs font-mono text-xs uppercase tracking-wider font-semibold"
+            className="group relative inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-xl border border-black/15 bg-white hover:bg-surface text-ink hover:text-white transition-all duration-300 active:scale-[0.98] cursor-pointer shadow-2xs font-mono text-xs uppercase tracking-wider font-semibold"
           >
             <span>[ ARCHITECTURE ]</span>
             <span className="text-neutral-400 group-hover:text-white transition-colors">↓</span>
@@ -427,8 +427,8 @@ export default function AboutProcessSection() {
                 onClick={() => handleCardClick(idx)}
                 className={`px-3 py-1.5 rounded-xl font-mono text-xs transition-colors duration-200 cursor-pointer ${
                   mobileActiveTab === idx
-                    ? 'bg-[#873FFF] text-white font-semibold shadow-xs'
-                    : 'bg-neutral-200/70 text-[#181F2F] hover:bg-neutral-300'
+                    ? 'bg-brand text-white font-semibold shadow-xs'
+                    : 'bg-neutral-200/70 text-ink hover:bg-neutral-300'
                 }`}
               >
                 {s.step}

@@ -49,7 +49,7 @@ export default function HorizontalIconicSkeleton({
           </div>
 
           <div className="w-6 h-6 rounded-lg bg-white/[0.08] border border-white/10 flex items-center justify-center text-white/80 shadow-xs">
-            <IconComponent className="w-3.5 h-3.5 text-[#D5F278]" />
+            <IconComponent className="w-3.5 h-3.5 text-lime" />
           </div>
           <span className="font-heading font-medium text-[11px] sm:text-xs text-white/90 tracking-tight">
             {title}
@@ -57,8 +57,8 @@ export default function HorizontalIconicSkeleton({
         </div>
 
         {badge && (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[9px] font-mono uppercase tracking-widest text-[#D5F278]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D5F278] animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[9px] font-mono uppercase tracking-widest text-lime">
+            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
             <span>{badge}</span>
           </span>
         )}
@@ -79,7 +79,7 @@ export default function HorizontalIconicSkeleton({
                 <div className="h-3 w-4/5 rounded-md bg-white/15" />
                 <div className="h-2 w-3/5 rounded-md bg-white/10" />
                 <div className="flex items-center gap-1.5 pt-0.5">
-                  <div className="h-1.5 w-6 rounded-full bg-[#D5F278]/50" />
+                  <div className="h-1.5 w-6 rounded-full bg-lime/50" />
                   <div className="h-1.5 w-6 rounded-full bg-[#1D8CF8]/50" />
                   <div className="h-1.5 w-6 rounded-full bg-white/15" />
                 </div>
@@ -92,10 +92,10 @@ export default function HorizontalIconicSkeleton({
       {/* Bottom Subtitle / Instruction Prompt */}
       <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-white/45 pt-2 border-t border-white/[0.06]">
         <div className="flex items-center gap-1.5 truncate">
-          <CornerDownRight className="w-3 h-3 text-[#D5F278]/70 shrink-0" />
+          <CornerDownRight className="w-3 h-3 text-lime/70 shrink-0" />
           <span className="truncate">{subtitle}</span>
         </div>
-        <span className="text-[9px] uppercase tracking-wider text-[#D5F278]/60 bg-[#D5F278]/10 px-1.5 py-0.5 rounded border border-[#D5F278]/20 shrink-0 ml-2">
+        <span className="text-[9px] uppercase tracking-wider text-lime/60 bg-lime/10 px-1.5 py-0.5 rounded border border-lime/20 shrink-0 ml-2">
           RESERVED SLOT
         </span>
       </div>

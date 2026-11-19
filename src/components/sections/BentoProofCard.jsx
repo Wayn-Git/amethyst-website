@@ -131,7 +131,7 @@ export default function BentoProofCard({ className = '' }) {
                 href="https://github.com/Wayn-Git/Amethyst"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-4.5 py-2.5 bg-[#111622] hover:bg-black text-white rounded-xl font-body text-xs font-medium transition-all active:scale-[0.97] shadow-sm"
+                className="inline-flex items-center gap-2.5 px-4.5 py-2.5 bg-surface hover:bg-black text-white rounded-xl font-body text-xs font-medium transition-all active:scale-[0.97] shadow-sm"
               >
                 <DotMatrixIcon className="w-4 h-4 text-white/90" />
                 <span>Sign up</span>

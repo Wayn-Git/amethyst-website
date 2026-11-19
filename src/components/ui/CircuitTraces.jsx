@@ -62,7 +62,7 @@ export default function CircuitTraces({
         {/* Luminous purple pulse gradient along traces */}
         <linearGradient id="purplePulse" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#873FFF" stopOpacity="0.9" />
-          <stop offset="50%" stopColor="#18202F" stopOpacity="0.8" />
+          <stop offset="50%" stopColor="#181F2F" stopOpacity="0.8" />
           <stop offset="100%" stopColor="#873FFF" stopOpacity="0.9" />
         </linearGradient>
 
@@ -95,7 +95,7 @@ export default function CircuitTraces({
               cx={dot.cx}
               cy={dot.cy}
               r="3.5"
-              fill={activation > 0.4 ? '#18202F' : '#A0A49E'}
+              fill={activation > 0.4 ? '#181F2F' : '#A0A49E'}
               className="transition-colors duration-300"
             />
           ))}
@@ -151,7 +151,7 @@ export default function CircuitTraces({
               cx={trace.terminal.cx}
               cy={trace.terminal.cy}
               r="2.5"
-              fill={isTriggered ? '#873FFF' : '#18202F'}
+              fill={isTriggered ? '#873FFF' : '#181F2F'}
               className="transition-colors duration-300"
             />
           </g>

@@ -121,7 +121,7 @@ export default function MatrixSimulationStage() {
           <div
             role="tablist"
             aria-label="Cognitive Era Milestones"
-            className="relative flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-2xl bg-[#0E131F]/90 border border-white/10 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+            className="relative flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-2xl bg-obsidian/90 border border-white/10 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.06)]"
           >
             {MILESTONES.map((m, idx) => {
               const isSelected = idx === activeIdx;
@@ -134,7 +134,7 @@ export default function MatrixSimulationStage() {
                   onClick={() => setActiveIdx(idx)}
                   className={`relative group inline-flex items-center justify-center px-5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-[13px] font-mono tracking-wider transition-all duration-200 cursor-pointer select-none active:scale-[0.98] ${
                     isSelected
-                      ? 'text-[#0E131F] font-semibold'
+                      ? 'text-obsidian font-semibold'
                       : 'text-white/60 hover:text-white hover:bg-white/[0.05]'
                   }`}
                 >

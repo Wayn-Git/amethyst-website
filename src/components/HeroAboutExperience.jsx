@@ -145,7 +145,7 @@ export default function HeroAboutExperience({
   const cardBorderOpacity = useTransform(scrollYProgress, [0.30, 0.75], [1, 0]);
 
   return (
-    <div className="relative w-full bg-[#F7F7F5]">
+    <div className="relative w-full bg-canvas">
       {/* ===================================================================
           HERO STAGE RUNWAY
           Comfortable 175vh-190vh runway ensures generous, smooth glow fade
@@ -157,7 +157,7 @@ export default function HeroAboutExperience({
       >
         {/* Sticky Pinned Hero Viewport with Responsive 100dvh on mobile */}
         <div
-          className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10 bg-[#F7F7F5] flex items-center justify-center"
+          className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10 bg-canvas flex items-center justify-center"
         >
           {/* Ambient Amethyst Backlight Halo (radiates freely behind card onto canvas) */}
           <motion.div
@@ -227,7 +227,7 @@ export default function HeroAboutExperience({
                         }
                       : { duration: 0 }
               }
-              className="relative w-full h-full overflow-hidden rounded-[inherit] bg-[#020512] [isolation:isolate] pointer-events-auto will-change-transform"
+              className="relative w-full h-full overflow-hidden rounded-[inherit] bg-obsidian [isolation:isolate] pointer-events-auto will-change-transform"
             >
               {/* Outer Card Bezel Border */}
               <motion.div
@@ -252,7 +252,7 @@ export default function HeroAboutExperience({
               {/* Velvet Obsidian Dimming Layer (deepens smoothly as glow fades out) */}
               <motion.div
                 style={{ opacity: obsidianOverlayOpacity }}
-                className="absolute inset-0 bg-[#020512] pointer-events-none rounded-[inherit]"
+                className="absolute inset-0 bg-obsidian pointer-events-none rounded-[inherit]"
               />
 
               {/* Hero Editorial Content & Kinetic Dissolution Typography */}

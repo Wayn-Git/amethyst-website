@@ -55,7 +55,7 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
   return (
     <section
       id="about"
-      className="relative w-full h-screen bg-[#F7F7F5] flex items-center justify-center select-none overflow-hidden p-0 m-0"
+      className="relative w-full h-screen bg-canvas flex items-center justify-center select-none overflow-hidden p-0 m-0"
     >
 
 
@@ -107,7 +107,7 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                     }
                   : { duration: 0 }
           }
-          className="relative w-full h-full overflow-hidden rounded-[20px] bg-[#020512] [isolation:isolate] will-change-transform"
+          className="relative w-full h-full overflow-hidden rounded-[20px] bg-obsidian [isolation:isolate] will-change-transform"
         >
           {/* Outer Card Bezel Border */}
           <div className="absolute inset-0 pointer-events-none rounded-[20px] border border-white/10 z-30" />
@@ -179,7 +179,7 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                   <button
                     type="button"
                     onClick={onExploreClick}
-                    className="bg-[#18202F] hover:bg-[#121622] text-white text-[11px] sm:text-xs font-mono tracking-widest uppercase px-6 py-3.5 rounded-xl shadow-lg border border-white/10 transition-all duration-200 active:scale-[0.97] cursor-pointer"
+                    className="bg-surface hover:bg-surface text-white text-[11px] sm:text-xs font-mono tracking-widest uppercase px-6 py-3.5 rounded-xl shadow-lg border border-white/10 transition-all duration-200 active:scale-[0.97] cursor-pointer"
                   >
                     Discover Amethyst
                   </button>

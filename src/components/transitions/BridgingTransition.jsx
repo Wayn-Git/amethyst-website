@@ -9,7 +9,7 @@ import ScrollFloat from '../ui/ScrollFloat';
 /**
  * Palette Definitions Aligned With Amethyst Sunrise-to-Twilight Transition
  * Left Pill: Warm Sunrise Coral & Orange (#FF5E3A, #E84E36)
- * Right Pill: Twilight Royal Violet & Indigo (#9B30FF, #873FFF, #4F28D9)
+ * Right Pill: Twilight Royal Violet & Indigo (#9B30FF, #873FFF, #873FFF)
  * Master Fusion Spectrum: Seamless fusion across entire spectrum (Coral -> Magenta -> Violet -> Amethyst -> Indigo)
  */
 
@@ -20,14 +20,14 @@ export const LEFT_PILL_GRADIENT = `
 
 export const RIGHT_PILL_GRADIENT = `
   radial-gradient(ellipse 85% 85% at 80% 30%, rgba(155, 48, 255, 0.4) 0%, rgba(135, 63, 255, 0.25) 45%, transparent 75%),
-  linear-gradient(135deg, #9B30FF 0%, #873FFF 50%, #4F28D9 100%)
+  linear-gradient(135deg, #9B30FF 0%, #873FFF 50%, #873FFF 100%)
 `;
 
 export const MASTER_FUSION_GRADIENT = `
   radial-gradient(ellipse 70% 75% at 18% 30%, rgba(255, 120, 70, 0.45) 0%, transparent 65%),
   radial-gradient(ellipse 75% 75% at 82% 70%, rgba(79, 40, 217, 0.55) 0%, transparent 70%),
   radial-gradient(ellipse 65% 65% at 50% 50%, rgba(155, 48, 255, 0.4) 0%, transparent 70%),
-  linear-gradient(90deg, #FF5E3A 0%, #FF6B35 16%, #E84E36 30%, #C83C8E 42%, #9B30FF 50%, #873FFF 58%, #5E2FE0 74%, #4F28D9 88%, #381DB3 100%)
+  linear-gradient(90deg, #FF5E3A 0%, #FF6B35 16%, #E84E36 30%, #C83C8E 42%, #9B30FF 50%, #873FFF 58%, #5E2FE0 74%, #873FFF 88%, #381DB3 100%)
 `;
 
 /**
@@ -114,11 +114,11 @@ export default function BridgingTransition({ bridgeText = 'We bridge' }) {
     <section
       ref={containerRef}
       id="bridging-runway"
-      className="relative w-full h-[420vh] sm:h-[450vh] bg-[#F7F7F5] select-none"
+      className="relative w-full h-[420vh] sm:h-[450vh] bg-canvas select-none"
     >
       {/* Sticky Pinned Viewport Stage with 3D Perspective */}
       <div
-        className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden flex items-center justify-center bg-[#F7F7F5]"
+        className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden flex items-center justify-center bg-canvas"
         style={{ perspective: '1200px' }}
       >
         {/* ===================================================================
@@ -136,7 +136,7 @@ export default function BridgingTransition({ bridgeText = 'We bridge' }) {
             stagger={0.026}
             distance={110}
             stretch={1}
-            className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] tracking-[0.05em] text-[#181F2F] leading-none whitespace-nowrap"
+            className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] tracking-[0.05em] text-ink leading-none whitespace-nowrap"
           >
             Today
           </ScrollFloat>
@@ -156,7 +156,7 @@ export default function BridgingTransition({ bridgeText = 'We bridge' }) {
             stagger={0.024}
             distance={110}
             stretch={1}
-            className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] tracking-[0.05em] text-[#181F2F] leading-none whitespace-nowrap"
+            className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] tracking-[0.05em] text-ink leading-none whitespace-nowrap"
           >
             {bridgeText}
           </ScrollFloat>

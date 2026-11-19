@@ -7,7 +7,7 @@ import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/react';
  * Color-tuned for Amethyst design system:
  * - Brand Purple: #873FFF
  * - Crystalline Lavender / Orchid: #C47CF9
- * - Deep Royal Indigo: #4F28D9
+ * - Deep Royal Indigo: #873FFF
  * - Obsidian backdrop: #000000
  */
 export default function AmethystShaderGradient({

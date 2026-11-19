@@ -7,12 +7,12 @@ export default function LiveDemoSection() {
   return (
     <section
       id="demo"
-      className="relative w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#F7F7F5] text-[#181F2F] border-t border-black/[0.06] overflow-hidden"
+      className="relative w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-canvas text-ink border-t border-black/[0.06] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Heading & Subtext */}
         <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#873FFF]/10 border border-[#873FFF]/20 text-[#873FFF] text-xs font-mono font-medium tracking-widest uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-medium tracking-widest uppercase mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             <span>LOCAL RUNTIME CHECKPOINT</span>
           </div>
@@ -22,7 +22,7 @@ export default function LiveDemoSection() {
             initial="hidden"
             whileInView="visible"
             viewport={SCROLL_VIEWPORT}
-            className="font-heading font-normal text-3xl sm:text-5xl md:text-6xl text-[#181F2F] tracking-tight leading-[1.08] mb-5"
+            className="font-heading font-normal text-3xl sm:text-5xl md:text-6xl text-ink tracking-tight leading-[1.08] mb-5"
           >
             Full workspace runtime,{' '}
             <span className="font-light text-neutral-500 italic">zero remote handoffs.</span>
@@ -59,9 +59,9 @@ export default function LiveDemoSection() {
           <div className="h-11 px-5 bg-neutral-50/90 border-b border-black/[0.06] flex items-center justify-between">
             {/* 3 Grey Window Controls */}
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-[3px] bg-red-400/80" />
-              <span className="w-2.5 h-2.5 rounded-[3px] bg-yellow-400/80" />
-              <span className="w-2.5 h-2.5 rounded-[3px] bg-emerald-400/80" />
+              <span className="w-2.5 h-2.5 rounded-[3px] bg-chrome-red/80" />
+              <span className="w-2.5 h-2.5 rounded-[3px] bg-chrome-yellow/80" />
+              <span className="w-2.5 h-2.5 rounded-[3px] bg-chrome-green/80" />
             </div>
 
             {/* Centered URL Bar with Live Status */}
@@ -72,7 +72,7 @@ export default function LiveDemoSection() {
 
             {/* Right Status Pill */}
             <div className="flex items-center gap-1.5 font-mono text-[10px] text-neutral-500">
-              <Shield className="w-3.5 h-3.5 text-[#873FFF]" />
+              <Shield className="w-3.5 h-3.5 text-brand" />
               <span>Gated</span>
             </div>
           </div>
@@ -82,11 +82,11 @@ export default function LiveDemoSection() {
             {/* 1. Header Row */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-black/[0.06]">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#873FFF]/10 border border-[#873FFF]/20 flex items-center justify-center text-[#873FFF] shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-brand/10 border border-brand/20 flex items-center justify-center text-brand shrink-0">
                   <Terminal className="w-6 h-6 stroke-[2]" />
                 </div>
                 <div>
-                  <h4 className="font-heading font-semibold text-lg text-[#181F2F]">
+                  <h4 className="font-heading font-semibold text-lg text-ink">
                     Autonomous Workspace Daemon
                   </h4>
                   <p className="font-body text-xs text-neutral-500">
@@ -105,7 +105,7 @@ export default function LiveDemoSection() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {[
                 {
-                  icon: <Cpu className="w-4 h-4 text-[#873FFF]" />,
+                  icon: <Cpu className="w-4 h-4 text-brand" />,
                   title: 'Local Context Ingestion',
                   desc: 'Diff streams, git logs, and SQLite vectors synced on hardware.',
                 },
@@ -130,7 +130,7 @@ export default function LiveDemoSection() {
                   <div className="w-9 h-9 rounded-xl bg-white border border-black/[0.05] flex items-center justify-center shadow-2xs">
                     {card.icon}
                   </div>
-                  <h5 className="font-heading font-semibold text-sm text-[#181F2F]">
+                  <h5 className="font-heading font-semibold text-sm text-ink">
                     {card.title}
                   </h5>
                   <p className="font-body text-xs text-neutral-600 leading-relaxed">
@@ -146,7 +146,7 @@ export default function LiveDemoSection() {
               <div className="w-full md:w-1/3 space-y-2">
                 {[
                   { name: 'Synthesize PR #142', status: 'COMPLETE', color: 'text-emerald-600 bg-emerald-50' },
-                  { name: 'Run test suite locally', status: 'RUNNING', color: 'text-[#873FFF] bg-[#873FFF]/10' },
+                  { name: 'Run test suite locally', status: 'RUNNING', color: 'text-brand bg-brand/10' },
                   { name: 'Audit security diffs', status: 'QUEUED', color: 'text-neutral-500 bg-neutral-100' },
                   { name: 'Compile native binary', status: 'QUEUED', color: 'text-neutral-500 bg-neutral-100' },
                 ].map((item, idx) => (
@@ -164,7 +164,7 @@ export default function LiveDemoSection() {
               </div>
 
               {/* Right Content Area: Terminal Stream */}
-              <div className="flex-1 rounded-2xl bg-[#0E131F] text-white p-5 font-mono text-xs space-y-3 border border-white/10 shadow-inner">
+              <div className="flex-1 rounded-2xl bg-obsidian text-white p-5 font-mono text-xs space-y-3 border border-white/10 shadow-inner">
                 <div className="flex items-center justify-between pb-2 border-b border-white/10 text-neutral-400 text-[11px]">
                   <span>AMETHYST RUNTIME LOG</span>
                   <span className="text-emerald-400">0s LATENCY</span>
@@ -179,7 +179,7 @@ export default function LiveDemoSection() {
                     <span className="text-cyan-400">➜</span>
                     <span>Running 3 worker agents across local GPU cores</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-[#C47CF9] text-[11px] leading-relaxed">
+                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-brand-tint text-[11px] leading-relaxed">
                     [TASK] Executed deterministic state transition without cloud telemetry egress.
                   </div>
                 </div>

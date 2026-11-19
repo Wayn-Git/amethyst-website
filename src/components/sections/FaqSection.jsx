@@ -59,7 +59,7 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="w-full bg-[#F7F7F5] text-[#181F2F] py-24 sm:py-32 lg:py-36 px-4 sm:px-6 lg:px-12 relative overflow-hidden border-t border-black/[0.06]"
+      className="w-full bg-canvas text-ink py-24 sm:py-32 lg:py-36 px-4 sm:px-6 lg:px-12 relative overflow-hidden border-t border-black/[0.06]"
     >
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -80,7 +80,7 @@ export default function FaqSection() {
               </p>
 
               {/* Exact multi-line headline format */}
-              <h2 className="font-heading font-light sm:font-normal text-4xl sm:text-5xl lg:text-[56px] text-[#181F2F] leading-[1.08] tracking-[-0.03em] mb-10 sm:mb-12">
+              <h2 className="font-heading font-light sm:font-normal text-4xl sm:text-5xl lg:text-[56px] text-ink leading-[1.08] tracking-[-0.03em] mb-10 sm:mb-12">
                 If some
                 <br />
                 things
@@ -145,8 +145,8 @@ export default function FaqSection() {
                         <span
                           className={`font-heading text-base sm:text-[18px] font-normal tracking-tight transition-colors duration-200 ${
                             isOpen
-                              ? 'text-[#181F2F] font-medium'
-                              : 'text-[#181F2F]/80 group-hover:text-[#181F2F]'
+                              ? 'text-ink font-medium'
+                              : 'text-ink/80 group-hover:text-ink'
                           }`}
                         >
                           {item.question}
@@ -179,7 +179,7 @@ export default function FaqSection() {
                       {isOpen ? (
                         <motion.span
                           layoutId={`indicator-${item.id}`}
-                          className="w-2.5 h-2.5 rounded-[3px] bg-[#873FFF] shadow-[0_0_8px_rgba(135,63,255,0.4)] block"
+                          className="w-2.5 h-2.5 rounded-[3px] bg-brand shadow-[0_0_8px_rgba(135,63,255,0.4)] block"
                         />
                       ) : (
                         <span className="w-2.5 h-2.5 rounded-[3px] border border-black/30 block group-hover:border-black/60 transition-colors" />

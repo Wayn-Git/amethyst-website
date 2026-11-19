@@ -47,7 +47,7 @@ export function OrganicCardSmall({
     >
       {/* Top Body */}
       <div
-        className="flex w-full flex-1 flex-col justify-between rounded-t-[22px] p-5 sm:p-6 text-[#181F2F]"
+        className="flex w-full flex-1 flex-col justify-between rounded-t-[22px] p-5 sm:p-6 text-ink"
         style={{ backgroundColor: surfaceColor }}
       >
         <div>
@@ -64,7 +64,7 @@ export function OrganicCardSmall({
             </div>
           )}
 
-          <h3 className="font-heading font-semibold text-lg sm:text-[19px] tracking-tight text-[#181F2F] group-hover/organic-card-small:text-[#873FFF] transition-colors">
+          <h3 className="font-heading font-semibold text-lg sm:text-[19px] tracking-tight text-ink group-hover/organic-card-small:text-brand transition-colors">
             {title}
           </h3>
 
@@ -93,7 +93,7 @@ export function OrganicCardSmall({
 
       {/* Bottom Footer Action */}
       <div className="pointer-events-none absolute bottom-3 sm:bottom-4 inset-x-0 flex items-center justify-between px-4 sm:px-5">
-        <span className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-neutral-600 group-hover/organic-card-small:text-[#181F2F] transition-colors">
+        <span className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-neutral-600 group-hover/organic-card-small:text-ink transition-colors">
           Learn More
         </span>
 
@@ -102,8 +102,8 @@ export function OrganicCardSmall({
             'w-9 h-7 sm:w-10 sm:h-8 rounded-xl flex items-center justify-center transition-all duration-300',
             'group-hover/organic-card-small:scale-105 group-hover/organic-card-small:translate-x-0.5',
             buttonTheme === 'dark'
-              ? 'bg-[#181F2F] text-white'
-              : 'bg-[#D5F278] text-[#181F2F]'
+              ? 'bg-surface text-white'
+              : 'bg-lime text-ink'
           )}
         >
           <ArrowRight className="w-3.5 h-3.5 stroke-[2.2]" />

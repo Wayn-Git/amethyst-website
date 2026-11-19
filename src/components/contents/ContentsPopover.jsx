@@ -134,7 +134,7 @@ export default function ContentsPopover({
                       type="button"
                       onClick={() => setIsOpen(true)}
                       aria-label="Open contents navigation"
-                      className="flex items-center gap-2.5 h-11 px-4 rounded-xl bg-[#181F2F] text-white border border-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-xl active:scale-95 transition-all cursor-pointer"
+                      className="flex items-center gap-2.5 h-11 px-4 rounded-xl bg-surface text-white border border-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-xl active:scale-95 transition-all cursor-pointer"
                     >
                       <div className="flex items-center gap-[3px]">
                         {CONTENTS_ENTRIES.map((entry, idx) => (
@@ -142,7 +142,7 @@ export default function ContentsPopover({
                             key={entry.id}
                             className={`w-[2.5px] rounded-[2px] transition-all duration-300 ${
                               activeIndex === idx
-                                ? 'h-3.5 bg-[#873FFF]'
+                                ? 'h-3.5 bg-brand'
                                 : 'h-1.5 bg-white/35'
                             }`}
                           />
@@ -166,7 +166,7 @@ export default function ContentsPopover({
                   onClick={() => setIsOpen(true)}
                   aria-label="Open contents navigation"
                   title="Contents"
-                  className="group relative w-[42px] h-[138px] rounded-[20px] bg-[#F7F7F5] border border-black/[0.08] shadow-[0_12px_36px_rgba(0,0,0,0.12)] backdrop-blur-xl flex flex-col items-center justify-center gap-[7px] cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95"
+                  className="group relative w-[42px] h-[138px] rounded-[20px] bg-canvas border border-black/[0.08] shadow-[0_12px_36px_rgba(0,0,0,0.12)] backdrop-blur-xl flex flex-col items-center justify-center gap-[7px] cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95"
                 >
                   <div className="flex flex-col items-center justify-center gap-[7px]">
                     {CONTENTS_ENTRIES.map((entry, idx) => {
@@ -192,7 +192,7 @@ export default function ContentsPopover({
                   </div>
 
                   {/* Gentle hover tooltip for desktop */}
-                  <span className="pointer-events-none absolute right-[52px] top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#181F2F] text-white text-[11px] font-mono uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md">
+                  <span className="pointer-events-none absolute right-[52px] top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-surface text-white text-[11px] font-mono uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md">
                     Contents
                   </span>
                 </button>
@@ -214,7 +214,7 @@ export default function ContentsPopover({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 16, scale: 0.94 }}
                 transition={navSpring}
-                className="pointer-events-auto w-full sm:w-[370px] max-h-[85vh] sm:max-h-[88vh] bg-[#F7F7F5] text-[#181F2F] rounded-t-[28px] sm:rounded-[24px] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] border-t sm:border border-black/[0.08] backdrop-blur-2xl flex flex-col overflow-hidden will-change-transform transform-gpu"
+                className="pointer-events-auto w-full sm:w-[370px] max-h-[85vh] sm:max-h-[88vh] bg-canvas text-ink rounded-t-[28px] sm:rounded-[24px] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] border-t sm:border border-black/[0.08] backdrop-blur-2xl flex flex-col overflow-hidden will-change-transform transform-gpu"
               >
                 {/* Mobile Drag Indicator Handle */}
                 <div className="sm:hidden w-full pt-3 pb-1 flex justify-center items-center">
@@ -224,7 +224,7 @@ export default function ContentsPopover({
                 {/* Header: Title + Active Counter + Rounded-xl Close Button */}
                 <div className="px-5 pt-3 sm:pt-4 pb-3 flex items-center justify-between select-none shrink-0 border-b border-black/[0.05]">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-heading font-semibold text-[16px] text-[#181F2F] tracking-tight">
+                    <h3 className="font-heading font-semibold text-[16px] text-ink tracking-tight">
                       Contents
                     </h3>
                     <span className="font-mono text-[11px] text-neutral-500 font-medium">
@@ -236,7 +236,7 @@ export default function ContentsPopover({
                     type="button"
                     onClick={() => setIsOpen(false)}
                     aria-label="Close contents"
-                    className="w-8 h-8 rounded-xl bg-black/5 hover:bg-black/10 active:scale-95 flex items-center justify-center text-[#181F2F] transition-all cursor-pointer"
+                    className="w-8 h-8 rounded-xl bg-black/5 hover:bg-black/10 active:scale-95 flex items-center justify-center text-ink transition-all cursor-pointer"
                   >
                     <X className="w-4 h-4 stroke-[2.2]" />
                   </button>
@@ -278,7 +278,7 @@ export default function ContentsPopover({
 
                           {/* Title & Subtitle */}
                           <div className="flex-1 min-w-0 pr-1">
-                            <span className="font-heading font-medium text-[13.5px] sm:text-[14px] text-[#181F2F] tracking-tight block truncate">
+                            <span className="font-heading font-medium text-[13.5px] sm:text-[14px] text-ink tracking-tight block truncate">
                               {entry.title}
                             </span>
                             <p className="font-body text-[11px] sm:text-[12px] text-neutral-500 line-clamp-1 mt-0.5">
@@ -289,7 +289,7 @@ export default function ContentsPopover({
                           {/* Active / Index Badge */}
                           <div className="shrink-0 flex items-center pr-1 select-none">
                             {isActive ? (
-                              <span className="px-2 py-0.5 rounded-md bg-[#873FFF]/10 text-[#873FFF] font-mono text-[10px] font-semibold tracking-wider">
+                              <span className="px-2 py-0.5 rounded-md bg-brand/10 text-brand font-mono text-[10px] font-semibold tracking-wider">
                                 ACTIVE
                               </span>
                             ) : (

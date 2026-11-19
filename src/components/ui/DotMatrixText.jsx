@@ -8,7 +8,7 @@ export default function DotMatrixText({
   activeRatio = 1,
   dotSize = 3.5,
   gap = 2.5,
-  activeColor = '#18202F',
+  activeColor = '#181F2F',
   inactiveColor = '#D8DAD5',
   className = '',
 }) {

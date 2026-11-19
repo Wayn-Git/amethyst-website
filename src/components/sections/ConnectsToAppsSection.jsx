@@ -391,7 +391,7 @@ export default function ConnectsToAppsSection() {
   return (
     <section
       id="integrations"
-      className="relative w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#F7F7F5] border-t border-black/[0.06] overflow-hidden"
+      className="relative w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-canvas border-t border-black/[0.06] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -406,7 +406,7 @@ export default function ConnectsToAppsSection() {
               variant="line"
               text="Connects to your tools, strictly on your terms."
               lines={['Connects to your tools,', 'strictly on your terms.']}
-              className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-[#181F2F] tracking-tight leading-[1.12] mb-6"
+              className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight leading-[1.12] mb-6"
             />
 
             <motion.p
@@ -440,7 +440,7 @@ export default function ConnectsToAppsSection() {
                       <AppGlyph type={selectedApp.type} />
                     </div>
                     <div>
-                      <h4 className="font-heading font-semibold text-base text-[#181F2F]">
+                      <h4 className="font-heading font-semibold text-base text-ink">
                         {appDetails.name}
                       </h4>
                       <p className="font-body text-xs text-neutral-500">
@@ -502,7 +502,7 @@ export default function ConnectsToAppsSection() {
                         {isSelected && (
                           <motion.div
                             layoutId="activeAppRing"
-                            className="absolute -inset-1.5 rounded-[22px] sm:rounded-[24px] border-2 border-[#873FFF] shadow-[0_0_16px_rgba(135,63,255,0.28)] pointer-events-none"
+                            className="absolute -inset-1.5 rounded-[22px] sm:rounded-[24px] border-2 border-brand shadow-[0_0_16px_rgba(135,63,255,0.28)] pointer-events-none"
                             transition={{ type: 'spring', stiffness: 500, damping: 32 }}
                           />
                         )}

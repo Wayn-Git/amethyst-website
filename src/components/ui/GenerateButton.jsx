@@ -25,21 +25,21 @@ export function GenerateButton({
       className={cn(
         'group relative inline-flex items-center justify-center gap-3',
         'px-8 py-4 rounded-full font-mono text-xs sm:text-sm font-semibold tracking-wider uppercase select-none cursor-pointer',
-        'bg-[#181F2F] text-white border border-white/10 shadow-[0_12px_40px_-12px_rgba(135,63,255,0.45)]',
-        'hover:border-[#873FFF]/50 hover:shadow-[0_16px_50px_-8px_rgba(135,63,255,0.7)]',
+        'bg-surface text-white border border-white/10 shadow-[0_12px_40px_-12px_rgba(135,63,255,0.45)]',
+        'hover:border-brand/50 hover:shadow-[0_16px_50px_-8px_rgba(135,63,255,0.7)]',
         'active:scale-[0.97] transition-all duration-300 ease-out overflow-hidden',
         className
       )}
       {...props}
     >
       {/* Background ambient radiance */}
-      <span className="absolute inset-0 bg-gradient-to-r from-[#873FFF]/20 via-transparent to-[#D5F278]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <span className="absolute inset-0 bg-gradient-to-r from-brand/20 via-transparent to-lime/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
       {/* Sparkle icon */}
       <motion.span
         animate={isActive ? { rotate: [0, 90, 180, 270, 360], scale: [1, 1.3, 1] } : {}}
         transition={{ duration: 1.2, repeat: isActive ? Infinity : 0, ease: 'linear' }}
-        className="relative text-[#D5F278] flex-shrink-0"
+        className="relative text-lime flex-shrink-0"
       >
         <Sparkles className="w-4 h-4" />
       </motion.span>

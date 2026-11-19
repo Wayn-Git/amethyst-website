@@ -172,7 +172,7 @@ export default function OverviewSection() {
     <section
       id="overview"
       ref={sectionRef}
-      className="relative w-full bg-white text-[#181F2F] selection:bg-[#873FFF] selection:text-white border-t border-neutral-100"
+      className="relative w-full bg-white text-ink selection:bg-brand selection:text-white border-t border-neutral-100"
     >
       {/* Scroll track container: 260vh on desktop for fluid scroll progression */}
       <div className="relative w-full lg:h-[260vh]">
@@ -192,14 +192,14 @@ export default function OverviewSection() {
                     alt="Amethyst"
                     className="w-6 h-6 xl:w-7 xl:h-7 object-contain group-hover:rotate-12 transition-transform duration-300"
                   />
-                  <span className="font-heading font-bold text-lg xl:text-xl text-[#181F2F] tracking-tight lowercase">
+                  <span className="font-heading font-bold text-lg xl:text-xl text-ink tracking-tight lowercase">
                     amethyst
                   </span>
                 </div>
 
                 {/* Chapter Counter Badge: e.g. 02 — 04 */}
                 <div className="font-mono text-sm xl:text-base tracking-widest uppercase mt-6 xl:mt-8 mb-2 xl:mb-3 flex items-center gap-2 font-bold">
-                  <span className="text-[#7C3AED] transition-colors duration-300">
+                  <span className="text-brand transition-colors duration-300">
                     0{activeChapter + 1}
                   </span>
                   <span className="text-neutral-400 font-semibold">— 04</span>
@@ -213,7 +213,7 @@ export default function OverviewSection() {
                   <span className="block text-[#111827] font-extrabold">
                     MANY
                   </span>
-                  <span className="block text-[#7C3AED] font-extrabold">
+                  <span className="block text-brand font-extrabold">
                     CAPABILITIES.
                   </span>
                 </h2>
@@ -239,7 +239,7 @@ export default function OverviewSection() {
                   <motion.span
                     animate={{ y: [0, 5, 0] }}
                     transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-                    className="text-[#7C3AED] text-lg leading-none font-bold inline-block"
+                    className="text-brand text-lg leading-none font-bold inline-block"
                   >
                     ↓
                   </motion.span>
@@ -268,7 +268,7 @@ export default function OverviewSection() {
                     <span
                       className={`font-heading text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem] 2xl:text-[8rem] tracking-tight transition-all duration-300 block leading-none ${
                         activeChapter === 0
-                          ? 'text-[#7C3AED] font-normal scale-105'
+                          ? 'text-brand font-normal scale-105'
                           : 'text-neutral-300 font-extralight group-hover:text-neutral-400'
                       }`}
                     >
@@ -280,12 +280,12 @@ export default function OverviewSection() {
                   <div className="col-span-5 pr-2">
                     <span
                       className={`font-mono text-xs xl:text-sm uppercase tracking-wider font-bold block mb-1 transition-colors duration-200 ${
-                        activeChapter === 0 ? 'text-[#7C3AED]' : 'text-neutral-400'
+                        activeChapter === 0 ? 'text-brand' : 'text-neutral-400'
                       }`}
                     >
                       LOCAL INTELLIGENCE
                     </span>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-[#181F2F] tracking-tight leading-snug">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-ink tracking-tight leading-snug">
                       Your data, your machine.
                     </h3>
                     <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-[17px] leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
@@ -294,10 +294,10 @@ export default function OverviewSection() {
                     <a
                       href="#how-it-works"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-[#181F2F] group-hover:text-[#7C3AED] transition-colors mt-2.5"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-ink group-hover:text-brand transition-colors mt-2.5"
                     >
                       <span>Learn more</span>
-                      <ArrowRight className="w-4 h-4 text-[#7C3AED] group-hover:translate-x-1 transition-transform duration-200" />
+                      <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform duration-200" />
                     </a>
                   </div>
 
@@ -363,7 +363,7 @@ export default function OverviewSection() {
                     <span
                       className={`font-heading text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem] 2xl:text-[8rem] tracking-tight transition-all duration-300 block leading-none ${
                         activeChapter === 1
-                          ? 'text-[#7C3AED] font-normal scale-105'
+                          ? 'text-brand font-normal scale-105'
                           : 'text-neutral-300 font-extralight group-hover:text-neutral-400'
                       }`}
                     >
@@ -375,12 +375,12 @@ export default function OverviewSection() {
                   <div className="col-span-5 pr-2">
                     <span
                       className={`font-mono text-xs xl:text-sm uppercase tracking-wider font-bold block mb-1 transition-colors duration-200 ${
-                        activeChapter === 1 ? 'text-[#7C3AED]' : 'text-neutral-400'
+                        activeChapter === 1 ? 'text-brand' : 'text-neutral-400'
                       }`}
                     >
                       CONNECTED TOOLS
                     </span>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-[#181F2F] tracking-tight leading-snug">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-ink tracking-tight leading-snug">
                       One runtime. Many capabilities.
                     </h3>
                     <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-[17px] leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
@@ -389,10 +389,10 @@ export default function OverviewSection() {
                     <a
                       href="#how-it-works"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-[#181F2F] group-hover:text-[#7C3AED] transition-colors mt-2.5"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-ink group-hover:text-brand transition-colors mt-2.5"
                     >
                       <span>Learn more</span>
-                      <ArrowRight className="w-4 h-4 text-[#7C3AED] group-hover:translate-x-1 transition-transform duration-200" />
+                      <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform duration-200" />
                     </a>
                   </div>
 
@@ -502,7 +502,7 @@ export default function OverviewSection() {
                     <span
                       className={`font-heading text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem] 2xl:text-[8rem] tracking-tight transition-all duration-300 block leading-none ${
                         activeChapter === 2
-                          ? 'text-[#7C3AED] font-normal scale-105'
+                          ? 'text-brand font-normal scale-105'
                           : 'text-neutral-300 font-extralight group-hover:text-neutral-400'
                       }`}
                     >
@@ -514,12 +514,12 @@ export default function OverviewSection() {
                   <div className="col-span-5 pr-2">
                     <span
                       className={`font-mono text-xs xl:text-sm uppercase tracking-wider font-bold block mb-1 transition-colors duration-200 ${
-                        activeChapter === 2 ? 'text-[#7C3AED]' : 'text-neutral-400'
+                        activeChapter === 2 ? 'text-brand' : 'text-neutral-400'
                       }`}
                     >
                       AUTONOMOUS WORKFLOWS
                     </span>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-[#181F2F] tracking-tight leading-snug">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-ink tracking-tight leading-snug">
                       Intelligence that acts.
                     </h3>
                     <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-[17px] leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
@@ -528,10 +528,10 @@ export default function OverviewSection() {
                     <a
                       href="#how-it-works"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-[#181F2F] group-hover:text-[#7C3AED] transition-colors mt-2.5"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-ink group-hover:text-brand transition-colors mt-2.5"
                     >
                       <span>Learn more</span>
-                      <ArrowRight className="w-4 h-4 text-[#7C3AED] group-hover:translate-x-1 transition-transform duration-200" />
+                      <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform duration-200" />
                     </a>
                   </div>
 
@@ -542,7 +542,7 @@ export default function OverviewSection() {
                       <motion.div
                         animate={{ rotate: [0, 10, -10, 0], scale: [1, 1.08, 1] }}
                         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                        className="absolute -top-4 -left-4 w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-purple-100/90 border border-purple-200 flex items-center justify-center text-[#7C3AED] shadow-sm z-10"
+                        className="absolute -top-4 -left-4 w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-purple-100/90 border border-purple-200 flex items-center justify-center text-brand shadow-sm z-10"
                       >
                         <Sparkles className="w-4 h-4 xl:w-5 xl:h-5 fill-current" />
                       </motion.div>
@@ -551,7 +551,7 @@ export default function OverviewSection() {
                       <div className="rounded-2xl bg-white border border-neutral-100 shadow-[0_16px_36px_-6px_rgba(0,0,0,0.08),0_3px_10px_rgba(0,0,0,0.02)] p-3.5 xl:p-4 space-y-2 text-xs xl:text-sm">
                         {['Search the web', 'Read & analyse', 'Create summary', 'Update task'].map((step, sIdx) => (
                           <div key={step} className="flex items-center gap-2.5 text-neutral-700">
-                            <div className="w-4 h-4 xl:w-5 xl:h-5 rounded-full bg-purple-100 text-[#7C3AED] flex items-center justify-center shrink-0">
+                            <div className="w-4 h-4 xl:w-5 xl:h-5 rounded-full bg-purple-100 text-brand flex items-center justify-center shrink-0">
                               <Check className="w-2.5 h-2.5 xl:w-3 xl:h-3 stroke-[3]" />
                             </div>
                             <span className="font-medium text-xs xl:text-sm">{step}</span>
@@ -598,7 +598,7 @@ export default function OverviewSection() {
                     <span
                       className={`font-heading text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem] 2xl:text-[8rem] tracking-tight transition-all duration-300 block leading-none ${
                         activeChapter === 3
-                          ? 'text-[#7C3AED] font-normal scale-105'
+                          ? 'text-brand font-normal scale-105'
                           : 'text-neutral-300 font-extralight group-hover:text-neutral-400'
                       }`}
                     >
@@ -610,12 +610,12 @@ export default function OverviewSection() {
                   <div className="col-span-5 pr-2">
                     <span
                       className={`font-mono text-xs xl:text-sm uppercase tracking-wider font-bold block mb-1 transition-colors duration-200 ${
-                        activeChapter === 3 ? 'text-[#7C3AED]' : 'text-neutral-400'
+                        activeChapter === 3 ? 'text-brand' : 'text-neutral-400'
                       }`}
                     >
                       YOUR ENVIRONMENT
                     </span>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-[#181F2F] tracking-tight leading-snug">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-ink tracking-tight leading-snug">
                       Your workflow. Connected.
                     </h3>
                     <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-[17px] leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
@@ -624,10 +624,10 @@ export default function OverviewSection() {
                     <a
                       href="#how-it-works"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-[#181F2F] group-hover:text-[#7C3AED] transition-colors mt-2.5"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-ink group-hover:text-brand transition-colors mt-2.5"
                     >
                       <span>Learn more</span>
-                      <ArrowRight className="w-4 h-4 text-[#7C3AED] group-hover:translate-x-1 transition-transform duration-200" />
+                      <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform duration-200" />
                     </a>
                   </div>
 
@@ -638,7 +638,7 @@ export default function OverviewSection() {
                       <div className="w-12 xl:w-14 2xl:w-16 h-24 xl:h-28 2xl:h-32 rounded-2xl bg-white border-2 border-neutral-200 shadow-md p-1.5 flex flex-col justify-between hover:scale-105 transition-transform duration-200">
                         <div className="w-3.5 h-0.5 rounded-full bg-neutral-300 mx-auto" />
                         <div className="w-4 h-4 rounded-full bg-purple-50 mx-auto flex items-center justify-center">
-                          <span className="w-2 h-2 rounded-full bg-[#7C3AED] animate-pulse" />
+                          <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
                         </div>
                         <div className="w-4 h-0.5 rounded-full bg-neutral-200 mx-auto" />
                       </div>
@@ -690,7 +690,7 @@ export default function OverviewSection() {
                       <span
                         className={`transition-colors duration-200 font-mono text-xs xl:text-sm ${
                           isActive
-                            ? 'text-[#7C3AED] font-bold scale-110'
+                            ? 'text-brand font-bold scale-110'
                             : 'group-hover:text-neutral-700'
                         }`}
                       >
@@ -702,7 +702,7 @@ export default function OverviewSection() {
                         {isActive ? (
                           <motion.div
                             layoutId="overview-rail-indicator"
-                            className="w-[2.5px] h-6 bg-[#7C3AED] rounded-[2px] shadow-[0_0_8px_rgba(124,58,237,0.4)]"
+                            className="w-[2.5px] h-6 bg-brand rounded-[2px] shadow-[0_0_8px_rgba(124,58,237,0.4)]"
                             transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                           />
                         ) : (

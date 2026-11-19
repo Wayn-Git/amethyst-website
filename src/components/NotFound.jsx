@@ -38,12 +38,12 @@ export default function NotFound({ onNavigateHome }) {
   };
 
   return (
-    <main className="min-h-screen w-full bg-[#0E131F] text-white flex flex-col items-center justify-between p-4 sm:p-6 md:p-10 relative overflow-hidden font-body selection:bg-[#873FFF] selection:text-white">
+    <main className="min-h-screen w-full bg-obsidian text-white flex flex-col items-center justify-between p-4 sm:p-6 md:p-10 relative overflow-hidden font-body selection:bg-brand selection:text-white">
       {/* Background Live Shader with dark vignette */}
       <div className="absolute inset-0 opacity-25 pointer-events-none">
         <SkyGradient speed={30} />
       </div>
-      <div className="absolute inset-0 bg-radial from-transparent via-[#0E131F]/70 to-[#0E131F] pointer-events-none" />
+      <div className="absolute inset-0 bg-radial from-transparent via-obsidian/70 to-[#0E131F] pointer-events-none" />
 
       {/* Top Header Navigation */}
       <header className="relative z-10 w-full max-w-5xl flex items-center justify-between">
@@ -73,11 +73,11 @@ export default function NotFound({ onNavigateHome }) {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="relative mb-4"
         >
-          <span className="font-heading font-black text-8xl sm:text-9xl md:text-[11rem] leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-white/85 to-[#873FFF]/40 drop-shadow-[0_20px_50px_rgba(135,63,255,0.3)] select-none">
+          <span className="font-heading font-black text-8xl sm:text-9xl md:text-[11rem] leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-white/85 to-brand/40 drop-shadow-[0_20px_50px_rgba(135,63,255,0.3)] select-none">
             404
           </span>
           <div className="absolute inset-x-0 bottom-4 flex justify-center">
-            <span className="px-3 py-1 rounded-full bg-[#873FFF]/20 border border-[#873FFF]/50 text-white font-mono text-xs uppercase tracking-widest backdrop-blur-md">
+            <span className="px-3 py-1 rounded-full bg-brand/20 border border-brand/50 text-white font-mono text-xs uppercase tracking-widest backdrop-blur-md">
               Node Missing
             </span>
           </div>
@@ -103,13 +103,13 @@ export default function NotFound({ onNavigateHome }) {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full rounded-2xl bg-[#090C14]/90 border border-white/10 p-4 font-mono text-xs text-left mb-8 shadow-2xl backdrop-blur-md overflow-hidden"
+          className="w-full rounded-2xl bg-obsidian/90 border border-white/10 p-4 font-mono text-xs text-left mb-8 shadow-2xl backdrop-blur-md overflow-hidden"
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-chrome-red/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-chrome-yellow/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-chrome-green/80" />
               <span className="text-white/40 text-[11px] ml-2">amethyst ~ path-resolver</span>
             </div>
             <span className="text-[10px] text-red-400">STATUS_NON_ZERO</span>
@@ -135,7 +135,7 @@ export default function NotFound({ onNavigateHome }) {
           <button
             type="button"
             onClick={handleReturnHome}
-            className="w-full sm:w-auto h-11 px-6 rounded-xl bg-white hover:bg-neutral-100 text-[#0E131F] font-heading font-medium text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg cursor-pointer"
+            className="w-full sm:w-auto h-11 px-6 rounded-xl bg-white hover:bg-neutral-100 text-obsidian font-heading font-medium text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Runway</span>

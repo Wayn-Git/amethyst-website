@@ -20,7 +20,7 @@ export function FaqAccordion({ items = [], className }) {
             className={cn(
               'rounded-2xl transition-all duration-200 border',
               isOpen
-                ? 'bg-white border-[#873FFF]/30 shadow-[0_8px_30px_-10px_rgba(135,63,255,0.12)]'
+                ? 'bg-white border-brand/30 shadow-[0_8px_30px_-10px_rgba(135,63,255,0.12)]'
                 : 'bg-white/60 hover:bg-white border-black/[0.06] hover:border-black/[0.12]'
             )}
           >
@@ -30,15 +30,15 @@ export function FaqAccordion({ items = [], className }) {
               className="w-full flex items-center justify-between py-5 px-6 text-left cursor-pointer select-none"
               aria-expanded={isOpen}
             >
-              <span className="font-heading text-base sm:text-lg font-medium text-[#181F2F] tracking-tight pr-4">
+              <span className="font-heading text-base sm:text-lg font-medium text-ink tracking-tight pr-4">
                 {item.question}
               </span>
               <span
                 className={cn(
                   'w-8 h-8 rounded-full flex items-center justify-center transition-colors flex-shrink-0',
                   isOpen
-                    ? 'bg-[#873FFF] text-white'
-                    : 'bg-black/[0.05] text-[#181F2F] hover:bg-black/[0.1]'
+                    ? 'bg-brand text-white'
+                    : 'bg-black/[0.05] text-ink hover:bg-black/[0.1]'
                 )}
               >
                 {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}

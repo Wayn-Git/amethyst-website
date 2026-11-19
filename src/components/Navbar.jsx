@@ -160,7 +160,7 @@ export default function Navbar({
             damping: 24,
             mass: 0.85,
           }}
-          className="pointer-events-auto bg-[#F7F7F5] rounded-[24px] border border-black/[0.08] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] overflow-hidden"
+          className="pointer-events-auto bg-canvas rounded-[24px] border border-black/[0.08] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] overflow-hidden"
         >
           {/* TOP BAR ROW: Logo, Product Name, Hamburger / Close Button */}
           <div
@@ -213,7 +213,7 @@ export default function Navbar({
                 x: enterPhase === 'expanded' ? 0 : -10,
               }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className={`font-heading font-extrabold text-[15px] sm:text-base tracking-[0.18em] uppercase text-[#181F2F] whitespace-nowrap ${
+              className={`font-heading font-extrabold text-[15px] sm:text-base tracking-[0.18em] uppercase text-ink whitespace-nowrap ${
                 enterPhase === 'logo' ? 'hidden' : 'inline-block'
               }`}
             >
@@ -246,7 +246,7 @@ export default function Navbar({
                       : { rotate: 0, y: -4.5 }
                   }
                   transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                  className="absolute h-[1.8px] w-[19px] rounded-full bg-[#181F2F]"
+                  className="absolute h-[1.8px] w-[19px] rounded-full bg-surface"
                 />
                 <motion.span
                   initial={isPreOpened ? { rotate: -45, y: 0 } : { rotate: 0, y: 4.5 }}
@@ -256,7 +256,7 @@ export default function Navbar({
                       : { rotate: 0, y: 4.5 }
                   }
                   transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                  className="absolute h-[1.8px] w-[19px] rounded-full bg-[#181F2F]"
+                  className="absolute h-[1.8px] w-[19px] rounded-full bg-surface"
                 />
               </button>
             </motion.div>
@@ -289,15 +289,15 @@ export default function Navbar({
                       key={item.label}
                       href={item.href || '#'}
                       onClick={(e) => handleNavClick(item, e)}
-                      className={`font-heading font-medium text-lg sm:text-[19px] tracking-tight hover:text-[#873FFF] hover:translate-x-1 transition-all duration-150 inline-flex items-center gap-2.5 cursor-pointer ${
+                      className={`font-heading font-medium text-lg sm:text-[19px] tracking-tight hover:text-brand hover:translate-x-1 transition-all duration-150 inline-flex items-center gap-2.5 cursor-pointer ${
                         isActive
-                          ? 'text-[#873FFF] font-semibold'
-                          : 'text-[#181F2F]'
+                          ? 'text-brand font-semibold'
+                          : 'text-ink'
                       }`}
                     >
                       {item.label}
                       {isActive && (
-                        <span className="w-2 h-2 rounded-[2px] bg-[#873FFF] shrink-0" />
+                        <span className="w-2 h-2 rounded-[2px] bg-brand shrink-0" />
                       )}
                     </a>
                   );
@@ -351,7 +351,7 @@ export default function Navbar({
             </div>
 
             {/* Bottom Metadata Strip matching reference */}
-            <div className="mt-7 pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 font-heading text-[11px] font-medium tracking-[0.12em] text-[#181F2F]/65">
+            <div className="mt-7 pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 font-heading text-[11px] font-medium tracking-[0.12em] text-ink/65">
               <span>
                 THE PERSONAL AI OPERATING SYSTEM
               </span>
@@ -361,10 +361,10 @@ export default function Navbar({
               <a
                 href="#beta"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2 hover:text-[#873FFF] transition-colors cursor-pointer group"
+                className="flex items-center gap-2 hover:text-brand transition-colors cursor-pointer group"
               >
-                <span className="uppercase text-[#181F2F] group-hover:text-[#873FFF] transition-colors">BETA APPLICATION</span>
-                <span className="w-2 h-2 rounded-[3px] bg-[#873FFF] shadow-[0_0_8px_rgba(135,63,255,0.45)] inline-block shrink-0 group-hover:scale-110 transition-transform" />
+                <span className="uppercase text-ink group-hover:text-brand transition-colors">BETA APPLICATION</span>
+                <span className="w-2 h-2 rounded-[3px] bg-brand shadow-[0_0_8px_rgba(135,63,255,0.45)] inline-block shrink-0 group-hover:scale-110 transition-transform" />
               </a>
             </div>
           </motion.div>

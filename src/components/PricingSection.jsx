@@ -66,7 +66,7 @@ const TIERS = [
     ctaText: 'Clone on GitHub',
     ctaLink: 'https://github.com/Wayn-Git/Amethyst',
     ctaIcon: GitHubIcon,
-    ctaStyle: 'bg-black/[0.05] hover:bg-black/[0.09] text-[#181F2F] border border-black/[0.06]',
+    ctaStyle: 'bg-black/[0.05] hover:bg-black/[0.09] text-ink border border-black/[0.06]',
     isPrimary: false,
     headerLabel: 'INCLUDES',
     features: [
@@ -90,7 +90,7 @@ const TIERS = [
     ctaText: 'Deploy Relay Worker',
     ctaLink: 'https://github.com/Wayn-Git/Amethyst/tree/master/relay',
     ctaIcon: ArrowUpRight,
-    ctaStyle: 'bg-black/[0.07] hover:bg-black/[0.12] text-[#181F2F] border border-black/[0.08]',
+    ctaStyle: 'bg-black/[0.07] hover:bg-black/[0.12] text-ink border border-black/[0.08]',
     isPrimary: false,
     headerLabel: 'EVERYTHING IN LOCAL, AND:',
     features: [
@@ -114,7 +114,7 @@ const TIERS = [
     ctaText: 'Deploy Cluster',
     ctaLink: 'https://github.com/Wayn-Git/Amethyst#deploy-cluster',
     ctaIcon: ArrowUpRight,
-    ctaStyle: 'bg-[#18202F] hover:bg-[#0E131F] text-white shadow-sm',
+    ctaStyle: 'bg-surface hover:bg-obsidian text-white shadow-sm',
     isPrimary: true,
     headerLabel: 'EVERYTHING IN RELAY, AND:',
     features: [
@@ -142,7 +142,7 @@ export default function PricingSection({ onBackHome }) {
   return (
     <div
       id="pricing-deck"
-      className="relative w-full min-h-screen text-[#181F2F] selection:bg-[#873FFF] selection:text-white font-body overflow-x-hidden pt-24 sm:pt-28"
+      className="relative w-full min-h-screen text-ink selection:bg-brand selection:text-white font-body overflow-x-hidden pt-24 sm:pt-28"
     >
       {/* =====================================================================
           DYNAMIC DIA-STYLE CROSS-FADING BACKGROUNDS
@@ -177,14 +177,14 @@ export default function PricingSection({ onBackHome }) {
           <button
             type="button"
             onClick={onBackHome}
-            className="group flex items-center gap-2.5 rounded-xl px-4 py-2.5 bg-white/90 backdrop-blur-md border border-black/[0.08] text-[#181F2F]/80 hover:text-[#181F2F] hover:bg-white shadow-2xs font-mono text-[11px] sm:text-xs tracking-wider uppercase transition-all duration-200 cursor-pointer active:scale-[0.97]"
+            className="group flex items-center gap-2.5 rounded-xl px-4 py-2.5 bg-white/90 backdrop-blur-md border border-black/[0.08] text-ink/80 hover:text-ink hover:bg-white shadow-2xs font-mono text-[11px] sm:text-xs tracking-wider uppercase transition-all duration-200 cursor-pointer active:scale-[0.97]"
           >
             <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
             <span>Back to Home</span>
           </button>
 
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-black/[0.06] font-mono text-[10.5px] uppercase tracking-wider text-[#181F2F]/70 shadow-2xs">
-            <span className="w-2 h-2 rounded-[2px] bg-[#873FFF] inline-block shrink-0" />
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-black/[0.06] font-mono text-[10.5px] uppercase tracking-wider text-ink/70 shadow-2xs">
+            <span className="w-2 h-2 rounded-[2px] bg-brand inline-block shrink-0" />
             <span>100% Free · Fully Self-Hosted</span>
           </div>
         </div>
@@ -210,7 +210,7 @@ export default function PricingSection({ onBackHome }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={enter(0.75, 0.1)}
-            className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] leading-[1.06] tracking-[-0.035em] text-[#181F2F] mb-5"
+            className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] leading-[1.06] tracking-[-0.035em] text-ink mb-5"
           >
             A sovereign mind is waiting.
           </motion.h1>
@@ -219,7 +219,7 @@ export default function PricingSection({ onBackHome }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={enter(0.7, 0.18)}
-            className="font-body text-base sm:text-lg text-[#181F2F]/75 max-w-2xl mx-auto leading-relaxed"
+            className="font-body text-base sm:text-lg text-ink/75 max-w-2xl mx-auto leading-relaxed"
           >
             Amethyst has no subscriptions, licenses, or paywalls. Run it locally for $0 on your machine with Ollama, or deploy an always-on 24/7 background relay using Cloudflare’s free tier.
           </motion.p>
@@ -261,7 +261,7 @@ export default function PricingSection({ onBackHome }) {
 
                   {/* Tier Title & Micro Badge */}
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-heading font-medium text-lg sm:text-xl text-[#181F2F] tracking-tight">
+                    <span className="font-heading font-medium text-lg sm:text-xl text-ink tracking-tight">
                       {tier.name}
                     </span>
                     <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 font-medium px-2 py-0.5 rounded-md bg-neutral-100/80 border border-black/[0.04]">
@@ -271,7 +271,7 @@ export default function PricingSection({ onBackHome }) {
 
                   {/* Pricing Headline */}
                   <div className="flex items-baseline gap-2 mb-4">
-                    <span className="font-heading font-light italic text-4xl sm:text-5xl text-[#181F2F] tracking-tight">
+                    <span className="font-heading font-light italic text-4xl sm:text-5xl text-ink tracking-tight">
                       {tier.priceDisplay}
                     </span>
                     <span className="font-mono text-xs uppercase tracking-wider text-neutral-500">
@@ -280,7 +280,7 @@ export default function PricingSection({ onBackHome }) {
                   </div>
 
                   {/* Description */}
-                  <p className="font-body text-xs sm:text-[13.5px] leading-relaxed text-[#181F2F]/70 mb-7 min-h-[56px]">
+                  <p className="font-body text-xs sm:text-[13.5px] leading-relaxed text-ink/70 mb-7 min-h-[56px]">
                     {tier.description}
                   </p>
 
@@ -299,7 +299,7 @@ export default function PricingSection({ onBackHome }) {
 
                   {/* Features Divider & Header */}
                   <div className="pt-6 border-t border-black/[0.06] mb-4">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#181F2F]/50 font-medium block">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-ink/50 font-medium block">
                       {tier.headerLabel}
                     </span>
                   </div>
@@ -309,9 +309,9 @@ export default function PricingSection({ onBackHome }) {
                     {tier.features.map((feat, fIdx) => (
                       <li
                         key={fIdx}
-                        className="flex items-start gap-2.5 font-body text-xs sm:text-[13px] text-[#181F2F]/80 leading-normal"
+                        className="flex items-start gap-2.5 font-body text-xs sm:text-[13px] text-ink/80 leading-normal"
                       >
-                        <Check className="w-3.5 h-3.5 text-[#181F2F] shrink-0 mt-0.5 stroke-[2.2]" />
+                        <Check className="w-3.5 h-3.5 text-ink shrink-0 mt-0.5 stroke-[2.2]" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -325,7 +325,7 @@ export default function PricingSection({ onBackHome }) {
         {/* =====================================================================
             DIA BROWSER BOTTOM ATTRIBUTION FOOTNOTE
            ===================================================================== */}
-        <p className="text-center font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-[#181F2F]/50 pb-16 sm:pb-24">
+        <p className="text-center font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-ink/50 pb-16 sm:pb-24">
           USAGE LIMITS APPLY &nbsp;|&nbsp; GET IN TOUCH TO LEARN ABOUT OUR ENTERPRISE AI SECURITY AND AIR-GAPPED DEPLOYMENTS.
         </p>
 
@@ -334,10 +334,10 @@ export default function PricingSection({ onBackHome }) {
            ===================================================================== */}
         <div className="max-w-3xl mx-auto mb-20 sm:mb-28">
           <div className="text-center mb-10">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#181F2F]/60 block mb-2">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-ink/60 block mb-2">
               FREQUENTLY ASKED QUESTIONS
             </span>
-            <h2 className="font-heading font-medium text-2xl sm:text-3xl text-[#181F2F] tracking-tight">
+            <h2 className="font-heading font-medium text-2xl sm:text-3xl text-ink tracking-tight">
               Self-hosting and deployment questions
             </h2>
           </div>
@@ -357,7 +357,7 @@ export default function PricingSection({ onBackHome }) {
                     onClick={() => toggleFaq(idx)}
                     className="w-full p-6 sm:p-7 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-white transition-colors"
                   >
-                    <span className="font-heading font-medium text-base sm:text-lg text-[#181F2F] tracking-tight">
+                    <span className="font-heading font-medium text-base sm:text-lg text-ink tracking-tight">
                       {faq.q}
                     </span>
                     <ChevronDown
@@ -376,7 +376,7 @@ export default function PricingSection({ onBackHome }) {
                         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden border-t border-black/[0.04]"
                       >
-                        <p className="p-6 sm:p-7 pt-2 font-body text-sm sm:text-[15px] leading-relaxed text-[#181F2F]/75">
+                        <p className="p-6 sm:p-7 pt-2 font-body text-sm sm:text-[15px] leading-relaxed text-ink/75">
                           {faq.a}
                         </p>
                       </motion.div>
