@@ -26,11 +26,13 @@
   --text-display-wordmark: clamp(6rem, 16vw, 16rem);
   --text-display-wordmark--line-height: 0.9;
 
-  /* Radius Tokens */
+  /* Concentric Radius Tokens (Outer Radius = Inner Radius + Padding) */
   --radius-indicator: 2px;
   --radius-tag: 6px;
   --radius-control: 12px;
   --radius-card: 20px;
+  --radius-bezel-mobile: 28px; /* 20px card + 8px mobile inset */
+  --radius-bezel: 32px; /* 20px card + 12px desktop inset */
   --radius-footer-top: 40px;
 
   /* Brand Tokens */

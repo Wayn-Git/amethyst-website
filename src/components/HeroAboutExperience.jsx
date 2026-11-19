@@ -7,12 +7,9 @@ import {
 } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import LightbeamBackground from './LightbeamBackground';
-import SkyGradient from './SkyGradient';
-import StoredHeroBackground from './StoredHeroBackground';
 import HifiAboutSection from './sections/about/HifiAboutSection';
 import BridgingTransition from './transitions/BridgingTransition';
 import PixelMatrixTransition from './transitions/PixelMatrixTransition';
-import OrganicButton from './ui/OrganicButton';
 
 function GitHubIcon({ className = 'w-4 h-4' }) {
   return (
@@ -54,20 +51,6 @@ export default function HeroAboutExperience({
     onBootCompleteRef.current = onBootComplete;
   }, [onBootComplete]);
 
-  // Responsive desktop detection
-  const [isDesktop, setIsDesktop] = useState(() => {
-    if (typeof window !== 'undefined') return window.innerWidth >= 1024;
-    return true;
-  });
-
-  useEffect(() => {
-    const checkDesktop = () => {
-      setIsDesktop(window.innerWidth >= 1024);
-    };
-    checkDesktop();
-    window.addEventListener('resize', checkDesktop);
-    return () => window.removeEventListener('resize', checkDesktop);
-  }, []);
 
   // 2. Streamlined Hero boot-up sequence on initial mount
   useEffect(() => {
@@ -107,6 +90,8 @@ export default function HeroAboutExperience({
 
   // =========================================================================
   // HARDWARE-ACCELERATED MOTION SCROLL RUNWAY
+  // =========================================================================
+  // HARDWARE-ACCELERATED MOTION SCROLL RUNWAY
   // Synchronized directly with Lenis smooth scroll for tight, instantaneous response
   // =========================================================================
   const { scrollYProgress } = useScroll({
@@ -118,37 +103,52 @@ export default function HeroAboutExperience({
   // 120 FPS GPU-ACCELERATED KINETIC SCROLL EXIT (Zero Layout Reflow, Pure Transforms)
   // =========================================================================
 
-  // Stage 1: Headline 3D Perspective Lift & Smooth Ionization
-  const headlineOpacity = useTransform(scrollYProgress, [0.02, 0.22], [1, 0]);
-  const headlineY = useTransform(scrollYProgress, [0.02, 0.25], ['0px', '-65px']);
-  const headlineScale = useTransform(scrollYProgress, [0.02, 0.25], [1, 1.06]);
-  const headlineRotateX = useTransform(scrollYProgress, [0.02, 0.25], [0, 8]);
-  const headlineFilter = useTransform(scrollYProgress, [0.03, 0.22], ['blur(0px)', 'blur(8px)']);
-  const headlineLetterSpacing = useTransform(scrollYProgress, [0.02, 0.25], ['-0.035em', '0.01em']);
+  // Stage 1: Headline 3D Perspective Lift & Smooth Dissolution
+  const headlineOpacity = useTransform(scrollYProgress, [0.02, 0.20], [1, 0]);
+  const headlineY = useTransform(scrollYProgress, [0.02, 0.22], ['0px', '-55px']);
+  const headlineScale = useTransform(scrollYProgress, [0.02, 0.22], [1, 1.05]);
+  const headlineRotateX = useTransform(scrollYProgress, [0.02, 0.22], [0, 8]);
+  const headlineFilter = useTransform(scrollYProgress, [0.02, 0.20], ['blur(0px)', 'blur(8px)']);
+  const headlineLetterSpacing = useTransform(scrollYProgress, [0.02, 0.22], ['-0.035em', '0.01em']);
 
-  // Stage 2: Hero Bottom Bar (Subtext & Dual Action Buttons) Kinetic Sink
+  // Stage 2: Hero Bottom Bar (Subtext & Concentric Dual Action Buttons) Kinetic Sink
   const heroBottomOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
-  const heroBottomY = useTransform(scrollYProgress, [0, 0.18], ['0px', '28px']);
-  const heroBottomScale = useTransform(scrollYProgress, [0, 0.18], [1, 0.94]);
+  const heroBottomY = useTransform(scrollYProgress, [0, 0.16], ['0px', '24px']);
+  const heroBottomScale = useTransform(scrollYProgress, [0, 0.16], [1, 0.95]);
   const heroBottomFilter = useTransform(scrollYProgress, [0.02, 0.16], ['blur(0px)', 'blur(6px)']);
 
-  // Stage 3: THE GLOW SLOWLY FADES OUT (Slow, graceful glow fade across scroll)
-  const stageBgOpacity = useTransform(scrollYProgress, [0.15, 0.65], [1, 0]);
-  const obsidianOverlayOpacity = useTransform(scrollYProgress, [0.12, 0.62], [0, 0.92]);
-  const ambientHaloOpacity = useTransform(scrollYProgress, [0.05, 0.35, 0.70], [0.55, 0.35, 0]);
+  // Stage 3: KINETIC 4-CORNER FRACTURE ANIMATION
+  // Instead of fading to an ugly black box, the background splits into 4 corner brackets
+  // that glide smoothly into the corners of the viewport, opening up the clean off-white canvas
+  const fractureProgress = useTransform(scrollYProgress, [0.18, 0.78], [0, 1]);
 
-  // Stage 4: Cinematic Card 3D Recess (Pulls back gracefully, corners round into squircle)
-  const heroCardScale = useTransform(scrollYProgress, [0.20, 0.85], [1, 0.91]);
-  const heroCardY = useTransform(scrollYProgress, [0.20, 0.85], ['0px', '-32px']);
-  const heroCardRadius = useTransform(scrollYProgress, [0.20, 0.85], ['20px', '40px']);
-  const heroCardOpacity = useTransform(scrollYProgress, [0.72, 0.96], [1, 0]);
-  const cardBorderOpacity = useTransform(scrollYProgress, [0.30, 0.75], [1, 0]);
+  // Translation towards the 4 screen corners:
+  const tlX = useTransform(fractureProgress, [0, 1], ['0px', '-26px']);
+  const tlY = useTransform(fractureProgress, [0, 1], ['0px', '-26px']);
+
+  const trX = useTransform(fractureProgress, [0, 1], ['0px', '26px']);
+  const trY = useTransform(fractureProgress, [0, 1], ['0px', '-26px']);
+
+  const blX = useTransform(fractureProgress, [0, 1], ['0px', '-26px']);
+  const blY = useTransform(fractureProgress, [0, 1], ['0px', '26px']);
+
+  const brX = useTransform(fractureProgress, [0, 1], ['0px', '26px']);
+  const brY = useTransform(fractureProgress, [0, 1], ['0px', '26px']);
+
+  // Inner separating border radius (concentric curve rounding to 20px squircle as shards separate)
+  const innerSepRadius = useTransform(fractureProgress, [0.05, 0.90], ['0px', '20px']);
+  const cornerShardScale = useTransform(fractureProgress, [0, 1], [1, 0.92]);
+  const centerApertureOpacity = useTransform(fractureProgress, [0.12, 0.65], [0, 1]);
+  const cornerGlowOpacity = useTransform(fractureProgress, [0.20, 0.75], [0, 0.85]);
+
+  // Overall hero stage exit: docks at 4 corners and gently dissolves into "Today"
+  const heroStageOpacity = useTransform(scrollYProgress, [0.82, 0.98], [1, 0]);
 
   return (
     <div className="relative w-full bg-canvas">
       {/* ===================================================================
           HERO STAGE RUNWAY
-          Comfortable 175vh-190vh runway ensures generous, smooth glow fade
+          Comfortable 175vh-190vh runway ensures generous, smooth motion
          =================================================================== */}
       <section
         id="hero-runway"
@@ -159,25 +159,13 @@ export default function HeroAboutExperience({
         <div
           className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10 bg-canvas flex items-center justify-center"
         >
-          {/* Ambient Amethyst Backlight Halo (radiates freely behind card onto canvas) */}
+          {/* Card Outer Stage Frame: Concentric Inset (12px desktop / 8px mobile) */}
           <motion.div
             style={{
-              opacity: ambientHaloOpacity,
-              scale: heroCardScale,
-              y: heroCardY,
-            }}
-            className="absolute inset-4 sm:inset-6 md:inset-8 rounded-card bg-[radial-gradient(ellipse_at_center,rgba(155,48,255,0.5),rgba(135,63,255,0.25)_45%,transparent_72%)] pointer-events-none blur-3xl -z-10 will-change-transform"
-          />
-
-          <motion.div
-            style={{
-              opacity: heroCardOpacity,
-              scale: heroCardScale,
-              y: heroCardY,
-              borderRadius: heroCardRadius,
+              opacity: heroStageOpacity,
             }}
             className={`absolute inset-2 sm:inset-2.5 md:inset-3 overflow-hidden pointer-events-none will-change-transform [isolation:isolate] transition-shadow duration-1000 ${
-              phase === 'open' ? 'shadow-[0_25px_80px_-15px_rgba(0,0,0,0.65)]' : 'shadow-none'
+              phase === 'open' ? 'shadow-[0_25px_80px_-15px_rgba(0,0,0,0.5)]' : 'shadow-none'
             }`}
           >
             {/* Animated Visual Canvas with hardware-accelerated aperture opening */}
@@ -227,33 +215,106 @@ export default function HeroAboutExperience({
                         }
                       : { duration: 0 }
               }
-              className="relative w-full h-full overflow-hidden rounded-[inherit] bg-obsidian [isolation:isolate] pointer-events-auto will-change-transform"
+              className="relative w-full h-full overflow-hidden rounded-card bg-obsidian [isolation:isolate] pointer-events-auto will-change-transform"
             >
-              {/* Outer Card Bezel Border */}
-              <motion.div
-                style={{
-                  opacity: cardBorderOpacity,
-                }}
-                className={`absolute inset-0 pointer-events-none rounded-[inherit] border border-white/10 z-30 transition-opacity duration-700 ${
+              {/* Outer Card Bezel Border (Concentric 20px docked radius) */}
+              <div
+                className={`absolute inset-0 pointer-events-none rounded-card border border-white/10 z-30 transition-opacity duration-700 ${
                   phase === 'open' ? 'opacity-100' : 'opacity-0'
                 }`}
               />
 
-              {/* High-Fidelity Flowing Lightbeam Gradient Background */}
-              <motion.div
-                style={{
-                  opacity: stageBgOpacity,
-                }}
-                className="absolute inset-0 will-change-transform origin-center overflow-hidden pointer-events-none rounded-[inherit]"
-              >
+              {/* BASE / RESTING LIGHTBEAM BACKGROUND (Active during opening and reading) */}
+              <div className="absolute inset-0 will-change-transform origin-center overflow-hidden pointer-events-none rounded-[inherit]">
                 <LightbeamBackground className="w-full h-full rounded-[inherit]" />
-              </motion.div>
+              </div>
 
-              {/* Velvet Obsidian Dimming Layer (deepens smoothly as glow fades out) */}
+              {/* =============================================================
+                  KINETIC CORNER FRACTURE SHARDS
+                  4 Quadrants separate toward screen corners as user scrolls,
+                  revealing the clean off-white canvas through the center
+                 ============================================================= */}
               <motion.div
-                style={{ opacity: obsidianOverlayOpacity }}
-                className="absolute inset-0 bg-obsidian pointer-events-none rounded-[inherit]"
-              />
+                style={{ opacity: centerApertureOpacity }}
+                className="absolute inset-0 pointer-events-none overflow-hidden z-10"
+              >
+                {/* Central Canvas Unmasking Aperture (Reveals clean #F7F7F5 canvas smoothly) */}
+                <div className="absolute inset-0 bg-canvas" />
+
+                {/* Top-Left Corner Shard */}
+                <motion.div
+                  style={{
+                    x: tlX,
+                    y: tlY,
+                    scale: cornerShardScale,
+                    borderBottomRightRadius: innerSepRadius,
+                  }}
+                  className="absolute top-0 left-0 w-[52%] h-[52%] overflow-hidden rounded-tl-card border-t border-l border-brand/30 shadow-[0_0_20px_rgba(135,63,255,0.2)] bg-obsidian will-change-transform"
+                >
+                  <LightbeamBackground className="w-[200%] h-[200%]" />
+                  <motion.div
+                    style={{ opacity: cornerGlowOpacity }}
+                    className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(135,63,255,0.4),transparent_70%)]"
+                  />
+                </motion.div>
+
+                {/* Top-Right Corner Shard */}
+                <motion.div
+                  style={{
+                    x: trX,
+                    y: trY,
+                    scale: cornerShardScale,
+                    borderBottomLeftRadius: innerSepRadius,
+                  }}
+                  className="absolute top-0 right-0 w-[52%] h-[52%] overflow-hidden rounded-tr-card border-t border-r border-brand/30 shadow-[0_0_20px_rgba(135,63,255,0.2)] bg-obsidian will-change-transform"
+                >
+                  <div className="absolute -left-full top-0 w-[200%] h-[200%]">
+                    <LightbeamBackground className="w-full h-full" />
+                  </div>
+                  <motion.div
+                    style={{ opacity: cornerGlowOpacity }}
+                    className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(135,63,255,0.4),transparent_70%)]"
+                  />
+                </motion.div>
+
+                {/* Bottom-Left Corner Shard */}
+                <motion.div
+                  style={{
+                    x: blX,
+                    y: blY,
+                    scale: cornerShardScale,
+                    borderTopRightRadius: innerSepRadius,
+                  }}
+                  className="absolute bottom-0 left-0 w-[52%] h-[52%] overflow-hidden rounded-bl-card border-b border-l border-brand/30 shadow-[0_0_20px_rgba(135,63,255,0.2)] bg-obsidian will-change-transform"
+                >
+                  <div className="absolute left-0 -top-full w-[200%] h-[200%]">
+                    <LightbeamBackground className="w-full h-full" />
+                  </div>
+                  <motion.div
+                    style={{ opacity: cornerGlowOpacity }}
+                    className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(135,63,255,0.4),transparent_70%)]"
+                  />
+                </motion.div>
+
+                {/* Bottom-Right Corner Shard */}
+                <motion.div
+                  style={{
+                    x: brX,
+                    y: brY,
+                    scale: cornerShardScale,
+                    borderTopLeftRadius: innerSepRadius,
+                  }}
+                  className="absolute bottom-0 right-0 w-[52%] h-[52%] overflow-hidden rounded-br-card border-b border-r border-brand/30 shadow-[0_0_20px_rgba(135,63,255,0.2)] bg-obsidian will-change-transform"
+                >
+                  <div className="absolute -left-full -top-full w-[200%] h-[200%]">
+                    <LightbeamBackground className="w-full h-full" />
+                  </div>
+                  <motion.div
+                    style={{ opacity: cornerGlowOpacity }}
+                    className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(135,63,255,0.4),transparent_70%)]"
+                  />
+                </motion.div>
+              </motion.div>
 
               {/* Hero Editorial Content & Kinetic Dissolution Typography */}
               <AnimatePresence>
@@ -265,7 +326,7 @@ export default function HeroAboutExperience({
                     transition={{ duration: 0.65, ease: EASE_SMOOTH_OUT }}
                     className="absolute inset-0 z-20 w-full h-full p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col justify-between pointer-events-none [perspective:1200px]"
                   >
-                    {/* Main Editorial Headline (3D Perspective Lift & Violet Ionization Dissolution) */}
+                    {/* Main Editorial Headline (3D Perspective Lift & Smooth Dissolution) */}
                     <motion.div
                       style={{
                         opacity: headlineOpacity,
@@ -300,7 +361,7 @@ export default function HeroAboutExperience({
                       </motion.h1>
                     </motion.div>
 
-                    {/* Bottom Row in Hero: Subtext on Left + Dual Action Buttons on Right (Kinetic Sink) */}
+                    {/* Bottom Row in Hero: Subtext on Left + Concentric 12px Squircle Buttons on Right */}
                     <motion.div
                       style={{
                         opacity: heroBottomOpacity,
@@ -317,27 +378,26 @@ export default function HeroAboutExperience({
                         </p>
                       </div>
 
-                      {/* Right: Cult UI OrganicButton themed to Amethyst */}
+                      {/* Right: Concentric 12px Squircle Interactive Buttons (Outer 20px - Padding 8px = 12px) */}
                       <div className="self-start md:self-auto flex items-center gap-3">
-                        <OrganicButton
+                        <button
+                          type="button"
                           onClick={onExploreClick}
-                          label="Discover Amethyst"
-                          variantColor="amethyst"
-                          size={isDesktop ? 'md' : 'sm'}
-                          icon={
-                            <ArrowRight className="w-4 h-4 text-white group-hover/organic:translate-x-0.5 group-hover/organic:-translate-y-0.5 transition-transform" />
-                          }
-                        />
+                          className="h-11 px-6 rounded-xl bg-brand text-white font-mono text-xs uppercase tracking-wider font-medium flex items-center gap-2.5 shadow-[0_10px_24px_rgba(135,63,255,0.35)] hover:bg-brand-hover active:scale-[0.97] transition-all duration-200 cursor-pointer"
+                        >
+                          <span>Discover Amethyst</span>
+                          <ArrowRight className="w-4 h-4 text-white" />
+                        </button>
 
-                        <OrganicButton
+                        <a
                           href="https://github.com/Wayn-Git/Amethyst"
-                          label="GitHub"
-                          variantColor="primary"
-                          size={isDesktop ? 'md' : 'sm'}
-                          icon={
-                            <GitHubIcon className="w-4 h-4 text-white group-hover/organic:rotate-12 transition-transform duration-200" />
-                          }
-                        />
+                          target="_blank"
+                          rel="noreferrer"
+                          className="h-11 px-5 rounded-xl bg-surface text-white font-mono text-xs uppercase tracking-wider font-medium flex items-center gap-2 hover:bg-surface-hover active:scale-[0.97] border border-white/10 transition-all duration-200 cursor-pointer"
+                        >
+                          <GitHubIcon className="w-4 h-4 text-white" />
+                          <span>GitHub</span>
+                        </a>
                       </div>
                     </motion.div>
                   </motion.div>

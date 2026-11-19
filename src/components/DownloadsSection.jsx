@@ -559,19 +559,17 @@ export default function DownloadsSection({ onBackHome }) {
                   onClick={() => alert('Amethyst for iOS TestFlight link: https://testflight.apple.com/join/amethyst')}
                   variantColor="amethyst"
                   size="md"
-                  icon={AppleIcon}
-                >
-                  iOS TestFlight
-                </OrganicButton>
+                  label="iOS TestFlight"
+                  icon={<AppleIcon className="w-4 h-4 text-white" />}
+                />
 
                 <OrganicButton
                   onClick={() => alert('Amethyst for Android APK download initiated (Universal APK v0.14.2).')}
                   variantColor="primary"
                   size="md"
-                  icon={AndroidIcon}
-                >
-                  Android (APK / Play)
-                </OrganicButton>
+                  label="Android (APK / Play)"
+                  icon={<AndroidIcon className="w-4 h-4 text-white" />}
+                />
               </div>
             </div>
 
@@ -687,28 +685,25 @@ export default function DownloadsSection({ onBackHome }) {
               onClick={() => alert('Downloading Amethyst Public Test Build (PTB v0.15.0-beta.1)...')}
               variantColor="amethyst"
               size="md"
-              icon={Download}
-            >
-              Download Test Build (PTB)
-            </OrganicButton>
+              label="Download Test Build (PTB)"
+              icon={<Download className="w-4 h-4 text-white" />}
+            />
 
             <OrganicButton
               onClick={() => alert('Downloading Amethyst Canary Nightly build...')}
               variantColor="primary"
               size="md"
-              icon={Zap}
-            >
-              Canary / Nightly
-            </OrganicButton>
+              label="Canary / Nightly"
+              icon={<Zap className="w-4 h-4 text-white" />}
+            />
 
             <OrganicButton
               href="https://github.com/Wayn-Git/Amethyst/releases"
               variantColor="primary"
               size="md"
-              icon={ExternalLink}
-            >
-              View GitHub Releases
-            </OrganicButton>
+              label="View GitHub Releases"
+              icon={<ExternalLink className="w-4 h-4 text-white" />}
+            />
           </div>
 
         </div>
