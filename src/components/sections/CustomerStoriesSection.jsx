@@ -51,11 +51,11 @@ export default function CustomerStoriesSection() {
             {/* Card 1.1: Brand Logo & Person Card */}
             <TestimonialCard>
               <div className="flex items-center gap-3.5 mb-4">
-                <div className="w-11 h-11 rounded-xl bg-surface text-white flex items-center justify-center font-heading font-black text-xs tracking-wider shrink-0 shadow-xs">
+                <div className="w-11 h-11 rounded-xl bg-surface text-white flex items-center justify-center font-heading font-bold text-xs tracking-wider shrink-0 shadow-xs">
                   SOBI
                 </div>
                 <div>
-                  <h3 className="font-heading font-semibold text-[14px] text-ink">
+                  <h3 className="font-heading font-semibold text-base text-ink">
                     Bibbi Kesenci
                   </h3>
                   <p className="font-body text-xs text-neutral-500">
@@ -63,7 +63,7 @@ export default function CustomerStoriesSection() {
                   </p>
                 </div>
               </div>
-              <p className="font-body text-[13.5px] text-[#242A38] leading-[1.6]">
+              <p className="font-body text-sm text-[#242A38] leading-[1.6]">
                 &ldquo;Every routine task has been delegated to local agents without complex configurations. The local execution speed is remarkable.&rdquo;
               </p>
             </TestimonialCard>
@@ -82,7 +82,7 @@ export default function CustomerStoriesSection() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
               <div className="relative z-10 flex items-center justify-between">
-                <div className="px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-sm border border-white/20 text-white font-heading font-black text-[10px] tracking-wider">
+                <div className="px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-sm border border-white/20 text-white font-heading font-bold text-micro tracking-wider">
                   SOBI
                 </div>
                 <div className="w-8 h-8 rounded-xl bg-brand text-white flex items-center justify-center shadow-md">
@@ -98,14 +98,14 @@ export default function CustomerStoriesSection() {
 
             {/* Card 1.3: Quote Card with Company Attribution */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-[13.5px] text-[#242A38] leading-[1.6] mb-6">
+              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-6">
                 &ldquo;We started with Amethyst in 2024, focused on their app. Since then, the partnership has grown &mdash; today Amethyst supports several of our developer workflows and sales channels.&rdquo;
               </p>
               <div>
-                <h4 className="font-heading font-semibold text-[13px] text-ink">
+                <h4 className="font-heading font-semibold text-sm text-ink">
                   Product Owner
                 </h4>
-                <p className="font-body text-[11px] text-neutral-500">
+                <p className="font-body text-micro text-neutral-500">
                   Global contract catering company
                 </p>
               </div>
@@ -113,14 +113,14 @@ export default function CustomerStoriesSection() {
 
             {/* Card 1.4: Staff Engineer Quote */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-[13.5px] text-[#242A38] leading-[1.6] mb-4">
+              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-4">
                 &ldquo;The speed of local reasoning and zero dependency on remote cloud queues completely transformed how our team ships code daily.&rdquo;
               </p>
               <div>
-                <h4 className="font-heading font-semibold text-[13px] text-ink">
+                <h4 className="font-heading font-semibold text-sm text-ink">
                   Staff Engineer
                 </h4>
-                <p className="font-body text-[11px] text-neutral-500">
+                <p className="font-body text-micro text-neutral-500">
                   Autonomous Systems Lab
                 </p>
               </div>
@@ -133,7 +133,7 @@ export default function CustomerStoriesSection() {
           <div className="flex flex-col gap-5">
             {/* Card 2.1: Quote Card with Philip Luu */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-[13.5px] text-[#242A38] leading-[1.6] mb-6">
+              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-6">
                 &ldquo;Everything&rsquo;s automated on our local machines, so tasks execute in seconds without waiting for queues. Both we and our team save hours each day.&rdquo;
               </p>
               <div className="flex items-center gap-3">
@@ -143,10 +143,10 @@ export default function CustomerStoriesSection() {
                   className="w-9 h-9 rounded-xl object-cover shrink-0"
                 />
                 <div>
-                  <h4 className="font-heading font-semibold text-[13px] text-ink">
+                  <h4 className="font-heading font-semibold text-sm text-ink">
                     Philip Luu
                   </h4>
-                  <p className="font-body text-[11px] text-neutral-500">
+                  <p className="font-body text-micro text-neutral-500">
                     Owner, Rice & Noodles
                   </p>
                 </div>
@@ -167,7 +167,7 @@ export default function CustomerStoriesSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/50 to-transparent" />
 
               <div className="relative z-10">
-                <span className="font-heading font-black text-xs tracking-wider uppercase text-white/90">
+                <span className="font-heading font-bold text-xs tracking-wider uppercase text-white/90">
                   RICE & NOODLES
                 </span>
               </div>
@@ -177,7 +177,7 @@ export default function CustomerStoriesSection() {
                   <h4 className="font-heading font-semibold text-sm sm:text-base text-white tracking-tight">
                     Rice & Noodles
                   </h4>
-                  <p className="font-body text-[11px] text-white/70">
+                  <p className="font-body text-micro text-white/70">
                     Read customer story
                   </p>
                 </div>
@@ -189,14 +189,14 @@ export default function CustomerStoriesSection() {
 
             {/* Card 2.3: Operations Lead */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-[13.5px] text-[#242A38] leading-[1.6] mb-4">
+              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-4">
                 &ldquo;When we update schemas or product configs, it syncs everywhere instantly. If something fails, it alerts our team before any user notices.&rdquo;
               </p>
               <div>
-                <h4 className="font-heading font-semibold text-[13px] text-ink">
+                <h4 className="font-heading font-semibold text-sm text-ink">
                   Operations Lead
                 </h4>
-                <p className="font-body text-[11px] text-neutral-500">
+                <p className="font-body text-micro text-neutral-500">
                   Retail Operations
                 </p>
               </div>
@@ -204,7 +204,7 @@ export default function CustomerStoriesSection() {
 
             {/* Card 2.4: Security Quote with Kunal / Marcus */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-[13.5px] text-[#242A38] leading-[1.6] mb-5">
+              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-5">
                 &ldquo;Having our company documentation indexed on-device means queries never leave our hardware perimeter. Perfect for sensitive compliance.&rdquo;
               </p>
               <div className="flex items-center gap-3">
@@ -214,10 +214,10 @@ export default function CustomerStoriesSection() {
                   className="w-9 h-9 rounded-xl object-cover shrink-0"
                 />
                 <div>
-                  <h4 className="font-heading font-semibold text-[13px] text-ink">
+                  <h4 className="font-heading font-semibold text-sm text-ink">
                     Marcus Vance
                   </h4>
-                  <p className="font-body text-[11px] text-neutral-500">
+                  <p className="font-body text-micro text-neutral-500">
                     Security Analyst, FinTech Group
                   </p>
                 </div>
@@ -231,14 +231,14 @@ export default function CustomerStoriesSection() {
           <div className="flex flex-col gap-5">
             {/* Card 3.1: Taller Main Quote Card */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-[13.5px] text-[#242A38] leading-[1.6] mb-8">
+              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-8">
                 &ldquo;What really stands out is how intuitive and user-friendly the system is &mdash; both for our administrators and for our developers, who get a seamless experience throughout the entire execution journey.&rdquo;
               </p>
               <div>
-                <h4 className="font-heading font-semibold text-[13px] text-ink">
+                <h4 className="font-heading font-semibold text-sm text-ink">
                   Product Owner
                 </h4>
-                <p className="font-body text-[11px] text-neutral-500">
+                <p className="font-body text-micro text-neutral-500">
                   Global contract catering company
                 </p>
               </div>
@@ -246,7 +246,7 @@ export default function CustomerStoriesSection() {
 
             {/* Card 3.2: Quote Card with Ronja Jännebring */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-[13.5px] text-[#242A38] leading-[1.6] mb-6">
+              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-6">
                 &ldquo;Whenever our suppliers update catalogs or terms, Amethyst indexes everything locally so we can cross-examine contracts in seconds.&rdquo;
               </p>
               <div className="flex items-center gap-3">
@@ -256,10 +256,10 @@ export default function CustomerStoriesSection() {
                   className="w-9 h-9 rounded-xl object-cover shrink-0"
                 />
                 <div>
-                  <h4 className="font-heading font-semibold text-[13px] text-ink">
+                  <h4 className="font-heading font-semibold text-sm text-ink">
                     Ronja J&auml;nnebring
                   </h4>
-                  <p className="font-body text-[11px] text-neutral-500">
+                  <p className="font-body text-micro text-neutral-500">
                     Manager, World of Food
                   </p>
                 </div>
@@ -269,26 +269,26 @@ export default function CustomerStoriesSection() {
             {/* Card 3.3: Brand Partnership Highlight */}
             <TestimonialCard className="flex flex-col justify-between">
               <div className="flex items-center gap-2.5 mb-3">
-                <div className="px-3 py-1 rounded-lg bg-surface text-white font-heading font-black text-[11px] tracking-wider">
+                <div className="px-3 py-1 rounded-lg bg-surface text-white font-heading font-bold text-micro tracking-wider">
                   SOBI
                 </div>
-                <span className="font-mono text-[11px] text-neutral-400">PARTNER 2024</span>
+                <span className="font-mono text-micro text-neutral-400">PARTNER 2024</span>
               </div>
-              <p className="font-body text-[13px] text-[#242A38] leading-[1.5]">
+              <p className="font-body text-sm text-[#242A38] leading-[1.5]">
                 Live across 4 operational hubs with zero downtime or cloud sync latency.
               </p>
             </TestimonialCard>
 
             {/* Card 3.4: Compliance Quote */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-[13.5px] text-[#242A38] leading-[1.6] mb-4">
+              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-4">
                 &ldquo;The local-first architecture solved all our GDPR compliance bottlenecks overnight. Data stays strictly on employee hardware.&rdquo;
               </p>
               <div>
-                <h4 className="font-heading font-semibold text-[13px] text-ink">
+                <h4 className="font-heading font-semibold text-sm text-ink">
                   Chief Information Officer
                 </h4>
-                <p className="font-body text-[11px] text-neutral-500">
+                <p className="font-body text-micro text-neutral-500">
                   Nordic Retail Alliance
                 </p>
               </div>
@@ -301,7 +301,7 @@ export default function CustomerStoriesSection() {
           <div className="flex flex-col gap-5">
             {/* Card 4.1: Infrastructure Quote Card */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-[13.5px] text-[#242A38] leading-[1.6] mb-6">
+              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-6">
                 &ldquo;We replaced five brittle cloud connectors with a single local daemon. Everything stays instantly responsive, even offline on a flight.&rdquo;
               </p>
               <div className="flex items-center gap-3">
@@ -311,10 +311,10 @@ export default function CustomerStoriesSection() {
                   className="w-9 h-9 rounded-xl object-cover shrink-0"
                 />
                 <div>
-                  <h4 className="font-heading font-semibold text-[13px] text-ink">
+                  <h4 className="font-heading font-semibold text-sm text-ink">
                     Felix S.
                   </h4>
-                  <p className="font-body text-[11px] text-neutral-500">
+                  <p className="font-body text-micro text-neutral-500">
                     Infrastructure Lead, Sync Labs
                   </p>
                 </div>
@@ -336,14 +336,14 @@ export default function CustomerStoriesSection() {
                   <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
                 </div>
               </div>
-              <p className="font-body text-[12px] text-white/70">
+              <p className="font-body text-xs text-white/70">
                 Read full autonomous deployment walkthrough
               </p>
             </motion.div>
 
             {/* Card 4.3: Secondary Quote Card with Bilal */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-[13.5px] text-[#242A38] leading-[1.6] mb-5">
+              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-5">
                 &ldquo;Local agent loops with human-in-the-loop approvals are the only architecture we trust to run shell commands in developer environments.&rdquo;
               </p>
               <div className="flex items-center gap-3">
@@ -353,10 +353,10 @@ export default function CustomerStoriesSection() {
                   className="w-9 h-9 rounded-xl object-cover shrink-0"
                 />
                 <div>
-                  <h4 className="font-heading font-semibold text-[13px] text-ink">
+                  <h4 className="font-heading font-semibold text-sm text-ink">
                     Bilal Rukundi
                   </h4>
-                  <p className="font-body text-[11px] text-neutral-500">
+                  <p className="font-body text-micro text-neutral-500">
                     Core Architecture, Amethyst
                   </p>
                 </div>
@@ -365,7 +365,7 @@ export default function CustomerStoriesSection() {
 
             {/* Card 4.4: Privacy Quote */}
             <TestimonialCard>
-              <p className="font-body text-[13.5px] text-[#242A38] leading-[1.6]">
+              <p className="font-body text-sm text-[#242A38] leading-[1.6]">
                 &ldquo;An operating system that actually respects local privacy while staying genuinely helpful across every stage of the developer workflow.&rdquo;
               </p>
             </TestimonialCard>

@@ -206,14 +206,14 @@ export default function OverviewSection() {
                 </div>
 
                 {/* Large Stacked Display Headline Matching Screenshot */}
-                <h2 className="font-heading font-normal text-4xl sm:text-5xl lg:text-[3.6rem] xl:text-[4.4rem] 2xl:text-[5.2rem] leading-[1.0] tracking-[-0.035em] uppercase">
+                <h2 className="font-heading font-normal text-4xl sm:text-5xl lg:text-display-md xl:text-display-lg 2xl:text-display-hero leading-[1.0] tracking-[-0.035em] uppercase">
                   <span className="block text-neutral-400 font-medium">
                     ONE RUNTIME.
                   </span>
-                  <span className="block text-[#111827] font-extrabold">
+                  <span className="block text-[#111827] font-bold">
                     MANY
                   </span>
-                  <span className="block text-brand font-extrabold">
+                  <span className="block text-brand font-bold">
                     CAPABILITIES.
                   </span>
                 </h2>
@@ -266,10 +266,10 @@ export default function OverviewSection() {
                   {/* Number */}
                   <div className="col-span-2">
                     <span
-                      className={`font-heading text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem] 2xl:text-[8rem] tracking-tight transition-all duration-300 block leading-none ${
+                      className={`font-heading text-6xl sm:text-7xl lg:text-display-xl xl:text-display-xl 2xl:text-display-xl tracking-tight transition-all duration-300 block leading-none ${
                         activeChapter === 0
                           ? 'text-brand font-normal scale-105'
-                          : 'text-neutral-300 font-extralight group-hover:text-neutral-400'
+                          : 'text-neutral-300 font-normal group-hover:text-neutral-400'
                       }`}
                     >
                       01
@@ -285,10 +285,10 @@ export default function OverviewSection() {
                     >
                       LOCAL INTELLIGENCE
                     </span>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-ink tracking-tight leading-snug">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-display-sm 2xl:text-display-sm text-ink tracking-tight leading-snug">
                       Your data, your machine.
                     </h3>
-                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-[17px] leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
+                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-lg leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
                       Keep your files, notes and context private. Amethyst runs locally, giving you full control of your data and compute.
                     </p>
                     <a
@@ -361,10 +361,10 @@ export default function OverviewSection() {
                   {/* Number */}
                   <div className="col-span-2">
                     <span
-                      className={`font-heading text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem] 2xl:text-[8rem] tracking-tight transition-all duration-300 block leading-none ${
+                      className={`font-heading text-6xl sm:text-7xl lg:text-display-xl xl:text-display-xl 2xl:text-display-xl tracking-tight transition-all duration-300 block leading-none ${
                         activeChapter === 1
                           ? 'text-brand font-normal scale-105'
-                          : 'text-neutral-300 font-extralight group-hover:text-neutral-400'
+                          : 'text-neutral-300 font-normal group-hover:text-neutral-400'
                       }`}
                     >
                       02
@@ -380,10 +380,10 @@ export default function OverviewSection() {
                     >
                       CONNECTED TOOLS
                     </span>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-ink tracking-tight leading-snug">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-display-sm 2xl:text-display-sm text-ink tracking-tight leading-snug">
                       One runtime. Many capabilities.
                     </h3>
-                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-[17px] leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
+                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-lg leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
                       Models, tools, apps and your personal workflow — all working together in one place.
                     </p>
                     <a
@@ -444,7 +444,7 @@ export default function OverviewSection() {
                         className="absolute top-1/2 right-0 -translate-y-1/2 w-9 h-9 xl:w-11 xl:h-11 rounded-xl bg-white shadow-md border border-neutral-100 flex items-center justify-center text-emerald-600 font-bold text-xs hover:scale-125 transition-transform duration-200"
                         style={{ animation: 'softFloat 4s ease-in-out infinite', animationDelay: '0.8s' }}
                       >
-                        <span className="p-1 rounded bg-emerald-50 border border-emerald-200 text-[10px] xl:text-xs font-mono leading-none">
+                        <span className="p-1 rounded bg-emerald-50 border border-emerald-200 text-micro xl:text-xs font-mono leading-none">
                           X
                         </span>
                       </div>
@@ -454,7 +454,7 @@ export default function OverviewSection() {
                         className="absolute bottom-3 right-7 w-9 h-9 xl:w-11 xl:h-11 rounded-xl bg-white shadow-md border border-neutral-100 flex items-center justify-center text-sky-600 font-bold text-xs hover:scale-125 transition-transform duration-200"
                         style={{ animation: 'softFloat 4s ease-in-out infinite', animationDelay: '1.2s' }}
                       >
-                        <span className="p-1 rounded bg-sky-50 border border-sky-200 text-[10px] xl:text-xs font-mono leading-none">
+                        <span className="p-1 rounded bg-sky-50 border border-sky-200 text-micro xl:text-xs font-mono leading-none">
                           31
                         </span>
                       </div>
@@ -500,10 +500,10 @@ export default function OverviewSection() {
                   {/* Number */}
                   <div className="col-span-2">
                     <span
-                      className={`font-heading text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem] 2xl:text-[8rem] tracking-tight transition-all duration-300 block leading-none ${
+                      className={`font-heading text-6xl sm:text-7xl lg:text-display-xl xl:text-display-xl 2xl:text-display-xl tracking-tight transition-all duration-300 block leading-none ${
                         activeChapter === 2
                           ? 'text-brand font-normal scale-105'
-                          : 'text-neutral-300 font-extralight group-hover:text-neutral-400'
+                          : 'text-neutral-300 font-normal group-hover:text-neutral-400'
                       }`}
                     >
                       03
@@ -519,10 +519,10 @@ export default function OverviewSection() {
                     >
                       AUTONOMOUS WORKFLOWS
                     </span>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-ink tracking-tight leading-snug">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-display-sm 2xl:text-display-sm text-ink tracking-tight leading-snug">
                       Intelligence that acts.
                     </h3>
-                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-[17px] leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
+                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-lg leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
                       Give Amethyst a goal, and it handles the rest — searches, plans, executes and keeps you updated.
                     </p>
                     <a
@@ -596,10 +596,10 @@ export default function OverviewSection() {
                   {/* Number */}
                   <div className="col-span-2">
                     <span
-                      className={`font-heading text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem] 2xl:text-[8rem] tracking-tight transition-all duration-300 block leading-none ${
+                      className={`font-heading text-6xl sm:text-7xl lg:text-display-xl xl:text-display-xl 2xl:text-display-xl tracking-tight transition-all duration-300 block leading-none ${
                         activeChapter === 3
                           ? 'text-brand font-normal scale-105'
-                          : 'text-neutral-300 font-extralight group-hover:text-neutral-400'
+                          : 'text-neutral-300 font-normal group-hover:text-neutral-400'
                       }`}
                     >
                       04
@@ -615,10 +615,10 @@ export default function OverviewSection() {
                     >
                       YOUR ENVIRONMENT
                     </span>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-ink tracking-tight leading-snug">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-display-sm 2xl:text-display-sm text-ink tracking-tight leading-snug">
                       Your workflow. Connected.
                     </h3>
-                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-[17px] leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
+                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-lg leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
                       Sync your calendar, email, tasks and devices. Everything you need, right where you work.
                     </p>
                     <a

@@ -49,7 +49,7 @@ export default function Footer({ onNavigateHome, onNavigateDownload }) {
               variant="word"
               as="h2"
               duration={1.8}
-              className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-[54px] font-normal tracking-tight max-w-2xl leading-[1.08] text-white"
+              className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-display-xl font-normal tracking-tight max-w-2xl leading-[1.08] text-white"
             />
 
             {/* Dual Organic Button CTA */}
@@ -79,7 +79,7 @@ export default function Footer({ onNavigateHome, onNavigateDownload }) {
               viewport={SCROLL_VIEWPORT}
               transition={enter(0.85, 0.15)}
             >
-              <span className="font-mono text-[10px] sm:text-[11px] uppercase text-white/50 tracking-widest block mb-4">
+              <span className="font-mono text-micro sm:text-micro uppercase text-white/50 tracking-widest block mb-4">
                 NAVIGATE
               </span>
               <ul className="space-y-3 font-body text-xs sm:text-sm text-white/80">
@@ -127,7 +127,7 @@ export default function Footer({ onNavigateHome, onNavigateDownload }) {
               viewport={SCROLL_VIEWPORT}
               transition={enter(0.85, 0.25)}
             >
-              <span className="font-mono text-[10px] sm:text-[11px] uppercase text-white/50 tracking-widest block mb-4">
+              <span className="font-mono text-micro sm:text-micro uppercase text-white/50 tracking-widest block mb-4">
                 CONNECT
               </span>
               <ul className="space-y-3 font-body text-xs sm:text-sm text-white/80">
@@ -200,7 +200,7 @@ export default function Footer({ onNavigateHome, onNavigateDownload }) {
                 },
               },
             }}
-            className="font-heading font-medium text-[16vw] sm:text-[18vw] tracking-[-0.035em] text-white leading-none text-left select-none overflow-hidden drop-shadow-sm flex"
+            className="font-heading font-medium text-display-wordmark sm:text-display-wordmark tracking-[-0.035em] text-white leading-none text-left select-none overflow-hidden drop-shadow-sm flex"
           >
             {'Amethyst'.split('').map((char, index) => (
               <motion.span
@@ -235,7 +235,7 @@ export default function Footer({ onNavigateHome, onNavigateDownload }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={SCROLL_VIEWPORT}
             transition={enter(0.8, 0.4)}
-            className="pt-10 sm:pt-14 pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[10px] sm:text-xs font-mono text-white/50 tracking-wider border-t border-white/10 mt-6"
+            className="pt-10 sm:pt-14 pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-micro sm:text-xs font-mono text-white/50 tracking-wider border-t border-white/10 mt-6"
           >
             <span>© 2026 AMETHYST AI. ALL RIGHTS RESERVED.</span>
             <div className="flex items-center gap-6 text-white/40">

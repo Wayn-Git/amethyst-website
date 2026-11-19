@@ -243,7 +243,7 @@ export default function DownloadsSection({ onBackHome }) {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white/5 border border-white/10 mb-6 backdrop-blur-md"
           >
             <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-400 animate-pulse" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-300">
+            <span className="font-mono text-micro uppercase tracking-widest text-neutral-300">
               STABLE RELEASE · v0.14.2 · MIT LICENSE
             </span>
           </motion.div>
@@ -253,7 +253,7 @@ export default function DownloadsSection({ onBackHome }) {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={enter(0.7, 0.05)}
-            className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-[70px] leading-[1.04] tracking-[-0.035em] text-white uppercase max-w-4xl mb-6 font-normal"
+            className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-display-xl leading-[1.04] tracking-[-0.035em] text-white uppercase max-w-4xl mb-6 font-normal"
           >
             DOWNLOAD AMETHYST
             <br />
@@ -322,7 +322,7 @@ export default function DownloadsSection({ onBackHome }) {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 text-left">
               {/* Left: Agent Planner Stage */}
               <div className="md:col-span-8 rounded-xl bg-obsidian border border-white/10 p-5 font-mono text-xs space-y-3">
-                <div className="flex items-center justify-between text-neutral-400 text-[11px] pb-2 border-b border-white/10">
+                <div className="flex items-center justify-between text-neutral-400 text-micro pb-2 border-b border-white/10">
                   <span className="text-brand font-semibold">AGENT 01: AUTONOMOUS RESEARCH LOOP</span>
                   <span>PID 41920 · MEM: 384 MB</span>
                 </div>
@@ -335,7 +335,7 @@ export default function DownloadsSection({ onBackHome }) {
                   <span>Generating vector hybrid embedding index via sqlite-vec...</span>
                 </div>
                 <div className="text-white/80 p-3 rounded-lg bg-white/5 border border-white/10 space-y-1">
-                  <div className="text-white/50 text-[10px] uppercase">Plan Step 3 of 4</div>
+                  <div className="text-white/50 text-micro uppercase">Plan Step 3 of 4</div>
                   <div className="font-semibold text-white">"Coordinate local multi-agent synthesis on GPU core 0"</div>
                 </div>
               </div>
@@ -343,7 +343,7 @@ export default function DownloadsSection({ onBackHome }) {
               {/* Right: Telemetry Rail */}
               <div className="md:col-span-4 rounded-xl bg-obsidian border border-white/10 p-5 font-mono text-xs flex flex-col justify-between">
                 <div className="space-y-3">
-                  <div className="text-white/50 text-[10px] uppercase tracking-wider">HARDWARE METRICS</div>
+                  <div className="text-white/50 text-micro uppercase tracking-wider">HARDWARE METRICS</div>
                   <div className="flex justify-between items-center text-white/80">
                     <span>Metal / DirectML:</span>
                     <span className="text-emerald-400">Active (42 tok/s)</span>
@@ -357,7 +357,7 @@ export default function DownloadsSection({ onBackHome }) {
                     <span className="text-emerald-400">Connected</span>
                   </div>
                 </div>
-                <div className="pt-3 border-t border-white/10 text-[10px] text-white/40">
+                <div className="pt-3 border-t border-white/10 text-micro text-white/40">
                   Zero cloud telemetry transmitted.
                 </div>
               </div>
@@ -376,7 +376,7 @@ export default function DownloadsSection({ onBackHome }) {
             
             {/* Left Content */}
             <div className="w-full lg:w-1/2 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 mb-4 text-[11px] font-mono uppercase text-brand">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 mb-4 text-micro font-mono uppercase text-brand">
                 <Cpu className="w-3.5 h-3.5" />
                 <span>NATIVE DESKTOP RUNTIME</span>
               </div>
@@ -408,10 +408,10 @@ export default function DownloadsSection({ onBackHome }) {
                           </div>
                           <div>
                             <div className="font-heading font-medium text-base text-white">{platform.name}</div>
-                            <div className="font-mono text-[11px] text-white/50">{platform.subtext}</div>
+                            <div className="font-mono text-micro text-white/50">{platform.subtext}</div>
                           </div>
                         </div>
-                        <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded-md bg-white/10 text-white/70">
+                        <span className="font-mono text-micro uppercase px-2 py-0.5 rounded-md bg-white/10 text-white/70">
                           {platform.badge}
                         </span>
                       </div>
@@ -439,7 +439,7 @@ export default function DownloadsSection({ onBackHome }) {
             {/* Right Card: High-End Squircle Container with Visual Window */}
             <div className="w-full lg:w-1/2 flex justify-center">
               <div className="w-full max-w-lg rounded-[20px] bg-surface-raised p-7 sm:p-8 border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.3)] relative overflow-hidden">
-                <div className="absolute top-4 right-4 font-mono text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-md border border-emerald-500/20">
+                <div className="absolute top-4 right-4 font-mono text-micro text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-md border border-emerald-500/20">
                   DESKTOP APP v0.14.2
                 </div>
 
@@ -467,7 +467,7 @@ export default function DownloadsSection({ onBackHome }) {
                   </div>
 
                   {/* Wireframe Screenshot representation */}
-                  <div className="rounded-xl bg-obsidian border border-white/10 p-4 font-mono text-[11px] text-neutral-300 space-y-2 shadow-inner">
+                  <div className="rounded-xl bg-obsidian border border-white/10 p-4 font-mono text-micro text-neutral-300 space-y-2 shadow-inner">
                     <div className="text-white/40 pb-2 border-b border-white/10 flex justify-between">
                       <span>~/vault/projects/alpha</span>
                       <span className="text-emerald-400">READY</span>
@@ -503,7 +503,7 @@ export default function DownloadsSection({ onBackHome }) {
                 {/* Simulated Phone Bezel */}
                 <div className="w-full rounded-[20px] bg-obsidian border border-white/10 p-5 font-mono text-xs space-y-4">
                   {/* Status Bar */}
-                  <div className="flex justify-between items-center text-[10px] text-white/50 pb-2 border-b border-white/10">
+                  <div className="flex justify-between items-center text-micro text-white/50 pb-2 border-b border-white/10">
                     <span>9:41</span>
                     <div className="w-14 h-3.5 bg-black rounded-md" />
                     <span>5G · 100%</span>
@@ -512,14 +512,14 @@ export default function DownloadsSection({ onBackHome }) {
                   {/* Mobile App Header */}
                   <div className="flex items-center justify-between">
                     <span className="font-heading font-medium text-white">Amethyst Mobile</span>
-                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 text-[10px]">
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 text-micro">
                       P2P SYNCED
                     </span>
                   </div>
 
                   {/* Mobile Task Stream */}
                   <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2 text-left">
-                    <div className="text-[10px] text-white/40 uppercase">RUNNING IN HOMELAB</div>
+                    <div className="text-micro text-white/40 uppercase">RUNNING IN HOMELAB</div>
                     <div className="text-white text-xs font-medium">Scraping pricing documentation</div>
                     <div className="w-full bg-white/10 h-1.5 rounded-[2px] overflow-hidden">
                       <div className="bg-brand h-full w-3/4 rounded-[2px]" />
@@ -540,7 +540,7 @@ export default function DownloadsSection({ onBackHome }) {
 
             {/* Right: Copy & CTA */}
             <div className="w-full lg:w-1/2 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 mb-4 text-[11px] font-mono uppercase text-brand">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 mb-4 text-micro font-mono uppercase text-brand">
                 <Smartphone className="w-3.5 h-3.5" />
                 <span>MOBILE COMPANION</span>
               </div>
@@ -585,7 +585,7 @@ export default function DownloadsSection({ onBackHome }) {
       <section id="cli" className="w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-obsidian">
         <div className="max-w-4xl mx-auto text-center">
           
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 mb-4 text-[11px] font-mono uppercase text-brand">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 mb-4 text-micro font-mono uppercase text-brand">
             <Server className="w-3.5 h-3.5" />
             <span>HEADLESS SERVERS & CLUSTER</span>
           </div>
@@ -627,7 +627,7 @@ export default function DownloadsSection({ onBackHome }) {
 
             {/* Code Box */}
             <div className="p-6 font-mono text-xs sm:text-sm">
-              <div className="text-white/40 text-[11px] mb-3">{ActiveCli.meta}</div>
+              <div className="text-white/40 text-micro mb-3">{ActiveCli.meta}</div>
               
               <div className="p-4 rounded-xl bg-obsidian border border-white/10 flex items-center justify-between gap-4">
                 <code className="text-emerald-400 select-all overflow-x-auto whitespace-nowrap">
@@ -668,7 +668,7 @@ export default function DownloadsSection({ onBackHome }) {
 
         <div className="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
           
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 mb-4 text-[11px] font-mono uppercase text-brand">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 mb-4 text-micro font-mono uppercase text-brand">
             <Sparkles className="w-3.5 h-3.5" />
             <span>BLEEDING EDGE</span>
           </div>

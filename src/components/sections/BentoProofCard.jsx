@@ -14,7 +14,7 @@ function KeydataLogo({ className = 'h-5' }) {
       <span className="font-heading font-bold text-sm tracking-widest text-neutral-900 uppercase">
         KEYDATA
       </span>
-      <span className="text-[8px] font-sans text-neutral-400 -mt-2">TM</span>
+      <span className="text-micro font-mono text-neutral-400 -mt-2">TM</span>
     </div>
   );
 }
@@ -23,7 +23,7 @@ function KeydataLogo({ className = 'h-5' }) {
 function ZuoraLogo({ className = 'h-5' }) {
   return (
     <div className={`flex items-center select-none ${className}`}>
-      <span className="font-heading font-extrabold text-2xl tracking-tighter text-neutral-900 lowercase">
+      <span className="font-heading font-bold text-2xl tracking-tighter text-neutral-900 lowercase">
         zuora
       </span>
     </div>
@@ -85,7 +85,7 @@ export default function BentoProofCard({ className = '' }) {
                 gap={3}
                 className="mb-3"
               />
-              <p className="font-body text-xs sm:text-[13px] text-neutral-600 leading-snug">
+              <p className="font-body text-xs sm:text-sm text-neutral-600 leading-snug">
                 Faster ticket resolution time
               </p>
             </div>
@@ -95,7 +95,7 @@ export default function BentoProofCard({ className = '' }) {
           <div className="flex flex-col justify-between space-y-4">
             <ZuoraLogo />
             <div>
-              <blockquote className="font-body text-xs sm:text-[13px] text-neutral-700 leading-relaxed">
+              <blockquote className="font-body text-xs sm:text-sm text-neutral-700 leading-relaxed">
                 &ldquo;We can now predict, with much higher confidence, how code changes might impact customers <em>before</em> those changes are ever deployed.&rdquo;
               </blockquote>
               <cite className="block font-body text-xs text-neutral-400 not-italic mt-2.5">
@@ -115,7 +115,7 @@ export default function BentoProofCard({ className = '' }) {
                 gap={3}
                 className="mb-3"
               />
-              <p className="font-body text-xs sm:text-[13px] text-neutral-600 leading-snug">
+              <p className="font-body text-xs sm:text-sm text-neutral-600 leading-snug">
                 Defects found before release
               </p>
             </div>
@@ -123,7 +123,7 @@ export default function BentoProofCard({ className = '' }) {
 
           {/* Column 4: Explanatory Copy & Sign up CTA */}
           <div className="flex flex-col justify-between space-y-6">
-            <p className="font-body text-xs sm:text-[13px] text-neutral-700 leading-relaxed">
+            <p className="font-body text-xs sm:text-sm text-neutral-700 leading-relaxed">
               Connect your codebase. Our models fix, understand, and simulate across large codebases in any language.
             </p>
             <div>

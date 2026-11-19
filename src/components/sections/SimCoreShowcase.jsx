@@ -162,13 +162,13 @@ export default function SimCoreShowcase({ className = '' }) {
         {/* Left Column: Editorial Display Typography */}
         <div className="lg:col-span-6 flex flex-col justify-center">
           <h2 className="font-heading tracking-tight leading-[1.08] text-neutral-900">
-            <span className="block text-4xl sm:text-5xl lg:text-[3.5rem] font-normal mb-3 sm:mb-4">
+            <span className="block text-4xl sm:text-5xl lg:text-display-md font-normal mb-3 sm:mb-4">
               Introducing Sim-1
             </span>
-            <span className="block text-3xl sm:text-4xl lg:text-[2.6rem] font-light text-neutral-400 mb-1">
+            <span className="block text-3xl sm:text-4xl lg:text-display-sm font-normal text-neutral-400 mb-1">
               Our smartest models capable
             </span>
-            <span className="block text-3xl sm:text-4xl lg:text-[2.6rem] font-normal text-neutral-900">
+            <span className="block text-3xl sm:text-4xl lg:text-display-sm font-normal text-neutral-900">
               of simulating how code runs
             </span>
           </h2>

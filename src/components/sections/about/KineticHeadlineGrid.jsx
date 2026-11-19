@@ -73,7 +73,7 @@ export default function KineticHeadlineGrid() {
                 stagger={0.024}
                 distance={130}
                 stretch={2.2}
-                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal lg:whitespace-nowrap"
+                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-display-lg xl:text-display-hero leading-[1.04] tracking-[-0.035em] text-white font-normal lg:whitespace-nowrap"
               >
                 Software used to follow.
               </ScrollFloat>
@@ -111,7 +111,7 @@ export default function KineticHeadlineGrid() {
                 stagger={0.028}
                 distance={130}
                 stretch={2.2}
-                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal"
+                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-display-lg xl:text-display-hero leading-[1.04] tracking-[-0.035em] text-white font-normal"
               >
                 Now it
               </ScrollFloat>
@@ -141,7 +141,7 @@ export default function KineticHeadlineGrid() {
                 stagger={0.032}
                 distance={130}
                 stretch={2.2}
-                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[4.2rem] xl:text-[5.2rem] leading-[1.04] tracking-[-0.035em] text-white font-normal"
+                className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-display-lg xl:text-display-hero leading-[1.04] tracking-[-0.035em] text-white font-normal"
               >
                 leads.
               </ScrollFloat>

@@ -109,7 +109,7 @@ export default function MatrixSimulationStage() {
               className="flex flex-col items-center"
             >
               {/* Thesis Statement: Editorial 2-Line Cadence in Montserrat */}
-              <h3 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] text-white leading-[1.18] sm:leading-[1.15] font-medium tracking-tight max-w-4xl">
+              <h3 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-display-sm text-white leading-[1.18] sm:leading-[1.15] font-medium tracking-tight max-w-4xl">
                 {activeMilestone.thesis}
               </h3>
             </motion.div>
@@ -132,7 +132,7 @@ export default function MatrixSimulationStage() {
                   aria-selected={isSelected}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`relative group inline-flex items-center justify-center px-5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-[13px] font-mono tracking-wider transition-all duration-200 cursor-pointer select-none active:scale-[0.98] ${
+                  className={`relative group inline-flex items-center justify-center px-5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-mono tracking-wider transition-all duration-200 cursor-pointer select-none active:scale-[0.98] ${
                     isSelected
                       ? 'text-obsidian font-semibold'
                       : 'text-white/60 hover:text-white hover:bg-white/[0.05]'

@@ -213,7 +213,7 @@ export default function Navbar({
                 x: enterPhase === 'expanded' ? 0 : -10,
               }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className={`font-heading font-extrabold text-[15px] sm:text-base tracking-[0.18em] uppercase text-ink whitespace-nowrap ${
+              className={`font-heading font-extrabold text-base sm:text-base tracking-[0.18em] uppercase text-ink whitespace-nowrap ${
                 enterPhase === 'logo' ? 'hidden' : 'inline-block'
               }`}
             >
@@ -289,7 +289,7 @@ export default function Navbar({
                       key={item.label}
                       href={item.href || '#'}
                       onClick={(e) => handleNavClick(item, e)}
-                      className={`font-heading font-medium text-lg sm:text-[19px] tracking-tight hover:text-brand hover:translate-x-1 transition-all duration-150 inline-flex items-center gap-2.5 cursor-pointer ${
+                      className={`font-heading font-medium text-lg sm:text-lg tracking-tight hover:text-brand hover:translate-x-1 transition-all duration-150 inline-flex items-center gap-2.5 cursor-pointer ${
                         isActive
                           ? 'text-brand font-semibold'
                           : 'text-ink'
@@ -351,7 +351,7 @@ export default function Navbar({
             </div>
 
             {/* Bottom Metadata Strip matching reference */}
-            <div className="mt-7 pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 font-heading text-[11px] font-medium tracking-[0.12em] text-ink/65">
+            <div className="mt-7 pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 font-heading text-micro font-medium tracking-[0.12em] text-ink/65">
               <span>
                 THE PERSONAL AI OPERATING SYSTEM
               </span>

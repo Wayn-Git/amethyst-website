@@ -54,7 +54,7 @@ export function FaqAccordion({ items = [], className }) {
                   transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="px-6 pb-6 pt-1 text-sm sm:text-[15px] font-body text-neutral-600 leading-relaxed border-t border-black/[0.04]">
+                  <div className="px-6 pb-6 pt-1 text-sm sm:text-base font-body text-neutral-600 leading-relaxed border-t border-black/[0.04]">
                     {item.answer}
                   </div>
                 </motion.div>

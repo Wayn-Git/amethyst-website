@@ -354,7 +354,7 @@ export default function SerpentineAboutSection() {
           {/* Top-Left: System Label */}
           <div className="pointer-events-auto flex items-center gap-2.5 bg-white/70 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-black/[0.06] shadow-sm">
             <span className="w-2 h-2 rounded-[2px] bg-brand animate-pulse" />
-            <span className="font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-ink uppercase">
+            <span className="font-mono text-micro sm:text-xs font-semibold tracking-wider text-ink uppercase">
               A—M [ ARCHITECTURE // 2026 ]
             </span>
           </div>
@@ -368,14 +368,14 @@ export default function SerpentineAboutSection() {
                   key={m.id}
                   type="button"
                   onClick={() => jumpToMilestone(i + 1)}
-                  className={`px-2.5 sm:px-3 py-1 rounded-lg font-mono text-[10px] sm:text-[11px] font-semibold transition-all duration-200 uppercase flex items-center gap-1 ${
+                  className={`px-2.5 sm:px-3 py-1 rounded-lg font-mono text-micro sm:text-micro font-semibold transition-all duration-200 uppercase flex items-center gap-1 ${
                     isSelected
                       ? 'bg-brand text-white shadow-[0_0_14px_rgba(135,63,255,0.4)]'
                       : 'text-ink/60 hover:text-ink hover:bg-black/[0.04]'
                   }`}
                 >
                   <span>{m.step}</span>
-                  <span className="hidden md:inline text-[9px] opacity-80">
+                  <span className="hidden md:inline text-micro opacity-80">
                     {m.id.toUpperCase()}
                   </span>
                 </button>
@@ -392,7 +392,7 @@ export default function SerpentineAboutSection() {
               <Compass className="w-4 h-4 animate-spin [animation-duration:12s]" />
             </div>
             <div>
-              <div className="font-mono text-[10px] uppercase text-ink/50 tracking-wider">
+              <div className="font-mono text-micro uppercase text-ink/50 tracking-wider">
                 ACTIVE VIEWPOINT // 0{activeIdx} OF 05
               </div>
               <div className="font-heading font-semibold text-sm sm:text-base text-ink">
@@ -405,7 +405,7 @@ export default function SerpentineAboutSection() {
           <div className="pointer-events-auto flex flex-col items-start sm:items-end bg-white/85 backdrop-blur-md px-4 py-2.5 rounded-xl border border-black/[0.06] shadow-sm">
             <div className="flex items-center gap-2">
               <Activity className="w-3.5 h-3.5 text-brand" />
-              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-ink/70">
+              <span className="font-mono text-micro sm:text-micro uppercase tracking-wider text-ink/70">
                 FOV {camTransform.scale.toFixed(2)}x • [ X: {camTransform.focusX} // Y: {camTransform.focusY} ]
               </span>
             </div>
@@ -436,16 +436,16 @@ export default function SerpentineAboutSection() {
             style={{ width: `${CANVAS_WIDTH}px`, height: `${CANVAS_HEIGHT}px` }}
           >
             {/* World Reference Crosshairs at Quad Corners */}
-            <div className="absolute top-12 left-12 font-mono text-[10px] text-black/20 tracking-widest">
+            <div className="absolute top-12 left-12 font-mono text-micro text-black/20 tracking-widest">
               + [ 0000 // 0000 ]
             </div>
-            <div className="absolute top-12 right-12 font-mono text-[10px] text-black/20 tracking-widest text-right">
+            <div className="absolute top-12 right-12 font-mono text-micro text-black/20 tracking-widest text-right">
               + [ 1200 // 0000 ]
             </div>
-            <div className="absolute bottom-12 left-12 font-mono text-[10px] text-black/20 tracking-widest">
+            <div className="absolute bottom-12 left-12 font-mono text-micro text-black/20 tracking-widest">
               + [ 0000 // 2800 ]
             </div>
-            <div className="absolute bottom-12 right-12 font-mono text-[10px] text-black/20 tracking-widest text-right">
+            <div className="absolute bottom-12 right-12 font-mono text-micro text-black/20 tracking-widest text-right">
               + [ 1200 // 2800 ]
             </div>
 
@@ -657,7 +657,7 @@ function CinematicMilestoneCard({
             <IconComponent className="w-3.5 h-3.5" />
           </div>
           <span
-            className={`font-mono text-[11px] font-semibold tracking-wider uppercase transition-colors duration-300 ${
+            className={`font-mono text-micro font-semibold tracking-wider uppercase transition-colors duration-300 ${
               isCurrent ? 'text-brand' : 'text-ink/50'
             }`}
           >
@@ -667,7 +667,7 @@ function CinematicMilestoneCard({
 
         {/* Micro Status Chip */}
         <span
-          className={`font-mono text-[10px] px-2 py-0.5 rounded-[4px] uppercase tracking-wider font-medium transition-colors duration-300 ${
+          className={`font-mono text-micro px-2 py-0.5 rounded-[4px] uppercase tracking-wider font-medium transition-colors duration-300 ${
             isCurrent
               ? 'bg-brand text-white shadow-sm'
               : 'bg-black/[0.05] text-ink/60'
@@ -687,7 +687,7 @@ function CinematicMilestoneCard({
       </h3>
 
       {/* Subtitle */}
-      <div className="font-body text-xs sm:text-[13px] font-medium text-ink/75 mt-1 mb-3">
+      <div className="font-body text-xs sm:text-sm font-medium text-ink/75 mt-1 mb-3">
         {milestone.subtitle}
       </div>
 
@@ -696,7 +696,7 @@ function CinematicMilestoneCard({
         {milestone.bullets.map((bullet, i) => (
           <li
             key={i}
-            className="flex items-start gap-2.5 font-body text-xs sm:text-[13px] text-ink/80 leading-snug"
+            className="flex items-start gap-2.5 font-body text-xs sm:text-sm text-ink/80 leading-snug"
           >
             <span
               className={`w-1.5 h-1.5 rounded-[2px] mt-1.5 shrink-0 transition-colors duration-300 ${
@@ -710,7 +710,7 @@ function CinematicMilestoneCard({
 
       {/* Live Micro-Telemetry Gauge (Visible on Current Milestone) */}
       {isCurrent && (
-        <div className="mt-4 pt-3 border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono text-ink/70">
+        <div className="mt-4 pt-3 border-t border-black/[0.06] flex items-center justify-between text-micro font-mono text-ink/70">
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>{milestone.telemetry.speed}</span>
@@ -723,14 +723,14 @@ function CinematicMilestoneCard({
 
       {/* Expandable Technical Enclave Drawer */}
       <div className="mt-3 pt-2.5 border-t border-black/[0.06] flex items-center justify-between">
-        <div className="flex items-center gap-2 font-mono text-[10px] text-ink/60">
+        <div className="flex items-center gap-2 font-mono text-micro text-ink/60">
           <span>{milestone.metric.label}:</span>
           <span className="font-semibold text-ink">{milestone.metric.value}</span>
         </div>
 
         <button
           type="button"
-          className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-brand hover:underline"
+          className="flex items-center gap-1 font-mono text-micro uppercase tracking-wider text-brand hover:underline"
         >
           <span>{isExpanded ? 'Hide Specs' : 'Inspect Specs'}</span>
           <ChevronRight
@@ -747,7 +747,7 @@ function CinematicMilestoneCard({
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
-          className="mt-3 pt-3 border-t border-dashed border-brand/30 bg-brand/[0.03] -mx-2 px-3 py-2.5 rounded-xl text-[10px] font-mono"
+          className="mt-3 pt-3 border-t border-dashed border-brand/30 bg-brand/[0.03] -mx-2 px-3 py-2.5 rounded-xl text-micro font-mono"
         >
           <div className="grid grid-cols-2 gap-2">
             <div>

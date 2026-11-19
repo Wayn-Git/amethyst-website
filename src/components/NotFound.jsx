@@ -58,7 +58,7 @@ export default function NotFound({ onNavigateHome }) {
           </span>
         </a>
 
-        <div className="flex items-center gap-2 text-[11px] font-mono text-white/60 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
+        <div className="flex items-center gap-2 text-micro font-mono text-white/60 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
           <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />
           <span>VAULT ERROR 404</span>
         </div>
@@ -73,7 +73,7 @@ export default function NotFound({ onNavigateHome }) {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="relative mb-4"
         >
-          <span className="font-heading font-black text-8xl sm:text-9xl md:text-[11rem] leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-white/85 to-brand/40 drop-shadow-[0_20px_50px_rgba(135,63,255,0.3)] select-none">
+          <span className="font-heading font-bold text-8xl sm:text-9xl md:text-display-xl leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-white/85 to-brand/40 drop-shadow-[0_20px_50px_rgba(135,63,255,0.3)] select-none">
             404
           </span>
           <div className="absolute inset-x-0 bottom-4 flex justify-center">
@@ -110,9 +110,9 @@ export default function NotFound({ onNavigateHome }) {
               <span className="w-2.5 h-2.5 rounded-full bg-chrome-red/80" />
               <span className="w-2.5 h-2.5 rounded-full bg-chrome-yellow/80" />
               <span className="w-2.5 h-2.5 rounded-full bg-chrome-green/80" />
-              <span className="text-white/40 text-[11px] ml-2">amethyst ~ path-resolver</span>
+              <span className="text-white/40 text-micro ml-2">amethyst ~ path-resolver</span>
             </div>
-            <span className="text-[10px] text-red-400">STATUS_NON_ZERO</span>
+            <span className="text-micro text-red-400">STATUS_NON_ZERO</span>
           </div>
           <div className="space-y-1.5 text-white/80">
             <p className="text-white/50">$ amethyst resolve --uri "{currentPath || '/unknown'}"</p>

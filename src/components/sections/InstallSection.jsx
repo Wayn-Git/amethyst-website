@@ -86,7 +86,7 @@ export default function InstallSection() {
             DOWNLOAD
           </div>
 
-          <h2 className="font-heading font-semibold text-5xl sm:text-6xl md:text-[68px] tracking-[-0.035em] text-ink leading-[1.05] mb-5">
+          <h2 className="font-heading font-semibold text-5xl sm:text-6xl md:text-display-xl tracking-[-0.035em] text-ink leading-[1.05] mb-5">
             Install once.<br />
             Run everywhere.
           </h2>
@@ -109,7 +109,7 @@ export default function InstallSection() {
             className="md:col-span-6 bg-white rounded-[26px] p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
           >
             <div>
-              <div className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider mb-2">
+              <div className="font-mono text-micro text-neutral-400 uppercase tracking-wider mb-2">
                 MACOS · APPLE SILICON &amp; INTEL
               </div>
 
@@ -165,7 +165,7 @@ export default function InstallSection() {
             className="md:col-span-6 bg-white rounded-[26px] p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
           >
             <div>
-              <div className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider mb-2">
+              <div className="font-mono text-micro text-neutral-400 uppercase tracking-wider mb-2">
                 WINDOWS · DIRECTML
               </div>
 
@@ -221,7 +221,7 @@ export default function InstallSection() {
             className="md:col-span-5 bg-obsidian text-white rounded-[26px] p-7 sm:p-9 border border-white/[0.08] shadow-[0_4px_16px_rgba(0,0,0,0.15)] flex flex-col justify-between"
           >
             <div>
-              <div className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider mb-2">
+              <div className="font-mono text-micro text-neutral-400 uppercase tracking-wider mb-2">
                 HEADLESS DAEMON &amp; GUI
               </div>
 
@@ -277,7 +277,7 @@ export default function InstallSection() {
             className="md:col-span-7 bg-white rounded-[26px] p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
           >
             <div>
-              <div className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider mb-2">
+              <div className="font-mono text-micro text-neutral-400 uppercase tracking-wider mb-2">
                 MOBILE COMPANION · PEER-TO-PEER
               </div>
 
@@ -333,7 +333,7 @@ export default function InstallSection() {
         </div>
 
         {/* Bottom Open Source Attribution */}
-        <div className="text-center font-body text-xs sm:text-[13px] text-neutral-500">
+        <div className="text-center font-body text-xs sm:text-sm text-neutral-500">
           Free and open source under the MIT license.{' '}
           <a
             href="https://github.com/Wayn-Git/Amethyst"

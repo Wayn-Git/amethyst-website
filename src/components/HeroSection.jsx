@@ -138,7 +138,7 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                     delay: 0.16,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] tracking-[-0.035em] text-white leading-[1.04] drop-shadow-md"
+                  className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-display-hero tracking-[-0.035em] text-white leading-[1.04] drop-shadow-md"
                 >
                   One mind for your <br />
                   <span className="font-normal opacity-90">digital life.</span>
@@ -179,7 +179,7 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                   <button
                     type="button"
                     onClick={onExploreClick}
-                    className="bg-surface hover:bg-surface text-white text-[11px] sm:text-xs font-mono tracking-widest uppercase px-6 py-3.5 rounded-xl shadow-lg border border-white/10 transition-all duration-200 active:scale-[0.97] cursor-pointer"
+                    className="bg-surface hover:bg-surface text-white text-micro sm:text-xs font-mono tracking-widest uppercase px-6 py-3.5 rounded-xl shadow-lg border border-white/10 transition-all duration-200 active:scale-[0.97] cursor-pointer"
                   >
                     Discover Amethyst
                   </button>

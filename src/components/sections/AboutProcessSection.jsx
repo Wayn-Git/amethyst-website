@@ -396,13 +396,13 @@ export default function AboutProcessSection() {
           </div>
 
           {/* Center: Amethyst Local-First Manifesto Heading */}
-          <div className="text-center sm:text-left text-ink text-xs sm:text-sm md:text-[14px] lg:text-[15px] leading-snug font-sans max-w-xs sm:max-w-md">
+          <div className="text-center sm:text-left text-ink text-xs sm:text-sm md:text-base lg:text-body leading-snug font-body max-w-xs sm:max-w-md">
             From raw local context to{' '}
-            <span className="font-serif italic font-normal text-sm sm:text-base md:text-lg text-brand">
+            <span className="font-heading italic font-medium text-sm sm:text-base md:text-lg text-brand">
               sovereign
             </span>{' '}
             execution. We keep your system{' '}
-            <span className="font-serif italic font-normal text-sm sm:text-base md:text-lg text-brand">
+            <span className="font-heading italic font-medium text-sm sm:text-base md:text-lg text-brand">
               aligned
             </span>{' '}
             locally.
@@ -531,7 +531,7 @@ export default function AboutProcessSection() {
                     </span>
                     <span className="w-1.5 h-1.5 rounded-[2px] bg-[#c47cf9] animate-pulse" />
                   </div>
-                  <span className="font-mono text-[9px] sm:text-[10px] text-white/70 uppercase tracking-widest bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-md border border-white/15">
+                  <span className="font-mono text-micro sm:text-micro text-white/70 uppercase tracking-widest bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-md border border-white/15">
                     {step.statusBadge}
                   </span>
                 </motion.div>
@@ -603,22 +603,22 @@ export default function AboutProcessSection() {
                     PART C: EDITORIAL TITLES & COPY (Anchored at card bottom)
                    =========================================================== */}
                 <div className="flex flex-col z-10 pt-4">
-                  {/* Title Lines: Montserrat Sans + Newsreader Serif Italic */}
+                  {/* Title Lines: Montserrat Sans Display */}
                   <h3 className="flex flex-col tracking-[-0.025em]">
-                    <span className="font-heading font-medium text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] leading-[1.05] text-white">
+                    <span className="font-heading font-medium text-2xl sm:text-3xl lg:text-4xl xl:text-4xl leading-[1.05] text-white">
                       {step.titleLine1}
                     </span>
-                    <span className={`font-serif italic font-normal text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] leading-[1.08] ${step.typeAccent}`}>
+                    <span className={`font-heading italic font-normal text-2xl sm:text-3xl lg:text-4xl xl:text-4xl leading-[1.08] ${step.typeAccent}`}>
                       {step.titleLine2}
                     </span>
                   </h3>
 
                   {/* Body Paragraph */}
-                  <p className="font-body text-xs sm:text-[13px] lg:text-sm text-white/85 font-normal leading-relaxed mt-3 sm:mt-4 max-w-sm">
+                  <p className="font-body text-xs sm:text-sm lg:text-base text-white/85 font-normal leading-relaxed mt-3 sm:mt-4 max-w-sm">
                     {step.hasItalicSpan ? (
                       <>
                         We don't shape you to fit cloud silos. It's the{' '}
-                        <span className="font-serif italic font-normal text-white">
+                        <span className="font-heading italic font-normal text-white">
                           AI runtime that bends
                         </span>{' '}
                         to your local hardware and habits.

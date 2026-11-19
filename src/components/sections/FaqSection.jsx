@@ -80,7 +80,7 @@ export default function FaqSection() {
               </p>
 
               {/* Exact multi-line headline format */}
-              <h2 className="font-heading font-light sm:font-normal text-4xl sm:text-5xl lg:text-[56px] text-ink leading-[1.08] tracking-[-0.03em] mb-10 sm:mb-12">
+              <h2 className="font-heading font-normal sm:font-normal text-4xl sm:text-5xl lg:text-display-xl text-ink leading-[1.08] tracking-[-0.03em] mb-10 sm:mb-12">
                 If some
                 <br />
                 things
@@ -143,7 +143,7 @@ export default function FaqSection() {
                       {/* Question Text */}
                       <div className="flex-1">
                         <span
-                          className={`font-heading text-base sm:text-[18px] font-normal tracking-tight transition-colors duration-200 ${
+                          className={`font-heading text-base sm:text-lg font-normal tracking-tight transition-colors duration-200 ${
                             isOpen
                               ? 'text-ink font-medium'
                               : 'text-ink/80 group-hover:text-ink'
@@ -165,7 +165,7 @@ export default function FaqSection() {
                               }}
                               className="overflow-hidden"
                             >
-                              <div className="pt-3 sm:pt-4 text-neutral-600 font-body text-sm sm:text-[14.5px] leading-relaxed max-w-xl">
+                              <div className="pt-3 sm:pt-4 text-neutral-600 font-body text-sm sm:text-base leading-relaxed max-w-xl">
                                 {item.answer}
                               </div>
                             </motion.div>

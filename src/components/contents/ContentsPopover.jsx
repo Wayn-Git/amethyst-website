@@ -148,10 +148,10 @@ export default function ContentsPopover({
                           />
                         ))}
                       </div>
-                      <span className="font-heading font-semibold text-[11px] uppercase tracking-[0.12em] text-white">
+                      <span className="font-heading font-semibold text-micro uppercase tracking-[0.12em] text-white">
                         Contents
                       </span>
-                      <span className="font-mono text-[10px] text-white/80 bg-white/15 px-1.5 py-0.5 rounded-md font-medium">
+                      <span className="font-mono text-micro text-white/80 bg-white/15 px-1.5 py-0.5 rounded-md font-medium">
                         0{activeIndex + 1}
                       </span>
                     </button>
@@ -192,7 +192,7 @@ export default function ContentsPopover({
                   </div>
 
                   {/* Gentle hover tooltip for desktop */}
-                  <span className="pointer-events-none absolute right-[52px] top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-surface text-white text-[11px] font-mono uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md">
+                  <span className="pointer-events-none absolute right-[52px] top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-surface text-white text-micro font-mono uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md">
                     Contents
                   </span>
                 </button>
@@ -224,10 +224,10 @@ export default function ContentsPopover({
                 {/* Header: Title + Active Counter + Rounded-xl Close Button */}
                 <div className="px-5 pt-3 sm:pt-4 pb-3 flex items-center justify-between select-none shrink-0 border-b border-black/[0.05]">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-heading font-semibold text-[16px] text-ink tracking-tight">
+                    <h3 className="font-heading font-semibold text-body text-ink tracking-tight">
                       Contents
                     </h3>
-                    <span className="font-mono text-[11px] text-neutral-500 font-medium">
+                    <span className="font-mono text-micro text-neutral-500 font-medium">
                       0{activeIndex + 1} / 0{CONTENTS_ENTRIES.length}
                     </span>
                   </div>
@@ -278,10 +278,10 @@ export default function ContentsPopover({
 
                           {/* Title & Subtitle */}
                           <div className="flex-1 min-w-0 pr-1">
-                            <span className="font-heading font-medium text-[13.5px] sm:text-[14px] text-ink tracking-tight block truncate">
+                            <span className="font-heading font-medium text-sm sm:text-base text-ink tracking-tight block truncate">
                               {entry.title}
                             </span>
-                            <p className="font-body text-[11px] sm:text-[12px] text-neutral-500 line-clamp-1 mt-0.5">
+                            <p className="font-body text-micro sm:text-xs text-neutral-500 line-clamp-1 mt-0.5">
                               {entry.subtitle}
                             </p>
                           </div>
@@ -289,11 +289,11 @@ export default function ContentsPopover({
                           {/* Active / Index Badge */}
                           <div className="shrink-0 flex items-center pr-1 select-none">
                             {isActive ? (
-                              <span className="px-2 py-0.5 rounded-md bg-brand/10 text-brand font-mono text-[10px] font-semibold tracking-wider">
+                              <span className="px-2 py-0.5 rounded-md bg-brand/10 text-brand font-mono text-micro font-semibold tracking-wider">
                                 ACTIVE
                               </span>
                             ) : (
-                              <span className="font-mono text-[11px] text-neutral-400">
+                              <span className="font-mono text-micro text-neutral-400">
                                 0{idx + 1}
                               </span>
                             )}

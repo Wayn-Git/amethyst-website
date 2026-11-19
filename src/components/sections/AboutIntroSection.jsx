@@ -142,7 +142,7 @@ export default function AboutIntroSection() {
                     delay: line.delay,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className={`font-heading ${line.weight} text-3xl sm:text-5xl lg:text-[3.15rem] leading-[0.98] tracking-[-0.04em] uppercase ${line.color} inline-block will-change-transform`}
+                  className={`font-heading ${line.weight} text-3xl sm:text-5xl lg:text-display-md leading-[0.98] tracking-[-0.04em] uppercase ${line.color} inline-block will-change-transform`}
                 >
                   {line.text}
                 </motion.span>
@@ -155,7 +155,7 @@ export default function AboutIntroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={isHeadlineInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             transition={{ duration: 1.2, delay: 0.68, ease: [0.16, 1, 0.3, 1] }}
-            className="font-body text-sm sm:text-[15px] text-neutral-500 leading-relaxed mt-4 sm:mt-5 max-w-sm"
+            className="font-body text-sm sm:text-base text-neutral-500 leading-relaxed mt-4 sm:mt-5 max-w-sm"
           >
             A sovereign intelligence engine running 100% in-memory on your physical machine.
           </motion.p>
@@ -170,7 +170,7 @@ export default function AboutIntroSection() {
           {/* Main Editorial Manifesto Paragraph */}
           <ScrollTextReveal
             text="With every model running local and zero data leaving your machine, your digital life moves the way you demand: predictably, transparently, and without excuses."
-            className="font-body text-xl sm:text-2xl md:text-[28px] font-medium leading-[1.4] tracking-[-0.015em]"
+            className="font-body text-xl sm:text-2xl md:text-display-sm font-medium leading-[1.4] tracking-[-0.015em]"
             offset={['start 88%', 'end 35%']}
           />
 
@@ -195,7 +195,7 @@ export default function AboutIntroSection() {
             className="mt-8 sm:mt-10"
           >
             <ArchitecturalButton href="#demo">
-              <span className="font-mono text-xs sm:text-[13px] uppercase tracking-wider font-medium">
+              <span className="font-mono text-xs sm:text-sm uppercase tracking-wider font-medium">
                 Learn more about architecture
               </span>
               <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
@@ -226,7 +226,7 @@ export default function AboutIntroSection() {
                 />
 
                 <div className="flex items-baseline gap-2">
-                  <span className="font-heading font-bold text-6xl sm:text-8xl lg:text-[7.5rem] tracking-[-0.04em] text-ink leading-none group-hover:text-brand transition-colors duration-400">
+                  <span className="font-heading font-bold text-6xl sm:text-8xl lg:text-display-xl tracking-[-0.04em] text-ink leading-none group-hover:text-brand transition-colors duration-400">
                     <StatsCounter
                       value={item.value}
                       duration={2.4}

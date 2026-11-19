@@ -58,13 +58,13 @@ export function OrganicCardSmall({
           )}
 
           {(category || date) && (
-            <div className="mb-2 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-neutral-500">
+            <div className="mb-2 flex items-center justify-between text-micro font-mono uppercase tracking-wider text-neutral-500">
               {category && <span>{category}</span>}
               {date && <span className="tabular-nums opacity-70">{date}</span>}
             </div>
           )}
 
-          <h3 className="font-heading font-semibold text-lg sm:text-[19px] tracking-tight text-ink group-hover/organic-card-small:text-brand transition-colors">
+          <h3 className="font-heading font-semibold text-lg sm:text-lg tracking-tight text-ink group-hover/organic-card-small:text-brand transition-colors">
             {title}
           </h3>
 
@@ -93,7 +93,7 @@ export function OrganicCardSmall({
 
       {/* Bottom Footer Action */}
       <div className="pointer-events-none absolute bottom-3 sm:bottom-4 inset-x-0 flex items-center justify-between px-4 sm:px-5">
-        <span className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-neutral-600 group-hover/organic-card-small:text-ink transition-colors">
+        <span className="font-mono text-micro sm:text-xs uppercase tracking-wider text-neutral-600 group-hover/organic-card-small:text-ink transition-colors">
           Learn More
         </span>
 

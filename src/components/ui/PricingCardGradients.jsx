@@ -43,7 +43,7 @@ export function LocalCardGraphic({ isHovered = false }) {
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-300" />
           </div>
           <div className="flex-1 h-4 rounded bg-neutral-100/90 flex items-center px-2">
-            <span className="font-mono text-[8.5px] text-neutral-400 tracking-wider">
+            <span className="font-mono text-micro text-neutral-400 tracking-wider">
               amethyst://vault/local
             </span>
           </div>
@@ -95,7 +95,7 @@ export function RelayCardGraphic({ isHovered = false }) {
       >
         {/* Minimalist search/prompt bar */}
         <div className="h-5 rounded-md bg-neutral-100/90 flex items-center px-2.5 justify-between">
-          <span className="font-mono text-[9px] text-neutral-400">
+          <span className="font-mono text-micro text-neutral-400">
             relay ⇄ background sync
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-neutral-300" />
@@ -152,10 +152,10 @@ export function ClusterCardGraphic({ isHovered = false }) {
       >
         {/* Report Title */}
         <div className="flex items-center justify-between pb-1.5 border-b border-black/[0.04]">
-          <span className="font-heading font-medium text-[10px] text-ink tracking-tight">
+          <span className="font-heading font-medium text-micro text-ink tracking-tight">
             The Morning Brief
           </span>
-          <span className="font-mono text-[8px] text-neutral-400 uppercase tracking-wider">
+          <span className="font-mono text-micro text-neutral-400 uppercase tracking-wider">
             SHARED VAULT
           </span>
         </div>

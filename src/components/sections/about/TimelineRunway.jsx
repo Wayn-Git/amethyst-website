@@ -103,7 +103,7 @@ export default function TimelineRunway() {
                     delay={0.1 * eraIdx + 0.1 * idx}
                     className="w-[3.25em]"
                   />
-                  <p className="font-heading text-5xl lg:text-[4.5rem] tracking-tight font-normal text-white">
+                  <p className="font-heading text-5xl lg:text-display-lg tracking-tight font-normal text-white">
                     <TypeText
                       text={y.label}
                       delay={0.1 * eraIdx + 0.15 * idx}
@@ -116,7 +116,7 @@ export default function TimelineRunway() {
             {/* Sticky Center Narrative Column */}
             <div className="relative z-10 w-full max-w-[28rem] lg:sticky lg:top-[12em] lg:max-w-[25rem]">
               <motion.p
-                className="font-body text-base lg:text-[17px] leading-[1.7] whitespace-pre-line text-white/70"
+                className="font-body text-base lg:text-lg leading-[1.7] whitespace-pre-line text-white/70"
                 variants={fadeUp}
                 initial="hidden"
                 whileInView="visible"

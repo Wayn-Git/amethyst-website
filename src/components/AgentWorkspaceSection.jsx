@@ -211,7 +211,7 @@ export function AgentThoughtEngine() {
       <div className="lg:col-span-5 flex flex-col justify-center">
         {/* Micro Badge */}
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-brand bg-brand/10 px-3 py-1 rounded-md border border-brand/20 font-semibold inline-flex items-center gap-1.5">
+          <span className="font-mono text-micro sm:text-micro uppercase tracking-wider text-brand bg-brand/10 px-3 py-1 rounded-md border border-brand/20 font-semibold inline-flex items-center gap-1.5">
             <Brain className="w-3.5 h-3.5" />
             <span>Autonomous Execution</span>
           </span>
@@ -222,7 +222,7 @@ export function AgentThoughtEngine() {
           text="It reasons before it acts."
           variant="word"
           as="h2"
-          className="font-heading font-medium text-3xl sm:text-4xl md:text-[46px] text-ink tracking-[-0.035em] leading-[1.08]"
+          className="font-heading font-medium text-3xl sm:text-4xl md:text-display-lg text-ink tracking-[-0.035em] leading-[1.08]"
         />
 
         {/* Narrative Paragraph */}
@@ -232,7 +232,7 @@ export function AgentThoughtEngine() {
 
         {/* Interactive Scenario Selector Pills */}
         <div className="mt-8 flex flex-col gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+          <span className="font-mono text-micro uppercase tracking-wider text-neutral-400">
             Interactive Scenarios
           </span>
           <div className="flex flex-wrap gap-2">
@@ -295,7 +295,7 @@ export function AgentThoughtEngine() {
           </div>
 
           {/* Step Progress Dots */}
-          <div className="flex items-center gap-1.5 font-mono text-[10px] text-neutral-400">
+          <div className="flex items-center gap-1.5 font-mono text-micro text-neutral-400">
             <span>Step {currentStep + 1} of {scenario.steps.length}</span>
             <div className="flex items-center gap-1 ml-1">
               {scenario.steps.map((_, i) => (
@@ -336,13 +336,13 @@ export function AgentThoughtEngine() {
                 <span className="font-heading font-semibold text-xs sm:text-sm text-ink block">
                   Agent Thought Process
                 </span>
-                <span className="font-mono text-[9px] sm:text-[10px] text-neutral-400 block -mt-0.5">
+                <span className="font-mono text-micro sm:text-micro text-neutral-400 block -mt-0.5">
                   {scenario.badge}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md border border-emerald-200/60 font-mono text-[10px]">
+            <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md border border-emerald-200/60 font-mono text-micro">
               <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-500 animate-pulse" />
               <span>Live Tool Trace</span>
             </div>
@@ -382,23 +382,23 @@ export function AgentThoughtEngine() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className={`font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded font-semibold border ${badgeColor}`}>
+                      <span className={`font-mono text-micro uppercase tracking-wider px-2 py-0.5 rounded font-semibold border ${badgeColor}`}>
                         {step.label}
                       </span>
-                      <span className="font-heading font-medium text-xs sm:text-[13px] text-ink">
+                      <span className="font-heading font-medium text-xs sm:text-sm text-ink">
                         {step.title}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[9px] text-neutral-400">
+                      <span className="font-mono text-micro text-neutral-400">
                         {step.tool}
                       </span>
                       <ChevronDown className={`w-3.5 h-3.5 text-neutral-400 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                     </div>
                   </div>
 
-                  <p className="font-body text-xs sm:text-[13px] text-neutral-700 leading-relaxed mt-2 pl-0.5">
+                  <p className="font-body text-xs sm:text-sm text-neutral-700 leading-relaxed mt-2 pl-0.5">
                     {step.content}
                   </p>
 
@@ -410,7 +410,7 @@ export function AgentThoughtEngine() {
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="mt-3 pt-3 border-t border-black/[0.06] font-mono text-[10px] text-neutral-800 bg-black/5 rounded-lg p-2.5 overflow-x-auto"
+                        className="mt-3 pt-3 border-t border-black/[0.06] font-mono text-micro text-neutral-800 bg-black/5 rounded-lg p-2.5 overflow-x-auto"
                       >
                         <div className="text-neutral-500 mb-1 flex items-center justify-between">
                           <span>&gt; Tool Invocation Payload</span>
@@ -431,7 +431,7 @@ export function AgentThoughtEngine() {
           </div>
 
           {/* Footer Card Hint */}
-          <div className="mt-4 pt-3 border-t border-black/[0.05] flex items-center justify-between text-[10px] font-mono text-neutral-400">
+          <div className="mt-4 pt-3 border-t border-black/[0.05] flex items-center justify-between text-micro font-mono text-neutral-400">
             <span>Click any step to inspect tool execution payload</span>
             <span className="text-neutral-500">Autonomous loop: ACTIVE</span>
           </div>
@@ -459,7 +459,7 @@ export function AgentPillarsGrid() {
     <div className="w-full flex flex-col items-center">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand/10 border border-brand/20 text-brand text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-wider mb-3">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand/10 border border-brand/20 text-brand text-micro sm:text-micro font-mono font-semibold uppercase tracking-wider mb-3">
           <Layers className="w-3.5 h-3.5" />
           <InViewTitle text="Core Agent Capabilities" variant="tracking" as="span" />
         </div>
@@ -490,7 +490,7 @@ export function AgentPillarsGrid() {
             {/* Ambient subtle glow */}
             <div className="absolute -top-12 -right-12 w-32 h-32 bg-purple-200/40 rounded-full blur-2xl pointer-events-none" />
 
-            <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 mb-2">
+            <div className="flex items-center justify-between text-micro font-mono text-neutral-400 mb-2">
               <span className="flex items-center gap-1">
                 <FileText className="w-3 h-3 text-blue-500" />
                 <span>Q2 Wrap-up — Growth &amp; Retention</span>
@@ -518,11 +518,11 @@ export function AgentPillarsGrid() {
                   exit={{ opacity: 0, y: 4, scale: 0.96 }}
                   className="bg-white rounded-xl p-3 shadow-lg border border-black/[0.08] mt-3 relative z-10"
                 >
-                  <div className="flex items-center gap-1.5 text-[10px] font-mono font-semibold text-brand mb-1">
+                  <div className="flex items-center gap-1.5 text-micro font-mono font-semibold text-brand mb-1">
                     <Search className="w-3 h-3" />
                     <span>Explain: run rate</span>
                   </div>
-                  <p className="font-body text-[11px] text-neutral-600 leading-snug">
+                  <p className="font-body text-micro text-neutral-600 leading-snug">
                     Run rate is a projection of future financial performance based on current results.
                   </p>
                 </motion.div>
@@ -552,7 +552,7 @@ export function AgentPillarsGrid() {
           {/* Visual Interactive Sandbox */}
           <div className="bg-[#FAFBF9] rounded-xl p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-[10px] text-neutral-400 flex items-center gap-1">
+              <span className="font-mono text-micro text-neutral-400 flex items-center gap-1">
                 <Database className="w-3 h-3 text-brand" />
                 <span>Private Memory Graph</span>
               </span>
@@ -562,7 +562,7 @@ export function AgentPillarsGrid() {
                     key={src}
                     type="button"
                     onClick={() => toggleSource(src)}
-                    className={`font-mono text-[8px] uppercase px-1.5 py-0.5 rounded cursor-pointer transition-colors ${
+                    className={`font-mono text-micro uppercase px-1.5 py-0.5 rounded cursor-pointer transition-colors ${
                       activeSources.includes(src)
                         ? 'bg-surface text-white'
                         : 'bg-neutral-200 text-neutral-500'
@@ -576,13 +576,13 @@ export function AgentPillarsGrid() {
 
             {/* Chat & Synthesis Bubble */}
             <div className="bg-white rounded-lg p-2.5 border border-black/[0.06] shadow-xs">
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold text-ink">
-                <div className="w-4 h-4 rounded-full bg-surface text-white flex items-center justify-center text-[8px]">
+              <div className="flex items-center gap-1.5 text-micro font-semibold text-ink">
+                <div className="w-4 h-4 rounded-full bg-surface text-white flex items-center justify-center text-micro">
                   A
                 </div>
                 <span>Prepping 1:1 with Cyrus</span>
               </div>
-              <ul className="mt-1.5 space-y-1 font-body text-[10px] text-neutral-600 pl-4 list-disc">
+              <ul className="mt-1.5 space-y-1 font-body text-micro text-neutral-600 pl-4 list-disc">
                 {activeSources.includes('zoom') && <li>Found Meeting: Cyrus &amp; Zola 1:1</li>}
                 {activeSources.includes('slack') && <li>Extracted 3 action items from thread</li>}
                 {activeSources.includes('notion') && <li>Linked Q3 Product Roadmap draft</li>}
@@ -611,7 +611,7 @@ export function AgentPillarsGrid() {
         >
           {/* Visual Interactive Sandbox */}
           <div className="bg-[#FAFBF9] rounded-xl p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
-            <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 mb-2">
+            <div className="flex items-center justify-between text-micro font-mono text-neutral-400 mb-2">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3 text-emerald-600" />
                 <span>Knowledge Checker</span>
@@ -619,7 +619,7 @@ export function AgentPillarsGrid() {
               <button
                 type="button"
                 onClick={() => setIsDiffCorrected(!isDiffCorrected)}
-                className="font-mono text-[9px] text-brand hover:underline cursor-pointer"
+                className="font-mono text-micro text-brand hover:underline cursor-pointer"
               >
                 {isDiffCorrected ? 'Reset Diff' : 'Auto Fix'}
               </button>
@@ -627,7 +627,7 @@ export function AgentPillarsGrid() {
 
             {/* Inline Diff Card */}
             <div className="bg-white rounded-lg p-3 border border-emerald-500/30 shadow-xs bg-gradient-to-b from-white to-emerald-50/20">
-              <div className="text-[11px] font-body text-neutral-800 leading-snug">
+              <div className="text-micro font-body text-neutral-800 leading-snug">
                 Retention came in at{' '}
                 {isDiffCorrected ? (
                   <>
@@ -640,7 +640,7 @@ export function AgentPillarsGrid() {
                 in Q2 cohort.
               </div>
 
-              <div className="mt-2 pt-2 border-t border-black/[0.04] flex items-center justify-between text-[9px] font-mono text-neutral-400">
+              <div className="mt-2 pt-2 border-t border-black/[0.04] flex items-center justify-between text-micro font-mono text-neutral-400">
                 <span className="flex items-center gap-1 text-emerald-700">
                   <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                   <span>Verified with SEC filing</span>
@@ -717,14 +717,14 @@ export function AgentWorkspaceStage() {
           </div>
 
           {/* Centered Window Title */}
-          <div className="font-mono text-[11px] text-white/70 tracking-wide flex items-center gap-2">
+          <div className="font-mono text-micro text-white/70 tracking-wide flex items-center gap-2">
             <span>amethyst-workspace-daemon</span>
             <span className="text-white/30">—</span>
             <span className="text-emerald-400 font-semibold">Online</span>
           </div>
 
           {/* Right System Indicators */}
-          <div className="flex items-center gap-3 text-[10px] font-mono text-white/50">
+          <div className="flex items-center gap-3 text-micro font-mono text-white/50">
             <span>Local Vault: Strict</span>
             <span>4K HDR</span>
           </div>
@@ -742,7 +742,7 @@ export function AgentWorkspaceStage() {
           }`} />
 
           {/* Flanking Floating Mini Tool Window 1: Terminal (Top Left) */}
-          <div className="hidden lg:block absolute top-8 left-8 w-56 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 p-3 shadow-2xl font-mono text-[10px] text-white/80 pointer-events-none">
+          <div className="hidden lg:block absolute top-8 left-8 w-56 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 p-3 shadow-2xl font-mono text-micro text-white/80 pointer-events-none">
             <div className="flex items-center gap-1.5 text-white/40 mb-2 border-b border-white/10 pb-1">
               <Terminal className="w-3 h-3" />
               <span>terminal — zsh</span>
@@ -753,16 +753,16 @@ export function AgentWorkspaceStage() {
           </div>
 
           {/* Flanking Floating Mini Tool Window 2: Task Kanban (Top Right) */}
-          <div className="hidden lg:block absolute top-8 right-8 w-56 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 p-3 shadow-2xl font-mono text-[10px] text-white/80 pointer-events-none">
+          <div className="hidden lg:block absolute top-8 right-8 w-56 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 p-3 shadow-2xl font-mono text-micro text-white/80 pointer-events-none">
             <div className="flex items-center justify-between text-white/40 mb-2 border-b border-white/10 pb-1">
               <span>Task Board</span>
               <span className="text-emerald-400">3 Done</span>
             </div>
             <div className="space-y-1.5">
-              <div className="bg-white/10 p-1.5 rounded text-[9px] text-white/90">
+              <div className="bg-white/10 p-1.5 rounded text-micro text-white/90">
                 ✓ Parse SEC 10-K tables
               </div>
-              <div className="bg-white/10 p-1.5 rounded text-[9px] text-white/90">
+              <div className="bg-white/10 p-1.5 rounded text-micro text-white/90">
                 ✓ Run AST borrow checker
               </div>
             </div>
@@ -851,14 +851,14 @@ export function AgentWorkspaceStage() {
                     <Play className="w-6 h-6 ml-0.5 fill-current" />
                   )}
                 </button>
-                <span className="font-mono text-[11px] text-white/80 tracking-wide mt-3 drop-shadow bg-black/60 px-3 py-1 rounded-md border border-white/10 backdrop-blur-sm">
+                <span className="font-mono text-micro text-white/80 tracking-wide mt-3 drop-shadow bg-black/60 px-3 py-1 rounded-md border border-white/10 backdrop-blur-sm">
                   {isPlaying ? 'Active Sandbox Live' : 'Click to Preview Amethyst Workspace'}
                 </span>
               </div>
             </div>
 
             {/* Top Video Header Tag */}
-            <div className="relative z-10 p-3 sm:p-4 flex items-center justify-between text-white/70 font-mono text-[10px]">
+            <div className="relative z-10 p-3 sm:p-4 flex items-center justify-between text-white/70 font-mono text-micro">
               <span className="bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
                 Amethyst OS 1.0 Demo
               </span>
@@ -902,13 +902,13 @@ export function AgentWorkspaceStage() {
                   >
                     {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                   </button>
-                  <span className="text-[10px] text-white/50">
+                  <span className="text-micro text-white/50">
                     01:24 / 03:45
                   </span>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="text-[10px] text-white/50">Amethyst Autonomous Engine</span>
+                  <span className="text-micro text-white/50">Amethyst Autonomous Engine</span>
                   <button
                     type="button"
                     className="hover:text-white transition-colors cursor-pointer"

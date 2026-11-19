@@ -25,7 +25,7 @@ export default function LiveDemoSection() {
             className="font-heading font-normal text-3xl sm:text-5xl md:text-6xl text-ink tracking-tight leading-[1.08] mb-5"
           >
             Full workspace runtime,{' '}
-            <span className="font-light text-neutral-500 italic">zero remote handoffs.</span>
+            <span className="font-normal text-neutral-500 italic">zero remote handoffs.</span>
           </motion.h2>
 
           <motion.p
@@ -65,13 +65,13 @@ export default function LiveDemoSection() {
             </div>
 
             {/* Centered URL Bar with Live Status */}
-            <div className="h-6 px-4 rounded-md bg-white border border-black/[0.06] flex items-center gap-2 font-mono text-[11px] text-neutral-600 shadow-2xs">
+            <div className="h-6 px-4 rounded-md bg-white border border-black/[0.06] flex items-center gap-2 font-mono text-micro text-neutral-600 shadow-2xs">
               <span className="w-2 h-2 rounded-[2px] bg-emerald-500" />
               <span>amethyst://workspace · local sandbox</span>
             </div>
 
             {/* Right Status Pill */}
-            <div className="flex items-center gap-1.5 font-mono text-[10px] text-neutral-500">
+            <div className="flex items-center gap-1.5 font-mono text-micro text-neutral-500">
               <Shield className="w-3.5 h-3.5 text-brand" />
               <span>Gated</span>
             </div>
@@ -156,7 +156,7 @@ export default function LiveDemoSection() {
                     className="p-3 rounded-xl bg-neutral-50/90 border border-black/[0.04] flex items-center justify-between font-mono text-xs cursor-pointer hover:bg-neutral-100 transition-colors"
                   >
                     <span className="truncate text-neutral-700">{item.name}</span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-md font-semibold ${item.color}`}>
+                    <span className={`text-micro px-2 py-0.5 rounded-md font-semibold ${item.color}`}>
                       {item.status}
                     </span>
                   </motion.div>
@@ -165,7 +165,7 @@ export default function LiveDemoSection() {
 
               {/* Right Content Area: Terminal Stream */}
               <div className="flex-1 rounded-2xl bg-obsidian text-white p-5 font-mono text-xs space-y-3 border border-white/10 shadow-inner">
-                <div className="flex items-center justify-between pb-2 border-b border-white/10 text-neutral-400 text-[11px]">
+                <div className="flex items-center justify-between pb-2 border-b border-white/10 text-neutral-400 text-micro">
                   <span>AMETHYST RUNTIME LOG</span>
                   <span className="text-emerald-400">0s LATENCY</span>
                 </div>
@@ -179,12 +179,12 @@ export default function LiveDemoSection() {
                     <span className="text-cyan-400">➜</span>
                     <span>Running 3 worker agents across local GPU cores</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-brand-tint text-[11px] leading-relaxed">
+                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-brand-tint text-micro leading-relaxed">
                     [TASK] Executed deterministic state transition without cloud telemetry egress.
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 text-[10px] text-neutral-500">
+                <div className="flex items-center justify-between pt-2 text-micro text-neutral-500">
                   <span>Hardware verified: Apple M-Series / DirectML</span>
                   <motion.span
                     animate={{ opacity: [1, 0, 1] }}

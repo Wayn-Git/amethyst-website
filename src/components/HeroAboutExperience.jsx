@@ -279,7 +279,7 @@ export default function HeroAboutExperience({
                     >
                       <motion.h1
                         style={{ letterSpacing: headlineLetterSpacing }}
-                        className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] leading-[1.04] text-white drop-shadow-md [text-wrap:balance] flex flex-col items-center"
+                        className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-display-hero leading-[1.04] text-white drop-shadow-md [text-wrap:balance] flex flex-col items-center"
                       >
                         <motion.span
                           initial={isDirectOpen ? false : { y: 20, opacity: 0 }}
@@ -312,7 +312,7 @@ export default function HeroAboutExperience({
                     >
                       {/* Left: Editorial Subtext */}
                       <div className="max-w-xl">
-                        <p className="font-body text-white/90 text-sm sm:text-[15px] leading-relaxed tracking-normal font-normal drop-shadow">
+                        <p className="font-body text-white/90 text-sm sm:text-base leading-relaxed tracking-normal font-normal drop-shadow">
                           Multimodal intelligence datasets and AI-driven local runtime for personal operating systems.
                         </p>
                       </div>

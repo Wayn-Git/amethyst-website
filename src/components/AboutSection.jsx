@@ -200,7 +200,7 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
           {/* Engine Title Capsule */}
           <div className="bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-xl border border-white/15 flex items-center gap-1.5 shadow-xs">
             <Terminal className="w-3 h-3 text-[#c47cf9]" />
-            <span className="text-[10px] sm:text-[11px] font-mono tracking-wider text-white/95 uppercase font-medium">
+            <span className="text-micro sm:text-micro font-mono tracking-wider text-white/95 uppercase font-medium">
               Amethyst Agent · v1.4
             </span>
           </div>
@@ -208,7 +208,7 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
           {/* Air-Gapped Micro Status */}
           <div className="flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded-md">
             <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-400 animate-pulse" />
-            <span className="text-[9px] font-mono text-emerald-300 font-medium">
+            <span className="text-micro font-mono text-emerald-300 font-medium">
               ISOLATED
             </span>
           </div>
@@ -223,19 +223,19 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
           className="bg-white/[0.08] backdrop-blur-md rounded-xl p-3 border border-white/15 shadow-sm transition-all duration-300"
         >
           <div className="flex items-start gap-2.5">
-            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-gradient-to-br from-[#c47cf9] via-[#8b5cf6] to-[#561c8a] text-white flex items-center justify-center text-[10px] font-bold shrink-0 shadow-xs border border-white/30">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-gradient-to-br from-[#c47cf9] via-[#8b5cf6] to-[#561c8a] text-white flex items-center justify-center text-micro font-bold shrink-0 shadow-xs border border-white/30">
               W
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between">
-                <span className="font-heading font-medium text-xs sm:text-[13px] text-white tracking-tight">
+                <span className="font-heading font-medium text-xs sm:text-sm text-white tracking-tight">
                   Wayne
                 </span>
-                <span className="font-mono text-[9px] text-white/50">
+                <span className="font-mono text-micro text-white/50">
                   ~/workspace/core
                 </span>
               </div>
-              <p className="font-body text-[11px] sm:text-xs text-white/85 mt-1 leading-snug">
+              <p className="font-body text-micro sm:text-xs text-white/85 mt-1 leading-snug">
                 Synthesize today's repository commits, run type checks, and generate air-gapped release notes.
               </p>
             </div>
@@ -250,7 +250,7 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
           }}
           className="flex justify-end transition-all duration-300"
         >
-          <span className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-mono bg-white/10 backdrop-blur-md text-[#c47cf9] px-2.5 py-1 rounded-md border border-white/15 shadow-xs">
+          <span className="inline-flex items-center gap-1.5 text-micro sm:text-micro font-mono bg-white/10 backdrop-blur-md text-[#c47cf9] px-2.5 py-1 rounded-md border border-white/15 shadow-xs">
             <Command className="w-3 h-3 text-[#c47cf9]" />
             <span>&lt;&gt; git log | oxlint | llama-3.3</span>
           </span>
@@ -269,14 +269,14 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               <span>Execution Verified · 0ms Egress</span>
             </div>
-            <span className="text-[9px] font-mono text-white/50 bg-white/10 px-1.5 py-0.5 rounded-[2px]">
+            <span className="text-micro font-mono text-white/50 bg-white/10 px-1.5 py-0.5 rounded-[2px]">
               184ms
             </span>
           </div>
-          <p className="font-body text-[11px] sm:text-xs text-white/90 leading-snug">
+          <p className="font-body text-micro sm:text-xs text-white/90 leading-snug">
             All 3 packages checked. 14 commits indexed. Saved to <span className="font-mono text-emerald-200">./docs/release.md</span> with zero external network packets.
           </p>
-          <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-white/10 text-[10px] font-mono text-white/70">
+          <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-white/10 text-micro font-mono text-white/70">
             <span>Local RAM: 1.2 GB</span>
             <span className="text-emerald-300 font-medium">100% In-Memory</span>
           </div>
@@ -375,10 +375,10 @@ function IntegrationsStage({ progress = 1, isMobile = false }) {
                 <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="font-heading font-medium text-[11px] sm:text-xs text-white truncate">
+                <div className="font-heading font-medium text-micro sm:text-xs text-white truncate">
                   {item.name}
                 </div>
-                <div className="font-body text-[9px] sm:text-[10px] text-white/60 truncate">
+                <div className="font-body text-micro sm:text-micro text-white/60 truncate">
                   {item.detail}
                 </div>
               </div>
@@ -393,7 +393,7 @@ function IntegrationsStage({ progress = 1, isMobile = false }) {
           opacity: pBottom,
           transform: `translateY(${(1 - pBottom) * 10}px)`,
         }}
-        className="w-full bg-white/[0.10] backdrop-blur-2xl rounded-xl px-4 py-2 border border-white/[0.18] shadow-md flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-white/90"
+        className="w-full bg-white/[0.10] backdrop-blur-2xl rounded-xl px-4 py-2 border border-white/[0.18] shadow-md flex items-center justify-between font-mono text-micro sm:text-micro text-white/90"
       >
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-[2px] bg-emerald-400 animate-pulse" />
@@ -475,11 +475,11 @@ function ModelsStage({ progress = 1, isMobile = false }) {
         <div className="flex items-center justify-between pb-2 border-b border-white/[0.12]">
           <div className="flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-[#c47cf9]" />
-            <span className="font-heading font-medium text-xs sm:text-[13px] text-white">
+            <span className="font-heading font-medium text-xs sm:text-sm text-white">
               Universal Model Mesh
             </span>
           </div>
-          <span className="text-[9px] sm:text-[10px] font-mono bg-purple-500/20 text-[#c47cf9] border border-purple-400/30 px-2 py-0.5 rounded-full flex items-center gap-1">
+          <span className="text-micro sm:text-micro font-mono bg-purple-500/20 text-[#c47cf9] border border-purple-400/30 px-2 py-0.5 rounded-full flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-[2px] bg-[#c47cf9] animate-pulse" />
             <span>Zero Lock-In</span>
           </span>
@@ -509,10 +509,10 @@ function ModelsStage({ progress = 1, isMobile = false }) {
                   <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="font-heading font-medium text-[10px] sm:text-[11px] text-white truncate">
+                  <div className="font-heading font-medium text-micro sm:text-micro text-white truncate">
                     {item.name}
                   </div>
-                  <div className="font-body text-[8.5px] sm:text-[9.5px] text-white/60 truncate">
+                  <div className="font-body text-micro sm:text-micro text-white/60 truncate">
                     {item.tag}
                   </div>
                 </div>
@@ -527,7 +527,7 @@ function ModelsStage({ progress = 1, isMobile = false }) {
             opacity: pBottom,
             transform: `translateY(${(1 - pBottom) * 8}px)`,
           }}
-          className="bg-white/5 rounded-xl px-3 py-1.5 border border-white/10 flex items-center justify-between font-mono text-[9px] sm:text-[10px] text-white/80"
+          className="bg-white/5 rounded-xl px-3 py-1.5 border border-white/10 flex items-center justify-between font-mono text-micro sm:text-micro text-white/80"
         >
           <span className="text-emerald-300 font-medium">Automatic Fallover</span>
           <span className="text-white/40">·</span>
@@ -590,11 +590,11 @@ function MemoryStage({ progress = 1, isMobile = false }) {
         <div className="flex items-center justify-between pb-2 border-b border-white/[0.12]">
           <div className="flex items-center gap-1.5">
             <Lock className="w-3.5 h-3.5 text-[#c47cf9]" />
-            <span className="font-heading font-medium text-xs sm:text-[13px] text-white">
+            <span className="font-heading font-medium text-xs sm:text-sm text-white">
               Private Memory & Local Vault
             </span>
           </div>
-          <span className="text-[9px] sm:text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full flex items-center gap-1">
+          <span className="text-micro sm:text-micro font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-400 animate-pulse" />
             <span>Air-Gapped</span>
           </span>
@@ -609,7 +609,7 @@ function MemoryStage({ progress = 1, isMobile = false }) {
           className="flex items-center gap-2 bg-white/[0.08] backdrop-blur-md rounded-xl px-2.5 py-1.5 border border-white/15"
         >
           <Search className="w-3.5 h-3.5 text-white/50 shrink-0" />
-          <span className="font-body text-[10.5px] sm:text-[11px] text-white/80 truncate">
+          <span className="font-body text-micro sm:text-micro text-white/80 truncate">
             "Find worktree commands & yesterday's UI design notes..."
           </span>
         </div>
@@ -635,10 +635,10 @@ function MemoryStage({ progress = 1, isMobile = false }) {
                     <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-heading font-medium text-[10.5px] sm:text-[11px] text-white truncate">
+                    <div className="font-heading font-medium text-micro sm:text-micro text-white truncate">
                       {item.title}
                     </div>
-                    <div className="font-body text-[8.5px] sm:text-[9.5px] text-white/60 truncate">
+                    <div className="font-body text-micro sm:text-micro text-white/60 truncate">
                       {item.meta}
                     </div>
                   </div>
@@ -657,15 +657,15 @@ function MemoryStage({ progress = 1, isMobile = false }) {
           className="grid grid-cols-2 gap-1.5 pt-1.5 border-t border-white/10 text-left"
         >
           <div className="bg-white/5 rounded-lg p-1.5 border border-white/10">
-            <span className="text-[8px] font-mono text-white/50 block">VECTOR DB</span>
-            <span className="text-[10px] font-semibold text-emerald-300 flex items-center gap-1">
+            <span className="text-micro font-mono text-white/50 block">VECTOR DB</span>
+            <span className="text-micro font-semibold text-emerald-300 flex items-center gap-1">
               <ShieldCheck className="w-3 h-3" />
               <span>SQLite In-Memory</span>
             </span>
           </div>
           <div className="bg-white/5 rounded-lg p-1.5 border border-white/10">
-            <span className="text-[8px] font-mono text-white/50 block">EGRESS</span>
-            <span className="text-[10px] font-semibold text-white">
+            <span className="text-micro font-mono text-white/50 block">EGRESS</span>
+            <span className="text-micro font-semibold text-white">
               0KB Network Packets
             </span>
           </div>
@@ -806,7 +806,7 @@ export default function AboutSection() {
                           >
                             {tab.tabLabel}
                           </span>
-                          <span className="font-body text-[10px] sm:text-[11px] text-neutral-400 font-normal truncate mt-0.5">
+                          <span className="font-body text-micro sm:text-micro text-neutral-400 font-normal truncate mt-0.5">
                             {tab.tabSublabel}
                           </span>
                         </div>
@@ -834,7 +834,7 @@ export default function AboutSection() {
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <h2 className="font-heading font-medium text-4xl sm:text-5xl md:text-[52px] text-ink tracking-tight leading-[1.04]">
+                      <h2 className="font-heading font-medium text-4xl sm:text-5xl md:text-display-xl text-ink tracking-tight leading-[1.04]">
                         {ABOUT_TABS[activeTab].heading}
                       </h2>
                       <p className="font-body text-sm sm:text-base text-ink/80 leading-relaxed max-w-lg mt-5">
@@ -848,7 +848,7 @@ export default function AboutSection() {
                             <span className="font-heading font-bold text-base sm:text-lg text-ink">
                               {m.value}
                             </span>
-                            <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-wider mt-0.5">
+                            <span className="font-mono text-micro text-neutral-400 uppercase tracking-wider mt-0.5">
                               {m.label}
                             </span>
                           </div>
@@ -966,7 +966,7 @@ export default function AboutSection() {
                         className="absolute inset-0 bg-white rounded-lg shadow-xs border border-black/[0.06]"
                       />
                     )}
-                    <span className="relative z-10 font-heading text-[11px] sm:text-xs font-semibold tracking-tight block truncate">
+                    <span className="relative z-10 font-heading text-micro sm:text-xs font-semibold tracking-tight block truncate">
                       {tab.tabLabel}
                     </span>
                   </button>
@@ -996,7 +996,7 @@ export default function AboutSection() {
 
               {/* Step Badge & Progress Indicators */}
               <div className="absolute bottom-2 inset-x-0 flex items-center justify-between px-3 pointer-events-none z-20">
-                <span className="text-[10px] font-mono font-medium text-white/90 bg-white/10 backdrop-blur-md px-2 py-0.5 rounded-md border border-white/15 shadow-xs">
+                <span className="text-micro font-mono font-medium text-white/90 bg-white/10 backdrop-blur-md px-2 py-0.5 rounded-md border border-white/15 shadow-xs">
                   {activeTab + 1} / {ABOUT_TABS.length}
                 </span>
 
@@ -1031,7 +1031,7 @@ export default function AboutSection() {
                     <h3 className="font-heading font-medium text-2xl sm:text-3xl text-ink tracking-tight">
                       {ABOUT_TABS[activeTab].heading}
                     </h3>
-                    <span className="text-[11px] font-mono text-brand font-medium shrink-0">
+                    <span className="text-micro font-mono text-brand font-medium shrink-0">
                       {ABOUT_TABS[activeTab].tabSublabel}
                     </span>
                   </div>

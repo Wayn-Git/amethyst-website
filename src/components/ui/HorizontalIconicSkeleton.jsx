@@ -19,10 +19,10 @@ export default function HorizontalIconicSkeleton({
       }}
     >
       {/* Corner Technical Crosshairs */}
-      <span className="absolute top-2 left-2 text-[8px] font-mono text-white/20 pointer-events-none">+</span>
-      <span className="absolute top-2 right-2 text-[8px] font-mono text-white/20 pointer-events-none">+</span>
-      <span className="absolute bottom-2 left-2 text-[8px] font-mono text-white/20 pointer-events-none">+</span>
-      <span className="absolute bottom-2 right-2 text-[8px] font-mono text-white/20 pointer-events-none">+</span>
+      <span className="absolute top-2 left-2 text-micro font-mono text-white/20 pointer-events-none">+</span>
+      <span className="absolute top-2 right-2 text-micro font-mono text-white/20 pointer-events-none">+</span>
+      <span className="absolute bottom-2 left-2 text-micro font-mono text-white/20 pointer-events-none">+</span>
+      <span className="absolute bottom-2 right-2 text-micro font-mono text-white/20 pointer-events-none">+</span>
 
       {/* Subtle Shimmering Sweep Animation */}
       <motion.div
@@ -51,13 +51,13 @@ export default function HorizontalIconicSkeleton({
           <div className="w-6 h-6 rounded-lg bg-white/[0.08] border border-white/10 flex items-center justify-center text-white/80 shadow-xs">
             <IconComponent className="w-3.5 h-3.5 text-lime" />
           </div>
-          <span className="font-heading font-medium text-[11px] sm:text-xs text-white/90 tracking-tight">
+          <span className="font-heading font-medium text-micro sm:text-xs text-white/90 tracking-tight">
             {title}
           </span>
         </div>
 
         {badge && (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[9px] font-mono uppercase tracking-widest text-lime">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-micro font-mono uppercase tracking-widest text-lime">
             <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
             <span>{badge}</span>
           </span>
@@ -90,12 +90,12 @@ export default function HorizontalIconicSkeleton({
       </div>
 
       {/* Bottom Subtitle / Instruction Prompt */}
-      <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-white/45 pt-2 border-t border-white/[0.06]">
+      <div className="relative z-10 flex items-center justify-between text-micro font-mono text-white/45 pt-2 border-t border-white/[0.06]">
         <div className="flex items-center gap-1.5 truncate">
           <CornerDownRight className="w-3 h-3 text-lime/70 shrink-0" />
           <span className="truncate">{subtitle}</span>
         </div>
-        <span className="text-[9px] uppercase tracking-wider text-lime/60 bg-lime/10 px-1.5 py-0.5 rounded border border-lime/20 shrink-0 ml-2">
+        <span className="text-micro uppercase tracking-wider text-lime/60 bg-lime/10 px-1.5 py-0.5 rounded border border-lime/20 shrink-0 ml-2">
           RESERVED SLOT
         </span>
       </div>

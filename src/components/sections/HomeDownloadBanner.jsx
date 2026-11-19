@@ -127,7 +127,7 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white/5 border border-white/10 mb-6 backdrop-blur-md"
         >
           <span className="w-1.5 h-1.5 rounded-[2px] bg-brand animate-pulse" />
-          <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-300">
+          <span className="font-mono text-micro uppercase tracking-widest text-neutral-300">
             LOCAL ENGINE · ZERO SUBSCRIPTION
           </span>
         </motion.div>
@@ -138,7 +138,7 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={enter(0.7, 0.05)}
-          className="font-heading font-normal text-3xl sm:text-5xl md:text-6xl lg:text-[68px] leading-[1.04] tracking-[-0.035em] text-white uppercase max-w-4xl mb-6"
+          className="font-heading font-normal text-3xl sm:text-5xl md:text-6xl lg:text-display-xl leading-[1.04] tracking-[-0.035em] text-white uppercase max-w-4xl mb-6"
         >
           YOU CAN'T SCROLL ANYMORE.
           <br />
@@ -199,7 +199,7 @@ export default function HomeDownloadBanner({ onExploreDownloads }) {
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
                   className="absolute left-0 top-full mt-2.5 w-72 rounded-xl bg-surface-raised border border-white/15 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.8)] text-left z-40 font-body text-xs text-white backdrop-blur-xl"
                 >
-                  <div className="px-3 py-1.5 text-[10px] font-mono uppercase text-neutral-400 border-b border-white/10 mb-1 flex items-center justify-between">
+                  <div className="px-3 py-1.5 text-micro font-mono uppercase text-neutral-400 border-b border-white/10 mb-1 flex items-center justify-between">
                     <span>Target Build</span>
                     <span className="text-brand">v0.14.2</span>
                   </div>

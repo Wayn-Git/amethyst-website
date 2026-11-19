@@ -136,7 +136,7 @@ export default function BridgingTransition({ bridgeText = 'We bridge' }) {
             stagger={0.026}
             distance={110}
             stretch={1}
-            className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] tracking-[0.05em] text-ink leading-none whitespace-nowrap"
+            className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-display-xl tracking-[0.05em] text-ink leading-none whitespace-nowrap"
           >
             Today
           </ScrollFloat>
@@ -156,7 +156,7 @@ export default function BridgingTransition({ bridgeText = 'We bridge' }) {
             stagger={0.024}
             distance={110}
             stretch={1}
-            className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] tracking-[0.05em] text-ink leading-none whitespace-nowrap"
+            className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-display-xl tracking-[0.05em] text-ink leading-none whitespace-nowrap"
           >
             {bridgeText}
           </ScrollFloat>
@@ -258,7 +258,7 @@ export default function BridgingTransition({ bridgeText = 'We bridge' }) {
               {/* Solid White Fill Text */}
               <motion.span
                 style={{ opacity: solidTextOpacity }}
-                className="absolute font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] tracking-[-0.035em] text-white drop-shadow-[0_4px_24px_rgba(255,255,255,0.4)] whitespace-nowrap"
+                className="absolute font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-display-xl tracking-[-0.035em] text-white drop-shadow-[0_4px_24px_rgba(255,255,255,0.4)] whitespace-nowrap"
               >
                 the two.
               </motion.span>
@@ -268,7 +268,7 @@ export default function BridgingTransition({ bridgeText = 'We bridge' }) {
                 style={{
                   opacity: strokeTextOpacity,
                 }}
-                className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] tracking-[-0.035em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.95)] [text-shadow:0_0_32px_rgba(135,63,255,0.6)] whitespace-nowrap"
+                className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-display-xl tracking-[-0.035em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.95)] [text-shadow:0_0_32px_rgba(135,63,255,0.6)] whitespace-nowrap"
               >
                 the two.
               </motion.span>

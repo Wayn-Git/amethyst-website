@@ -144,7 +144,7 @@ export default function MeetYourFirstBotSection() {
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
                   className="absolute left-0 top-full mt-2 w-64 rounded-xl bg-surface border border-white/10 p-2 shadow-2xl text-left z-30 font-body text-xs text-white"
                 >
-                  <div className="px-3 py-1.5 text-[10px] font-mono uppercase text-neutral-400 border-b border-white/10 mb-1">
+                  <div className="px-3 py-1.5 text-micro font-mono uppercase text-neutral-400 border-b border-white/10 mb-1">
                     Select Target OS
                   </div>
                   {OS_OPTIONS.map((os) => (

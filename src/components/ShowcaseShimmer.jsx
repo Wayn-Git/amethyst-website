@@ -42,7 +42,7 @@ export default function ShowcaseShimmer() {
                 <p className="font-mono text-xs text-white/50">Streaming reasoning, tool traces, interactive approval</p>
               </div>
             </div>
-            <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono text-[#B9C8F2]">
+            <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-micro font-mono text-[#B9C8F2]">
               Interactive Shell
             </span>
           </div>
@@ -54,9 +54,9 @@ export default function ShowcaseShimmer() {
                 <span className="w-2.5 h-2.5 rounded-full bg-chrome-red/80" />
                 <span className="w-2.5 h-2.5 rounded-full bg-chrome-yellow/80" />
                 <span className="w-2.5 h-2.5 rounded-full bg-chrome-green/80" />
-                <span className="font-mono text-[11px] text-white/45 ml-2">amethyst-core ~ agent:ollama-qwen2.5</span>
+                <span className="font-mono text-micro text-white/45 ml-2">amethyst-core ~ agent:ollama-qwen2.5</span>
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
+              <span className="text-micro font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 100% On-Device
               </span>
@@ -76,14 +76,14 @@ export default function ShowcaseShimmer() {
               </div>
               <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white/90">
                 <span className="text-amber-300 font-semibold">&gt; Tool Action:</span> execute_local_command(<span className="text-emerald-300">&quot;git commit -m &apos;feat: encrypted storage&apos;&quot;</span>)
-                <div className="mt-1 text-[11px] text-white/50 flex items-center justify-between">
+                <div className="mt-1 text-micro text-white/50 flex items-center justify-between">
                   <span>Interactive confirmation requested</span>
                   <span className="text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded border border-emerald-400/20">Approved (Y)</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] font-mono text-white/40 pt-3 mt-3 border-t border-white/5">
+            <div className="flex items-center justify-between text-micro font-mono text-white/40 pt-3 mt-3 border-t border-white/5">
               <span>Zero network sockets · Fully offline capable</span>
               <span className="text-brand font-semibold">Localhost Execution Loop</span>
             </div>
@@ -110,15 +110,15 @@ export default function ShowcaseShimmer() {
           <div className="relative z-10 w-full rounded-2xl bg-obsidian border border-white/10 p-4 flex flex-col justify-between font-mono text-xs">
             <div className="space-y-2 mb-3">
               <div className="p-2.5 rounded-lg bg-white/[0.04] border border-white/5 flex items-center justify-between">
-                <span className="text-white/85 text-[11px] truncate">notes/2026-operating-system.md</span>
-                <span className="text-[10px] text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded">Indexed</span>
+                <span className="text-white/85 text-micro truncate">notes/2026-operating-system.md</span>
+                <span className="text-micro text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded">Indexed</span>
               </div>
               <div className="p-2.5 rounded-lg bg-white/[0.04] border border-white/5 flex items-center justify-between">
-                <span className="text-white/85 text-[11px] truncate">audio/stanford-seminar.vtt</span>
-                <span className="text-[10px] text-indigo-400 bg-indigo-400/10 px-1.5 py-0.5 rounded">Vector 1536d</span>
+                <span className="text-white/85 text-micro truncate">audio/stanford-seminar.vtt</span>
+                <span className="text-micro text-indigo-400 bg-indigo-400/10 px-1.5 py-0.5 rounded">Vector 1536d</span>
               </div>
             </div>
-            <div className="text-[10px] font-mono text-white/40 flex justify-between border-t border-white/5 pt-2">
+            <div className="text-micro font-mono text-white/40 flex justify-between border-t border-white/5 pt-2">
               <span>SQLite FTS5 + Vec</span>
               <span className="text-indigo-400 font-semibold">Plain Markdown Vault</span>
             </div>
@@ -148,18 +148,18 @@ export default function ShowcaseShimmer() {
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 Ollama Daemon Active
               </span>
-              <span className="text-[10px] text-white/50">VRAM: 4.8 GB</span>
+              <span className="text-micro text-white/50">VRAM: 4.8 GB</span>
             </div>
             <div className="space-y-2 mb-2">
               <div className="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
                 <div className="bg-emerald-400 h-full w-[42%]" />
               </div>
-              <div className="flex justify-between text-[10px] text-white/60">
+              <div className="flex justify-between text-micro text-white/60">
                 <span>Qwen 2.5 7B Q4_K_M</span>
                 <span className="text-emerald-400">54 tokens/sec</span>
               </div>
             </div>
-            <div className="text-[10px] font-mono text-white/40 pt-2 border-t border-white/5">
+            <div className="text-micro font-mono text-white/40 pt-2 border-t border-white/5">
               <span>Apple Silicon &amp; NVIDIA CUDA Native</span>
             </div>
           </div>
@@ -197,12 +197,12 @@ export default function ShowcaseShimmer() {
                 { name: 'Vector Memory', desc: 'SQLite DB' },
               ].map((item, i) => (
                 <div key={i} className="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex flex-col gap-1 hover:border-brand/40 transition-colors">
-                  <span className="text-[11px] font-mono text-white font-medium">{item.name}</span>
-                  <span className="text-[10px] font-mono text-white/50">{item.desc}</span>
+                  <span className="text-micro font-mono text-white font-medium">{item.name}</span>
+                  <span className="text-micro font-mono text-white/50">{item.desc}</span>
                 </div>
               ))}
             </div>
-            <div className="flex items-center justify-between text-[10px] font-mono text-white/40 pt-3 mt-3 border-t border-white/5">
+            <div className="flex items-center justify-between text-micro font-mono text-white/40 pt-3 mt-3 border-t border-white/5">
               <span>Model Context Protocol (MCP) Compatible</span>
               <span className="text-amber-400 font-semibold">Extensible Plugin Bus</span>
             </div>

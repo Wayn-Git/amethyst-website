@@ -119,7 +119,7 @@ export default function SchematicAboutSection() {
             <div className="relative z-10 flex items-center gap-3 sm:gap-6 pl-4 sm:pl-12 lg:pl-20 bg-canvas pr-4">
               <span className="w-2 h-2 rounded-full bg-neutral-900 flex-shrink-0" />
               <div className="px-4 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
-                <span className="font-body text-xs sm:text-[13px] font-medium text-neutral-800 tracking-tight">
+                <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   Customer
                 </span>
               </div>
@@ -129,7 +129,7 @@ export default function SchematicAboutSection() {
             {/* Right Cluster: [ Code --- ● ] */}
             <div className="relative z-10 flex items-center gap-3 sm:gap-6 pr-4 sm:pr-12 lg:pr-20 bg-canvas pl-4">
               <div className="px-4 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
-                <span className="font-body text-xs sm:text-[13px] font-medium text-neutral-800 tracking-tight">
+                <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   Code
                 </span>
               </div>
@@ -262,12 +262,12 @@ export default function SchematicAboutSection() {
             {/* Left Cluster: [ Bug --- Issues --- ● ] */}
             <div className="relative z-10 flex items-center gap-2.5 sm:gap-4 pl-4 sm:pl-12 lg:pl-20 bg-canvas pr-4">
               <div className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
-                <span className="font-body text-xs sm:text-[13px] font-medium text-neutral-800 tracking-tight">
+                <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   Bug
                 </span>
               </div>
               <div className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
-                <span className="font-body text-xs sm:text-[13px] font-medium text-neutral-800 tracking-tight">
+                <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   Issues
                 </span>
               </div>
@@ -278,17 +278,17 @@ export default function SchematicAboutSection() {
             <div className="relative z-10 flex items-center gap-2 sm:gap-3.5 pr-4 sm:pr-12 lg:pr-20 bg-canvas pl-4">
               <span className="w-2 h-2 rounded-full bg-neutral-900 flex-shrink-0 mr-1" />
               <div className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
-                <span className="font-body text-xs sm:text-[13px] font-medium text-neutral-800 tracking-tight">
+                <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   Ticket
                 </span>
               </div>
               <div className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
-                <span className="font-body text-xs sm:text-[13px] font-medium text-neutral-800 tracking-tight">
+                <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   Commit
                 </span>
               </div>
               <div className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-xs flex items-center justify-center">
-                <span className="font-body text-xs sm:text-[13px] font-medium text-neutral-800 tracking-tight">
+                <span className="font-body text-xs sm:text-sm font-medium text-neutral-800 tracking-tight">
                   PR
                 </span>
               </div>

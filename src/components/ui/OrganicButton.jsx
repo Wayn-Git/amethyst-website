@@ -26,7 +26,7 @@ const organicButtonVariants = cva("flex w-fit flex-col select-none", {
         "[--organic-surface:#181F2F] [--organic-fg:#ffffff] [--organic-left-surface:#181F2F] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#873FFF] hover:[--organic-left-fg:#ffffff] hover:[--organic-right-surface:#181F2F] hover:[--organic-right-fg:#ffffff]",
     },
     size: {
-      sm: "h-9 min-h-9 [&_.organic-icon]:w-3.5 [&_.organic-icon]:h-3.5 [&_.organic-label]:text-[11px]",
+      sm: "h-9 min-h-9 [&_.organic-icon]:w-3.5 [&_.organic-icon]:h-3.5 [&_.organic-label]:text-micro",
       md: "h-11 min-h-11 [&_.organic-icon]:w-4 [&_.organic-icon]:h-4 [&_.organic-label]:text-xs",
       default: "h-11 min-h-11 [&_.organic-icon]:w-4 [&_.organic-icon]:h-4 [&_.organic-label]:text-xs",
       lg: "h-14 min-h-14 [&_.organic-icon]:w-5 [&_.organic-icon]:h-5 [&_.organic-label]:text-sm",

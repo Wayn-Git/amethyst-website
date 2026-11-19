@@ -160,7 +160,7 @@ export default function BuildInProduction() {
 
           {/* Status + Copy Button */}
           <div className="flex items-center gap-3">
-            <span className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+            <span className="hidden sm:flex items-center gap-1.5 text-micro font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
               <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-400 animate-pulse" />
               Verified Spec
             </span>
@@ -186,8 +186,8 @@ export default function BuildInProduction() {
         </div>
 
         {/* Code Content */}
-        <div className="relative z-10 bg-obsidian rounded-2xl border border-white/10 p-4 sm:p-6 font-mono text-xs sm:text-[13px] overflow-x-auto text-emerald-400/90 leading-relaxed">
-          <div className="flex items-center justify-between text-white/40 pb-3 mb-3 border-b border-white/5 text-[11px]">
+        <div className="relative z-10 bg-obsidian rounded-2xl border border-white/10 p-4 sm:p-6 font-mono text-xs sm:text-sm overflow-x-auto text-emerald-400/90 leading-relaxed">
+          <div className="flex items-center justify-between text-white/40 pb-3 mb-3 border-b border-white/5 text-micro">
             <span>{DEPLOY_TABS[activeDeployTab].filename}</span>
             <span className="text-white/30">UTF-8 · LF</span>
           </div>
@@ -199,19 +199,19 @@ export default function BuildInProduction() {
         {/* Live Diagnostics Strip */}
         <div className="relative z-10 mt-5 pt-4 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono text-white/60">
           <div>
-            <span className="text-white/35 block text-[10px] uppercase">Egress Leak</span>
+            <span className="text-white/35 block text-micro uppercase">Egress Leak</span>
             <span className="text-white font-medium text-emerald-400">0.00 bytes</span>
           </div>
           <div>
-            <span className="text-white/35 block text-[10px] uppercase">Memory Floor</span>
+            <span className="text-white/35 block text-micro uppercase">Memory Floor</span>
             <span className="text-white font-medium">&lt; 140MB RAM</span>
           </div>
           <div>
-            <span className="text-white/35 block text-[10px] uppercase">Cold Boot</span>
+            <span className="text-white/35 block text-micro uppercase">Cold Boot</span>
             <span className="text-white font-medium">&lt; 340ms</span>
           </div>
           <div>
-            <span className="text-white/35 block text-[10px] uppercase">Local LLM Hook</span>
+            <span className="text-white/35 block text-micro uppercase">Local LLM Hook</span>
             <span className="text-white font-medium">Ollama / vLLM / GGUF</span>
           </div>
         </div>
@@ -238,7 +238,7 @@ export default function BuildInProduction() {
               Data never touches an external telemetry broker. SQLite WAL files, markdown indexes, and encrypted embeddings stay physically bound to your host drive.
             </p>
           </div>
-          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono text-neutral-500">
+          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-micro font-mono text-neutral-500">
             <span>Storage Engine</span>
             <span className="text-brand font-medium">SQLite-Vec + WAL</span>
           </div>
@@ -263,7 +263,7 @@ export default function BuildInProduction() {
               Every bash command, Python script, and filesystem manipulation executes within an ephemeral sandbox with interactive human-in-the-loop authorization gates.
             </p>
           </div>
-          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono text-neutral-500">
+          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-micro font-mono text-neutral-500">
             <span>Policy Enforcer</span>
             <span className="text-blue-600 font-medium">Zero-Trust Local</span>
           </div>
@@ -288,7 +288,7 @@ export default function BuildInProduction() {
               Export standard JSON execution traces and OpenTelemetry metrics straight to your local Grafana or terminal logger without third-party vendor lock-in.
             </p>
           </div>
-          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono text-neutral-500">
+          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-micro font-mono text-neutral-500">
             <span>Logging Protocol</span>
             <span className="text-emerald-600 font-medium">OTel / JSON-Lines</span>
           </div>
