@@ -164,7 +164,7 @@ export default function PricingSection({ onBackHome }) {
         ))}
 
         {/* Ethereal Vignette Overlay for Crisp Contrast & Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#F7F7F5]/50 via-transparent to-[#F7F7F5] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-canvas/50 via-transparent to-canvas pointer-events-none" />
         <div className="absolute inset-0 bg-white/20 backdrop-blur-[1px] pointer-events-none" />
       </div>
 

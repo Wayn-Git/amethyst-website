@@ -52,7 +52,7 @@ export function OrganicCardSmall({
       >
         <div>
           {media && (
-            <div className="relative mb-4 overflow-hidden rounded-control border border-black/5 bg-[#E5E9E7]">
+            <div className="relative mb-4 overflow-hidden rounded-control border border-black/5 bg-canvas-subtle">
               {media}
             </div>
           )}

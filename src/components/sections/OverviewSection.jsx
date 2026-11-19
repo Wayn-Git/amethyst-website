@@ -210,7 +210,7 @@ export default function OverviewSection() {
                   <span className="block text-neutral-400 font-medium">
                     ONE RUNTIME.
                   </span>
-                  <span className="block text-[#111827] font-bold">
+                  <span className="block text-ink font-bold">
                     MANY
                   </span>
                   <span className="block text-brand font-bold">

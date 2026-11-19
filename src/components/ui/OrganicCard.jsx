@@ -137,7 +137,7 @@ export function OrganicCardFooterIcon({
         'group-hover/organic-card:scale-105 group-hover/organic-card:translate-x-1 shadow-sm',
         isDark
           ? 'bg-surface text-white group-hover/organic-card:bg-brand'
-          : 'bg-lime text-ink group-hover/organic-card:bg-[#c6e667]',
+          : 'bg-lime text-ink group-hover/organic-card:bg-lime',
         className
       )}
       {...props}

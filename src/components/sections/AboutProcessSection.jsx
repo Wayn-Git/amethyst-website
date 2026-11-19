@@ -39,7 +39,7 @@ const PROCESS_STEPS = [
         'radial-gradient(circle at 85% 12%, rgba(196, 124, 249, 0.40) 0%, rgba(139, 92, 246, 0.18) 45%, transparent 75%), linear-gradient(165deg, #0e1220 0%, #1a0f30 35%, #2a0b4d 70%, #3d0c64 100%)',
     },
     accentGlow: 'rgba(196, 124, 249, 0.35)',
-    typeAccent: 'text-[#c47cf9]',
+    typeAccent: 'text-brand-tint',
   },
   {
     step: '02',
@@ -57,7 +57,7 @@ const PROCESS_STEPS = [
         'radial-gradient(circle at 50% 50%, rgba(157, 95, 248, 0.85) 0%, rgba(117, 34, 184, 0.55) 32%, rgba(60, 15, 105, 0.28) 58%, rgba(8, 10, 18, 0.98) 78%), #080a12',
     },
     accentGlow: 'rgba(157, 95, 248, 0.55)',
-    typeAccent: 'text-[#d8b4fe]',
+    typeAccent: 'text-brand-tint-light',
   },
   {
     step: '03',
@@ -75,7 +75,7 @@ const PROCESS_STEPS = [
         'radial-gradient(circle at 15% 85%, rgba(139, 92, 246, 0.45) 0%, rgba(86, 28, 138, 0.22) 40%, transparent 70%), linear-gradient(155deg, #0c091d 0%, #1c0e35 40%, #35105e 80%, #561c8a 100%)',
     },
     accentGlow: 'rgba(139, 92, 246, 0.40)',
-    typeAccent: 'text-[#c47cf9]',
+    typeAccent: 'text-brand-tint',
   },
   {
     step: '04',
@@ -529,7 +529,7 @@ export default function AboutProcessSection() {
                     <span className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-white/95">
                       {step.bracketTag}
                     </span>
-                    <span className="w-1.5 h-1.5 rounded-indicator bg-[#c47cf9] animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-indicator bg-brand-tint animate-pulse" />
                   </div>
                   <span className="font-mono text-micro sm:text-micro text-white/70 uppercase tracking-widest bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-tag border border-white/15">
                     {step.statusBadge}

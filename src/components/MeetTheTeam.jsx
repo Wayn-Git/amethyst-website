@@ -273,7 +273,7 @@ function PersonPortrait({
   }
 
   return (
-    <div className={`w-full h-full flex items-center justify-center bg-[#E5E9E7] text-ink ${className}`}>
+    <div className={`w-full h-full flex items-center justify-center bg-canvas-subtle text-ink ${className}`}>
       <span className="font-heading font-semibold text-lg uppercase tracking-wider">
         {name?.slice(0, 2)}
       </span>
@@ -384,7 +384,7 @@ export default function MeetTheTeam({ onBackHome }) {
               type="button"
               onClick={handleScrollToWhatWeDo}
               aria-label="Scroll to What We Do"
-              className="w-12 h-12 rounded-control bg-[#1C262B] text-white flex items-center justify-center hover:bg-brand transition-all duration-300 cursor-pointer shadow-md shrink-0 group"
+              className="w-12 h-12 rounded-control bg-surface text-white flex items-center justify-center hover:bg-brand transition-all duration-300 cursor-pointer shadow-md shrink-0 group"
             >
               <motion.div
                 animate={{ y: [0, 4, 0] }}
@@ -579,7 +579,7 @@ export default function MeetTheTeam({ onBackHome }) {
                   >
                     <OrganicCardBody>
                       <div>
-                        <div className="w-full aspect-[4/4.5] rounded-card overflow-hidden relative border border-black/[0.08] bg-[#EAECE9] mb-5 p-1.5 shadow-xs">
+                        <div className="w-full aspect-[4/4.5] rounded-card overflow-hidden relative border border-black/[0.08] bg-canvas-subtle mb-5 p-1.5 shadow-xs">
                           <div className="w-full h-full rounded-card overflow-hidden transition-transform duration-700 ease-out group-hover/organic-card:scale-105">
                             <PersonPortrait
                               image={member.image}
@@ -669,7 +669,7 @@ export default function MeetTheTeam({ onBackHome }) {
                 {isHovered && (
                   <motion.div
                     layoutId="sab-hover-highlight"
-                    className="absolute inset-0 bg-[#1a1035] z-0"
+                    className="absolute inset-0 bg-obsidian z-0"
                     transition={{ type: 'spring', stiffness: 450, damping: 40 }}
                   />
                 )}
@@ -747,7 +747,7 @@ export default function MeetTheTeam({ onBackHome }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.08, margin: '0px 0px -80px 0px' }}
         transition={enter(1.05)}
-        className="w-full bg-gradient-to-br from-[#1a1035] via-[#241547] to-[#0E131F] text-white rounded-t-footer-top rounded-b-card -mb-20 sm:-mb-24 md:-mb-28 relative z-20 shadow-[0_30px_80px_rgba(0,0,0,0.6)] border-t border-white/10 px-6 sm:px-12 lg:px-20 pt-12 sm:pt-16 pb-12 sm:pb-16 mt-16 sm:mt-24"
+        className="w-full bg-gradient-to-br from-obsidian via-surface-raised to-obsidian text-white rounded-t-footer-top rounded-b-card -mb-20 sm:-mb-24 md:-mb-28 relative z-20 shadow-[0_30px_80px_rgba(0,0,0,0.6)] border-t border-white/10 px-6 sm:px-12 lg:px-20 pt-12 sm:pt-16 pb-12 sm:pb-16 mt-16 sm:mt-24"
       >
         <div className="w-full max-w-[1600px] mx-auto">
           {/* Eyebrow Tag: [ ■ OUR INSPIRATIONS ] */}
@@ -853,7 +853,7 @@ export default function MeetTheTeam({ onBackHome }) {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.45 }}
-                  className="w-full lg:w-[340px] h-[175px] sm:h-[185px] bg-[#241547] rounded-card flex items-center justify-center p-6 shrink-0 relative overflow-hidden shadow-inner"
+                  className="w-full lg:w-[340px] h-[175px] sm:h-[185px] bg-surface-raised rounded-card flex items-center justify-center p-6 shrink-0 relative overflow-hidden shadow-inner"
                 >
                   <PartnerVisual partnerId={activeInspiration.id} />
                 </motion.div>
@@ -883,7 +883,7 @@ export default function MeetTheTeam({ onBackHome }) {
                   whileTap={{ scale: 0.97 }}
                   className={`relative p-5 sm:p-7 rounded-card cursor-pointer transition-colors duration-300 flex flex-col items-center justify-center text-center select-none min-h-[140px] sm:min-h-[155px] group/item ${
                     isActive
-                      ? 'bg-[#2a1c4a] shadow-xl'
+                      ? 'bg-obsidian shadow-xl'
                       : 'hover:bg-white/[0.04]'
                   }`}
                 >
@@ -1014,7 +1014,7 @@ export default function MeetTheTeam({ onBackHome }) {
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="w-full aspect-[4/4.5] rounded-card overflow-hidden relative border border-white/15 bg-[#1B2234] shadow-xl p-1.5 mt-6"
+                className="w-full aspect-[4/4.5] rounded-card overflow-hidden relative border border-white/15 bg-surface-raised shadow-xl p-1.5 mt-6"
               >
                 <div className="w-full h-full rounded-control overflow-hidden">
                   <PersonPortrait

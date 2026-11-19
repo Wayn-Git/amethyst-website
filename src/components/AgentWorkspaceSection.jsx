@@ -486,7 +486,7 @@ export function AgentPillarsGrid() {
           className="bg-white rounded-card p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform"
         >
           {/* Visual Interactive Sandbox */}
-          <div className="bg-[#FAFBF9] rounded-control p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
+          <div className="bg-canvas-subtle rounded-control p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
             {/* Ambient subtle glow */}
             <div className="absolute -top-12 -right-12 w-32 h-32 bg-purple-200/40 rounded-indicator blur-2xl pointer-events-none" />
 
@@ -550,7 +550,7 @@ export function AgentPillarsGrid() {
           className="bg-white rounded-card p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform"
         >
           {/* Visual Interactive Sandbox */}
-          <div className="bg-[#FAFBF9] rounded-control p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
+          <div className="bg-canvas-subtle rounded-control p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
             <div className="flex items-center justify-between mb-2">
               <span className="font-mono text-micro text-neutral-400 flex items-center gap-1">
                 <Database className="w-3 h-3 text-brand" />
@@ -610,7 +610,7 @@ export function AgentPillarsGrid() {
           className="bg-white rounded-card p-6 border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:translate-y-[-2px] transition-transform"
         >
           {/* Visual Interactive Sandbox */}
-          <div className="bg-[#FAFBF9] rounded-control p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
+          <div className="bg-canvas-subtle rounded-control p-4 border border-black/[0.04] mb-6 relative min-h-[170px] flex flex-col justify-between overflow-hidden">
             <div className="flex items-center justify-between text-micro font-mono text-neutral-400 mb-2">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3 text-emerald-600" />
@@ -711,9 +711,9 @@ export function AgentWorkspaceStage() {
         <div className="h-10 bg-surface px-4 flex items-center justify-between border-b border-white/[0.08] select-none">
           {/* Traffic Light Buttons */}
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-indicator bg-[#FF5F56] border border-[#E0443E]/50" />
-            <span className="w-3 h-3 rounded-indicator bg-[#FFBD2E] border border-[#DEA123]/50" />
-            <span className="w-3 h-3 rounded-indicator bg-[#27C93F] border border-[#1AAB29]/50" />
+            <span className="w-3 h-3 rounded-indicator bg-chrome-red border border-chrome-red/50" />
+            <span className="w-3 h-3 rounded-indicator bg-chrome-yellow border border-chrome-yellow/50" />
+            <span className="w-3 h-3 rounded-indicator bg-chrome-green border border-chrome-green/50" />
           </div>
 
           {/* Centered Window Title */}
@@ -733,7 +733,7 @@ export function AgentWorkspaceStage() {
         {/* Desktop Wallpaper Environment */}
         <div className="relative w-full p-4 sm:p-8 md:p-12 min-h-[460px] sm:min-h-[560px] flex items-center justify-center overflow-hidden">
           {/* High-craft wallpaper background */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-[#0F1424] via-[#1B2238] to-[#2D1B4E] opacity-95" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-obsidian via-surface-raised to-obsidian opacity-95" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/30 via-transparent to-black/60 pointer-events-none" />
 
           {/* Ambient Purple Bloom behind the Video Player */}
@@ -772,7 +772,7 @@ export function AgentWorkspaceStage() {
           <div className="relative z-10 w-full max-w-3xl rounded-card overflow-hidden shadow-2xl border border-white/15 bg-black/80 aspect-video flex flex-col justify-between group">
             
             {/* Elegant Skeleton Grey Workspace Canvas */}
-            <div className="absolute inset-0 bg-[#0B0F19] p-4 sm:p-6 flex flex-col justify-between overflow-hidden select-none">
+            <div className="absolute inset-0 bg-obsidian p-4 sm:p-6 flex flex-col justify-between overflow-hidden select-none">
               {/* Skeleton Top Window Header */}
               <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-2">
                 <div className="flex items-center gap-2">
@@ -842,7 +842,7 @@ export function AgentWorkspaceStage() {
                 <button
                   type="button"
                   onClick={handlePlayToggle}
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-card bg-lime hover:bg-[#c6e667] text-ink flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_35px_rgba(213,242,120,0.45)] cursor-pointer pointer-events-auto"
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-card bg-lime hover:bg-lime text-ink flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_35px_rgba(213,242,120,0.45)] cursor-pointer pointer-events-auto"
                   aria-label={isPlaying ? 'Pause Demo Video' : 'Play Demo Video'}
                 >
                   {isPlaying ? (

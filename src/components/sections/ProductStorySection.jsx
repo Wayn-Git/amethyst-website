@@ -23,7 +23,7 @@ export default function ProductStorySection() {
           Layout: Visual on Left (GoalProgressSkeleton), Text on Right
           Background: Cool White / Slate Silk (#F2F4F7)
          ===================================================================== */}
-      <div className="w-full bg-[#F2F4F7] border-b border-black/[0.06]">
+      <div className="w-full bg-canvas-subtle border-b border-black/[0.06]">
         <div className="max-w-7xl mx-auto py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Visual: Tailored Goal Progress Wireframe Skeleton */}
@@ -59,7 +59,7 @@ export default function ProductStorySection() {
           Layout: Text on Left, Visual on Right (VaultEnclaveSkeleton)
           Background: Warm White / Ivory Silk (#FAF8F5)
          ===================================================================== */}
-      <div className="w-full bg-[#FAF8F5] border-b border-black/[0.06]">
+      <div className="w-full bg-canvas-subtle border-b border-black/[0.06]">
         <div className="max-w-7xl mx-auto py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Text: Headline + Paragraph on Left */}
@@ -95,7 +95,7 @@ export default function ProductStorySection() {
           Layout: Visual on Left (ExecutionPolicySkeleton), Text on Right
           Background: Soft Cool Grey (#F0F2F5)
          ===================================================================== */}
-      <div className="w-full bg-[#F0F2F5] border-b border-black/[0.06]">
+      <div className="w-full bg-canvas-subtle border-b border-black/[0.06]">
         <div className="max-w-7xl mx-auto py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Visual: Deterministic Policy Gate Wireframe Skeleton */}
@@ -167,7 +167,7 @@ export default function ProductStorySection() {
           Layout: Visual on Left (BrowserSandboxSkeleton), Text on Right
           Background: Delicate Warm Grey (#EFECE6)
          ===================================================================== */}
-      <div className="w-full bg-[#EFECE6]">
+      <div className="w-full bg-canvas-subtle">
         <div className="max-w-7xl mx-auto py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Visual: Headless Browser & DOM Crawler Wireframe Skeleton */}

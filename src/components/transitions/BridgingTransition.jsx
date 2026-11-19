@@ -281,7 +281,7 @@ export default function BridgingTransition({ bridgeText = 'We bridge' }) {
              ================================================================= */}
           <motion.div
             style={{ opacity: obsidianOpacity }}
-            className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-[#000000]/70 to-[#000000]"
+            className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-obsidian/70 to-obsidian"
           />
         </motion.div>
 

@@ -35,7 +35,7 @@ export default function Footer({ onNavigateHome, onNavigateDownload }) {
       />
 
       {/* Cinematic Atmospheric Vignettes & Deep Purple Glow */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0E131F] via-obsidian/50 to-obsidian/80 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-obsidian/80 pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(135,63,255,0.18),transparent)] pointer-events-none" />
       <div className="absolute inset-0 bg-black/25 pointer-events-none" />
 

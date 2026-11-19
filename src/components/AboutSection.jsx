@@ -199,7 +199,7 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
 
           {/* Engine Title Capsule */}
           <div className="bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-control border border-white/15 flex items-center gap-1.5 shadow-xs">
-            <Terminal className="w-3 h-3 text-[#c47cf9]" />
+            <Terminal className="w-3 h-3 text-brand-tint" />
             <span className="text-micro sm:text-micro font-mono tracking-wider text-white/95 uppercase font-medium">
               Amethyst Agent · v1.4
             </span>
@@ -223,7 +223,7 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
           className="bg-white/[0.08] backdrop-blur-md rounded-control p-3 border border-white/15 shadow-sm transition-all duration-300"
         >
           <div className="flex items-start gap-2.5">
-            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-control bg-gradient-to-br from-[#c47cf9] via-[#8b5cf6] to-[#561c8a] text-white flex items-center justify-center text-micro font-bold shrink-0 shadow-xs border border-white/30">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-control bg-gradient-to-br from-brand-tint via-brand to-brand text-white flex items-center justify-center text-micro font-bold shrink-0 shadow-xs border border-white/30">
               W
             </div>
             <div className="flex-1 min-w-0">
@@ -250,8 +250,8 @@ function AgentWorkspaceStage({ progress = 1, isMobile = false }) {
           }}
           className="flex justify-end transition-all duration-300"
         >
-          <span className="inline-flex items-center gap-1.5 text-micro sm:text-micro font-mono bg-white/10 backdrop-blur-md text-[#c47cf9] px-2.5 py-1 rounded-tag border border-white/15 shadow-xs">
-            <Command className="w-3 h-3 text-[#c47cf9]" />
+          <span className="inline-flex items-center gap-1.5 text-micro sm:text-micro font-mono bg-white/10 backdrop-blur-md text-brand-tint px-2.5 py-1 rounded-tag border border-white/15 shadow-xs">
+            <Command className="w-3 h-3 text-brand-tint" />
             <span>&lt;&gt; git log | oxlint | llama-3.3</span>
           </span>
         </div>
@@ -302,7 +302,7 @@ function IntegrationsStage({ progress = 1, isMobile = false }) {
       name: 'Terminal & Shell',
       detail: 'zsh / bash IPC',
       icon: Terminal,
-      color: 'bg-purple-500/20 text-[#c47cf9] border-purple-400/30',
+      color: 'bg-purple-500/20 text-brand-tint border-purple-400/30',
       active: '0ms socket',
     },
     {
@@ -421,7 +421,7 @@ function ModelsStage({ progress = 1, isMobile = false }) {
       name: 'Ollama Local',
       tag: 'Llama 3.3 70B · 100% Offline',
       icon: Terminal,
-      color: 'bg-purple-500/20 text-[#c47cf9] border-purple-400/30',
+      color: 'bg-purple-500/20 text-brand-tint border-purple-400/30',
     },
     {
       name: 'LM Studio',
@@ -474,13 +474,13 @@ function ModelsStage({ progress = 1, isMobile = false }) {
         {/* Header Strip */}
         <div className="flex items-center justify-between pb-2 border-b border-white/[0.12]">
           <div className="flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#c47cf9]" />
+            <Sparkles className="w-3.5 h-3.5 text-brand-tint" />
             <span className="font-heading font-medium text-xs sm:text-sm text-white">
               Universal Model Mesh
             </span>
           </div>
-          <span className="text-micro sm:text-micro font-mono bg-purple-500/20 text-[#c47cf9] border border-purple-400/30 px-2 py-0.5 rounded-full flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-indicator bg-[#c47cf9] animate-pulse" />
+          <span className="text-micro sm:text-micro font-mono bg-purple-500/20 text-brand-tint border border-purple-400/30 px-2 py-0.5 rounded-tag flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-indicator bg-brand-tint animate-pulse" />
             <span>Zero Lock-In</span>
           </span>
         </div>
@@ -558,7 +558,7 @@ function MemoryStage({ progress = 1, isMobile = false }) {
       title: 'Developer Configs & Preferences',
       meta: 'Shell keymaps, editor settings, project rules · #config',
       icon: User,
-      color: 'bg-purple-500/20 text-[#c47cf9] border-purple-400/30',
+      color: 'bg-purple-500/20 text-brand-tint border-purple-400/30',
     },
     {
       title: 'Indexed Workspace Markdown',
@@ -589,12 +589,12 @@ function MemoryStage({ progress = 1, isMobile = false }) {
         {/* Header with Encryption Status */}
         <div className="flex items-center justify-between pb-2 border-b border-white/[0.12]">
           <div className="flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-[#c47cf9]" />
+            <Lock className="w-3.5 h-3.5 text-brand-tint" />
             <span className="font-heading font-medium text-xs sm:text-sm text-white">
               Private Memory & Local Vault
             </span>
           </div>
-          <span className="text-micro sm:text-micro font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full flex items-center gap-1">
+          <span className="text-micro sm:text-micro font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-tag flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-indicator bg-emerald-400 animate-pulse" />
             <span>Air-Gapped</span>
           </span>
@@ -1008,7 +1008,7 @@ export default function AboutSection() {
                       type="button"
                       onClick={() => setActiveTab(i)}
                       className={`h-1.5 rounded-indicator transition-all duration-300 pointer-events-auto cursor-pointer ${
-                        activeTab === i ? 'w-4 bg-[#c47cf9]' : 'w-1.5 bg-white/40'
+                        activeTab === i ? 'w-4 bg-brand-tint' : 'w-1.5 bg-white/40'
                       }`}
                       aria-label={`Jump to tab ${i + 1}`}
                     />

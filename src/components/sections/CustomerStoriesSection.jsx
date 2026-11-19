@@ -63,7 +63,7 @@ export default function CustomerStoriesSection() {
                   </p>
                 </div>
               </div>
-              <p className="font-body text-sm text-[#242A38] leading-[1.6]">
+              <p className="font-body text-sm text-surface-raised leading-[1.6]">
                 &ldquo;Every routine task has been delegated to local agents without complex configurations. The local execution speed is remarkable.&rdquo;
               </p>
             </TestimonialCard>
@@ -98,7 +98,7 @@ export default function CustomerStoriesSection() {
 
             {/* Card 1.3: Quote Card with Company Attribution */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-6">
+              <p className="font-body text-sm text-surface-raised leading-[1.6] mb-6">
                 &ldquo;We started with Amethyst in 2024, focused on their app. Since then, the partnership has grown &mdash; today Amethyst supports several of our developer workflows and sales channels.&rdquo;
               </p>
               <div>
@@ -113,7 +113,7 @@ export default function CustomerStoriesSection() {
 
             {/* Card 1.4: Staff Engineer Quote */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-4">
+              <p className="font-body text-sm text-surface-raised leading-[1.6] mb-4">
                 &ldquo;The speed of local reasoning and zero dependency on remote cloud queues completely transformed how our team ships code daily.&rdquo;
               </p>
               <div>
@@ -133,7 +133,7 @@ export default function CustomerStoriesSection() {
           <div className="flex flex-col gap-5">
             {/* Card 2.1: Quote Card with Philip Luu */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-6">
+              <p className="font-body text-sm text-surface-raised leading-[1.6] mb-6">
                 &ldquo;Everything&rsquo;s automated on our local machines, so tasks execute in seconds without waiting for queues. Both we and our team save hours each day.&rdquo;
               </p>
               <div className="flex items-center gap-3">
@@ -189,7 +189,7 @@ export default function CustomerStoriesSection() {
 
             {/* Card 2.3: Operations Lead */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-4">
+              <p className="font-body text-sm text-surface-raised leading-[1.6] mb-4">
                 &ldquo;When we update schemas or product configs, it syncs everywhere instantly. If something fails, it alerts our team before any user notices.&rdquo;
               </p>
               <div>
@@ -204,7 +204,7 @@ export default function CustomerStoriesSection() {
 
             {/* Card 2.4: Security Quote with Kunal / Marcus */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-5">
+              <p className="font-body text-sm text-surface-raised leading-[1.6] mb-5">
                 &ldquo;Having our company documentation indexed on-device means queries never leave our hardware perimeter. Perfect for sensitive compliance.&rdquo;
               </p>
               <div className="flex items-center gap-3">
@@ -231,7 +231,7 @@ export default function CustomerStoriesSection() {
           <div className="flex flex-col gap-5">
             {/* Card 3.1: Taller Main Quote Card */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-8">
+              <p className="font-body text-sm text-surface-raised leading-[1.6] mb-8">
                 &ldquo;What really stands out is how intuitive and user-friendly the system is &mdash; both for our administrators and for our developers, who get a seamless experience throughout the entire execution journey.&rdquo;
               </p>
               <div>
@@ -246,7 +246,7 @@ export default function CustomerStoriesSection() {
 
             {/* Card 3.2: Quote Card with Ronja Jännebring */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-6">
+              <p className="font-body text-sm text-surface-raised leading-[1.6] mb-6">
                 &ldquo;Whenever our suppliers update catalogs or terms, Amethyst indexes everything locally so we can cross-examine contracts in seconds.&rdquo;
               </p>
               <div className="flex items-center gap-3">
@@ -274,14 +274,14 @@ export default function CustomerStoriesSection() {
                 </div>
                 <span className="font-mono text-micro text-neutral-400">PARTNER 2024</span>
               </div>
-              <p className="font-body text-sm text-[#242A38] leading-[1.5]">
+              <p className="font-body text-sm text-surface-raised leading-[1.5]">
                 Live across 4 operational hubs with zero downtime or cloud sync latency.
               </p>
             </TestimonialCard>
 
             {/* Card 3.4: Compliance Quote */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-4">
+              <p className="font-body text-sm text-surface-raised leading-[1.6] mb-4">
                 &ldquo;The local-first architecture solved all our GDPR compliance bottlenecks overnight. Data stays strictly on employee hardware.&rdquo;
               </p>
               <div>
@@ -301,7 +301,7 @@ export default function CustomerStoriesSection() {
           <div className="flex flex-col gap-5">
             {/* Card 4.1: Infrastructure Quote Card */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-6">
+              <p className="font-body text-sm text-surface-raised leading-[1.6] mb-6">
                 &ldquo;We replaced five brittle cloud connectors with a single local daemon. Everything stays instantly responsive, even offline on a flight.&rdquo;
               </p>
               <div className="flex items-center gap-3">
@@ -343,7 +343,7 @@ export default function CustomerStoriesSection() {
 
             {/* Card 4.3: Secondary Quote Card with Bilal */}
             <TestimonialCard className="flex flex-col justify-between">
-              <p className="font-body text-sm text-[#242A38] leading-[1.6] mb-5">
+              <p className="font-body text-sm text-surface-raised leading-[1.6] mb-5">
                 &ldquo;Local agent loops with human-in-the-loop approvals are the only architecture we trust to run shell commands in developer environments.&rdquo;
               </p>
               <div className="flex items-center gap-3">
@@ -365,7 +365,7 @@ export default function CustomerStoriesSection() {
 
             {/* Card 4.4: Privacy Quote */}
             <TestimonialCard>
-              <p className="font-body text-sm text-[#242A38] leading-[1.6]">
+              <p className="font-body text-sm text-surface-raised leading-[1.6]">
                 &ldquo;An operating system that actually respects local privacy while staying genuinely helpful across every stage of the developer workflow.&rdquo;
               </p>
             </TestimonialCard>

@@ -95,8 +95,8 @@ export default function AboutIntroSection() {
   ];
 
   const headlineLines = [
-    { text: 'Autonomous', color: 'text-[#8E95A5]', weight: 'font-medium', delay: 0.12 },
-    { text: 'Core.', color: 'text-[#8E95A5]', weight: 'font-medium', delay: 0.26 },
+    { text: 'Autonomous', color: 'text-ink-muted', weight: 'font-medium', delay: 0.12 },
+    { text: 'Core.', color: 'text-ink-muted', weight: 'font-medium', delay: 0.26 },
     { text: 'You Own', color: 'text-ink', weight: 'font-bold', delay: 0.40, extraTop: true },
     { text: 'The Intelligence.', color: 'text-ink', weight: 'font-bold', delay: 0.54 },
   ];

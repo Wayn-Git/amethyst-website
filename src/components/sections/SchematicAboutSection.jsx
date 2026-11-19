@@ -235,7 +235,7 @@ export default function SchematicAboutSection() {
 
             {/* Center Squircle Badge with Exact Geometric 4-Lobe Cross */}
             <div className="flex-shrink-0 z-10 px-2 sm:px-6">
-              <div className="w-36 h-36 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-card sm:rounded-card lg:rounded-card bg-[#E3E6DF] p-3 sm:p-4.5 lg:p-5 shadow-xs border border-black/[0.04] flex items-center justify-center transition-transform duration-300 hover:scale-[1.02]">
+              <div className="w-36 h-36 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-card sm:rounded-card lg:rounded-card bg-canvas-subtle p-3 sm:p-4.5 lg:p-5 shadow-xs border border-black/[0.04] flex items-center justify-center transition-transform duration-300 hover:scale-[1.02]">
                 <div className="w-full h-full rounded-card sm:rounded-card lg:rounded-card bg-white border border-black/[0.05] shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex items-center justify-center p-4 sm:p-6 lg:p-8">
                   <GeometricCrossEmblem className="w-16 h-16 sm:w-22 sm:h-22 lg:w-26 lg:h-26 text-neutral-900" />
                 </div>
@@ -307,7 +307,7 @@ export default function SchematicAboutSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 px-5 py-3 rounded-card bg-surface hover:bg-black text-white font-body text-sm font-medium shadow-md transition-all duration-160 active:scale-[0.97]"
             >
-              <span className="w-6 h-6 rounded-lg bg-[#E85D3F] flex items-center justify-center flex-shrink-0">
+              <span className="w-6 h-6 rounded-lg bg-status-error flex items-center justify-center flex-shrink-0">
                 <OrangeDotGridIcon className="w-3.5 h-3.5" />
               </span>
               <span>Request a Demo</span>

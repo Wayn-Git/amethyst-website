@@ -149,7 +149,7 @@ export default function BuildInProduction() {
                 onClick={() => setActiveDeployTab(idx)}
                 className={`px-3.5 py-1.5 rounded-control font-mono text-xs transition-all whitespace-nowrap cursor-pointer ${
                   activeDeployTab === idx
-                    ? 'bg-[#8B5CF6] text-white shadow-sm font-semibold'
+                    ? 'bg-brand text-white shadow-sm font-semibold'
                     : 'text-white/60 hover:text-white hover:bg-white/5'
                 }`}
               >

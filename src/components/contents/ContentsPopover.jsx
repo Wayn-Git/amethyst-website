@@ -267,7 +267,7 @@ export default function ContentsPopover({
                           }`}
                         >
                           {/* Clean Photographic Thumbnail */}
-                          <div className="relative w-[64px] h-[42px] sm:w-[72px] sm:h-[46px] rounded-control overflow-hidden shrink-0 bg-[#E8E8E4] border border-black/[0.06] shadow-2xs">
+                          <div className="relative w-[64px] h-[42px] sm:w-[72px] sm:h-[46px] rounded-control overflow-hidden shrink-0 bg-canvas-subtle border border-black/[0.06] shadow-2xs">
                             <img
                               src={entry.image}
                               alt={entry.title}

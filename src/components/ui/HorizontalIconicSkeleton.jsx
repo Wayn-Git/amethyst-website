@@ -12,7 +12,7 @@ export default function HorizontalIconicSkeleton({
 }) {
   return (
     <div
-      className={`relative w-full ${aspectRatio} rounded-card overflow-hidden bg-[#181920] border border-white/[0.12] shadow-[0_8px_24px_rgba(0,0,0,0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)] flex flex-col justify-between p-3.5 sm:p-4 select-none group transition-all duration-300 hover:border-white/20 ${className}`}
+      className={`relative w-full ${aspectRatio} rounded-card overflow-hidden bg-obsidian border border-white/[0.12] shadow-[0_8px_24px_rgba(0,0,0,0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)] flex flex-col justify-between p-3.5 sm:p-4 select-none group transition-all duration-300 hover:border-white/20 ${className}`}
       style={{
         backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px)',
         backgroundSize: '16px 16px',
@@ -80,7 +80,7 @@ export default function HorizontalIconicSkeleton({
                 <div className="h-2 w-3/5 rounded-tag bg-white/10" />
                 <div className="flex items-center gap-1.5 pt-0.5">
                   <div className="h-1.5 w-6 rounded-indicator bg-lime/50" />
-                  <div className="h-1.5 w-6 rounded-indicator bg-[#1D8CF8]/50" />
+                  <div className="h-1.5 w-6 rounded-indicator bg-status-info/50" />
                   <div className="h-1.5 w-6 rounded-indicator bg-white/15" />
                 </div>
               </div>

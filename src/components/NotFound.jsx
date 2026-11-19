@@ -43,7 +43,7 @@ export default function NotFound({ onNavigateHome }) {
       <div className="absolute inset-0 opacity-25 pointer-events-none">
         <SkyGradient speed={30} />
       </div>
-      <div className="absolute inset-0 bg-radial from-transparent via-obsidian/70 to-[#0E131F] pointer-events-none" />
+      <div className="absolute inset-0 bg-radial from-transparent via-obsidian/70 to-obsidian pointer-events-none" />
 
       {/* Top Header Navigation */}
       <header className="relative z-10 w-full max-w-5xl flex items-center justify-between">

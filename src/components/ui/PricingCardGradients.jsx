@@ -119,7 +119,7 @@ export function RelayCardGraphic({ isHovered = false }) {
  */
 export function ClusterCardGraphic({ isHovered = false }) {
   return (
-    <div className="relative w-full h-[148px] sm:h-[156px] rounded-card overflow-hidden mb-6 flex items-end justify-center select-none bg-gradient-to-b from-[#38BDF8] via-[#873FFF] to-brand">
+    <div className="relative w-full h-[148px] sm:h-[156px] rounded-card overflow-hidden mb-6 flex items-end justify-center select-none bg-gradient-to-b from-[#38BDF8] via-brand to-brand">
       {/* 3D WebGL ShaderGradient Canvas (Cerulean azure sky wave) */}
       <div className="absolute inset-0 pointer-events-none">
         <AmethystShaderGradient

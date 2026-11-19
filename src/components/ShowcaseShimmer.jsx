@@ -34,15 +34,15 @@ export default function ShowcaseShimmer() {
 
           <div className="relative z-10 flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-card bg-brand/20 border border-brand/40 flex items-center justify-center text-[#B9C8F2]">
-                <Terminal className="w-5 h-5 text-[#B9C8F2]" />
+              <div className="w-10 h-10 rounded-card bg-brand/20 border border-brand/40 flex items-center justify-center text-brand-tint">
+                <Terminal className="w-5 h-5 text-brand-tint" />
               </div>
               <div>
                 <h3 className="font-heading font-semibold text-lg text-white">Agent Loop & Real-Time Reasoning</h3>
                 <p className="font-mono text-xs text-white/50">Streaming reasoning, tool traces, interactive approval</p>
               </div>
             </div>
-            <span className="px-3 py-1 rounded-tag bg-white/10 border border-white/15 text-micro font-mono text-[#B9C8F2]">
+            <span className="px-3 py-1 rounded-tag bg-white/10 border border-white/15 text-micro font-mono text-brand-tint">
               Interactive Shell
             </span>
           </div>

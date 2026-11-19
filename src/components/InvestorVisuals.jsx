@@ -252,7 +252,7 @@ export function LifespanLogo({ className = 'text-white' }) {
 export function PolymathLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2.5 select-none ${className}`}>
-      <div className="w-6 h-6 bg-white text-[#1C2627] font-heading font-bold text-xs flex items-center justify-center rounded-indicator">
+      <div className="w-6 h-6 bg-white text-surface font-heading font-bold text-xs flex items-center justify-center rounded-indicator">
         <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
           <path d="M4 4h16v4l-8 8h8v4H4v-4l8-8H4V4z" />
         </svg>
@@ -327,7 +327,7 @@ export function PyTorchLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2 select-none ${className}`}>
       {/* PyTorch Flame Emblem */}
-      <svg className="w-5 h-5 shrink-0 text-[#EE4C2C]" viewBox="0 0 24 24" fill="currentColor">
+      <svg className="w-5 h-5 shrink-0 text-status-error" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12.5 2C12.5 2 7 6 7 11.5C7 14.5 9.5 17 12.5 17C15.5 17 18 14.5 18 11.5C18 6 12.5 2 12.5 2ZM15.5 11.5C15.5 13.2 14.2 14.5 12.5 14.5C10.8 14.5 9.5 13.2 9.5 11.5C9.5 9.2 11.5 6.4 12.5 5.2C13.5 6.4 15.5 9.2 15.5 11.5ZM16.5 4.5C16.5 5.3 15.8 6 15 6C14.2 6 13.5 5.3 13.5 4.5C13.5 3.7 14.2 3 15 3C15.8 3 16.5 3.7 16.5 4.5Z" />
       </svg>
       <span className="font-heading font-medium text-xs sm:text-sm tracking-tight text-white">
@@ -782,7 +782,7 @@ export function PyTorchVisual() {
       <div className="flex items-center justify-center gap-2 w-full">
         {['[B, 4096]', 'MATMUL', 'FUSED_KERNEL'].map((tag, idx) => (
           <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-micro font-mono text-white flex items-center gap-1.5">
-            <span className={`w-1.5 h-1.5 rounded-indicator ${idx === 1 ? 'bg-[#EE4C2C]' : 'bg-brand-tint'}`} />
+            <span className={`w-1.5 h-1.5 rounded-indicator ${idx === 1 ? 'bg-status-error' : 'bg-brand-tint'}`} />
             <span>{tag}</span>
           </div>
         ))}

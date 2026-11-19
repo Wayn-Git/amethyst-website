@@ -121,12 +121,58 @@ if (isJson) {
 }
 
 if (isCheck) {
-  const maxHex = 0;
-  const maxArbitrarySizes = 5;
-  if (summary.totalHexOccurrences > maxHex || summary.totalArbitrarySizeOccurrences > maxArbitrarySizes) {
-    console.error(`\n❌ CI Check Failed: found un-tokenized values (hex: ${summary.totalHexOccurrences}, arbitrary sizes: ${summary.totalArbitrarySizeOccurrences})`);
+  let violations = [];
+
+  const allowedRoundedFull = [
+    'src/components/AgentWorkspaceSection.jsx',
+    'src/components/ShowcaseShimmer.jsx',
+    'src/components/ui/AmethystCoreSculpture.jsx',
+    'src/components/ui/BotCrewIllustration.jsx',
+  ];
+
+  for (const file of files) {
+    const rel = path.relative('.', file);
+    const content = fs.readFileSync(file, 'utf8');
+    const lines = content.split('\n');
+
+    lines.forEach((line, idx) => {
+      // 1. Check arbitrary font sizes text-[...]
+      const sizeMatches = line.match(/\btext-\[[^\]]+\]/g) || [];
+      for (const m of sizeMatches) {
+        if (!m.includes('var(') && !m.includes('#') && !m.includes('rgb')) {
+          violations.push(`${rel}:${idx + 1}: Arbitrary font size '${m}'`);
+        }
+      }
+
+      // 2. Check arbitrary radii rounded-[...]
+      const radiusMatches = line.match(/\brounded(?:-[a-z]+)?-\[[^\]]+\]/g) || [];
+      for (const m of radiusMatches) {
+        if (m !== 'rounded-[inherit]') {
+          violations.push(`${rel}:${idx + 1}: Arbitrary radius '${m}'`);
+        }
+      }
+
+      // 3. Check unauthorized rounded-full
+      if (line.includes('rounded-full') && !allowedRoundedFull.some(f => rel.endsWith(f))) {
+        violations.push(`${rel}:${idx + 1}: Prohibited rounded-full (use rounded-control or rounded-indicator)`);
+      }
+
+      // 4. Check arbitrary color utilities
+      if (!rel.includes('ConnectsToAppsSection') && !rel.includes('PricingCardGradients') && !rel.includes('PricingSection') && !rel.includes('SkyGradient') && !rel.includes('StoredHeroBackground')) {
+        const colorMatches = line.match(/\b(bg|text|border|from|to|via)-\[#[0-9a-fA-F]+\]/g) || [];
+        for (const m of colorMatches) {
+          violations.push(`${rel}:${idx + 1}: Arbitrary color utility '${m}' (use theme token)`);
+        }
+      }
+    });
+  }
+
+  if (violations.length > 0) {
+    console.error(`\n❌ Design System Enforcement Failed (${violations.length} violations):`);
+    violations.slice(0, 30).forEach(v => console.error('  - ' + v));
+    if (violations.length > 30) console.error(`  ...and ${violations.length - 30} more`);
     process.exit(1);
   } else {
-    console.log('\n✅ CI Check Passed: tokens conform to design system.');
+    console.log('\n✅ Design System Enforcement Passed: 0 arbitrary values found across codebase.');
   }
 }

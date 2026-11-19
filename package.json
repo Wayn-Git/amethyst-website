@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "oxlint",
+    "lint": "oxlint && node scripts/audit-design.mjs --check",
+    "audit": "node scripts/audit-design.mjs",
+    "audit:check": "node scripts/audit-design.mjs --check",
     "preview": "vite preview"
   },
   "dependencies": {
