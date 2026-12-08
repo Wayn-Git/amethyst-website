@@ -34,7 +34,7 @@ export function OrganicCard({
         onMouseLeave={() => setIsHovered(false)}
         onClick={onClick}
         className={cn(
-          'group/organic-card relative flex h-full w-full flex-col overflow-hidden rounded-[22px] select-none',
+          'group/organic-card relative flex h-full w-full flex-col overflow-hidden rounded-card select-none',
           'transition-all duration-500 ease-out',
           onClick && 'cursor-pointer',
           className
@@ -58,7 +58,7 @@ export function OrganicCardBody({ className, style, children, ...props }) {
   return (
     <div
       className={cn(
-        'flex w-full flex-1 flex-col justify-between rounded-t-[22px] p-5 sm:p-6 text-[#181F2F]',
+        'flex w-full flex-1 flex-col justify-between rounded-t-card p-5 sm:p-6 text-ink',
         className
       )}
       style={{ backgroundColor, ...style }}
@@ -112,7 +112,7 @@ export function OrganicCardFooterLabel({
   return (
     <span
       className={cn(
-        'font-mono text-xs uppercase tracking-wider text-neutral-600 group-hover/organic-card:text-[#181F2F] transition-colors',
+        'font-mono text-xs uppercase tracking-wider text-neutral-600 group-hover/organic-card:text-ink transition-colors',
         className
       )}
       {...props}
@@ -133,11 +133,11 @@ export function OrganicCardFooterIcon({
   return (
     <div
       className={cn(
-        'w-10 h-8 sm:w-11 sm:h-9 rounded-xl flex items-center justify-center transition-all duration-300',
+        'w-10 h-8 sm:w-11 sm:h-9 rounded-control flex items-center justify-center transition-all duration-300',
         'group-hover/organic-card:scale-105 group-hover/organic-card:translate-x-1 shadow-sm',
         isDark
-          ? 'bg-[#181F2F] text-white group-hover/organic-card:bg-[#873FFF]'
-          : 'bg-[#D5F278] text-[#181F2F] group-hover/organic-card:bg-[#c6e667]',
+          ? 'bg-surface text-white group-hover/organic-card:bg-brand'
+          : 'bg-lime text-ink group-hover/organic-card:bg-lime',
         className
       )}
       {...props}

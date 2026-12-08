@@ -109,22 +109,22 @@ export default function BuildInProduction() {
       {/* Editorial Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 font-mono text-xs font-semibold tracking-wider uppercase mb-3">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-tag bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 font-mono text-xs font-semibold tracking-wider uppercase mb-3">
+            <span className="w-2 h-2 rounded-indicator bg-emerald-500 animate-pulse" />
             <InViewTitle text="Infrastructure Ready" variant="tracking" as="span" />
           </div>
           <InViewTitle
             text="Build in Production."
             variant="wipe"
             as="h2"
-            className="font-heading font-medium text-3xl sm:text-5xl lg:text-6xl text-[#181F2F] tracking-tight"
+            className="font-heading font-medium text-3xl sm:text-5xl lg:text-6xl text-ink tracking-tight"
           />
         </div>
         <InViewTitle
           text="Engineered for mission-critical offline operations, bare-metal deployment, and sandboxed AI agency with zero cloud dependencies."
           variant="blur"
           as="p"
-          className="font-body text-[#181F2F]/70 text-sm sm:text-base max-w-md leading-relaxed"
+          className="font-body text-ink/70 text-sm sm:text-base max-w-md leading-relaxed"
         />
       </div>
 
@@ -134,22 +134,22 @@ export default function BuildInProduction() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-        className="rounded-3xl bg-[#131722] border border-black/[0.08] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.14)] p-5 sm:p-8 mb-8 overflow-hidden relative group text-white"
+        className="rounded-card bg-surface border border-black/[0.08] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.14)] p-5 sm:p-8 mb-8 overflow-hidden relative group text-white"
       >
         {/* Ambient Top Glow */}
-        <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#873FFF]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-32 -right-32 w-96 h-96 bg-brand/20 rounded-indicator blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5 mb-5">
           {/* Tab Switcher */}
-          <div className="flex items-center gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10 overflow-x-auto">
+          <div className="flex items-center gap-1.5 bg-white/5 p-1 rounded-control border border-white/10 overflow-x-auto">
             {DEPLOY_TABS.map((tab, idx) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveDeployTab(idx)}
-                className={`px-3.5 py-1.5 rounded-xl font-mono text-xs transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-control font-mono text-xs transition-all whitespace-nowrap cursor-pointer ${
                   activeDeployTab === idx
-                    ? 'bg-[#8B5CF6] text-white shadow-sm font-semibold'
+                    ? 'bg-brand text-white shadow-sm font-semibold'
                     : 'text-white/60 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -160,14 +160,14 @@ export default function BuildInProduction() {
 
           {/* Status + Copy Button */}
           <div className="flex items-center gap-3">
-            <span className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-[2px] bg-emerald-400 animate-pulse" />
+            <span className="hidden sm:flex items-center gap-1.5 text-micro font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-tag border border-emerald-500/20">
+              <span className="w-1.5 h-1.5 rounded-indicator bg-emerald-400 animate-pulse" />
               Verified Spec
             </span>
             <button
               type="button"
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-mono transition-all active:scale-95 cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-control bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-mono transition-all active:scale-95 cursor-pointer"
               title="Copy snippet"
             >
               {copied ? (
@@ -186,12 +186,12 @@ export default function BuildInProduction() {
         </div>
 
         {/* Code Content */}
-        <div className="relative z-10 bg-[#090C14] rounded-2xl border border-white/10 p-4 sm:p-6 font-mono text-xs sm:text-[13px] overflow-x-auto text-emerald-400/90 leading-relaxed">
-          <div className="flex items-center justify-between text-white/40 pb-3 mb-3 border-b border-white/5 text-[11px]">
+        <div className="relative z-10 bg-obsidian rounded-card border border-white/10 p-4 sm:p-6 font-mono text-xs sm:text-sm overflow-x-auto text-emerald-400/90 leading-relaxed">
+          <div className="flex items-center justify-between text-white/40 pb-3 mb-3 border-b border-white/5 text-micro">
             <span>{DEPLOY_TABS[activeDeployTab].filename}</span>
             <span className="text-white/30">UTF-8 · LF</span>
           </div>
-          <pre className="text-white/90 selection:bg-[#873FFF] selection:text-white">
+          <pre className="text-white/90 selection:bg-brand selection:text-white">
             <code>{DEPLOY_TABS[activeDeployTab].code}</code>
           </pre>
         </div>
@@ -199,19 +199,19 @@ export default function BuildInProduction() {
         {/* Live Diagnostics Strip */}
         <div className="relative z-10 mt-5 pt-4 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono text-white/60">
           <div>
-            <span className="text-white/35 block text-[10px] uppercase">Egress Leak</span>
+            <span className="text-white/35 block text-micro uppercase">Egress Leak</span>
             <span className="text-white font-medium text-emerald-400">0.00 bytes</span>
           </div>
           <div>
-            <span className="text-white/35 block text-[10px] uppercase">Memory Floor</span>
+            <span className="text-white/35 block text-micro uppercase">Memory Floor</span>
             <span className="text-white font-medium">&lt; 140MB RAM</span>
           </div>
           <div>
-            <span className="text-white/35 block text-[10px] uppercase">Cold Boot</span>
+            <span className="text-white/35 block text-micro uppercase">Cold Boot</span>
             <span className="text-white font-medium">&lt; 340ms</span>
           </div>
           <div>
-            <span className="text-white/35 block text-[10px] uppercase">Local LLM Hook</span>
+            <span className="text-white/35 block text-micro uppercase">Local LLM Hook</span>
             <span className="text-white font-medium">Ollama / vLLM / GGUF</span>
           </div>
         </div>
@@ -225,22 +225,22 @@ export default function BuildInProduction() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-3xl bg-white border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-7 flex flex-col justify-between"
+          className="rounded-card bg-white border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-7 flex flex-col justify-between"
         >
           <div>
-            <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-[#873FFF] mb-4">
+            <div className="w-10 h-10 rounded-control bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-brand mb-4">
               <Lock className="w-5 h-5" />
             </div>
-            <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-2">
+            <h3 className="font-heading font-semibold text-lg text-ink mb-2">
               Air-Gapped Vault Security
             </h3>
-            <p className="font-body text-xs sm:text-sm text-[#181F2F]/65 leading-relaxed">
+            <p className="font-body text-xs sm:text-sm text-ink/65 leading-relaxed">
               Data never touches an external telemetry broker. SQLite WAL files, markdown indexes, and encrypted embeddings stay physically bound to your host drive.
             </p>
           </div>
-          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono text-neutral-500">
+          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-micro font-mono text-neutral-500">
             <span>Storage Engine</span>
-            <span className="text-[#873FFF] font-medium">SQLite-Vec + WAL</span>
+            <span className="text-brand font-medium">SQLite-Vec + WAL</span>
           </div>
         </motion.div>
 
@@ -250,20 +250,20 @@ export default function BuildInProduction() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-3xl bg-white border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-7 flex flex-col justify-between"
+          className="rounded-card bg-white border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-7 flex flex-col justify-between"
         >
           <div>
-            <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 mb-4">
+            <div className="w-10 h-10 rounded-control bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 mb-4">
               <Boxes className="w-5 h-5" />
             </div>
-            <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-2">
+            <h3 className="font-heading font-semibold text-lg text-ink mb-2">
               Sandboxed Subprocess Execution
             </h3>
-            <p className="font-body text-xs sm:text-sm text-[#181F2F]/65 leading-relaxed">
+            <p className="font-body text-xs sm:text-sm text-ink/65 leading-relaxed">
               Every bash command, Python script, and filesystem manipulation executes within an ephemeral sandbox with interactive human-in-the-loop authorization gates.
             </p>
           </div>
-          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono text-neutral-500">
+          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-micro font-mono text-neutral-500">
             <span>Policy Enforcer</span>
             <span className="text-blue-600 font-medium">Zero-Trust Local</span>
           </div>
@@ -275,20 +275,20 @@ export default function BuildInProduction() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-3xl bg-white border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-7 flex flex-col justify-between"
+          className="rounded-card bg-white border border-black/[0.08] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-7 flex flex-col justify-between"
         >
           <div>
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 mb-4">
+            <div className="w-10 h-10 rounded-control bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 mb-4">
               <Activity className="w-5 h-5" />
             </div>
-            <h3 className="font-heading font-semibold text-lg text-[#181F2F] mb-2">
+            <h3 className="font-heading font-semibold text-lg text-ink mb-2">
               Telemetry-Free Observability
             </h3>
-            <p className="font-body text-xs sm:text-sm text-[#181F2F]/65 leading-relaxed">
+            <p className="font-body text-xs sm:text-sm text-ink/65 leading-relaxed">
               Export standard JSON execution traces and OpenTelemetry metrics straight to your local Grafana or terminal logger without third-party vendor lock-in.
             </p>
           </div>
-          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono text-neutral-500">
+          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-micro font-mono text-neutral-500">
             <span>Logging Protocol</span>
             <span className="text-emerald-600 font-medium">OTel / JSON-Lines</span>
           </div>
@@ -301,9 +301,9 @@ export default function BuildInProduction() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="rounded-3xl bg-[#18202F] p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-white shadow-xl relative overflow-hidden"
+        className="rounded-card bg-surface p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-white shadow-xl relative overflow-hidden"
       >
-        <div className="absolute -left-20 -bottom-20 w-64 h-64 bg-[#873FFF]/25 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -left-20 -bottom-20 w-64 h-64 bg-brand/25 rounded-indicator blur-3xl pointer-events-none" />
 
         <div className="relative z-10">
           <h3 className="font-heading font-semibold text-xl sm:text-2xl text-white mb-2">

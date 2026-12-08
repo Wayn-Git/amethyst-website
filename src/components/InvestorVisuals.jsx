@@ -27,11 +27,11 @@ export function SutterHillLogo({ className = 'text-white' }) {
         {[...Array(8)].map((_, i) => (
           <span
             key={i}
-            className="w-2.5 h-1.5 rounded-[2px] bg-current transition-opacity duration-200"
+            className="w-2.5 h-1.5 rounded-indicator bg-current transition-opacity duration-200"
           />
         ))}
       </div>
-      <div className="flex flex-col items-center leading-none tracking-[0.14em] uppercase text-[10px] sm:text-[11px] font-heading font-semibold">
+      <div className="flex flex-col items-center leading-none tracking-[0.14em] uppercase text-micro sm:text-micro font-heading font-semibold">
         <span>SUTTER HILL</span>
         <span className="tracking-[0.24em] mt-0.5">VENTURES</span>
       </div>
@@ -58,7 +58,7 @@ export function IlluminaLogo({ className = 'text-white' }) {
           />
         </svg>
       </div>
-      <span className="font-mono text-[9px] uppercase tracking-[0.32em] opacity-80 mt-1">
+      <span className="font-mono text-micro uppercase tracking-[0.32em] opacity-80 mt-1">
         VENTURES™
       </span>
     </div>
@@ -82,10 +82,10 @@ export function CivilizationLogo({ className = 'text-white' }) {
         />
       </svg>
       <div className="flex flex-col text-left leading-tight">
-        <span className="font-heading font-bold text-[11px] sm:text-xs tracking-wider">
+        <span className="font-heading font-bold text-micro sm:text-xs tracking-wider">
           CIVILIZATION
         </span>
-        <span className="font-mono text-[9px] tracking-widest opacity-80">
+        <span className="font-mono text-micro tracking-widest opacity-80">
           VENTURES
         </span>
       </div>
@@ -106,7 +106,7 @@ export function RootLogo({ className = 'text-white' }) {
           strokeLinecap="round"
         />
       </svg>
-      <span className="font-mono font-medium text-xs sm:text-[13px] tracking-wider">
+      <span className="font-mono font-medium text-xs sm:text-sm tracking-wider">
         ROOT/VENTURES
       </span>
     </div>
@@ -163,7 +163,7 @@ export function AppleLogo({ className = 'text-white' }) {
 export function LinuxLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2.5 select-none ${className}`}>
-      <div className="w-6 h-6 rounded-md bg-white/10 border border-white/20 flex items-center justify-center font-mono text-xs font-bold text-[#C4B5FD]">
+      <div className="w-6 h-6 rounded-tag bg-white/10 border border-white/20 flex items-center justify-center font-mono text-xs font-bold text-brand-tint">
         &gt;_
       </div>
       <span className="font-mono text-xs sm:text-sm tracking-wider">
@@ -209,7 +209,7 @@ export function MITLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2 select-none ${className}`}>
       <div className="flex items-center gap-1 font-mono font-bold text-xs sm:text-sm tracking-wider">
-        <span className="text-[#C4B5FD]">MIT</span>
+        <span className="text-brand-tint">MIT</span>
         <span className="text-white/80">CSAIL</span>
       </div>
     </div>
@@ -222,7 +222,7 @@ export function MissionLogo({ className = 'text-white' }) {
       <span className="font-heading font-bold text-lg sm:text-xl tracking-tight lowercase">
         mission
       </span>
-      <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.25em] opacity-80 mt-0.5">
+      <span className="font-mono text-micro sm:text-micro uppercase tracking-[0.25em] opacity-80 mt-0.5">
         BIOCAPITAL
       </span>
     </div>
@@ -238,10 +238,10 @@ export function LifespanLogo({ className = 'text-white' }) {
         <circle cx="12" cy="12" r="3" fill="currentColor" />
       </svg>
       <div className="flex flex-col text-left leading-tight">
-        <span className="font-heading font-semibold text-[10px] sm:text-[11px] tracking-wider uppercase">
+        <span className="font-heading font-semibold text-micro sm:text-micro tracking-wider uppercase">
           LIFESPAN VISION
         </span>
-        <span className="font-mono text-[8px] uppercase tracking-[0.2em] opacity-75">
+        <span className="font-mono text-micro uppercase tracking-[0.2em] opacity-75">
           VENTURES
         </span>
       </div>
@@ -252,16 +252,16 @@ export function LifespanLogo({ className = 'text-white' }) {
 export function PolymathLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2.5 select-none ${className}`}>
-      <div className="w-6 h-6 bg-white text-[#1C2627] font-heading font-black text-xs flex items-center justify-center rounded-[3px]">
+      <div className="w-6 h-6 bg-white text-surface font-heading font-bold text-xs flex items-center justify-center rounded-indicator">
         <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
           <path d="M4 4h16v4l-8 8h8v4H4v-4l8-8H4V4z" />
         </svg>
       </div>
       <div className="flex flex-col text-left leading-none">
-        <span className="font-heading font-bold text-xs sm:text-[13px] tracking-tight">
+        <span className="font-heading font-bold text-xs sm:text-sm tracking-tight">
           Polymath
         </span>
-        <span className="font-body text-[8px] sm:text-[9px] text-white/70 mt-0.5 tracking-wider">
+        <span className="font-body text-micro sm:text-micro text-white/70 mt-0.5 tracking-wider">
           Capital Partners
         </span>
       </div>
@@ -277,10 +277,10 @@ export function OverlapLogo({ className = 'text-white' }) {
         <circle cx="22" cy="10" r="7" stroke="currentColor" strokeWidth="2.2" />
       </svg>
       <div className="flex flex-col text-left leading-tight">
-        <span className="font-heading font-bold text-xs sm:text-[13px] tracking-wider">
+        <span className="font-heading font-bold text-xs sm:text-sm tracking-wider">
           OVERLAP
         </span>
-        <span className="font-mono text-[8px] tracking-[0.25em] opacity-80">
+        <span className="font-mono text-micro tracking-[0.25em] opacity-80">
           HOLDINGS
         </span>
       </div>
@@ -291,14 +291,14 @@ export function OverlapLogo({ className = 'text-white' }) {
 export function ReinforcedLogo({ className = 'text-white' }) {
   return (
     <div className={`flex flex-col items-center justify-center select-none ${className}`}>
-      <div className="flex items-center justify-center text-lg font-heading font-black tracking-tighter leading-none mb-0.5">
+      <div className="flex items-center justify-center text-lg font-heading font-bold tracking-tighter leading-none mb-0.5">
         <span className="text-white">R</span>
         <span className="text-white -ml-0.5">V</span>
       </div>
-      <span className="font-heading font-semibold text-[10px] tracking-wider lowercase">
+      <span className="font-heading font-semibold text-micro tracking-wider lowercase">
         reinforced
       </span>
-      <span className="font-mono text-[8px] tracking-[0.2em] uppercase opacity-75">
+      <span className="font-mono text-micro tracking-[0.2em] uppercase opacity-75">
         ventures
       </span>
     </div>
@@ -316,7 +316,7 @@ export function ConscienceLogo({ className = 'text-white' }) {
         <span className="w-0.5 h-4.5 bg-white" />
         <span className="w-0.5 h-3 bg-white" />
       </div>
-      <span className="font-heading font-semibold text-[10px] sm:text-[11px] tracking-[0.2em] uppercase">
+      <span className="font-heading font-semibold text-micro sm:text-micro tracking-[0.2em] uppercase">
         CONSCIENCE
       </span>
     </div>
@@ -327,7 +327,7 @@ export function PyTorchLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2 select-none ${className}`}>
       {/* PyTorch Flame Emblem */}
-      <svg className="w-5 h-5 shrink-0 text-[#EE4C2C]" viewBox="0 0 24 24" fill="currentColor">
+      <svg className="w-5 h-5 shrink-0 text-status-error" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12.5 2C12.5 2 7 6 7 11.5C7 14.5 9.5 17 12.5 17C15.5 17 18 14.5 18 11.5C18 6 12.5 2 12.5 2ZM15.5 11.5C15.5 13.2 14.2 14.5 12.5 14.5C10.8 14.5 9.5 13.2 9.5 11.5C9.5 9.2 11.5 6.4 12.5 5.2C13.5 6.4 15.5 9.2 15.5 11.5ZM16.5 4.5C16.5 5.3 15.8 6 15 6C14.2 6 13.5 5.3 13.5 4.5C13.5 3.7 14.2 3 15 3C15.8 3 16.5 3.7 16.5 4.5Z" />
       </svg>
       <span className="font-heading font-medium text-xs sm:text-sm tracking-tight text-white">
@@ -340,7 +340,7 @@ export function PyTorchLogo({ className = 'text-white' }) {
 export function OllamaLogo({ className = 'text-white' }) {
   return (
     <div className={`flex items-center justify-center gap-2 select-none ${className}`}>
-      <div className="w-5 h-5 rounded-md bg-white/10 border border-white/20 flex items-center justify-center text-[10px] font-mono font-bold text-[#C4B5FD]">
+      <div className="w-5 h-5 rounded-tag bg-white/10 border border-white/20 flex items-center justify-center text-micro font-mono font-bold text-brand-tint">
         ⚡
       </div>
       <span className="font-heading font-semibold text-xs sm:text-sm tracking-wide text-white">
@@ -408,21 +408,21 @@ export function SutterHillVisual() {
     <div className="w-full h-full flex items-center justify-center p-4">
       <div className="grid grid-cols-4 gap-2.5 w-full max-w-[210px]">
         {/* Row 1: 4 white capsules */}
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
 
         {/* Row 2: 3 white capsules + 1 shaded capsule */}
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white/60 shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white/60 shadow-xs" />
 
         {/* Row 3: 2 white capsules + 1 double-width capsule */}
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="h-4 rounded-[4px] bg-white shadow-xs" />
-        <div className="col-span-2 h-4 rounded-[4px] bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="h-4 rounded-tag bg-white shadow-xs" />
+        <div className="col-span-2 h-4 rounded-tag bg-white shadow-xs" />
       </div>
     </div>
   );
@@ -433,10 +433,10 @@ export function IlluminaVisual() {
   return (
     <div className="w-full h-full flex flex-col justify-between items-center py-2">
       <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+        <span className="text-micro font-mono uppercase tracking-widest text-white/50">
           BIOMODEL RUNTIME
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">99.98% FIDELITY</span>
+        <span className="text-micro font-mono text-brand-tint">99.98% FIDELITY</span>
       </div>
 
       <div className="w-full flex items-center justify-center gap-1.5 h-16">
@@ -450,14 +450,14 @@ export function IlluminaVisual() {
               delay: i * 0.1,
               ease: 'easeInOut',
             }}
-            className={`w-2 rounded-full ${
-              i % 4 === 0 ? 'bg-[#C4B5FD]' : 'bg-white/70'
+            className={`w-2 rounded-indicator ${
+              i % 4 === 0 ? 'bg-brand-tint' : 'bg-white/70'
             }`}
           />
         ))}
       </div>
 
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+      <span className="text-micro font-mono tracking-widest uppercase text-white/45">
         GENOMIC SEQUENCE PARSER
       </span>
     </div>
@@ -469,10 +469,10 @@ export function CivilizationVisual() {
   return (
     <div className="w-full h-full flex flex-col justify-between items-center py-2">
       <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+        <span className="text-micro font-mono uppercase tracking-widest text-white/50">
           TOPOLOGY LATTICE
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">SEED LAYER</span>
+        <span className="text-micro font-mono text-brand-tint">SEED LAYER</span>
       </div>
 
       <motion.div
@@ -494,7 +494,7 @@ export function CivilizationVisual() {
         </svg>
       </motion.div>
 
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+      <span className="text-micro font-mono tracking-widest uppercase text-white/45">
         ISOMETRIC GRAPH COMPILER
       </span>
     </div>
@@ -506,10 +506,10 @@ export function RootVisual() {
   return (
     <div className="w-full h-full flex flex-col justify-between items-center py-2">
       <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+        <span className="text-micro font-mono uppercase tracking-widest text-white/50">
           COMPILER TRUNK
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">ZERO OVERHEAD</span>
+        <span className="text-micro font-mono text-brand-tint">ZERO OVERHEAD</span>
       </div>
 
       <div className="w-full max-w-[180px] h-16 flex items-center justify-center relative">
@@ -529,7 +529,7 @@ export function RootVisual() {
         </svg>
       </div>
 
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+      <span className="text-micro font-mono tracking-widest uppercase text-white/45">
         DISTRIBUTED KERNEL IPC
       </span>
     </div>
@@ -541,10 +541,10 @@ export function OpenAIVisual() {
   return (
     <div className="w-full h-full flex flex-col justify-between items-center py-2">
       <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+        <span className="text-micro font-mono uppercase tracking-widest text-white/50">
           ATTENTION MATRIX
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">128K TOKENS/S</span>
+        <span className="text-micro font-mono text-brand-tint">128K TOKENS/S</span>
       </div>
 
       <div className="grid grid-cols-6 gap-1 w-full max-w-[200px]">
@@ -561,12 +561,12 @@ export function OpenAIVisual() {
               delay: (i * 0.08) % 1.2,
               ease: 'easeInOut',
             }}
-            className="h-3 rounded-[2px]"
+            className="h-3 rounded-indicator"
           />
         ))}
       </div>
 
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+      <span className="text-micro font-mono tracking-widest uppercase text-white/45">
         SUB-WORD TENSOR STREAM
       </span>
     </div>
@@ -578,25 +578,25 @@ export function AnthropicVisual() {
   return (
     <div className="w-full h-full flex flex-col justify-between items-center py-2">
       <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+        <span className="text-micro font-mono uppercase tracking-widest text-white/50">
           CONSTITUTIONAL TREE
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">100% VERIFIED</span>
+        <span className="text-micro font-mono text-brand-tint">100% VERIFIED</span>
       </div>
 
       <div className="flex items-center justify-center gap-3 w-full">
         {['INPUT', 'AUDIT', 'GUARD', 'PASS'].map((step, idx) => (
           <div key={step} className="flex items-center gap-2">
             <div className="flex flex-col items-center">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#C4B5FD]" />
-              <span className="font-mono text-[8px] text-white/70 mt-1">{step}</span>
+              <span className="w-2.5 h-2.5 rounded-indicator bg-brand-tint" />
+              <span className="font-mono text-micro text-white/70 mt-1">{step}</span>
             </div>
             {idx < 3 && <div className="w-3 h-0.5 bg-white/30 -mt-3" />}
           </div>
         ))}
       </div>
 
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+      <span className="text-micro font-mono tracking-widest uppercase text-white/45">
         STATEFUL GRAPH VALIDATOR
       </span>
     </div>
@@ -608,10 +608,10 @@ export function AppleVisual() {
   return (
     <div className="w-full h-full flex flex-col justify-between items-center py-2">
       <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+        <span className="text-micro font-mono uppercase tracking-widest text-white/50">
           16-CORE NEURAL ENGINE
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">0.00ms LEAK</span>
+        <span className="text-micro font-mono text-brand-tint">0.00ms LEAK</span>
       </div>
 
       <div className="grid grid-cols-4 gap-2 w-full max-w-[160px]">
@@ -626,14 +626,14 @@ export function AppleVisual() {
               repeat: Infinity,
               delay: i * 0.15,
             }}
-            className="h-6 rounded-md border border-white/20 bg-white/5 flex items-center justify-center font-mono text-[9px] text-white"
+            className="h-6 rounded-tag border border-white/20 bg-white/5 flex items-center justify-center font-mono text-micro text-white"
           >
             N{i + 1}
           </motion.div>
         ))}
       </div>
 
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+      <span className="text-micro font-mono tracking-widest uppercase text-white/45">
         SILICON ENCLAVE SANDBOX
       </span>
     </div>
@@ -645,10 +645,10 @@ export function LinuxVisual() {
   return (
     <div className="w-full h-full flex flex-col justify-between items-center py-2">
       <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+        <span className="text-micro font-mono uppercase tracking-widest text-white/50">
           eBPF TELEMETRY
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">0.08ms IPC</span>
+        <span className="text-micro font-mono text-brand-tint">0.08ms IPC</span>
       </div>
 
       <div className="w-full max-w-[200px] h-12 flex items-end gap-1 px-2 border-b border-white/20">
@@ -661,14 +661,14 @@ export function LinuxVisual() {
               repeat: Infinity,
               delay: i * 0.07,
             }}
-            className={`flex-1 rounded-t-[1px] ${
-              i === 13 ? 'bg-[#C4B5FD]' : 'bg-white/60'
+            className={`flex-1 rounded-t-indicator ${
+              i === 13 ? 'bg-brand-tint' : 'bg-white/60'
             }`}
           />
         ))}
       </div>
 
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+      <span className="text-micro font-mono tracking-widest uppercase text-white/45">
         CGROUP V2 MEMORY QUOTA
       </span>
     </div>
@@ -680,10 +680,10 @@ export function DeepMindVisual() {
   return (
     <div className="w-full h-full flex flex-col justify-between items-center py-2">
       <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+        <span className="text-micro font-mono uppercase tracking-widest text-white/50">
           REASONING SYNTHESIS
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">AUTONOMOUS</span>
+        <span className="text-micro font-mono text-brand-tint">AUTONOMOUS</span>
       </div>
 
       <div className="grid grid-cols-5 gap-1.5 w-full max-w-[180px]">
@@ -699,12 +699,12 @@ export function DeepMindVisual() {
               repeat: Infinity,
               delay: (i % 5) * 0.12,
             }}
-            className="h-3 rounded-[2px]"
+            className="h-3 rounded-indicator"
           />
         ))}
       </div>
 
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+      <span className="text-micro font-mono tracking-widest uppercase text-white/45">
         MULTI-MODAL LATENT EMBEDDING
       </span>
     </div>
@@ -716,22 +716,22 @@ export function HuggingFaceVisual() {
   return (
     <div className="w-full h-full flex flex-col justify-between items-center py-2">
       <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+        <span className="text-micro font-mono uppercase tracking-widest text-white/50">
           EDGE QUANTIZATION
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">4-BIT AWQ</span>
+        <span className="text-micro font-mono text-brand-tint">4-BIT AWQ</span>
       </div>
 
       <div className="flex items-center justify-center gap-2 w-full">
         {['Q4_K_M', 'FP16', 'KV_CACHE'].map((tag, idx) => (
-          <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-[9px] font-mono text-white flex items-center gap-1.5">
-            <span className={`w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-[#C4B5FD]' : 'bg-white/50'}`} />
+          <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-micro font-mono text-white flex items-center gap-1.5">
+            <span className={`w-1.5 h-1.5 rounded-indicator ${idx === 0 ? 'bg-brand-tint' : 'bg-white/50'}`} />
             <span>{tag}</span>
           </div>
         ))}
       </div>
 
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+      <span className="text-micro font-mono tracking-widest uppercase text-white/45">
         WEIGHT PIPELINE DISTILLATION
       </span>
     </div>
@@ -743,25 +743,25 @@ export function MITVisual() {
   return (
     <div className="w-full h-full flex flex-col justify-between items-center py-2">
       <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+        <span className="text-micro font-mono uppercase tracking-widest text-white/50">
           FORMAL VERIFICATION
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">PROVEN 100%</span>
+        <span className="text-micro font-mono text-brand-tint">PROVEN 100%</span>
       </div>
 
       <div className="flex items-center justify-center gap-3 w-full">
         {['SPEC', 'SMT_SOLVE', 'COQ_PROOF'].map((step, idx) => (
           <div key={step} className="flex items-center gap-2">
             <div className="flex flex-col items-center">
-              <span className={`w-2 h-2 rounded-[2px] ${idx === 2 ? 'bg-[#C4B5FD]' : 'bg-white'}`} />
-              <span className="font-mono text-[8px] text-white/70 mt-1">{step}</span>
+              <span className={`w-2 h-2 rounded-indicator ${idx === 2 ? 'bg-brand-tint' : 'bg-white'}`} />
+              <span className="font-mono text-micro text-white/70 mt-1">{step}</span>
             </div>
             {idx < 2 && <div className="w-2.5 h-0.5 bg-white/30 -mt-3" />}
           </div>
         ))}
       </div>
 
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+      <span className="text-micro font-mono tracking-widest uppercase text-white/45">
         DISTRIBUTED CONSENSUS AST
       </span>
     </div>
@@ -773,22 +773,22 @@ export function PyTorchVisual() {
   return (
     <div className="w-full h-full flex flex-col justify-between items-center py-2">
       <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+        <span className="text-micro font-mono uppercase tracking-widest text-white/50">
           AUTOGRAD TENSOR
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">CUDA JIT</span>
+        <span className="text-micro font-mono text-brand-tint">CUDA JIT</span>
       </div>
 
       <div className="flex items-center justify-center gap-2 w-full">
         {['[B, 4096]', 'MATMUL', 'FUSED_KERNEL'].map((tag, idx) => (
-          <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-[9px] font-mono text-white flex items-center gap-1.5">
-            <span className={`w-1.5 h-1.5 rounded-full ${idx === 1 ? 'bg-[#EE4C2C]' : 'bg-[#C4B5FD]'}`} />
+          <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-micro font-mono text-white flex items-center gap-1.5">
+            <span className={`w-1.5 h-1.5 rounded-indicator ${idx === 1 ? 'bg-status-error' : 'bg-brand-tint'}`} />
             <span>{tag}</span>
           </div>
         ))}
       </div>
 
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+      <span className="text-micro font-mono tracking-widest uppercase text-white/45">
         TORCH COMPILE PIPELINE
       </span>
     </div>
@@ -800,22 +800,22 @@ export function OllamaVisual() {
   return (
     <div className="w-full h-full flex flex-col justify-between items-center py-2">
       <div className="w-full flex items-center justify-between px-1">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
+        <span className="text-micro font-mono uppercase tracking-widest text-white/50">
           LOCAL INFERENCE
         </span>
-        <span className="text-[10px] font-mono text-[#C4B5FD]">14.2 TOK/S</span>
+        <span className="text-micro font-mono text-brand-tint">14.2 TOK/S</span>
       </div>
 
       <div className="flex items-center justify-center gap-2 w-full">
         {['LLAMA-3.3', 'Q4_K_M', 'METAL / CUDA'].map((tag, idx) => (
-          <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-[9px] font-mono text-white flex items-center gap-1.5">
-            <span className={`w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-[#C4B5FD]' : 'bg-white/60'}`} />
+          <div key={tag} className="px-2 py-1 rounded bg-white/10 border border-white/15 text-micro font-mono text-white flex items-center gap-1.5">
+            <span className={`w-1.5 h-1.5 rounded-indicator ${idx === 0 ? 'bg-brand-tint' : 'bg-white/60'}`} />
             <span>{tag}</span>
           </div>
         ))}
       </div>
 
-      <span className="text-[10px] font-mono tracking-widest uppercase text-white/45">
+      <span className="text-micro font-mono tracking-widest uppercase text-white/45">
         ZERO-CLOUD LOCAL RUNTIME
       </span>
     </div>

@@ -8,19 +8,21 @@ import NotFound from './components/NotFound';
 import ProductStorySection from './components/sections/ProductStorySection';
 import LiveDemoSection from './components/sections/LiveDemoSection';
 import ConnectsToAppsSection from './components/sections/ConnectsToAppsSection';
-import HowItWorksSection from './components/sections/HowItWorksSection';
 import CustomerStoriesSection from './components/sections/CustomerStoriesSection';
 import FaqSection from './components/sections/FaqSection';
 import InstallSection from './components/sections/InstallSection';
-import MeetYourFirstBotSection from './components/sections/MeetYourFirstBotSection';
+import HomeDownloadBanner from './components/sections/HomeDownloadBanner';
 import ContentsPopover from './components/contents/ContentsPopover';
 import Footer from './components/Footer';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-
+gsap.registerPlugin(ScrollTrigger);
 
 import PricingSection from './components/PricingSection';
+import DownloadsSection from './components/DownloadsSection';
 
 export default function App() {
   const lenisRef = useRef(null);
@@ -39,6 +41,15 @@ export default function App() {
         (window.location.hash === '#pricing' ||
           new URLSearchParams(window.location.search).get('section') === 'pricing')
       ? 'pricing'
+      : typeof window !== 'undefined' &&
+        (window.location.hash === '#download' ||
+          window.location.hash === '#downloads' ||
+          new URLSearchParams(window.location.search).get('section') === 'download' ||
+          new URLSearchParams(window.location.search).get('section') === 'downloads')
+      ? 'download'
+      : typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).get('section') === 'banner'
+      ? 'banner'
       : 'home';
 
   const [activeSection, setActiveSection] = useState(initialSection);
@@ -46,7 +57,7 @@ export default function App() {
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const [bootComplete, setBootComplete] = useState(
-    () => isDirectOpen || initialSection === 'team' || initialSection === 'pricing'
+    () => isDirectOpen || initialSection === 'team' || initialSection === 'pricing' || initialSection === 'download' || initialSection === 'banner'
   );
   const [isNotFound, setIsNotFound] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -70,6 +81,9 @@ export default function App() {
       touchMultiplier: 1.4,
     });
     lenisRef.current = lenis;
+    window.__lenis = lenis;
+
+    lenis.on('scroll', ScrollTrigger.update);
 
     let frameId;
     function raf(time) {
@@ -82,6 +96,7 @@ export default function App() {
       cancelAnimationFrame(frameId);
       lenis.destroy();
       lenisRef.current = null;
+      window.__lenis = null;
     };
   }, []);
 
@@ -126,7 +141,9 @@ export default function App() {
       window.history.replaceState(null, '', '#team');
     } else if (activeSection === 'pricing') {
       window.history.replaceState(null, '', '#pricing');
-    } else if (activeSection === 'home' && (window.location.hash === '#team' || window.location.hash === '#pricing')) {
+    } else if (activeSection === 'download') {
+      window.history.replaceState(null, '', '#download');
+    } else if (activeSection === 'home' && (window.location.hash === '#team' || window.location.hash === '#pricing' || window.location.hash === '#download' || window.location.hash === '#downloads')) {
       window.history.replaceState(null, '', window.location.pathname);
     }
   }, [activeSection]);
@@ -146,12 +163,18 @@ export default function App() {
         setActiveSection('team');
       } else if (window.location.hash === '#pricing') {
         setActiveSection('pricing');
+      } else if (window.location.hash === '#download' || window.location.hash === '#downloads') {
+        setActiveSection('download');
       } else if (!window.location.hash || window.location.hash === '#') {
         setActiveSection('home');
       }
     };
     window.addEventListener('popstate', checkRoute);
-    return () => window.removeEventListener('popstate', checkRoute);
+    window.addEventListener('hashchange', checkRoute);
+    return () => {
+      window.removeEventListener('popstate', checkRoute);
+      window.removeEventListener('hashchange', checkRoute);
+    };
   }, []);
 
   // Always start at the top on initial load / refresh
@@ -161,7 +184,7 @@ export default function App() {
       if ('scrollRestoration' in window.history) {
         window.history.scrollRestoration = 'manual';
       }
-      if (window.location.hash && window.location.hash !== '#team' && window.location.hash !== '#pricing') {
+      if (window.location.hash && window.location.hash !== '#team' && window.location.hash !== '#pricing' && window.location.hash !== '#download' && window.location.hash !== '#downloads') {
         window.history.replaceState(null, '', window.location.pathname);
       }
       const scrollParam = new URLSearchParams(window.location.search).get('scroll');
@@ -198,12 +221,24 @@ export default function App() {
           <ProductStorySection />
           <LiveDemoSection />
           <ConnectsToAppsSection />
-          <HowItWorksSection />
           <CustomerStoriesSection />
           <FaqSection />
           <InstallSection />
-          <MeetYourFirstBotSection />
-          <Footer onNavigateHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
+          <Footer
+            onNavigateHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onNavigateDownload={() => handleNavigate('download')}
+          />
+        </div>
+      );
+    }
+    if (sectionId === 'download') {
+      return <DownloadsSection onBackHome={() => handleNavigate('home')} />;
+    }
+    if (sectionId === 'banner') {
+      return (
+        <div className="w-full min-h-screen bg-obsidian flex flex-col justify-end">
+          <HomeDownloadBanner onExploreDownloads={() => handleNavigate('download')} />
+          <Footer onNavigateHome={() => handleNavigate('home')} onNavigateDownload={() => handleNavigate('download')} />
         </div>
       );
     }
@@ -214,7 +249,7 @@ export default function App() {
   };
 
   return (
-    <main className="w-full min-h-screen bg-[#F7F7F5] text-[#181F2F] selection:bg-[#873FFF] selection:text-white font-body flex flex-col">
+    <main className="w-full min-h-screen bg-canvas text-ink selection:bg-brand selection:text-white font-body flex flex-col">
       {/* FIXED MORPHING NAVBAR WITH LOGO-FIRST ENTER ANIMATION */}
       <Navbar
         bootComplete={bootComplete}

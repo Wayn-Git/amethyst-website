@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Agent and tool caches
+.superpowers
+
+# Local reference media
+referenceimages/recordings/

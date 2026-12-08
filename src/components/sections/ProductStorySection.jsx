@@ -16,14 +16,14 @@ export default function ProductStorySection() {
   return (
     <section
       id="product-story"
-      className="w-full text-[#181F2F] overflow-hidden relative selection:bg-[#873FFF] selection:text-white border-t border-black/[0.06]"
+      className="w-full text-ink overflow-hidden relative selection:bg-brand selection:text-white"
     >
       {/* =====================================================================
           STORY BLOCK 1: Proactively helps with your goals and suggests ideas
           Layout: Visual on Left (GoalProgressSkeleton), Text on Right
           Background: Cool White / Slate Silk (#F2F4F7)
          ===================================================================== */}
-      <div className="w-full bg-[#F2F4F7] border-b border-black/[0.06]">
+      <div className="w-full bg-canvas-subtle border-b border-black/[0.06]">
         <div className="max-w-7xl mx-auto py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Visual: Tailored Goal Progress Wireframe Skeleton */}
@@ -38,7 +38,7 @@ export default function ProductStorySection() {
                 variant="line"
                 text="Proactively helps with your goals and suggests ideas"
                 lines={['Proactively helps with your', 'goals and suggests ideas']}
-                className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-[#181F2F] tracking-tight leading-[1.12] mb-6"
+                className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight leading-[1.12] mb-6"
               />
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
@@ -59,7 +59,7 @@ export default function ProductStorySection() {
           Layout: Text on Left, Visual on Right (VaultEnclaveSkeleton)
           Background: Warm White / Ivory Silk (#FAF8F5)
          ===================================================================== */}
-      <div className="w-full bg-[#FAF8F5] border-b border-black/[0.06]">
+      <div className="w-full bg-canvas-subtle border-b border-black/[0.06]">
         <div className="max-w-7xl mx-auto py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Text: Headline + Paragraph on Left */}
@@ -69,7 +69,7 @@ export default function ProductStorySection() {
                 variant="line"
                 text="Your data is kept secure and private"
                 lines={['Your data is kept', 'secure and private']}
-                className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-[#181F2F] tracking-tight leading-[1.12] mb-6"
+                className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight leading-[1.12] mb-6"
               />
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
@@ -95,7 +95,7 @@ export default function ProductStorySection() {
           Layout: Visual on Left (ExecutionPolicySkeleton), Text on Right
           Background: Soft Cool Grey (#F0F2F5)
          ===================================================================== */}
-      <div className="w-full bg-[#F0F2F5] border-b border-black/[0.06]">
+      <div className="w-full bg-canvas-subtle border-b border-black/[0.06]">
         <div className="max-w-7xl mx-auto py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Visual: Deterministic Policy Gate Wireframe Skeleton */}
@@ -110,7 +110,7 @@ export default function ProductStorySection() {
                 variant="line"
                 text="Stay in control of what your agent does"
                 lines={['Stay in control of', 'what your agent does']}
-                className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-[#181F2F] tracking-tight leading-[1.12] mb-6"
+                className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight leading-[1.12] mb-6"
               />
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
@@ -131,7 +131,7 @@ export default function ProductStorySection() {
           Layout: Text on Left, Visual on Right (CommunicationRouterSkeleton)
           Background: Pure Canvas Silk (#F7F7F5)
          ===================================================================== */}
-      <div className="w-full bg-[#F7F7F5] border-b border-black/[0.06]">
+      <div className="w-full bg-canvas border-b border-black/[0.06]">
         <div className="max-w-7xl mx-auto py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Text: Headline + Paragraph on Left */}
@@ -141,7 +141,7 @@ export default function ProductStorySection() {
                 variant="line"
                 text="Designed around the way you already communicate"
                 lines={['Designed around the way', 'you already communicate']}
-                className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-[#181F2F] tracking-tight leading-[1.12] mb-6"
+                className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight leading-[1.12] mb-6"
               />
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
@@ -167,7 +167,7 @@ export default function ProductStorySection() {
           Layout: Visual on Left (BrowserSandboxSkeleton), Text on Right
           Background: Delicate Warm Grey (#EFECE6)
          ===================================================================== */}
-      <div className="w-full bg-[#EFECE6]">
+      <div className="w-full bg-canvas-subtle">
         <div className="max-w-7xl mx-auto py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Visual: Headless Browser & DOM Crawler Wireframe Skeleton */}
@@ -182,7 +182,7 @@ export default function ProductStorySection() {
                 variant="line"
                 text="Shared computer, seamless collaboration"
                 lines={['Shared computer,', 'seamless collaboration']}
-                className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-[#181F2F] tracking-tight leading-[1.12] mb-6"
+                className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight leading-[1.12] mb-6"
               />
               <motion.p
                 initial={{ opacity: 0, y: 16 }}

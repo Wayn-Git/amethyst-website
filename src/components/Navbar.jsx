@@ -1,13 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { Play } from 'lucide-react';
 
 export default function Navbar({
   bootComplete = false,
   isTransitioning = false,
   currentSection = 'home',
   onNavigate,
-  onOpenContents,
 }) {
   const isDirectOpen =
     typeof window !== 'undefined' &&
@@ -23,7 +21,7 @@ export default function Navbar({
   );
 
   const contentRef = useRef(null);
-  const [contentHeight, setContentHeight] = useState(380);
+  const [contentHeight, setContentHeight] = useState(340);
 
   // Synchronize enter animation: Logo drops in first, then expands to full bar
   useEffect(() => {
@@ -40,10 +38,8 @@ export default function Navbar({
       return;
     }
 
-    // Step 1: Logo capsule drops in
     setEnterPhase('logo');
 
-    // Step 2: Expands horizontally into the full floating island bar
     const expandTimer = setTimeout(() => {
       setEnterPhase('expanded');
     }, 450);
@@ -51,7 +47,7 @@ export default function Navbar({
     return () => clearTimeout(expandTimer);
   }, [bootComplete, isDirectOpen, currentSection, isTransitioning]);
 
-  // Measure content height dynamically to support responsive layout and avoid layout projection bugs
+  // Measure expanded content height dynamically
   useEffect(() => {
     if (!contentRef.current) return;
     const updateHeight = () => {
@@ -81,36 +77,22 @@ export default function Navbar({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Separate top-level sections only
   const navLinks = [
     { label: 'Home', section: 'home' },
-    { label: 'Contents', action: 'contents' },
+    { label: 'Download', section: 'download' },
     { label: 'Pricing', section: 'pricing' },
     { label: 'Meet The Team', section: 'team' },
-    { label: 'Open Source', href: 'https://github.com/Wayn-Git/Amethyst' },
   ];
 
   const handleNavClick = (item, e) => {
     setIsOpen(false);
-
-    if (item.href && item.href.startsWith('http')) return;
-
     e?.preventDefault();
-
-    if (item.action === 'contents') {
-      if (currentSection !== 'home') {
-        onNavigate?.('home', () => {
-          setTimeout(() => onOpenContents?.(), 300);
-        });
-      } else {
-        onOpenContents?.();
-      }
-      return;
-    }
 
     if (item.section) {
       if (item.section !== currentSection) {
         onNavigate?.(item.section);
-      } else if (item.section === 'home' || item.section === 'pricing') {
+      } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
@@ -126,19 +108,20 @@ export default function Navbar({
         onClick={() => setIsOpen(false)}
       />
 
-      {/* Centered Morphing Navigation Bar / Card (Floating Fixed Island) */}
+      {/* Centered Morphing Navigation Bar / Card */}
       <div
         id="navbar-container"
-        className={`fixed top-6 sm:top-8 inset-x-0 z-50 flex justify-center pointer-events-none transition-all ease-out ${
+        className={`fixed top-6 sm:top-8 inset-x-0 z-50 flex justify-center pointer-events-none transition-[opacity,transform] ease-out ${
           enterPhase === 'hidden' || !bootComplete || isTransitioning
             ? 'opacity-0 pointer-events-none -translate-y-8 scale-90 duration-150'
             : 'opacity-100 pointer-events-auto translate-y-0 scale-100 duration-300'
         }`}
       >
         <motion.nav
+          aria-label="Primary navigation"
           initial={
             isDirectOpen
-              ? { width: '330px', height: 60, opacity: 1, y: 0, scale: 1 }
+              ? { width: 330, height: 60, opacity: 1, y: 0, scale: 1 }
               : { width: 60, height: 60, opacity: 0, y: -24, scale: 0.8 }
           }
           animate={{
@@ -154,22 +137,20 @@ export default function Navbar({
             scale: enterPhase === 'hidden' || !bootComplete || isTransitioning ? 0.8 : 1,
           }}
           transition={{
-            type: 'spring',
-            stiffness: 280,
-            damping: 24,
-            mass: 0.85,
+            duration: 0.55,
+            ease: [0.22, 1, 0.36, 1],
           }}
-          className="pointer-events-auto bg-[#F7F7F5] rounded-[24px] border border-black/[0.08] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] overflow-hidden"
+          className="pointer-events-auto bg-canvas rounded-card border border-black/[0.08] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] overflow-hidden"
         >
-          {/* TOP BAR ROW: Logo, Product Name, Hamburger / Close Button */}
+          {/* TOP BAR ROW: Perfect Left / Center / Right Grid Alignment */}
           <div
-            className={`w-full h-[60px] flex items-center select-none transition-all duration-300 relative ${
+            className={`w-full h-[60px] select-none relative ${
               enterPhase === 'logo'
-                ? 'justify-center px-0'
-                : 'justify-between px-5 sm:px-6'
+                ? 'flex items-center justify-center px-0'
+                : 'grid grid-cols-[44px_1fr_44px] items-center px-3 sm:px-4'
             }`}
           >
-            {/* Left / Center: Official Amethyst Logo with smooth rotation & scroll to top */}
+            {/* Left: Official Amethyst Logo */}
             <a
               href="#"
               onClick={(e) => {
@@ -181,18 +162,16 @@ export default function Navbar({
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
               }}
-              className={`flex h-[60px] w-[60px] items-center justify-center cursor-pointer group transition-all duration-300 ${
-                enterPhase === 'logo' ? 'mx-auto' : '-ml-2'
-              }`}
+              className="flex h-[44px] w-[44px] items-center justify-center cursor-pointer group justify-self-start rounded-control"
               title="Amethyst Home"
             >
               <motion.div
                 initial={isPreOpened ? { rotate: -180 } : { rotate: 0 }}
                 animate={{
                   rotate: isOpen ? -180 : 0,
-                  scale: enterPhase === 'logo' ? [0.6, 1.15, 1] : 1,
+                  scale: enterPhase === 'logo' ? [0.6, 1.1, 1] : 1,
                 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ rotate: 180, scale: 0.95 }}
                 className="flex items-center justify-center"
               >
@@ -204,64 +183,53 @@ export default function Navbar({
               </motion.div>
             </a>
 
-            {/* Center: Brand Name (Montserrat bold uppercase tracking) */}
+            {/* Center: Brand Wordmark */}
             <motion.span
               animate={{
                 opacity: enterPhase === 'expanded' ? 1 : 0,
-                scale: enterPhase === 'expanded' ? 1 : 0.8,
-                x: enterPhase === 'expanded' ? 0 : -10,
+                scale: enterPhase === 'expanded' ? 1 : 0.85,
               }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className={`font-heading font-extrabold text-[15px] sm:text-base tracking-[0.18em] uppercase text-[#181F2F] whitespace-nowrap ${
+              className={`justify-self-center font-heading font-extrabold text-base tracking-[0.18em] uppercase text-ink whitespace-nowrap ${
                 enterPhase === 'logo' ? 'hidden' : 'inline-block'
               }`}
             >
               AMETHYST
             </motion.span>
 
-            {/* Right: Morphing Hamburger into exact ✕ Close Button */}
+            {/* Right: Morphing Hamburger into Close Button */}
             <motion.div
               animate={{
                 opacity: enterPhase === 'expanded' ? 1 : 0,
-                scale: enterPhase === 'expanded' ? 1 : 0.8,
-                x: enterPhase === 'expanded' ? 0 : 10,
+                scale: enterPhase === 'expanded' ? 1 : 0.85,
               }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className={`items-center ${enterPhase === 'logo' ? 'hidden' : 'flex'}`}
+              className={`justify-self-end items-center ${enterPhase === 'logo' ? 'hidden' : 'flex'}`}
             >
               <button
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
                 aria-label={isOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={isOpen}
-                className="group relative h-[60px] w-[60px] -mr-2 cursor-pointer flex items-center justify-center select-none"
+                className="group relative h-[44px] w-[44px] cursor-pointer flex items-center justify-center select-none rounded-control hover:bg-black/5 transition-colors duration-200"
               >
-                <div className="absolute inset-0 m-2.5 flex items-center justify-center rounded-xl transition-colors duration-200 group-hover:bg-black/5" />
                 <motion.span
                   initial={isPreOpened ? { rotate: 45, y: 0 } : { rotate: 0, y: -4.5 }}
-                  animate={
-                    isOpen
-                      ? { rotate: 45, y: 0 }
-                      : { rotate: 0, y: -4.5 }
-                  }
-                  transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                  className="absolute h-[1.8px] w-[19px] rounded-full bg-[#181F2F]"
+                  animate={isOpen ? { rotate: 45, y: 0 } : { rotate: 0, y: -4.5 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute h-[1.8px] w-[19px] rounded-indicator bg-surface"
                 />
                 <motion.span
                   initial={isPreOpened ? { rotate: -45, y: 0 } : { rotate: 0, y: 4.5 }}
-                  animate={
-                    isOpen
-                      ? { rotate: -45, y: 0 }
-                      : { rotate: 0, y: 4.5 }
-                  }
-                  transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                  className="absolute h-[1.8px] w-[19px] rounded-full bg-[#181F2F]"
+                  animate={isOpen ? { rotate: -45, y: 0 } : { rotate: 0, y: 4.5 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute h-[1.8px] w-[19px] rounded-indicator bg-surface"
                 />
               </button>
             </motion.div>
           </div>
 
-          {/* EXPANDED CONTENT: Navigation List, Featured Story Card, Footer Strip */}
+          {/* EXPANDED CONTENT */}
           <motion.div
             ref={contentRef}
             initial={isPreOpened ? { opacity: 1 } : { opacity: 0 }}
@@ -269,7 +237,7 @@ export default function Navbar({
               opacity: isOpen ? 1 : 0,
             }}
             transition={{
-              duration: isOpen ? 0.22 : 0.14,
+              duration: isOpen ? 0.25 : 0.14,
               ease: 'easeOut',
             }}
             style={{
@@ -277,60 +245,49 @@ export default function Navbar({
             }}
             className="w-[min(720px,calc(100vw-32px))] px-6 sm:px-8 pt-2 pb-7"
           >
-            {/* Two-Column Layout */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
-              {/* Left Column: Navigation Links */}
+              {/* Left Column: Separate Section Links Only */}
               <div className="md:col-span-5 flex flex-col space-y-4 py-1">
                 {navLinks.map((item) => {
-                  const isActive = item.section ? currentSection === item.section : false;
+                  const isActive = currentSection === item.section;
                   return (
                     <a
                       key={item.label}
-                      href={item.href || '#'}
+                      href={`#${item.section}`}
                       onClick={(e) => handleNavClick(item, e)}
-                      className={`font-heading font-medium text-lg sm:text-[19px] tracking-tight hover:text-[#873FFF] hover:translate-x-1 transition-all duration-150 inline-flex items-center gap-2.5 cursor-pointer ${
-                        isActive
-                          ? 'text-[#873FFF] font-semibold'
-                          : 'text-[#181F2F]'
+                      className={`font-heading font-medium text-lg tracking-tight hover:text-brand hover:translate-x-1 transition-[color,transform] duration-150 inline-flex items-center gap-2.5 cursor-pointer rounded-tag ${
+                        isActive ? 'text-brand font-semibold' : 'text-ink'
                       }`}
                     >
                       {item.label}
-                      {isActive && (
-                        <span className="w-2 h-2 rounded-[2px] bg-[#873FFF] shrink-0" />
-                      )}
                     </a>
                   );
                 })}
               </div>
 
               {/* Right Column: Architectural Grey Desktop App Skeleton */}
-              <div className="md:col-span-7">
-                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-xs bg-white border border-black/[0.08] flex flex-col justify-between p-4 select-none">
-                  {/* Subtle Shimmer */}
+              <div className="md:col-span-7" aria-hidden="true">
+                <div className="relative w-full aspect-[16/10] rounded-card overflow-hidden shadow-xs bg-white border border-black/[0.08] flex flex-col justify-between p-4 select-none">
                   <div className="absolute inset-0 pointer-events-none shimmer-effect opacity-35 z-10" />
 
-                  {/* Window Title Bar Skeleton */}
                   <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
                     <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
+                      <span className="w-2.5 h-2.5 rounded-indicator bg-neutral-300" />
+                      <span className="w-2.5 h-2.5 rounded-indicator bg-neutral-300" />
+                      <span className="w-2.5 h-2.5 rounded-indicator bg-neutral-300" />
                     </div>
-                    <div className="h-4 w-28 sm:w-36 rounded-md bg-neutral-200 border border-black/[0.03]" />
+                    <div className="h-4 w-28 sm:w-36 rounded-tag bg-neutral-200 border border-black/[0.03]" />
                     <div className="h-4 w-10 rounded bg-neutral-200" />
                   </div>
 
-                  {/* Body Wireframe Grid */}
                   <div className="grid grid-cols-12 gap-3 py-2 flex-1 items-center">
-                    {/* Left Rail */}
                     <div className="col-span-4 space-y-2">
                       <div className="h-2.5 w-full rounded bg-neutral-300/80" />
                       <div className="h-2 w-4/5 rounded bg-neutral-200" />
                       <div className="h-2 w-3/4 rounded bg-neutral-200" />
                     </div>
 
-                    {/* Right Main Viewport */}
-                    <div className="col-span-8 p-3 rounded-xl bg-neutral-50 border border-black/[0.04] space-y-2">
+                    <div className="col-span-8 p-3 rounded-control bg-neutral-50 border border-black/[0.04] space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="h-3 w-24 rounded bg-neutral-300" />
                         <div className="h-5 w-12 rounded bg-neutral-200" />
@@ -340,7 +297,6 @@ export default function Navbar({
                     </div>
                   </div>
 
-                  {/* Footer Status Wireframe */}
                   <div className="flex items-center justify-between pt-2 border-t border-black/[0.04]">
                     <div className="h-2 w-20 rounded bg-neutral-200" />
                     <div className="h-2 w-12 rounded bg-neutral-300" />
@@ -349,21 +305,20 @@ export default function Navbar({
               </div>
             </div>
 
-            {/* Bottom Metadata Strip matching reference */}
-            <div className="mt-7 pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 font-heading text-[11px] font-medium tracking-[0.12em] text-[#181F2F]/65">
-              <span>
+            {/* Bottom Metadata Strip: Perfect Left / Center / Right 3-Column Alignment */}
+            <div className="mt-7 pt-4 border-t border-black/[0.06] grid grid-cols-1 sm:grid-cols-3 items-center gap-2 sm:gap-3 font-heading text-micro font-medium tracking-[0.12em] text-ink/65">
+              <span className="text-left">
                 THE PERSONAL AI OPERATING SYSTEM
               </span>
-              <span className="hidden sm:inline-block">
+              <span className="hidden sm:block text-center">
                 LAUNCHING 2026
               </span>
               <a
                 href="#beta"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2 hover:text-[#873FFF] transition-colors cursor-pointer group"
+                className="sm:justify-self-end sm:text-right uppercase text-ink hover:text-brand transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span className="uppercase text-[#181F2F] group-hover:text-[#873FFF] transition-colors">BETA APPLICATION</span>
-                <span className="w-2 h-2 rounded-[3px] bg-[#873FFF] shadow-[0_0_8px_rgba(135,63,255,0.45)] inline-block shrink-0 group-hover:scale-110 transition-transform" />
+                BETA APPLICATION
               </a>
             </div>
           </motion.div>

@@ -391,7 +391,7 @@ export default function ConnectsToAppsSection() {
   return (
     <section
       id="integrations"
-      className="relative w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#F7F7F5] border-t border-black/[0.06] overflow-hidden"
+      className="relative w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-canvas border-t border-black/[0.06] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -406,7 +406,7 @@ export default function ConnectsToAppsSection() {
               variant="line"
               text="Connects to your tools, strictly on your terms."
               lines={['Connects to your tools,', 'strictly on your terms.']}
-              className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-[#181F2F] tracking-tight leading-[1.12] mb-6"
+              className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight leading-[1.12] mb-6"
             />
 
             <motion.p
@@ -421,7 +421,7 @@ export default function ConnectsToAppsSection() {
             </motion.p>
 
             {/* Smoothly Animated Active App Details Card */}
-            <div className="rounded-2xl p-6 bg-white border border-black/[0.08] shadow-[0_12px_36px_rgba(18,22,33,0.05)] min-h-[148px] flex flex-col justify-center relative overflow-hidden">
+            <div className="rounded-card p-6 bg-white border border-black/[0.08] shadow-[0_12px_36px_rgba(18,22,33,0.05)] min-h-[148px] flex flex-col justify-center relative overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={selectedApp.id}
@@ -433,14 +433,14 @@ export default function ConnectsToAppsSection() {
                 >
                   <div className="flex items-center gap-3.5">
                     <div
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center shadow-xs shrink-0 ${
+                      className={`w-11 h-11 rounded-control flex items-center justify-center shadow-xs shrink-0 ${
                         selectedApp.bg || 'bg-black'
                       }`}
                     >
                       <AppGlyph type={selectedApp.type} />
                     </div>
                     <div>
-                      <h4 className="font-heading font-semibold text-base text-[#181F2F]">
+                      <h4 className="font-heading font-semibold text-base text-ink">
                         {appDetails.name}
                       </h4>
                       <p className="font-body text-xs text-neutral-500">
@@ -492,7 +492,7 @@ export default function ConnectsToAppsSection() {
                         whileHover={{ scale: 1.08, y: -2 }}
                         whileTap={{ scale: 0.94 }}
                         transition={snappySpring}
-                        className={`relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-[18px] sm:rounded-[20px] flex items-center justify-center cursor-pointer shadow-[0_4px_14px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.04)] border border-black/[0.04] transition-shadow duration-200 ${app.bg}`}
+                        className={`relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-card sm:rounded-card flex items-center justify-center cursor-pointer shadow-[0_4px_14px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.04)] border border-black/[0.04] transition-shadow duration-200 ${app.bg}`}
                         aria-label={`Select ${app.name}`}
                         title={app.name}
                       >
@@ -502,7 +502,7 @@ export default function ConnectsToAppsSection() {
                         {isSelected && (
                           <motion.div
                             layoutId="activeAppRing"
-                            className="absolute -inset-1.5 rounded-[22px] sm:rounded-[24px] border-2 border-[#873FFF] shadow-[0_0_16px_rgba(135,63,255,0.28)] pointer-events-none"
+                            className="absolute -inset-1.5 rounded-card sm:rounded-card border-2 border-brand shadow-[0_0_16px_rgba(135,63,255,0.28)] pointer-events-none"
                             transition={{ type: 'spring', stiffness: 500, damping: 32 }}
                           />
                         )}

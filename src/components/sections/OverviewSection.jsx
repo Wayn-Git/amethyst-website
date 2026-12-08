@@ -172,7 +172,7 @@ export default function OverviewSection() {
     <section
       id="overview"
       ref={sectionRef}
-      className="relative w-full bg-white text-[#181F2F] selection:bg-[#873FFF] selection:text-white border-t border-neutral-100"
+      className="relative w-full bg-white text-ink selection:bg-brand selection:text-white border-t border-neutral-100"
     >
       {/* Scroll track container: 260vh on desktop for fluid scroll progression */}
       <div className="relative w-full lg:h-[260vh]">
@@ -192,28 +192,28 @@ export default function OverviewSection() {
                     alt="Amethyst"
                     className="w-6 h-6 xl:w-7 xl:h-7 object-contain group-hover:rotate-12 transition-transform duration-300"
                   />
-                  <span className="font-heading font-bold text-lg xl:text-xl text-[#181F2F] tracking-tight lowercase">
+                  <span className="font-heading font-bold text-lg xl:text-xl text-ink tracking-tight lowercase">
                     amethyst
                   </span>
                 </div>
 
                 {/* Chapter Counter Badge: e.g. 02 — 04 */}
                 <div className="font-mono text-sm xl:text-base tracking-widest uppercase mt-6 xl:mt-8 mb-2 xl:mb-3 flex items-center gap-2 font-bold">
-                  <span className="text-[#7C3AED] transition-colors duration-300">
+                  <span className="text-brand transition-colors duration-300">
                     0{activeChapter + 1}
                   </span>
                   <span className="text-neutral-400 font-semibold">— 04</span>
                 </div>
 
                 {/* Large Stacked Display Headline Matching Screenshot */}
-                <h2 className="font-heading font-normal text-4xl sm:text-5xl lg:text-[3.6rem] xl:text-[4.4rem] 2xl:text-[5.2rem] leading-[1.0] tracking-[-0.035em] uppercase">
+                <h2 className="font-heading font-normal text-4xl sm:text-5xl lg:text-display-md xl:text-display-lg 2xl:text-display-hero leading-[1.0] tracking-[-0.035em] uppercase">
                   <span className="block text-neutral-400 font-medium">
                     ONE RUNTIME.
                   </span>
-                  <span className="block text-[#111827] font-extrabold">
+                  <span className="block text-ink font-bold">
                     MANY
                   </span>
-                  <span className="block text-[#7C3AED] font-extrabold">
+                  <span className="block text-brand font-bold">
                     CAPABILITIES.
                   </span>
                 </h2>
@@ -239,7 +239,7 @@ export default function OverviewSection() {
                   <motion.span
                     animate={{ y: [0, 5, 0] }}
                     transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-                    className="text-[#7C3AED] text-lg leading-none font-bold inline-block"
+                    className="text-brand text-lg leading-none font-bold inline-block"
                   >
                     ↓
                   </motion.span>
@@ -259,17 +259,17 @@ export default function OverviewSection() {
                   id="chapter-01"
                   onClick={() => handleChapterClick(0)}
                   onMouseEnter={() => handleRowHover(0)}
-                  className={`group w-full grid grid-cols-12 gap-3 lg:gap-4 xl:gap-6 items-center py-2.5 xl:py-3.5 px-3 xl:px-4 rounded-2xl transition-all duration-300 cursor-pointer ${
+                  className={`group w-full grid grid-cols-12 gap-3 lg:gap-4 xl:gap-6 items-center py-2.5 xl:py-3.5 px-3 xl:px-4 rounded-card transition-all duration-300 cursor-pointer ${
                     activeChapter === 0 ? 'opacity-100' : 'opacity-35 hover:opacity-85'
                   }`}
                 >
                   {/* Number */}
                   <div className="col-span-2">
                     <span
-                      className={`font-heading text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem] 2xl:text-[8rem] tracking-tight transition-all duration-300 block leading-none ${
+                      className={`font-heading text-6xl sm:text-7xl lg:text-display-xl xl:text-display-xl 2xl:text-display-xl tracking-tight transition-all duration-300 block leading-none ${
                         activeChapter === 0
-                          ? 'text-[#7C3AED] font-normal scale-105'
-                          : 'text-neutral-300 font-extralight group-hover:text-neutral-400'
+                          ? 'text-brand font-normal scale-105'
+                          : 'text-neutral-300 font-normal group-hover:text-neutral-400'
                       }`}
                     >
                       01
@@ -280,24 +280,24 @@ export default function OverviewSection() {
                   <div className="col-span-5 pr-2">
                     <span
                       className={`font-mono text-xs xl:text-sm uppercase tracking-wider font-bold block mb-1 transition-colors duration-200 ${
-                        activeChapter === 0 ? 'text-[#7C3AED]' : 'text-neutral-400'
+                        activeChapter === 0 ? 'text-brand' : 'text-neutral-400'
                       }`}
                     >
                       LOCAL INTELLIGENCE
                     </span>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-[#181F2F] tracking-tight leading-snug">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-display-sm 2xl:text-display-sm text-ink tracking-tight leading-snug">
                       Your data, your machine.
                     </h3>
-                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-[17px] leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
+                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-lg leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
                       Keep your files, notes and context private. Amethyst runs locally, giving you full control of your data and compute.
                     </p>
                     <a
                       href="#how-it-works"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-[#181F2F] group-hover:text-[#7C3AED] transition-colors mt-2.5"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-ink group-hover:text-brand transition-colors mt-2.5"
                     >
                       <span>Learn more</span>
-                      <ArrowRight className="w-4 h-4 text-[#7C3AED] group-hover:translate-x-1 transition-transform duration-200" />
+                      <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform duration-200" />
                     </a>
                   </div>
 
@@ -305,19 +305,19 @@ export default function OverviewSection() {
                   <div className="col-span-5 relative flex items-center justify-center py-1">
                     <div className="w-full max-w-[320px] xl:max-w-[380px] 2xl:max-w-[420px] relative animate-soft-float">
                       {/* Background Offset Window Shadow Effect */}
-                      <div className="absolute -top-2 -left-2 inset-0 rounded-2xl bg-neutral-100/80 border border-neutral-200/60 pointer-events-none" />
+                      <div className="absolute -top-2 -left-2 inset-0 rounded-card bg-neutral-100/80 border border-neutral-200/60 pointer-events-none" />
 
                       {/* Main Window */}
-                      <div className="relative rounded-2xl bg-white border border-neutral-200/90 shadow-[0_16px_36px_-6px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.02)] p-4 xl:p-5 text-sm font-body">
+                      <div className="relative rounded-card bg-white border border-neutral-200/90 shadow-[0_16px_36px_-6px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.02)] p-4 xl:p-5 text-sm font-body">
                         {/* Top Window Bar */}
                         <div className="flex items-center justify-between pb-2.5 xl:pb-3 mb-2.5 xl:mb-3 border-b border-neutral-100">
                           <span className="font-mono text-xs xl:text-sm text-neutral-400 font-bold">
                             &lt;/&gt;
                           </span>
-                          <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-100 text-xs font-mono text-emerald-600 font-semibold">
+                          <div className="flex items-center gap-2 px-2.5 py-1 rounded-tag bg-emerald-50 border border-emerald-100 text-xs font-mono text-emerald-600 font-semibold">
                             <span className="relative flex h-2 w-2">
-                              <span className="animate-ping absolute inline-flex h-full w-full rounded-[2px] bg-emerald-400 opacity-75" />
-                              <span className="relative inline-flex rounded-[2px] h-2 w-2 bg-emerald-500" />
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-indicator bg-emerald-400 opacity-75" />
+                              <span className="relative inline-flex rounded-indicator h-2 w-2 bg-emerald-500" />
                             </span>
                             <span>Local</span>
                           </div>
@@ -354,17 +354,17 @@ export default function OverviewSection() {
                   id="chapter-02"
                   onClick={() => handleChapterClick(1)}
                   onMouseEnter={() => handleRowHover(1)}
-                  className={`group w-full grid grid-cols-12 gap-3 lg:gap-4 xl:gap-6 items-center py-2.5 xl:py-3.5 px-3 xl:px-4 rounded-2xl transition-all duration-300 cursor-pointer ${
+                  className={`group w-full grid grid-cols-12 gap-3 lg:gap-4 xl:gap-6 items-center py-2.5 xl:py-3.5 px-3 xl:px-4 rounded-card transition-all duration-300 cursor-pointer ${
                     activeChapter === 1 ? 'opacity-100' : 'opacity-35 hover:opacity-85'
                   }`}
                 >
                   {/* Number */}
                   <div className="col-span-2">
                     <span
-                      className={`font-heading text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem] 2xl:text-[8rem] tracking-tight transition-all duration-300 block leading-none ${
+                      className={`font-heading text-6xl sm:text-7xl lg:text-display-xl xl:text-display-xl 2xl:text-display-xl tracking-tight transition-all duration-300 block leading-none ${
                         activeChapter === 1
-                          ? 'text-[#7C3AED] font-normal scale-105'
-                          : 'text-neutral-300 font-extralight group-hover:text-neutral-400'
+                          ? 'text-brand font-normal scale-105'
+                          : 'text-neutral-300 font-normal group-hover:text-neutral-400'
                       }`}
                     >
                       02
@@ -375,24 +375,24 @@ export default function OverviewSection() {
                   <div className="col-span-5 pr-2">
                     <span
                       className={`font-mono text-xs xl:text-sm uppercase tracking-wider font-bold block mb-1 transition-colors duration-200 ${
-                        activeChapter === 1 ? 'text-[#7C3AED]' : 'text-neutral-400'
+                        activeChapter === 1 ? 'text-brand' : 'text-neutral-400'
                       }`}
                     >
                       CONNECTED TOOLS
                     </span>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-[#181F2F] tracking-tight leading-snug">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-display-sm 2xl:text-display-sm text-ink tracking-tight leading-snug">
                       One runtime. Many capabilities.
                     </h3>
-                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-[17px] leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
+                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-lg leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
                       Models, tools, apps and your personal workflow — all working together in one place.
                     </p>
                     <a
                       href="#how-it-works"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-[#181F2F] group-hover:text-[#7C3AED] transition-colors mt-2.5"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-ink group-hover:text-brand transition-colors mt-2.5"
                     >
                       <span>Learn more</span>
-                      <ArrowRight className="w-4 h-4 text-[#7C3AED] group-hover:translate-x-1 transition-transform duration-200" />
+                      <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform duration-200" />
                     </a>
                   </div>
 
@@ -415,7 +415,7 @@ export default function OverviewSection() {
                       </svg>
 
                       {/* Center Amethyst Core Card with Breathing Glowing Halo */}
-                      <div className="relative z-10 w-14 h-14 xl:w-16 xl:h-16 2xl:w-18 2xl:h-18 rounded-2xl bg-white border border-purple-100 flex items-center justify-center p-3 animate-pulse-glow cursor-pointer">
+                      <div className="relative z-10 w-14 h-14 xl:w-16 xl:h-16 2xl:w-18 2xl:h-18 rounded-card bg-white border border-purple-100 flex items-center justify-center p-3 animate-pulse-glow cursor-pointer">
                         <img
                           src="/logo.svg"
                           alt="Amethyst Core"
@@ -425,7 +425,7 @@ export default function OverviewSection() {
 
                       {/* Radial App 1: Top (GitHub) */}
                       <div
-                        className="absolute top-1 left-1/2 -translate-x-1/2 w-9 h-9 xl:w-11 xl:h-11 rounded-xl bg-white shadow-md border border-neutral-100 flex items-center justify-center text-neutral-800 hover:scale-125 transition-transform duration-200"
+                        className="absolute top-1 left-1/2 -translate-x-1/2 w-9 h-9 xl:w-11 xl:h-11 rounded-control bg-white shadow-md border border-neutral-100 flex items-center justify-center text-neutral-800 hover:scale-125 transition-transform duration-200"
                         style={{ animation: 'softFloat 4s ease-in-out infinite', animationDelay: '0s' }}
                       >
                         <GitHubIcon className="w-4 h-4 xl:w-5 xl:h-5" />
@@ -433,7 +433,7 @@ export default function OverviewSection() {
 
                       {/* Radial App 2: Top Right (Google Drive) */}
                       <div
-                        className="absolute top-3 right-6 w-9 h-9 xl:w-11 xl:h-11 rounded-xl bg-white shadow-md border border-neutral-100 flex items-center justify-center hover:scale-125 transition-transform duration-200"
+                        className="absolute top-3 right-6 w-9 h-9 xl:w-11 xl:h-11 rounded-control bg-white shadow-md border border-neutral-100 flex items-center justify-center hover:scale-125 transition-transform duration-200"
                         style={{ animation: 'softFloat 4s ease-in-out infinite', animationDelay: '0.4s' }}
                       >
                         <GoogleDriveIcon className="w-4 h-4 xl:w-5 xl:h-5" />
@@ -441,27 +441,27 @@ export default function OverviewSection() {
 
                       {/* Radial App 3: Right (Excel / Sheets) */}
                       <div
-                        className="absolute top-1/2 right-0 -translate-y-1/2 w-9 h-9 xl:w-11 xl:h-11 rounded-xl bg-white shadow-md border border-neutral-100 flex items-center justify-center text-emerald-600 font-bold text-xs hover:scale-125 transition-transform duration-200"
+                        className="absolute top-1/2 right-0 -translate-y-1/2 w-9 h-9 xl:w-11 xl:h-11 rounded-control bg-white shadow-md border border-neutral-100 flex items-center justify-center text-emerald-600 font-bold text-xs hover:scale-125 transition-transform duration-200"
                         style={{ animation: 'softFloat 4s ease-in-out infinite', animationDelay: '0.8s' }}
                       >
-                        <span className="p-1 rounded bg-emerald-50 border border-emerald-200 text-[10px] xl:text-xs font-mono leading-none">
+                        <span className="p-1 rounded bg-emerald-50 border border-emerald-200 text-micro xl:text-xs font-mono leading-none">
                           X
                         </span>
                       </div>
 
                       {/* Radial App 4: Bottom Right (Calendar) */}
                       <div
-                        className="absolute bottom-3 right-7 w-9 h-9 xl:w-11 xl:h-11 rounded-xl bg-white shadow-md border border-neutral-100 flex items-center justify-center text-sky-600 font-bold text-xs hover:scale-125 transition-transform duration-200"
+                        className="absolute bottom-3 right-7 w-9 h-9 xl:w-11 xl:h-11 rounded-control bg-white shadow-md border border-neutral-100 flex items-center justify-center text-sky-600 font-bold text-xs hover:scale-125 transition-transform duration-200"
                         style={{ animation: 'softFloat 4s ease-in-out infinite', animationDelay: '1.2s' }}
                       >
-                        <span className="p-1 rounded bg-sky-50 border border-sky-200 text-[10px] xl:text-xs font-mono leading-none">
+                        <span className="p-1 rounded bg-sky-50 border border-sky-200 text-micro xl:text-xs font-mono leading-none">
                           31
                         </span>
                       </div>
 
                       {/* Radial App 5: Bottom (Gmail) */}
                       <div
-                        className="absolute bottom-1 left-1/2 -translate-x-1/2 w-9 h-9 xl:w-11 xl:h-11 rounded-xl bg-white shadow-md border border-neutral-100 flex items-center justify-center hover:scale-125 transition-transform duration-200"
+                        className="absolute bottom-1 left-1/2 -translate-x-1/2 w-9 h-9 xl:w-11 xl:h-11 rounded-control bg-white shadow-md border border-neutral-100 flex items-center justify-center hover:scale-125 transition-transform duration-200"
                         style={{ animation: 'softFloat 4s ease-in-out infinite', animationDelay: '1.6s' }}
                       >
                         <GmailIcon className="w-4 h-4 xl:w-5 xl:h-5" />
@@ -469,7 +469,7 @@ export default function OverviewSection() {
 
                       {/* Radial App 6: Left (Notion) */}
                       <div
-                        className="absolute bottom-3 left-7 w-9 h-9 xl:w-11 xl:h-11 rounded-xl bg-white shadow-md border border-neutral-100 flex items-center justify-center text-neutral-900 hover:scale-125 transition-transform duration-200"
+                        className="absolute bottom-3 left-7 w-9 h-9 xl:w-11 xl:h-11 rounded-control bg-white shadow-md border border-neutral-100 flex items-center justify-center text-neutral-900 hover:scale-125 transition-transform duration-200"
                         style={{ animation: 'softFloat 4s ease-in-out infinite', animationDelay: '2.0s' }}
                       >
                         <NotionIcon className="w-4 h-4 xl:w-5 xl:h-5" />
@@ -477,7 +477,7 @@ export default function OverviewSection() {
 
                       {/* Radial App 7: Top Left (ChatGPT) */}
                       <div
-                        className="absolute top-3 left-6 w-9 h-9 xl:w-11 xl:h-11 rounded-xl bg-white shadow-md border border-neutral-100 flex items-center justify-center text-emerald-700 hover:scale-125 transition-transform duration-200"
+                        className="absolute top-3 left-6 w-9 h-9 xl:w-11 xl:h-11 rounded-control bg-white shadow-md border border-neutral-100 flex items-center justify-center text-emerald-700 hover:scale-125 transition-transform duration-200"
                         style={{ animation: 'softFloat 4s ease-in-out infinite', animationDelay: '2.4s' }}
                       >
                         <OpenAIIcon className="w-4 h-4 xl:w-5 xl:h-5" />
@@ -493,17 +493,17 @@ export default function OverviewSection() {
                   id="chapter-03"
                   onClick={() => handleChapterClick(2)}
                   onMouseEnter={() => handleRowHover(2)}
-                  className={`group w-full grid grid-cols-12 gap-3 lg:gap-4 xl:gap-6 items-center py-2.5 xl:py-3.5 px-3 xl:px-4 rounded-2xl transition-all duration-300 cursor-pointer ${
+                  className={`group w-full grid grid-cols-12 gap-3 lg:gap-4 xl:gap-6 items-center py-2.5 xl:py-3.5 px-3 xl:px-4 rounded-card transition-all duration-300 cursor-pointer ${
                     activeChapter === 2 ? 'opacity-100' : 'opacity-35 hover:opacity-85'
                   }`}
                 >
                   {/* Number */}
                   <div className="col-span-2">
                     <span
-                      className={`font-heading text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem] 2xl:text-[8rem] tracking-tight transition-all duration-300 block leading-none ${
+                      className={`font-heading text-6xl sm:text-7xl lg:text-display-xl xl:text-display-xl 2xl:text-display-xl tracking-tight transition-all duration-300 block leading-none ${
                         activeChapter === 2
-                          ? 'text-[#7C3AED] font-normal scale-105'
-                          : 'text-neutral-300 font-extralight group-hover:text-neutral-400'
+                          ? 'text-brand font-normal scale-105'
+                          : 'text-neutral-300 font-normal group-hover:text-neutral-400'
                       }`}
                     >
                       03
@@ -514,24 +514,24 @@ export default function OverviewSection() {
                   <div className="col-span-5 pr-2">
                     <span
                       className={`font-mono text-xs xl:text-sm uppercase tracking-wider font-bold block mb-1 transition-colors duration-200 ${
-                        activeChapter === 2 ? 'text-[#7C3AED]' : 'text-neutral-400'
+                        activeChapter === 2 ? 'text-brand' : 'text-neutral-400'
                       }`}
                     >
                       AUTONOMOUS WORKFLOWS
                     </span>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-[#181F2F] tracking-tight leading-snug">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-display-sm 2xl:text-display-sm text-ink tracking-tight leading-snug">
                       Intelligence that acts.
                     </h3>
-                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-[17px] leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
+                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-lg leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
                       Give Amethyst a goal, and it handles the rest — searches, plans, executes and keeps you updated.
                     </p>
                     <a
                       href="#how-it-works"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-[#181F2F] group-hover:text-[#7C3AED] transition-colors mt-2.5"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-ink group-hover:text-brand transition-colors mt-2.5"
                     >
                       <span>Learn more</span>
-                      <ArrowRight className="w-4 h-4 text-[#7C3AED] group-hover:translate-x-1 transition-transform duration-200" />
+                      <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform duration-200" />
                     </a>
                   </div>
 
@@ -542,16 +542,16 @@ export default function OverviewSection() {
                       <motion.div
                         animate={{ rotate: [0, 10, -10, 0], scale: [1, 1.08, 1] }}
                         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                        className="absolute -top-4 -left-4 w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-purple-100/90 border border-purple-200 flex items-center justify-center text-[#7C3AED] shadow-sm z-10"
+                        className="absolute -top-4 -left-4 w-9 h-9 xl:w-10 xl:h-10 rounded-control bg-purple-100/90 border border-purple-200 flex items-center justify-center text-brand shadow-sm z-10"
                       >
                         <Sparkles className="w-4 h-4 xl:w-5 xl:h-5 fill-current" />
                       </motion.div>
 
                       {/* Step Card */}
-                      <div className="rounded-2xl bg-white border border-neutral-100 shadow-[0_16px_36px_-6px_rgba(0,0,0,0.08),0_3px_10px_rgba(0,0,0,0.02)] p-3.5 xl:p-4 space-y-2 text-xs xl:text-sm">
+                      <div className="rounded-card bg-white border border-neutral-100 shadow-[0_16px_36px_-6px_rgba(0,0,0,0.08),0_3px_10px_rgba(0,0,0,0.02)] p-3.5 xl:p-4 space-y-2 text-xs xl:text-sm">
                         {['Search the web', 'Read & analyse', 'Create summary', 'Update task'].map((step, sIdx) => (
                           <div key={step} className="flex items-center gap-2.5 text-neutral-700">
-                            <div className="w-4 h-4 xl:w-5 xl:h-5 rounded-full bg-purple-100 text-[#7C3AED] flex items-center justify-center shrink-0">
+                            <div className="w-4 h-4 xl:w-5 xl:h-5 rounded-indicator bg-purple-100 text-brand flex items-center justify-center shrink-0">
                               <Check className="w-2.5 h-2.5 xl:w-3 xl:h-3 stroke-[3]" />
                             </div>
                             <span className="font-medium text-xs xl:text-sm">{step}</span>
@@ -569,14 +569,14 @@ export default function OverviewSection() {
                       </motion.div>
 
                       {/* Output Document Card */}
-                      <div className="w-20 xl:w-24 2xl:w-28 h-24 xl:h-28 2xl:h-32 rounded-xl bg-white border border-neutral-100 shadow-md p-3 flex flex-col justify-between group-hover:scale-105 transition-transform duration-300">
+                      <div className="w-20 xl:w-24 2xl:w-28 h-24 xl:h-28 2xl:h-32 rounded-control bg-white border border-neutral-100 shadow-md p-3 flex flex-col justify-between group-hover:scale-105 transition-transform duration-300">
                         <div className="space-y-2">
-                          <div className="w-9 xl:w-11 h-2 rounded-full bg-purple-400" />
-                          <div className="w-14 xl:w-18 h-1.5 rounded-full bg-neutral-200" />
-                          <div className="w-12 xl:w-15 h-1.5 rounded-full bg-neutral-200" />
-                          <div className="w-15 xl:w-19 h-1.5 rounded-full bg-neutral-200" />
+                          <div className="w-9 xl:w-11 h-2 rounded-indicator bg-purple-400" />
+                          <div className="w-14 xl:w-18 h-1.5 rounded-indicator bg-neutral-200" />
+                          <div className="w-12 xl:w-15 h-1.5 rounded-indicator bg-neutral-200" />
+                          <div className="w-15 xl:w-19 h-1.5 rounded-indicator bg-neutral-200" />
                         </div>
-                        <div className="w-10 xl:w-12 h-2 rounded-full bg-purple-200" />
+                        <div className="w-10 xl:w-12 h-2 rounded-indicator bg-purple-200" />
                       </div>
                     </div>
                   </div>
@@ -589,17 +589,17 @@ export default function OverviewSection() {
                   id="chapter-04"
                   onClick={() => handleChapterClick(3)}
                   onMouseEnter={() => handleRowHover(3)}
-                  className={`group w-full grid grid-cols-12 gap-3 lg:gap-4 xl:gap-6 items-center py-2.5 xl:py-3.5 px-3 xl:px-4 rounded-2xl transition-all duration-300 cursor-pointer ${
+                  className={`group w-full grid grid-cols-12 gap-3 lg:gap-4 xl:gap-6 items-center py-2.5 xl:py-3.5 px-3 xl:px-4 rounded-card transition-all duration-300 cursor-pointer ${
                     activeChapter === 3 ? 'opacity-100' : 'opacity-35 hover:opacity-85'
                   }`}
                 >
                   {/* Number */}
                   <div className="col-span-2">
                     <span
-                      className={`font-heading text-6xl sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem] 2xl:text-[8rem] tracking-tight transition-all duration-300 block leading-none ${
+                      className={`font-heading text-6xl sm:text-7xl lg:text-display-xl xl:text-display-xl 2xl:text-display-xl tracking-tight transition-all duration-300 block leading-none ${
                         activeChapter === 3
-                          ? 'text-[#7C3AED] font-normal scale-105'
-                          : 'text-neutral-300 font-extralight group-hover:text-neutral-400'
+                          ? 'text-brand font-normal scale-105'
+                          : 'text-neutral-300 font-normal group-hover:text-neutral-400'
                       }`}
                     >
                       04
@@ -610,24 +610,24 @@ export default function OverviewSection() {
                   <div className="col-span-5 pr-2">
                     <span
                       className={`font-mono text-xs xl:text-sm uppercase tracking-wider font-bold block mb-1 transition-colors duration-200 ${
-                        activeChapter === 3 ? 'text-[#7C3AED]' : 'text-neutral-400'
+                        activeChapter === 3 ? 'text-brand' : 'text-neutral-400'
                       }`}
                     >
                       YOUR ENVIRONMENT
                     </span>
-                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-[1.85rem] 2xl:text-[2.2rem] text-[#181F2F] tracking-tight leading-snug">
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl xl:text-display-sm 2xl:text-display-sm text-ink tracking-tight leading-snug">
                       Your workflow. Connected.
                     </h3>
-                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-[17px] leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
+                    <p className="font-body text-neutral-500 text-xs sm:text-sm xl:text-base 2xl:text-lg leading-relaxed mt-2 max-w-sm xl:max-w-md 2xl:max-w-lg">
                       Sync your calendar, email, tasks and devices. Everything you need, right where you work.
                     </p>
                     <a
                       href="#how-it-works"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-[#181F2F] group-hover:text-[#7C3AED] transition-colors mt-2.5"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm xl:text-base font-semibold text-ink group-hover:text-brand transition-colors mt-2.5"
                     >
                       <span>Learn more</span>
-                      <ArrowRight className="w-4 h-4 text-[#7C3AED] group-hover:translate-x-1 transition-transform duration-200" />
+                      <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform duration-200" />
                     </a>
                   </div>
 
@@ -635,12 +635,12 @@ export default function OverviewSection() {
                   <div className="col-span-5 relative flex items-center justify-center py-1">
                     <div className="flex items-center gap-3 xl:gap-4 relative animate-soft-float">
                       {/* Smartphone Mockup */}
-                      <div className="w-12 xl:w-14 2xl:w-16 h-24 xl:h-28 2xl:h-32 rounded-2xl bg-white border-2 border-neutral-200 shadow-md p-1.5 flex flex-col justify-between hover:scale-105 transition-transform duration-200">
-                        <div className="w-3.5 h-0.5 rounded-full bg-neutral-300 mx-auto" />
-                        <div className="w-4 h-4 rounded-full bg-purple-50 mx-auto flex items-center justify-center">
-                          <span className="w-2 h-2 rounded-full bg-[#7C3AED] animate-pulse" />
+                      <div className="w-12 xl:w-14 2xl:w-16 h-24 xl:h-28 2xl:h-32 rounded-card bg-white border-2 border-neutral-200 shadow-md p-1.5 flex flex-col justify-between hover:scale-105 transition-transform duration-200">
+                        <div className="w-3.5 h-0.5 rounded-indicator bg-neutral-300 mx-auto" />
+                        <div className="w-4 h-4 rounded-indicator bg-purple-50 mx-auto flex items-center justify-center">
+                          <span className="w-2 h-2 rounded-indicator bg-brand animate-pulse" />
                         </div>
-                        <div className="w-4 h-0.5 rounded-full bg-neutral-200 mx-auto" />
+                        <div className="w-4 h-0.5 rounded-indicator bg-neutral-200 mx-auto" />
                       </div>
 
                       {/* Laptop Mockup */}
@@ -690,7 +690,7 @@ export default function OverviewSection() {
                       <span
                         className={`transition-colors duration-200 font-mono text-xs xl:text-sm ${
                           isActive
-                            ? 'text-[#7C3AED] font-bold scale-110'
+                            ? 'text-brand font-bold scale-110'
                             : 'group-hover:text-neutral-700'
                         }`}
                       >
@@ -702,11 +702,11 @@ export default function OverviewSection() {
                         {isActive ? (
                           <motion.div
                             layoutId="overview-rail-indicator"
-                            className="w-[2.5px] h-6 bg-[#7C3AED] rounded-[2px] shadow-[0_0_8px_rgba(124,58,237,0.4)]"
+                            className="w-[2.5px] h-6 bg-brand rounded-indicator shadow-[0_0_8px_rgba(124,58,237,0.4)]"
                             transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                           />
                         ) : (
-                          <div className="w-[1.5px] h-2 bg-neutral-200 rounded-[2px] group-hover:bg-neutral-300 transition-colors" />
+                          <div className="w-[1.5px] h-2 bg-neutral-200 rounded-indicator group-hover:bg-neutral-300 transition-colors" />
                         )}
                       </div>
                     </button>

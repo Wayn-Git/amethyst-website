@@ -6,18 +6,71 @@
   --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Newsreader', 'Times New Roman', Georgia, serif;
+  /* Typography Size Scale */
+  --text-micro: 11px;
+  --text-micro--line-height: 1;
+  --text-body: 16px;
+  --text-body--line-height: 1.6;
 
-  /* Core Brand & Surface Tokens */
+  /* Fluid Display Tokens */
+  --text-display-sm: clamp(1.75rem, 3vw, 2.25rem);
+  --text-display-sm--line-height: 1.15;
+  --text-display-md: clamp(2.25rem, 4vw, 3rem);
+  --text-display-md--line-height: 1.1;
+  --text-display-lg: clamp(2.75rem, 5vw, 3.75rem);
+  --text-display-lg--line-height: 1.06;
+  --text-display-xl: clamp(3.5rem, 6.5vw, 5rem);
+  --text-display-xl--line-height: 1.04;
+  --text-display-hero: clamp(2.5rem, 5.5vw, 5.2rem);
+  --text-display-hero--line-height: 1.04;
+  --text-display-wordmark: clamp(6rem, 16vw, 16rem);
+  --text-display-wordmark--line-height: 0.9;
+
+  /* Concentric Radius Tokens (Outer Radius = Inner Radius + Padding) */
+  --radius-indicator: 2px;
+  --radius-tag: 6px;
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-bezel-mobile: 28px; /* 20px card + 8px mobile inset */
+  --radius-bezel: 32px; /* 20px card + 12px desktop inset */
+  --radius-footer-top: 40px;
+
+  /* Brand Tokens */
+  --color-brand: #873FFF;
+  --color-brand-hover: #752fe6;
+  --color-brand-active: #873FFF;
+  --color-brand-tint: #C4B5FD;
+  --color-brand-tint-light: #E9D5FF;
+  --color-amethyst: #873FFF;
+  --color-amethyst-deep: #873FFF;
+
+  /* Canvas / Neutrals */
   --color-canvas: #F7F7F5;
   --color-canvas-subtle: #EFECE6;
-  --color-ink: #121621;
+
+  /* Ink & Surface Tokens */
+  --color-ink: #181F2F;
   --color-ink-muted: #5A6275;
-  --color-amethyst: #873FFF;
-  --color-amethyst-deep: #5E17EB;
-  --color-obsidian: #0B0D13;
-  --color-obsidian-elevated: #121621;
+  --color-surface: #181F2F;
+  --color-surface-hover: #121622;
+  --color-surface-raised: #242A38;
+  --color-obsidian: #0E131F;
+  --color-obsidian-elevated: #181F2F;
+
+  /* Accent Lime */
+  --color-lime: #D5F278;
+  --color-lime-hover: #C5E660;
+
+  /* Status Colors */
+  --color-status-success: #10B981;
+  --color-status-warning: #F59E0B;
+  --color-status-error: #EF4444;
+  --color-status-info: #3B82F6;
+
+  /* Window Chrome Dots */
+  --color-chrome-red: #EF4444;
+  --color-chrome-yellow: #F59E0B;
+  --color-chrome-green: #10B981;
 }
 
 :root {
@@ -50,6 +103,10 @@
     0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -62,9 +119,24 @@ body {
   overflow-x: clip;
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 ::selection {
   background-color: rgba(135, 63, 255, 0.14);
-  color: #5E17EB;
+  color: #873FFF;
 }
 
 #root {

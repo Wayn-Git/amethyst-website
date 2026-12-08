@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 
 import SkyGradient from './SkyGradient';
+import StoredHeroBackground from './StoredHeroBackground';
+import LightbeamBackground from './LightbeamBackground';
 
 export default function HeroSection({ onExploreClick, onBootComplete }) {
   const urlParam =
@@ -27,21 +29,21 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
       return;
     }
 
-    // Phase 0 -> Phase 1: Pure dark canvas for 400ms, then seed pill appears
+    // Phase 0 -> Phase 1: Pure dark canvas for 300ms, then seed pill appears
     const pillTimer = setTimeout(() => {
       setPhase('pill');
-    }, 400);
+    }, 300);
 
-    // Phase 1 -> Phase 2: Poised calm breath as capsule, then smooth expansion at 1050ms
+    // Phase 1 -> Phase 2: Poised calm breath as capsule, then smooth expansion at 800ms
     const openTimer = setTimeout(() => {
       setPhase('open');
-    }, 1050);
+    }, 800);
 
-    // Phase 2 -> Phase 3: Reveal text & notify parent as card finishes blooming (~3150ms)
+    // Phase 2 -> Phase 3: Reveal text & notify parent as card finishes blooming (1850ms)
     const contentTimer = setTimeout(() => {
       setShowContent(true);
       onBootComplete?.();
-    }, 3150);
+    }, 1850);
 
     return () => {
       clearTimeout(pillTimer);
@@ -53,12 +55,14 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
   return (
     <section
       id="about"
-      className="relative w-full h-screen bg-[#F7F7F5] flex items-center justify-center select-none overflow-hidden p-0 m-0"
+      className="relative w-full h-screen bg-canvas flex items-center justify-center select-none overflow-hidden p-0 m-0"
     >
 
 
       {/* IntegratedBio-accurate Stage Frame */}
-      <div className="absolute inset-2 sm:inset-2.5 md:inset-3 rounded-[20px] overflow-hidden pointer-events-none">
+      <div className={`absolute inset-2 sm:inset-2.5 md:inset-3 rounded-card overflow-hidden pointer-events-none [isolation:isolate] transition-shadow duration-1000 ${
+        phase === 'open' ? 'shadow-[0_25px_80px_-15px_rgba(0,0,0,0.65)]' : 'shadow-none'
+      }`}>
         {/* Animated Visual Canvas with hardware-accelerated clipPath blooming */}
         <motion.div
           key={replayKey}
@@ -85,9 +89,8 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                     opacity: 1,
                   }
                 : {
-                    // phase === 'open': smoothly blooms clipPath from centered pill (200px round) to 20px docked frame
                     clipPath:
-                      'inset(calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) calc(0% + 0px) round 20px)',
+                      'inset(calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) round 20px)',
                     opacity: 1,
                   }
           }
@@ -96,24 +99,23 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
               ? { duration: 0 }
               : phase === 'pill'
                 ? {
-                    opacity: { duration: 0.45, ease: 'easeOut' },
+                    opacity: { duration: 0.35, ease: 'easeOut' },
                   }
                 : phase === 'open'
                   ? {
-                      clipPath: { duration: 2.0, ease: [0.85, 0, 0.15, 1] },
+                      clipPath: { duration: 1.4, ease: [0.76, 0, 0.24, 1] },
                     }
                   : { duration: 0 }
           }
-          className="relative w-full h-full overflow-hidden bg-gradient-to-br from-[#1E1145] via-[#0E131F] to-[#07090E]"
+          className="relative w-full h-full overflow-hidden rounded-card bg-obsidian [isolation:isolate] will-change-transform"
         >
-          {/* Live Video / Shader Background */}
-          <div className="absolute inset-0 pointer-events-none">
-            <SkyGradient speed={phase === 'open' ? 90 : 120} />
-          </div>
+          {/* Outer Card Bezel Border */}
+          <div className="absolute inset-0 pointer-events-none rounded-card border border-white/10 z-30" />
 
-          {/* Cinematic Vignette & Violet Aura */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07090E]/80 via-transparent to-[#07090E]/40 pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/25 via-transparent to-transparent pointer-events-none" />
+          {/* High-Fidelity Flowing Lightbeam Gradient Background */}
+          <div className="absolute inset-0 pointer-events-none rounded-[inherit]">
+            <LightbeamBackground className="w-full h-full rounded-[inherit]" />
+          </div>
         </motion.div>
 
         {/* Hero Content: Headline, Subtitle, CTA */}
@@ -124,7 +126,7 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0 z-20 w-full h-full p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col justify-end pointer-events-auto pb-10 sm:pb-14"
+              className="absolute inset-0 z-20 w-full h-full p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col justify-end pointer-events-none pb-10 sm:pb-14"
             >
               {/* MAIN EDITORIAL HEADLINE (Montserrat, 2 lines max) */}
               <div className="max-w-5xl mb-6 sm:mb-8">
@@ -136,10 +138,10 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                     delay: 0.16,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] tracking-[-0.035em] text-white leading-[1.04] drop-shadow-md"
+                  className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-display-hero tracking-[-0.035em] text-white leading-[1.04] drop-shadow-md"
                 >
                   One mind for your <br />
-                  <span className="font-light opacity-95">digital life.</span>
+                  <span className="font-normal opacity-90">digital life.</span>
                 </motion.h1>
               </div>
 
@@ -177,7 +179,7 @@ export default function HeroSection({ onExploreClick, onBootComplete }) {
                   <button
                     type="button"
                     onClick={onExploreClick}
-                    className="bg-[#18202F] hover:bg-[#121622] text-white text-[11px] sm:text-xs font-mono tracking-widest uppercase px-6 py-3.5 rounded-xl shadow-lg border border-white/10 transition-all duration-200 active:scale-[0.97] cursor-pointer"
+                    className="bg-surface hover:bg-surface text-white text-micro sm:text-xs font-mono tracking-widest uppercase px-6 py-3.5 rounded-control shadow-lg border border-white/10 transition-all duration-200 active:scale-[0.97] cursor-pointer"
                   >
                     Discover Amethyst
                   </button>

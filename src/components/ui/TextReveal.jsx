@@ -99,7 +99,7 @@ export function CinematicTextReveal({
               {word}
             </span>
             <span
-              className="text-reveal-overlay bg-[#873FFF]/15"
+              className="text-reveal-overlay bg-brand/15"
               style={{
                 transform: triggered ? 'scaleY(0)' : 'scaleY(1)',
                 transition: `transform 0.95s cubic-bezier(0.19, 1, 0.22, 1) ${wordDelay + 90}ms`,

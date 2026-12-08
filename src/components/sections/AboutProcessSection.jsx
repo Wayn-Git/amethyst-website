@@ -39,7 +39,7 @@ const PROCESS_STEPS = [
         'radial-gradient(circle at 85% 12%, rgba(196, 124, 249, 0.40) 0%, rgba(139, 92, 246, 0.18) 45%, transparent 75%), linear-gradient(165deg, #0e1220 0%, #1a0f30 35%, #2a0b4d 70%, #3d0c64 100%)',
     },
     accentGlow: 'rgba(196, 124, 249, 0.35)',
-    typeAccent: 'text-[#c47cf9]',
+    typeAccent: 'text-brand-tint',
   },
   {
     step: '02',
@@ -57,7 +57,7 @@ const PROCESS_STEPS = [
         'radial-gradient(circle at 50% 50%, rgba(157, 95, 248, 0.85) 0%, rgba(117, 34, 184, 0.55) 32%, rgba(60, 15, 105, 0.28) 58%, rgba(8, 10, 18, 0.98) 78%), #080a12',
     },
     accentGlow: 'rgba(157, 95, 248, 0.55)',
-    typeAccent: 'text-[#d8b4fe]',
+    typeAccent: 'text-brand-tint-light',
   },
   {
     step: '03',
@@ -75,7 +75,7 @@ const PROCESS_STEPS = [
         'radial-gradient(circle at 15% 85%, rgba(139, 92, 246, 0.45) 0%, rgba(86, 28, 138, 0.22) 40%, transparent 70%), linear-gradient(155deg, #0c091d 0%, #1c0e35 40%, #35105e 80%, #561c8a 100%)',
     },
     accentGlow: 'rgba(139, 92, 246, 0.40)',
-    typeAccent: 'text-[#c47cf9]',
+    typeAccent: 'text-brand-tint',
   },
   {
     step: '04',
@@ -356,7 +356,7 @@ export default function AboutProcessSection() {
     <section
       ref={runwayRef}
       id="process-runway"
-      className="relative w-full bg-[#F7F7F5] text-[#181F2F] select-none"
+      className="relative w-full bg-canvas text-ink select-none"
       style={{
         // 280vh runway enables prolonged, silky-smooth scroll progression matching video
         minHeight: isMobile ? '180vh' : '280vh',
@@ -378,7 +378,7 @@ export default function AboutProcessSection() {
       </svg>
 
       {/* Pinned Viewport Container */}
-      <div className="sticky top-0 h-screen h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-[#F7F7F5] z-20">
+      <div className="sticky top-0 h-screen h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-canvas z-20">
         
         {/* ===================================================================
             SWISS EDITORIAL HEADER (@DESIGN.ATUM STYLE):
@@ -387,31 +387,31 @@ export default function AboutProcessSection() {
         <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-14 pt-6 sm:pt-8 md:pt-10 pb-4 sm:pb-6 flex items-center justify-between z-30">
           
           {/* Left: [ LOCAL ] -> [ SOVEREIGN ] */}
-          <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs sm:text-sm font-semibold tracking-[0.18em] text-[#181F2F]">
-            <span className="text-[#873FFF]">[</span>
+          <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs sm:text-sm font-semibold tracking-[0.18em] text-ink">
+            <span className="text-brand">[</span>
             <span>LOCAL</span>
             <span className="text-neutral-400">→</span>
             <span>SOVEREIGN</span>
-            <span className="text-[#873FFF]">]</span>
+            <span className="text-brand">]</span>
           </div>
 
           {/* Center: Amethyst Local-First Manifesto Heading */}
-          <div className="text-center sm:text-left text-[#181F2F] text-xs sm:text-sm md:text-[14px] lg:text-[15px] leading-snug font-sans max-w-xs sm:max-w-md">
+          <div className="text-center sm:text-left text-ink text-xs sm:text-sm md:text-base lg:text-body leading-snug font-body max-w-xs sm:max-w-md">
             From raw local context to{' '}
-            <span className="font-serif italic font-normal text-sm sm:text-base md:text-lg text-[#873FFF]">
+            <span className="font-heading italic font-medium text-sm sm:text-base md:text-lg text-brand">
               sovereign
             </span>{' '}
             execution. We keep your system{' '}
-            <span className="font-serif italic font-normal text-sm sm:text-base md:text-lg text-[#873FFF]">
+            <span className="font-heading italic font-medium text-sm sm:text-base md:text-lg text-brand">
               aligned
             </span>{' '}
             locally.
           </div>
 
-          {/* Right: Architectural Squircle Action Button (Strict wayn-design-system 12px rounded-xl) */}
+          {/* Right: Architectural Squircle Action Button (Strict wayn-design-system 12px rounded-control) */}
           <a
             href="#architecture"
-            className="group relative inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-xl border border-black/15 bg-white hover:bg-[#181F2F] text-[#181F2F] hover:text-white transition-all duration-300 active:scale-[0.98] cursor-pointer shadow-2xs font-mono text-xs uppercase tracking-wider font-semibold"
+            className="group relative inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-control border border-black/15 bg-white hover:bg-surface text-ink hover:text-white transition-all duration-300 active:scale-[0.98] cursor-pointer shadow-2xs font-mono text-xs uppercase tracking-wider font-semibold"
           >
             <span>[ ARCHITECTURE ]</span>
             <span className="text-neutral-400 group-hover:text-white transition-colors">↓</span>
@@ -425,10 +425,10 @@ export default function AboutProcessSection() {
               <button
                 key={s.step}
                 onClick={() => handleCardClick(idx)}
-                className={`px-3 py-1.5 rounded-xl font-mono text-xs transition-colors duration-200 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-control font-mono text-xs transition-colors duration-200 cursor-pointer ${
                   mobileActiveTab === idx
-                    ? 'bg-[#873FFF] text-white font-semibold shadow-xs'
-                    : 'bg-neutral-200/70 text-[#181F2F] hover:bg-neutral-300'
+                    ? 'bg-brand text-white font-semibold shadow-xs'
+                    : 'bg-neutral-200/70 text-ink hover:bg-neutral-300'
                 }`}
               >
                 {s.step}
@@ -473,7 +473,7 @@ export default function AboutProcessSection() {
                   hoverCardRef.current = null;
                 }}
                 onClick={() => handleCardClick(idx)}
-                className={`flex-1 min-h-[380px] max-h-[820px] text-white flex flex-col justify-between p-6 sm:p-7 lg:p-8 relative overflow-hidden select-none cursor-pointer rounded-[20px] sm:rounded-[24px] border border-white/20 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.35)] transition-shadow duration-300 will-change-transform ${
+                className={`flex-1 min-h-[380px] max-h-[820px] text-white flex flex-col justify-between p-6 sm:p-7 lg:p-8 relative overflow-hidden select-none cursor-pointer rounded-card sm:rounded-card border border-white/20 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.35)] transition-shadow duration-300 will-change-transform ${
                   isHiddenMobile ? 'hidden md:flex' : 'flex'
                 }`}
               >
@@ -529,9 +529,9 @@ export default function AboutProcessSection() {
                     <span className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-white/95">
                       {step.bracketTag}
                     </span>
-                    <span className="w-1.5 h-1.5 rounded-[2px] bg-[#c47cf9] animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-indicator bg-brand-tint animate-pulse" />
                   </div>
-                  <span className="font-mono text-[9px] sm:text-[10px] text-white/70 uppercase tracking-widest bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-md border border-white/15">
+                  <span className="font-mono text-micro sm:text-micro text-white/70 uppercase tracking-widest bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-tag border border-white/15">
                     {step.statusBadge}
                   </span>
                 </motion.div>
@@ -603,22 +603,22 @@ export default function AboutProcessSection() {
                     PART C: EDITORIAL TITLES & COPY (Anchored at card bottom)
                    =========================================================== */}
                 <div className="flex flex-col z-10 pt-4">
-                  {/* Title Lines: Montserrat Sans + Newsreader Serif Italic */}
+                  {/* Title Lines: Montserrat Sans Display */}
                   <h3 className="flex flex-col tracking-[-0.025em]">
-                    <span className="font-heading font-medium text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] leading-[1.05] text-white">
+                    <span className="font-heading font-medium text-2xl sm:text-3xl lg:text-4xl xl:text-4xl leading-[1.05] text-white">
                       {step.titleLine1}
                     </span>
-                    <span className={`font-serif italic font-normal text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] leading-[1.08] ${step.typeAccent}`}>
+                    <span className={`font-heading italic font-normal text-2xl sm:text-3xl lg:text-4xl xl:text-4xl leading-[1.08] ${step.typeAccent}`}>
                       {step.titleLine2}
                     </span>
                   </h3>
 
                   {/* Body Paragraph */}
-                  <p className="font-body text-xs sm:text-[13px] lg:text-sm text-white/85 font-normal leading-relaxed mt-3 sm:mt-4 max-w-sm">
+                  <p className="font-body text-xs sm:text-sm lg:text-base text-white/85 font-normal leading-relaxed mt-3 sm:mt-4 max-w-sm">
                     {step.hasItalicSpan ? (
                       <>
                         We don't shape you to fit cloud silos. It's the{' '}
-                        <span className="font-serif italic font-normal text-white">
+                        <span className="font-heading italic font-normal text-white">
                           AI runtime that bends
                         </span>{' '}
                         to your local hardware and habits.
