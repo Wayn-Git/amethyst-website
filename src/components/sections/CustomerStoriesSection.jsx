@@ -8,14 +8,11 @@ import { enter, SCROLL_VIEWPORT } from '../../lib/reveal';
  */
 function TestimonialCard({ children, className = '' }) {
   return (
-    <motion.div
-      whileHover={{ y: -3 }}
-      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      whileTap={{ scale: 0.98 }}
-      className={`p-6 sm:p-7 rounded-card bg-white border border-black/[0.06] hover:border-black/15 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-colors duration-200 select-none ${className}`}
+    <div
+      className={`p-6 sm:p-7 rounded-card bg-white border border-black/[0.06] shadow-[0_2px_12px_rgba(0,0,0,0.03)] select-none ${className}`}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -32,18 +29,24 @@ export default function CustomerStoriesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={enter(0.7)}
-          className="text-center mb-12 sm:mb-16 max-w-2xl mx-auto"
+          className="text-center mb-10 sm:mb-14 max-w-2xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-tag bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-medium tracking-widest uppercase mb-3">
-            <span>TRUSTED BY BUILDERS</span>
-          </div>
-          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight">
+          <h2 className="font-heading font-medium text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight [text-wrap:balance]">
             More customer stories
           </h2>
         </motion.div>
 
-        {/* 4-Column Clean Responsive Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start">
+        {/* 4-Column Clean Responsive Grid with Top & Bottom Atmospheric Fade */}
+        <div className="relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-10 sm:h-14 bg-gradient-to-b from-canvas via-canvas/45 to-transparent z-10"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-28 bg-gradient-to-t from-canvas via-canvas/85 to-transparent z-10"
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start pt-6 pb-12">
           {/* ============================================================
               COLUMN 1
              ============================================================ */}
@@ -370,6 +373,7 @@ export default function CustomerStoriesSection() {
               </p>
             </TestimonialCard>
           </div>
+        </div>
         </div>
       </div>
     </section>

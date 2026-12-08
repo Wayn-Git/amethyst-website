@@ -1,246 +1,238 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import FilmGrainOverlay from './FilmGrainOverlay';
-import AmethystShaderGradient from './AmethystShaderGradient';
 import ScrollFloat from '../ui/ScrollFloat';
+import AmethystShaderGradient from './AmethystShaderGradient';
 
-/**
- * Palette Definitions Aligned With Amethyst Sunrise-to-Twilight Transition
- * Left Pill: Warm Sunrise Coral & Orange (#FF5E3A, #E84E36)
- * Right Pill: Twilight Royal Violet & Indigo (#9B30FF, #873FFF, #873FFF)
- * Master Fusion Spectrum: Seamless fusion across entire spectrum (Coral -> Magenta -> Violet -> Amethyst -> Indigo)
- */
-
-export const LEFT_PILL_GRADIENT = `
-  radial-gradient(ellipse 85% 85% at 20% 30%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 94, 58, 0.3) 40%, transparent 75%),
-  linear-gradient(135deg, #FF5E3A 0%, #E84E36 45%, #C1388E 100%)
+export const LEFT_CURTAIN_GRADIENT = `
+  radial-gradient(ellipse 90% 95% at 15% 40%, rgba(255, 88, 36, 0.72) 0%, transparent 72%),
+  linear-gradient(120deg, #FF5005 0%, #D9386A 55%, #9B2BA8 100%)
 `;
 
-export const RIGHT_PILL_GRADIENT = `
-  radial-gradient(ellipse 85% 85% at 80% 30%, rgba(155, 48, 255, 0.4) 0%, rgba(135, 63, 255, 0.25) 45%, transparent 75%),
-  linear-gradient(135deg, #9B30FF 0%, #873FFF 50%, #873FFF 100%)
+export const RIGHT_CURTAIN_GRADIENT = `
+  radial-gradient(ellipse 90% 95% at 85% 45%, rgba(135, 63, 255, 0.75) 0%, transparent 74%),
+  linear-gradient(120deg, #9B30FF 0%, #873FFF 48%, #3B1696 100%)
 `;
 
 export const MASTER_FUSION_GRADIENT = `
-  radial-gradient(ellipse 70% 75% at 18% 30%, rgba(255, 120, 70, 0.45) 0%, transparent 65%),
-  radial-gradient(ellipse 75% 75% at 82% 70%, rgba(79, 40, 217, 0.55) 0%, transparent 70%),
-  radial-gradient(ellipse 65% 65% at 50% 50%, rgba(155, 48, 255, 0.4) 0%, transparent 70%),
-  linear-gradient(90deg, #FF5E3A 0%, #FF6B35 16%, #E84E36 30%, #C83C8E 42%, #9B30FF 50%, #873FFF 58%, #5E2FE0 74%, #873FFF 88%, #381DB3 100%)
+  radial-gradient(ellipse 65% 80% at 16% 35%, rgba(255, 80, 5, 0.65) 0%, transparent 68%),
+  radial-gradient(ellipse 70% 80% at 84% 65%, rgba(79, 40, 217, 0.75) 0%, transparent 72%),
+  linear-gradient(90deg, #FF5005 0%, #D9386A 28%, #9B30FF 54%, #873FFF 72%, #3B1696 100%)
 `;
 
 /**
  * ScrollRulerTick
- * Bottom-left scroll ruler tick indicator faithfully reproduced from Guillaume Zhu.
- * Adapts color dynamically from dark charcoal on light canvas to crisp white on amethyst/obsidian.
+ * Bottom-left scroll ruler tick indicator.
  */
 function ScrollRulerTick({ index, progress }) {
   const width = useTransform(progress, (p) => (Math.abs(p - index * 0.22) < 0.14 ? 22 : 12));
   const opacity = useTransform(progress, (p) => (Math.abs(p - index * 0.22) < 0.14 ? 1 : 0.35));
   const backgroundColor = useTransform(progress, (p) =>
-    p > 0.60 ? 'rgba(255, 255, 255, 0.85)' : '#181F2F'
+    p > 0.62 ? 'rgba(255, 255, 255, 0.85)' : '#181F2F'
   );
   return (
     <motion.div
       style={{ width, opacity, backgroundColor }}
-      className="h-[1.5px] rounded-indicator transition-all duration-200"
+      className="h-[1.5px] rounded-indicator transition-[background-color] duration-200"
     />
   );
 }
 
 export default function BridgingTransition({ bridgeText = 'We bridge' }) {
   const containerRef = useRef(null);
+  const [isShaderReady, setIsShaderReady] = useState(false);
 
-  // 1-to-1 Hardware-Accelerated Scroll Progress (Direct synchronization with Lenis, zero momentum lag)
+  useEffect(() => {
+    const activate = () => setIsShaderReady(true);
+    const handleScroll = () => {
+      activate();
+      window.removeEventListener('scroll', handleScroll);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    const timer = setTimeout(activate, 900);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearTimeout(timer);
+    };
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
 
   // ===========================================================================
-  // PHASE 2: DUAL PILLS SLIDE IN & MERGE COLORS (0.44 -> 0.70)
-  // Left moves from -55vw to 0vw; Right moves from 55vw to 0vw
-  // As they meet, the master continuous fusion gradient cross-fades in,
-  // permanently eliminating any split seam and blending colors into Amethyst purple.
+  // 1. DUAL RECTANGULAR CURTAINS SLIDE IN & COLLIDE (0.38 -> 0.58)
+  // Clean 0px rectangular edges on both sides
   // ===========================================================================
-  const leftPillX = useTransform(scrollYProgress, [0.44, 0.64], ['-55vw', '0vw']);
-  const rightPillX = useTransform(scrollYProgress, [0.44, 0.64], ['55vw', '0vw']);
-  const innerRadius = useTransform(scrollYProgress, [0.58, 0.64], ['28px', '0px']);
+  const leftCurtainX = useTransform(scrollYProgress, [0.38, 0.58], ['-54vw', '0vw']);
+  const rightCurtainX = useTransform(scrollYProgress, [0.38, 0.58], ['54vw', '0vw']);
 
-  // Master fusion gradient smoothly takes over right as cards touch (0.58 -> 0.66)
-  const fusionGradientOpacity = useTransform(scrollYProgress, [0.58, 0.66], [0, 1]);
-  // Sliding cards softly fade out as the unified spectrum takes over (0.62 -> 0.70)
-  const slidingCardsOpacity = useTransform(scrollYProgress, [0.62, 0.70], [1, 0]);
+  const leftInnerX = useTransform(scrollYProgress, [0.38, 0.58], ['-8%', '2%']);
+  const rightInnerX = useTransform(scrollYProgress, [0.38, 0.58], ['8%', '-2%']);
+
+  // Single unified 3D ShaderGradient activates cleanly as curtains meet (zero corner bleed)
+  const fusionGradientOpacity = useTransform(scrollYProgress, [0.54, 0.58], [0, 1]);
+  const slidingCardsOpacity = useTransform(scrollYProgress, [0.57, 0.60], [1, 0]);
 
   // ===========================================================================
-  // PHASE 3: "the two." GRAVITATIONAL DROP & HOLD (0.60 -> 0.74)
-  // Drops centered inside the merged pill with crisp white typography
-  // Dissolves gracefully into obsidian night at exit (0.86 -> 0.95)
+  // 2. "the two." GRAVITATIONAL DROP & HOLD (0.55 -> 0.63)
   // ===========================================================================
   const twoWrapperOpacity = useTransform(
     scrollYProgress,
-    [0.60, 0.68, 0.86, 0.95],
+    [0.55, 0.63, 0.86, 0.95],
     [0, 1, 1, 0]
   );
-  const twoY = useTransform(scrollYProgress, [0.60, 0.68], ['55px', '0px']);
-  const twoScale = useTransform(scrollYProgress, [0.60, 0.68], [0.92, 1.0]);
+  const twoY = useTransform(scrollYProgress, [0.55, 0.63], ['40px', '0px']);
+  const twoScale = useTransform(scrollYProgress, [0.55, 0.63], [0.94, 1.0]);
 
   // ===========================================================================
-  // PHASE 4: FULL SCREEN PROGRESSIVE EXPANSION (0.68 -> 0.90)
-  // Expands smoothly and continuously from centered pill to 100% full screen
-  // Zero dead zones, zero sudden explosions: directly tracks scroll distance 1:1
+  // 3. FULL SCREEN PROGRESSIVE RECTANGULAR EXPANSION (0.63 -> 0.86)
+  // Crisp rectangular band (0px radius) expands vertically to 100% viewport
   // ===========================================================================
-  const clipInsetY = useTransform(scrollYProgress, [0.68, 0.90], [34, 0]);
-  const clipRadius = useTransform(scrollYProgress, [0.68, 0.90], [28, 0]);
+  const clipPathStyle = useTransform(scrollYProgress, (p) => {
+    const t = Math.min(1, Math.max(0, (p - 0.63) / 0.23));
+    const easeInOut = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const insetY = 33 * (1 - easeInOut);
+    return `inset(${insetY.toFixed(2)}% 0% ${insetY.toFixed(2)}% 0%)`;
+  });
 
-  const clipPathStyle = useTransform(
-    [clipInsetY, clipRadius],
-    ([y, r]) => `inset(${y}% 0% ${y}% 0% round ${r}px)`
-  );
-
-  // Solid white dissolves into luminous glowing stroke outline during expansion
-  const solidTextOpacity = useTransform(scrollYProgress, [0.70, 0.78], [1, 0]);
-  const strokeTextOpacity = useTransform(scrollYProgress, [0.72, 0.80], [0, 1]);
+  const solidTextOpacity = useTransform(scrollYProgress, [0.74, 0.82], [1, 0]);
+  const strokeTextOpacity = useTransform(scrollYProgress, [0.76, 0.84], [0, 1]);
 
   // ===========================================================================
-  // PHASE 5: OBSIDIAN TWILIGHT HANDOFF (0.86 -> 1.00)
-  // Text floats gently upward and dissolves into darkness; obsidian overlay deepens
+  // 4. OBSIDIAN TWILIGHT HANDOFF INTO ABOUT SECTION (0.85 -> 0.99)
   // ===========================================================================
-  const textExitY = useTransform(scrollYProgress, [0.86, 0.95], ['0px', '-65px']);
-  const obsidianOpacity = useTransform(scrollYProgress, [0.86, 0.98], [0, 1]);
+  const textExitY = useTransform(scrollYProgress, [0.87, 0.96], ['0px', '-48px']);
+  const obsidianOpacity = useTransform(scrollYProgress, [0.85, 0.99], [0, 1]);
 
   return (
     <section
       ref={containerRef}
       id="bridging-runway"
-      className="relative w-full h-[420vh] sm:h-[450vh] bg-canvas select-none"
+      className="relative w-full h-[350dvh] sm:h-[380dvh] bg-canvas select-none"
     >
-      {/* Sticky Pinned Viewport Stage with 3D Perspective */}
-      <div
-        className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden flex items-center justify-center bg-canvas"
+      <motion.div
         style={{ perspective: '1200px' }}
+        className="sticky top-0 h-[100dvh] w-full overflow-hidden flex items-center justify-center bg-canvas"
       >
-        {/* ===================================================================
-            LAYER 1: "Today"
-            Kinetic character float entrance & exit powered by ScrollFloat
-           =================================================================== */}
+        {/* LAYER 1: "Today" */}
         <div className="absolute z-10 flex items-center justify-center pointer-events-none will-change-transform">
           <ScrollFloat
             as="h2"
             direction="up"
-            initialVisible={false}
-            enterRange={[0.00, 0.12]}
-            exitRange={[0.22, 0.34]}
+            enterRange={[0.01, 0.13]}
+            exitRange={[0.16, 0.27]}
             scrollProgress={scrollYProgress}
-            stagger={0.026}
-            distance={110}
-            stretch={1}
-            className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-display-xl tracking-[0.05em] text-ink leading-none whitespace-nowrap"
+            stagger={0.012}
+            distance={84}
+            stretch={1.08}
+            className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-display-xl tracking-tight text-ink leading-none whitespace-nowrap"
           >
             Today
           </ScrollFloat>
         </div>
 
-        {/* ===================================================================
-            LAYER 2: "We bridge"
-            Heavy character float & architectural poise powered by ScrollFloat
-           =================================================================== */}
+        {/* LAYER 2: "We bridge" */}
         <div className="absolute z-10 flex items-center justify-center pointer-events-none will-change-transform">
           <ScrollFloat
             as="h2"
             direction="up"
-            enterRange={[0.28, 0.40]}
-            exitRange={[0.48, 0.60]}
+            enterRange={[0.21, 0.32]}
+            exitRange={[0.35, 0.45]}
             scrollProgress={scrollYProgress}
-            stagger={0.024}
-            distance={110}
-            stretch={1}
-            className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-display-xl tracking-[0.05em] text-ink leading-none whitespace-nowrap"
+            stagger={0.010}
+            distance={84}
+            stretch={1.08}
+            className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-display-xl tracking-tight text-ink leading-none whitespace-nowrap"
           >
             {bridgeText}
           </ScrollFloat>
         </div>
 
-        {/* ===================================================================
-            LAYER 3: HARDWARE-ACCELERATED PROGRESSIVE EXPANSION STAGE
-            Smoothly blooms from horizontal capsule ribbon into full screen.
-            Interpolates continuously via Framer Motion useTransform (no jumps).
-           =================================================================== */}
+        {/* LAYER 3: PROGRESSIVE RECTANGULAR EXPANSION STAGE */}
         <motion.div
           style={{
             clipPath: clipPathStyle,
           }}
           className="absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center will-change-transform pointer-events-none"
         >
-          {/* SLIDING PILLS CONTAINER (Active during slide-in, smoothly dissolves upon collision) */}
+          {/* SLIDING RECTANGULAR CURTAINS */}
           <motion.div
             style={{ opacity: slidingCardsOpacity }}
             className="absolute inset-0 w-full h-full pointer-events-none"
           >
-            {/* LEFT SLIDING CARD (Sunrise Warm Orange/Coral) */}
+            {/* LEFT RECTANGLE */}
             <motion.div
-              style={{
-                x: leftPillX,
-                borderTopRightRadius: innerRadius,
-                borderBottomRightRadius: innerRadius,
-                maskImage: 'linear-gradient(to right, black calc(100% - 140px), transparent 100%)',
-                WebkitMaskImage: 'linear-gradient(to right, black calc(100% - 140px), transparent 100%)',
-              }}
-              className="absolute top-0 bottom-0 left-0 w-[calc(50vw+100px)] h-full overflow-hidden will-change-transform"
+              style={{ x: leftCurtainX }}
+              className="absolute top-0 bottom-0 left-0 w-[52vw] h-full overflow-hidden will-change-transform"
             >
-              <div
-                className="absolute inset-0 w-full h-full"
-                style={{ background: LEFT_PILL_GRADIENT }}
-              />
-              <FilmGrainOverlay opacity={0.32} />
-              <div className="absolute inset-x-0 top-0 h-[1px] bg-white/30 pointer-events-none" />
+              <motion.div
+                style={{ x: leftInnerX }}
+                className="absolute inset-[-6%] w-[112%] h-[112%] will-change-transform"
+              >
+                <div
+                  className="w-full h-full"
+                  style={{ background: LEFT_CURTAIN_GRADIENT }}
+                />
+              </motion.div>
+              <FilmGrainOverlay opacity={0.28} />
             </motion.div>
 
-            {/* RIGHT SLIDING CARD (Twilight Electric Amethyst & Indigo) */}
+            {/* RIGHT RECTANGLE */}
             <motion.div
-              style={{
-                x: rightPillX,
-                borderTopLeftRadius: innerRadius,
-                borderBottomLeftRadius: innerRadius,
-                maskImage: 'linear-gradient(to left, black calc(100% - 140px), transparent 100%)',
-                WebkitMaskImage: 'linear-gradient(to left, black calc(100% - 140px), transparent 100%)',
-              }}
-              className="absolute top-0 bottom-0 right-0 w-[calc(50vw+100px)] h-full overflow-hidden will-change-transform"
+              style={{ x: rightCurtainX }}
+              className="absolute top-0 bottom-0 right-0 w-[52vw] h-full overflow-hidden will-change-transform"
             >
-              <div
-                className="absolute inset-0 w-full h-full"
-                style={{ background: RIGHT_PILL_GRADIENT }}
-              />
-              <FilmGrainOverlay opacity={0.32} />
-              <div className="absolute inset-x-0 top-0 h-[1px] bg-white/30 pointer-events-none" />
+              <motion.div
+                style={{ x: rightInnerX }}
+                className="absolute inset-[-6%] w-[112%] h-[112%] will-change-transform"
+              >
+                <div
+                  className="w-full h-full"
+                  style={{ background: RIGHT_CURTAIN_GRADIENT }}
+                />
+              </motion.div>
+              <FilmGrainOverlay opacity={0.28} />
             </motion.div>
           </motion.div>
 
-          {/* UNIFIED MASTER FUSION GRADIENT (Seamlessly activates on contact: ZERO SEAM LINE)
-              Continuous spectrum merges sunrise coral through violet to amethyst purple. */}
+          {/* UNIFIED 3D SHADERGRADIENT FUSION MESH (Edge-to-edge cameraZoom=2.1, zero corner gaps) */}
           <motion.div
             style={{ opacity: fusionGradientOpacity }}
-            className="absolute inset-0 w-full h-full pointer-events-none will-change-transform"
+            className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none will-change-transform"
           >
             <div
               className="absolute inset-0 w-full h-full"
               style={{ background: MASTER_FUSION_GRADIENT }}
             />
-            <AmethystShaderGradient
-              color1="#ff5005"
-              color2="#c83c8e"
-              color3="#873fff"
-              positionX={-0.6}
-            />
-            <FilmGrainOverlay opacity={0.34} />
-            <div className="absolute inset-x-0 top-0 h-[1.5px] bg-white/30 pointer-events-none" />
+            {isShaderReady && (
+              <div className="absolute inset-[-12%] w-[124%] h-[124%] pointer-events-none">
+                <AmethystShaderGradient
+                  color1="#ff5005"
+                  color2="#9b30ff"
+                  color3="#5e17eb"
+                  bgColor1="#140626"
+                  bgColor2="#090314"
+                  brightness={1.12}
+                  cameraZoom={1.95}
+                  cDistance={2.3}
+                  positionX={0}
+                  rotationZ={38}
+                  uStrength={3.5}
+                  uFrequency={4.8}
+                  uDensity={1.35}
+                  uSpeed={0.32}
+                  uTime={2.2}
+                  grain="on"
+                />
+              </div>
+            )}
           </motion.div>
 
-          {/* =================================================================
-              CENTER TEXT LAYER 3: "the two."
-              Cinematic typography: Solid white dissolves into radiant glowing outline
-             ================================================================= */}
+          {/* CENTER TEXT LAYER 3: "the two." */}
           <motion.div
             style={{
               opacity: twoWrapperOpacity,
@@ -250,50 +242,42 @@ export default function BridgingTransition({ bridgeText = 'We bridge' }) {
             className="relative z-30 flex items-center justify-center will-change-transform pointer-events-none"
           >
             <motion.div
-              style={{
-                y: textExitY,
-              }}
+              style={{ y: textExitY }}
               className="relative flex items-center justify-center"
             >
-              {/* Solid White Fill Text */}
               <motion.span
                 style={{ opacity: solidTextOpacity }}
-                className="absolute font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-display-xl tracking-[-0.035em] text-white drop-shadow-[0_4px_24px_rgba(255,255,255,0.4)] whitespace-nowrap"
+                className="absolute font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-display-xl tracking-[-0.035em] text-white whitespace-nowrap"
               >
                 the two.
               </motion.span>
 
-              {/* Radiant Hollow Stroke Outline Text */}
               <motion.span
-                style={{
-                  opacity: strokeTextOpacity,
-                }}
-                className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-display-xl tracking-[-0.035em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.95)] [text-shadow:0_0_32px_rgba(135,63,255,0.6)] whitespace-nowrap"
+                style={{ opacity: strokeTextOpacity }}
+                className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-display-xl tracking-[-0.035em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.95)] whitespace-nowrap"
               >
                 the two.
               </motion.span>
             </motion.div>
           </motion.div>
 
-          {/* =================================================================
-              FINAL OBSIDIAN TRANSITION LAYER
-              Smoothly darkens gradient into deep obsidian #000000 at bottom
-             ================================================================= */}
+          {/* FINAL OBSIDIAN TRANSITION LAYER */}
           <motion.div
             style={{ opacity: obsidianOpacity }}
-            className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-obsidian/70 to-obsidian"
+            className="absolute inset-0 pointer-events-none bg-black"
           />
         </motion.div>
 
-        {/* ===================================================================
-            LAYER 4: SUBTLE BOTTOM-LEFT SCROLL RULER (Guillaume Zhu Micro-Detail)
-           =================================================================== */}
-        <div className="absolute bottom-10 left-10 sm:bottom-14 sm:left-14 z-20 flex flex-col gap-1.5 pointer-events-none">
+        {/* SUBTLE BOTTOM-LEFT SCROLL RULER */}
+        <div
+          aria-hidden="true"
+          className="absolute bottom-10 left-10 sm:bottom-14 sm:left-14 z-20 flex flex-col gap-1.5 pointer-events-none"
+        >
           {[0, 1, 2, 3, 4].map((i) => (
             <ScrollRulerTick key={i} index={i} progress={scrollYProgress} />
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

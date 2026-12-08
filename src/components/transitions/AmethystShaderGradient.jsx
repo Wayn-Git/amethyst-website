@@ -34,6 +34,7 @@ export default function AmethystShaderGradient({
   uFrequency = 5.5,
   uSpeed = 0.4,
   uStrength = 4,
+  uTime = 0,
   className = '',
   style = {},
 }) {
@@ -93,7 +94,7 @@ export default function AmethystShaderGradient({
           uFrequency={uFrequency}
           uSpeed={uSpeed}
           uStrength={uStrength}
-          uTime={0}
+          uTime={uTime}
           wireframe={false}
         />
       </ShaderGradientCanvas>

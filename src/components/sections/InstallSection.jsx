@@ -74,7 +74,7 @@ export default function InstallSection() {
       className="w-full bg-canvas text-ink py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.06] relative select-none"
     >
       <div className="max-w-[1140px] mx-auto">
-        {/* Eyebrow & Headline */}
+        {/* Headline & Subtext */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -82,11 +82,7 @@ export default function InstallSection() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-center mb-14 sm:mb-16"
         >
-          <div className="font-mono text-xs uppercase tracking-widest text-neutral-400 mb-4">
-            DOWNLOAD
-          </div>
-
-          <h2 className="font-heading font-semibold text-5xl sm:text-6xl md:text-display-xl tracking-[-0.035em] text-ink leading-[1.05] mb-5">
+          <h2 className="font-heading font-semibold text-5xl sm:text-6xl md:text-display-xl tracking-[-0.035em] text-ink leading-[1.05] mb-5 [text-wrap:balance]">
             Install once.<br />
             Run everywhere.
           </h2>
@@ -103,9 +99,7 @@ export default function InstallSection() {
           {/* =================================================================
               CARD 1: macOS (col-span-6)
              ================================================================= */}
-          <motion.div
-            whileHover={{ y: -3 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          <div
             className="md:col-span-6 bg-white rounded-card p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
           >
             <div>
@@ -154,14 +148,12 @@ export default function InstallSection() {
                 macOS 14+ · Universal
               </span>
             </div>
-          </motion.div>
+          </div>
 
           {/* =================================================================
               CARD 2: Windows (col-span-6)
              ================================================================= */}
-          <motion.div
-            whileHover={{ y: -3 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          <div
             className="md:col-span-6 bg-white rounded-card p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
           >
             <div>
@@ -210,14 +202,12 @@ export default function InstallSection() {
                 Win 10/11 · 64-bit
               </span>
             </div>
-          </motion.div>
+          </div>
 
           {/* =================================================================
               CARD 3: Linux & Homelab (col-span-5 · Dark Obsidian)
              ================================================================= */}
-          <motion.div
-            whileHover={{ y: -3 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          <div
             className="md:col-span-5 bg-obsidian text-white rounded-card p-7 sm:p-9 border border-white/[0.08] shadow-[0_4px_16px_rgba(0,0,0,0.15)] flex flex-col justify-between"
           >
             <div>
@@ -266,14 +256,12 @@ export default function InstallSection() {
                 glibc 2.34+ · systemd
               </span>
             </div>
-          </motion.div>
+          </div>
 
           {/* =================================================================
               CARD 4: Pair your phone (col-span-7)
              ================================================================= */}
-          <motion.div
-            whileHover={{ y: -3 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          <div
             className="md:col-span-7 bg-white rounded-card p-7 sm:p-9 border border-black/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between"
           >
             <div>
@@ -328,7 +316,7 @@ export default function InstallSection() {
                 iOS 17+ · Android 14+
               </span>
             </div>
-          </motion.div>
+          </div>
 
         </div>
 

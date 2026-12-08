@@ -7,21 +7,19 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function naturalEnter(t) {
-  // Organic deceleration: fluid upward lift that cushions smoothly onto the baseline
-  return 1 - Math.pow(1 - t, 2.8);
+function easeOutExpo(t) {
+  return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
 }
 
-function naturalExit(t) {
-  // Organic upward acceleration: floats smoothly up into space
-  return Math.pow(t, 2.2);
+function easeInQuad(t) {
+  return t * t;
 }
 
 /**
  * ScrollFloat
- * React Bits compatible scroll-driven character animation component.
- * Supports dual engines:
- * 1. Scroll-scrubbed Motion runway mode (when scrollProgress is passed) for 120fps pinned stages.
+ * Scroll-driven character animation component.
+ * Supports:
+ * 1. Scroll-scrubbed Motion runway mode (when scrollProgress is passed).
  * 2. GSAP ScrollTrigger mode (default) for natural page flow elements.
  */
 export default function ScrollFloat({
@@ -36,13 +34,15 @@ export default function ScrollFloat({
   ease = 'power4.out',
   scrollStart = 'top 85%',
   scrollEnd = 'bottom 45%',
-  stagger = 0.024,
-  distance = 130,
-  stretch = 2.3,
+  stagger = 0.018,
+  distance = 110,
+  stretch = 1.12,
   smoothing = 0,
   scrollProgress = null,
   enterRange = null,
   exitRange = null,
+  range = null,
+  continuous = false,
   initialVisible = false,
   as: Component = 'span',
   className = '',
@@ -52,12 +52,10 @@ export default function ScrollFloat({
 }) {
   const content = text || (typeof children === 'string' ? children : '');
 
-  // Split into words to maintain natural kerning and prevent mid-word wrapping
   const words = useMemo(() => {
     return content.split(' ').filter(Boolean);
   }, [content]);
 
-  // Pre-calculate cumulative character index across words for seamless stagger
   const wordTokens = useMemo(() => {
     let charCounter = 0;
     return words.map((word) => {
@@ -69,10 +67,6 @@ export default function ScrollFloat({
     });
   }, [words]);
 
-  // =========================================================================
-  // ENGINE A: MOTION RUNWAY MODE (When scrollProgress is provided)
-  // 120fps hardware-accelerated per-character transforms mapped to scrollProgress
-  // =========================================================================
   if (scrollProgress) {
     return (
       <Component
@@ -82,7 +76,7 @@ export default function ScrollFloat({
           {wordTokens.map((chars, wIdx) => (
             <span
               key={`word-${wIdx}`}
-              className="inline-flex flex-nowrap items-baseline whitespace-nowrap mr-[0.45em] sm:mr-[0.60em] last:mr-0"
+              className="inline-flex flex-nowrap items-baseline whitespace-nowrap mr-[0.42em] sm:mr-[0.55em] last:mr-0"
             >
               {chars.map(({ char, index }) => (
                 <ScrollFloatMotionChar
@@ -96,6 +90,8 @@ export default function ScrollFloat({
                   scrollProgress={scrollProgress}
                   enterRange={enterRange}
                   exitRange={exitRange}
+                  range={range}
+                  continuous={continuous}
                   initialVisible={initialVisible}
                   className={charClassName}
                 />
@@ -107,9 +103,6 @@ export default function ScrollFloat({
     );
   }
 
-  // =========================================================================
-  // ENGINE B: GSAP SCROLLTRIGGER MODE (Standard flow elements)
-  // =========================================================================
   return (
     <ScrollFloatGsap
       words={words}
@@ -136,172 +129,133 @@ export default function ScrollFloat({
 
 /**
  * ScrollFloatMotionChar
- * Single character rendered with Framer Motion transforms mapped to runway scrollProgress.
- * Features organic upward translation, subtle 3D perspective tilt, and fluid blur clearing.
+ * Fluid character heave + gentle mid-air drift + soft optical blur.
  */
 function ScrollFloatMotionChar({
   char,
   index,
   direction = 'up',
-  stagger = 0.024,
+  stagger = 0.018,
   distance = 110,
-  _stretch = 1,
+  stretch = 1.12,
   scrollProgress,
   enterRange,
   exitRange,
+  range,
+  continuous = false,
   initialVisible = false,
   className = '',
 }) {
   const dirSign = direction === 'up' ? 1 : -1;
+  const isContinuous = continuous || Boolean(range);
 
-  // Kinetic Y translation: free, unconstrained travel through space
-  const y = useTransform(scrollProgress, (p) => {
-    // 1. Initial Visible State
-    if (initialVisible && (!exitRange || p < exitRange[0])) {
-      return '0px';
-    }
-
-    // 2. Entering Phase: Rises cleanly from below into center
-    if (enterRange) {
-      const [start, end] = enterRange;
+  const getPhase = (p) => {
+    if (isContinuous) {
+      const [start, end] = range || [enterRange?.[0] ?? 0, exitRange?.[1] ?? 1];
       const charStart = start + index * stagger;
-      const charDuration = Math.max(0.08, (end - start) * 0.7);
-      const charEnd = charStart + charDuration;
-
-      if (p <= charStart) {
-        return `${dirSign * distance}px`;
-      }
-      if (p < charEnd) {
-        const u = Math.min(1, Math.max(0, (p - charStart) / (charEnd - charStart)));
-        const eased = naturalEnter(u);
-        return `${dirSign * distance * (1 - eased)}px`;
-      }
+      const charDur = Math.max(0.14, (end - start) * 0.78);
+      const t = Math.min(1, Math.max(0, (p - charStart) / charDur));
+      return { mode: 'continuous', t };
     }
 
-    // 3. Resting poised in view
-    if (!exitRange || p < exitRange[0]) {
-      return '0px';
+    const [enStart, enEnd] = enterRange || [0, 0.15];
+    const enSpan = enEnd - enStart;
+    const enCharStart = enStart + index * stagger;
+    const enCharEnd = enCharStart + enSpan * 0.72;
+
+    const [exStart, exEnd] = exitRange || [0.85, 1.0];
+    const exSpan = exEnd - exStart;
+    const exCharStart = exStart + index * (stagger * 0.75);
+    const exCharEnd = exCharStart + exSpan * 0.72;
+
+    if (initialVisible && p < exCharStart) {
+      return { mode: 'poise', t: 0.5 };
     }
-
-    // 4. Exiting Phase: Continues floating upward freely into space
-    const [exStart, exEnd] = exitRange;
-    const exCharStart = exStart + index * (stagger * 0.6);
-    const exCharDuration = Math.max(0.07, (exEnd - exStart) * 0.7);
-    const exCharEnd = exCharStart + exCharDuration;
-
-    if (p <= exCharStart) return '0px';
+    if (p <= enCharStart) return { mode: 'before', t: 0 };
+    if (p < enCharEnd) {
+      return { mode: 'enter', t: (p - enCharStart) / (enCharEnd - enCharStart) };
+    }
+    if (p <= exCharStart) {
+      const poiseT = exCharStart > enCharEnd ? (p - enCharEnd) / (exCharStart - enCharEnd) : 0.5;
+      return { mode: 'poise', t: poiseT };
+    }
     if (p < exCharEnd) {
-      const u = Math.min(1, Math.max(0, (p - exCharStart) / (exCharEnd - exCharStart)));
-      const eased = naturalExit(u);
-      return `${-dirSign * distance * eased}px`;
+      return { mode: 'exit', t: (p - exCharStart) / (exCharEnd - exCharStart) };
     }
+    return { mode: 'after', t: 1 };
+  };
 
+  // Continuous gentle drift even during poise so text feels alive and liquid
+  const driftSpan = 10;
+
+  const y = useTransform(scrollProgress, (p) => {
+    const phase = getPhase(p);
+    if (phase.mode === 'continuous') {
+      const eased = phase.t - 0.11 * Math.sin(2 * Math.PI * phase.t);
+      return `${(dirSign * distance * (1 - 2 * eased)).toFixed(2)}px`;
+    }
+    if (phase.mode === 'before') return `${dirSign * distance}px`;
+    if (phase.mode === 'enter') {
+      const e = easeOutExpo(phase.t);
+      return `${(dirSign * (distance * (1 - e) + driftSpan * e)).toFixed(2)}px`;
+    }
+    if (phase.mode === 'poise') {
+      return `${(dirSign * driftSpan * (1 - 2 * phase.t)).toFixed(2)}px`;
+    }
+    if (phase.mode === 'exit') {
+      const e = easeInQuad(phase.t);
+      return `${(-dirSign * (driftSpan + (distance - driftSpan) * e)).toFixed(2)}px`;
+    }
     return `${-dirSign * distance}px`;
   });
 
-  // Gentle 3D perspective tilt
+  const scaleY = useTransform(scrollProgress, (p) => {
+    const phase = getPhase(p);
+    if (phase.mode === 'continuous') {
+      return 1 + (stretch - 1) * Math.pow(Math.cos(Math.PI * phase.t), 2);
+    }
+    if (phase.mode === 'before') return stretch;
+    if (phase.mode === 'enter') return stretch - (stretch - 1) * easeOutExpo(phase.t);
+    if (phase.mode === 'exit') return 1 + (stretch - 1) * 0.5 * easeInQuad(phase.t);
+    return 1;
+  });
+
   const rotateX = useTransform(scrollProgress, (p) => {
-    if (initialVisible && (!exitRange || p < exitRange[0])) {
-      return 0;
-    }
-
-    if (enterRange && (!exitRange || p < exitRange[0])) {
-      const [start, end] = enterRange;
-      const charStart = start + index * stagger;
-      const charDuration = Math.max(0.08, (end - start) * 0.7);
-      const charEnd = charStart + charDuration;
-
-      if (p <= charStart) return 14;
-      if (p < charEnd) {
-        const u = Math.min(1, Math.max(0, (p - charStart) / (charEnd - charStart)));
-        return 14 * (1 - naturalEnter(u));
-      }
-    }
-
-    if (exitRange && p >= exitRange[0]) {
-      const [exStart, exEnd] = exitRange;
-      const exCharStart = exStart + index * (stagger * 0.6);
-      const exCharDuration = Math.max(0.07, (exEnd - exStart) * 0.7);
-      const exCharEnd = exCharStart + exCharDuration;
-
-      if (p > exCharStart && p < exCharEnd) {
-        const u = Math.min(1, Math.max(0, (p - exCharStart) / (exCharEnd - exCharStart)));
-        return -12 * u;
-      }
-    }
-
-    return 0;
+    const phase = getPhase(p);
+    if (phase.mode === 'continuous') return 12 * Math.cos(Math.PI * phase.t);
+    if (phase.mode === 'before') return 16;
+    if (phase.mode === 'enter') return 16 * (1 - easeOutExpo(phase.t));
+    if (phase.mode === 'poise') return 0;
+    if (phase.mode === 'exit') return -12 * easeInQuad(phase.t);
+    return -12;
   });
 
-  // Soft atmospheric blur clearing
   const filter = useTransform(scrollProgress, (p) => {
-    if (initialVisible && (!exitRange || p < exitRange[0])) {
-      return 'blur(0px)';
+    const phase = getPhase(p);
+    if (phase.mode === 'continuous') {
+      const b = 6 * Math.pow(Math.cos(Math.PI * phase.t), 2);
+      return b < 0.2 ? 'blur(0px)' : `blur(${b.toFixed(1)}px)`;
     }
-
-    if (enterRange && (!exitRange || p < exitRange[0])) {
-      const [start, end] = enterRange;
-      const charStart = start + index * stagger;
-      const charDuration = Math.max(0.08, (end - start) * 0.7);
-      const charEnd = charStart + charDuration;
-
-      if (p <= charStart) return 'blur(8px)';
-      if (p < charEnd) {
-        const u = Math.min(1, Math.max(0, (p - charStart) / (charEnd - charStart)));
-        const b = 8 * (1 - naturalEnter(u));
-        return `blur(${b.toFixed(1)}px)`;
-      }
+    if (phase.mode === 'before') return 'blur(8px)';
+    if (phase.mode === 'enter') {
+      const b = 8 * (1 - easeOutExpo(phase.t));
+      return b < 0.2 ? 'blur(0px)' : `blur(${b.toFixed(1)}px)`;
     }
-
-    if (exitRange && p >= exitRange[0]) {
-      const [exStart, exEnd] = exitRange;
-      const exCharStart = exStart + index * (stagger * 0.6);
-      const exCharDuration = Math.max(0.07, (exEnd - exStart) * 0.7);
-      const exCharEnd = exCharStart + exCharDuration;
-
-      if (p > exCharStart && p < exCharEnd) {
-        const u = Math.min(1, Math.max(0, (p - exCharStart) / (exCharEnd - exCharStart)));
-        return `blur(${(8 * u).toFixed(1)}px)`;
-      }
+    if (phase.mode === 'poise') return 'blur(0px)';
+    if (phase.mode === 'exit') {
+      const b = 8 * easeInQuad(phase.t);
+      return b < 0.2 ? 'blur(0px)' : `blur(${b.toFixed(1)}px)`;
     }
-
-    return 'blur(0px)';
+    return 'blur(8px)';
   });
 
-  // Opacity transformation
   const opacity = useTransform(scrollProgress, (p) => {
-    if (initialVisible && (!exitRange || p < exitRange[0])) {
-      return 1;
-    }
-
-    if (enterRange && (!exitRange || p < exitRange[0])) {
-      const [start, end] = enterRange;
-      const charStart = start + index * stagger;
-      const charDuration = Math.max(0.08, (end - start) * 0.7);
-      const charEnd = charStart + charDuration;
-
-      if (p <= charStart) return 0;
-      if (p < charEnd) {
-        const u = Math.min(1, Math.max(0, (p - charStart) / (charEnd - charStart)));
-        return Math.min(1, Math.max(0, u * 2.2));
-      }
-    }
-
-    if (!exitRange || p < exitRange[0]) {
-      return 1;
-    }
-
-    const [exStart, exEnd] = exitRange;
-    const exCharStart = exStart + index * (stagger * 0.6);
-    const exCharDuration = Math.max(0.07, (exEnd - exStart) * 0.7);
-    const exCharEnd = exCharStart + exCharDuration;
-
-    if (p <= exCharStart) return 1;
-    if (p < exCharEnd) {
-      const u = Math.min(1, Math.max(0, (p - exCharStart) / (exCharEnd - exCharStart)));
-      return Math.max(0, 1 - Math.pow(u, 1.4));
-    }
-
+    const phase = getPhase(p);
+    if (phase.mode === 'continuous') return Math.pow(Math.sin(Math.PI * phase.t), 0.72);
+    if (phase.mode === 'before') return 0;
+    if (phase.mode === 'enter') return Math.min(1, phase.t * 1.85);
+    if (phase.mode === 'poise') return 1;
+    if (phase.mode === 'exit') return Math.max(0, 1 - Math.pow(phase.t, 1.35));
     return 0;
   });
 
@@ -309,12 +263,13 @@ function ScrollFloatMotionChar({
     <motion.span
       style={{
         y,
+        scaleY,
         opacity,
         rotateX,
         filter,
         transformOrigin: '50% 50%',
       }}
-      className={`scroll-float-char inline-block will-change-transform transform-gpu mx-[0.035em] sm:mx-[0.05em] ${className}`}
+      className={`scroll-float-char inline-block will-change-transform transform-gpu mx-[0.025em] sm:mx-[0.035em] ${className}`}
     >
       {char}
     </motion.span>
@@ -365,13 +320,12 @@ function ScrollFloatGsap({
       gsap.fromTo(
         targets,
         {
-          willChange: 'transform, opacity, filter',
+          willChange: 'transform, opacity',
           opacity: 0,
           y: dirSign * distance,
           scaleY: stretch,
-          scaleX: isHeave ? 0.82 : 1,
-          rotateX: isHeave ? 26 : 0,
-          filter: isHeave ? 'blur(12px)' : 'none',
+          scaleX: isHeave ? 0.88 : 1,
+          rotateX: isHeave ? 20 : 0,
           color: fromColor !== 'currentColor' ? fromColor : undefined,
           transformOrigin: direction === 'up' ? '50% 100%' : '50% 0%',
         },
@@ -381,7 +335,6 @@ function ScrollFloatGsap({
           scaleY: 1,
           scaleX: 1,
           rotateX: 0,
-          filter: 'blur(0px)',
           color: 'inherit',
           duration: animationDuration,
           ease: ease,

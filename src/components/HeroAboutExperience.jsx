@@ -4,6 +4,9 @@ import {
   AnimatePresence,
   useScroll,
   useTransform,
+  useMotionValue,
+  useMotionValueEvent,
+  animate,
 } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import LightbeamBackground from './LightbeamBackground';
@@ -13,7 +16,7 @@ import PixelMatrixTransition from './transitions/PixelMatrixTransition';
 
 function GitHubIcon({ className = 'w-4 h-4' }) {
   return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -23,8 +26,8 @@ function GitHubIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-// Easing tokens from Emil Kowalski design system
 const EASE_SMOOTH_OUT = [0.22, 1, 0.36, 1];
+const EASE_BLOOM = [0.85, 0, 0.15, 1];
 
 export default function HeroAboutExperience({
   onExploreClick,
@@ -32,402 +35,319 @@ export default function HeroAboutExperience({
   hasBooted = false,
 }) {
   const heroRunwayRef = useRef(null);
+  const viewportRef = useRef(null);
 
-  // 1. Initial Hero Boot / Opening Animation States
   const urlParam =
     typeof window !== 'undefined'
       ? new URLSearchParams(window.location.search).get('state')
       : null;
-  const isDirectOpen = urlParam === 'open' || urlParam === '3' || hasBooted;
-  const isDirectPill = urlParam === 'pill' || urlParam === '1';
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isDirectOpen =
+    urlParam === 'open' || urlParam === '3' || hasBooted || prefersReducedMotion;
+  const isDirectPill = !isDirectOpen && (urlParam === 'pill' || urlParam === '1');
 
-  const initialPhase = isDirectOpen ? 'open' : isDirectPill ? 'pill' : 'blank';
-  const [phase, setPhase] = useState(initialPhase);
+  const [isOpenState, setIsOpenState] = useState(isDirectOpen);
   const [showContent, setShowContent] = useState(isDirectOpen);
-  const [replayKey] = useState(0);
+  const [viewportSize, setViewportSize] = useState(() => ({
+    w: typeof window !== 'undefined' ? window.innerWidth : 1440,
+    h: typeof window !== 'undefined' ? window.innerHeight : 900,
+  }));
+
+  const bloomProgress = useMotionValue(isDirectOpen ? 1 : 0);
+  const apertureOpacity = useMotionValue(isDirectOpen || isDirectPill ? 1 : 0);
 
   const onBootCompleteRef = useRef(onBootComplete);
   useEffect(() => {
     onBootCompleteRef.current = onBootComplete;
   }, [onBootComplete]);
 
+  // Measure sticky viewport accurately so clip-path uses pure numeric pixels (zero calc stutter)
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const updateSize = () => {
+      const w = el.clientWidth || window.innerWidth;
+      const h = el.clientHeight || window.innerHeight;
+      setViewportSize((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
+    };
+    updateSize();
+    const ro = new ResizeObserver(updateSize);
+    ro.observe(el);
+    window.addEventListener('resize', updateSize);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateSize);
+    };
+  }, []);
 
-  // 2. Streamlined Hero boot-up sequence on initial mount
+  // Single continuous opening sequence (zero mid-flight clipPath handoff, zero shadow lag)
   useEffect(() => {
     if (isDirectOpen) {
+      bloomProgress.set(1);
+      apertureOpacity.set(1);
+      setIsOpenState(true);
+      setShowContent(true);
       onBootCompleteRef.current?.();
       return;
     }
-    if (isDirectPill) return;
+    if (isDirectPill) {
+      bloomProgress.set(0);
+      apertureOpacity.set(1);
+      return;
+    }
 
-    // Phase 0 -> Phase 1: Clean canvas to centered seed capsule (300ms)
+    let cancelled = false;
+    let bloomControls = null;
+    let opacityControls = null;
+    let contentTimer = null;
+
+    // Phase 0 -> Phase 1: Clean canvas holds briefly, seed capsule fades in smoothly
     const pillTimer = setTimeout(() => {
-      setPhase('pill');
-    }, 300);
+      if (cancelled) return;
+      opacityControls = animate(apertureOpacity, 1, {
+        duration: 0.38,
+        ease: EASE_SMOOTH_OUT,
+      });
+    }, 260);
 
-    // Phase 1 -> Phase 2: Fluid clip-path blooming begins outward (800ms)
+    // Phase 1 -> Phase 2: One uninterrupted exponential bloom from seed capsule to docked frame
     const openTimer = setTimeout(() => {
-      setPhase('open');
-    }, 800);
+      if (cancelled) return;
+      setIsOpenState(true);
 
-    // Phase 2 -> Phase 3: Card settles into docked squircle corners, text unmasks (1850ms)
-    const contentTimer = setTimeout(() => {
-      setShowContent(true);
-    }, 1850);
+      // Reveal hero typography just as the bloom settles into the frame
+      contentTimer = setTimeout(() => {
+        if (!cancelled) setShowContent(true);
+      }, 920);
 
-    // Phase 3 -> Phase 4: Notify parent so Navbar and Contents navigation appear seamlessly (2150ms)
-    const bootTimer = setTimeout(() => {
-      onBootCompleteRef.current?.();
-    }, 2150);
+      bloomControls = animate(bloomProgress, 1, {
+        duration: 1.35,
+        ease: EASE_BLOOM,
+        onComplete: () => {
+          if (!cancelled) {
+            onBootCompleteRef.current?.();
+          }
+        },
+      });
+    }, 760);
 
     return () => {
+      cancelled = true;
       clearTimeout(pillTimer);
       clearTimeout(openTimer);
       clearTimeout(contentTimer);
-      clearTimeout(bootTimer);
+      opacityControls?.stop();
+      bloomControls?.stop();
     };
-  }, [replayKey, isDirectOpen, isDirectPill]);
+  }, [isDirectOpen, isDirectPill, bloomProgress, apertureOpacity]);
 
   // =========================================================================
   // HARDWARE-ACCELERATED MOTION SCROLL RUNWAY
-  // =========================================================================
-  // HARDWARE-ACCELERATED MOTION SCROLL RUNWAY
-  // Synchronized directly with Lenis smooth scroll for tight, instantaneous response
+  // Synchronized directly with Lenis smooth scroll
   // =========================================================================
   const { scrollYProgress } = useScroll({
     target: heroRunwayRef,
     offset: ['start start', 'end end'],
   });
 
+  // Fast-track opening seamlessly if user scrolls before boot completes
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    if (latest > 0.01 && bloomProgress.get() < 1) {
+      bloomProgress.stop();
+      apertureOpacity.set(1);
+      bloomProgress.set(1);
+      setIsOpenState(true);
+      setShowContent(true);
+      onBootCompleteRef.current?.();
+    }
+  });
+
   // =========================================================================
-  // 120 FPS GPU-ACCELERATED KINETIC SCROLL EXIT (Zero Layout Reflow, Pure Transforms)
+  // UNIFIED GPU CLIP-PATH (Opening Bloom + Scroll Fullscreen Merge)
+  // The inner WebGL canvas NEVER resizes or reflows, eliminating 100% of flicker
   // =========================================================================
+  const isDesktop = viewportSize.w >= 1024;
+  const baseInset = isDesktop ? 12 : 8;
 
-  // Stage 1: Headline 3D Perspective Lift & Smooth Dissolution
-  const headlineOpacity = useTransform(scrollYProgress, [0.02, 0.20], [1, 0]);
-  const headlineY = useTransform(scrollYProgress, [0.02, 0.22], ['0px', '-55px']);
-  const headlineScale = useTransform(scrollYProgress, [0.02, 0.22], [1, 1.05]);
-  const headlineRotateX = useTransform(scrollYProgress, [0.02, 0.22], [0, 8]);
-  const headlineFilter = useTransform(scrollYProgress, [0.02, 0.20], ['blur(0px)', 'blur(8px)']);
-  const headlineLetterSpacing = useTransform(scrollYProgress, [0.02, 0.22], ['-0.035em', '0.01em']);
+  const unifiedClipPath = useTransform(
+    [bloomProgress, scrollYProgress],
+    ([bloom, scroll]) => {
+      const vw = viewportSize.w;
+      const vh = viewportSize.h;
+      const seedX = Math.max(0, (vw - 190) / 2);
+      const seedY = Math.max(0, (vh - 88) / 2);
 
-  // Stage 2: Hero Bottom Bar (Subtext & Concentric Dual Action Buttons) Kinetic Sink
-  const heroBottomOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
-  const heroBottomY = useTransform(scrollYProgress, [0, 0.16], ['0px', '24px']);
-  const heroBottomScale = useTransform(scrollYProgress, [0, 0.16], [1, 0.95]);
-  const heroBottomFilter = useTransform(scrollYProgress, [0.02, 0.16], ['blur(0px)', 'blur(6px)']);
+      if (bloom < 0.999) {
+        const insetX = seedX + (baseInset - seedX) * bloom;
+        const insetY = seedY + (baseInset - seedY) * bloom;
+        const r = 200 + (20 - 200) * Math.pow(bloom, 0.72);
+        return `inset(${insetY.toFixed(2)}px ${insetX.toFixed(2)}px ${insetY.toFixed(2)}px ${insetX.toFixed(2)}px round ${r.toFixed(2)}px)`;
+      }
 
-  // Stage 3: KINETIC 4-CORNER FRACTURE ANIMATION
-  // Instead of fading to an ugly black box, the background splits into 4 corner brackets
-  // that glide smoothly into the corners of the viewport, opening up the clean off-white canvas
-  const fractureProgress = useTransform(scrollYProgress, [0.18, 0.78], [0, 1]);
+      // Smooth scroll-driven fullscreen merge (0.00 -> 0.36) with optical corner rounding
+      const t = Math.min(1, Math.max(0, scroll / 0.36));
+      const easeInOut =
+        t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const inset = baseInset * (1 - easeInOut);
+      // Keep lush rounded corners during most of the merge, softening cleanly to 0px at full bleed
+      const radius = 20 * (1 - Math.pow(t, 1.85));
 
-  // Translation towards the 4 screen corners:
-  const tlX = useTransform(fractureProgress, [0, 1], ['0px', '-26px']);
-  const tlY = useTransform(fractureProgress, [0, 1], ['0px', '-26px']);
+      return `inset(${inset.toFixed(2)}px ${inset.toFixed(2)}px ${inset.toFixed(2)}px ${inset.toFixed(2)}px round ${radius.toFixed(2)}px)`;
+    }
+  );
 
-  const trX = useTransform(fractureProgress, [0, 1], ['0px', '26px']);
-  const trY = useTransform(fractureProgress, [0, 1], ['0px', '-26px']);
+  const cardBorderOpacity = useTransform(scrollYProgress, [0.0, 0.08], [1, 0]);
 
-  const blX = useTransform(fractureProgress, [0, 1], ['0px', '-26px']);
-  const blY = useTransform(fractureProgress, [0, 1], ['0px', '26px']);
+  // Stage 1: Headline Clean Cinematic Lift & Dissolution
+  const headlineOpacity = useTransform(scrollYProgress, [0.12, 0.38], [1, 0]);
+  const headlineY = useTransform(scrollYProgress, [0.12, 0.40], ['0px', '-32px']);
+  const headlineScale = useTransform(scrollYProgress, [0.12, 0.40], [1, 0.98]);
 
-  const brX = useTransform(fractureProgress, [0, 1], ['0px', '26px']);
-  const brY = useTransform(fractureProgress, [0, 1], ['0px', '26px']);
-
-  // Inner separating border radius (concentric curve rounding to 20px squircle as shards separate)
-  const innerSepRadius = useTransform(fractureProgress, [0.05, 0.90], ['0px', '20px']);
-  const cornerShardScale = useTransform(fractureProgress, [0, 1], [1, 0.92]);
-  const centerApertureOpacity = useTransform(fractureProgress, [0.12, 0.65], [0, 1]);
-  const cornerGlowOpacity = useTransform(fractureProgress, [0.20, 0.75], [0, 0.85]);
-
-  // Overall hero stage exit: docks at 4 corners and gently dissolves into "Today"
-  const heroStageOpacity = useTransform(scrollYProgress, [0.82, 0.98], [1, 0]);
+  // Stage 2: Hero Bottom Bar (Subtext & Dual Action Buttons) Clean Cinematic Sink
+  const heroBottomOpacity = useTransform(scrollYProgress, [0.08, 0.32], [1, 0]);
+  const heroBottomY = useTransform(scrollYProgress, [0.08, 0.35], ['0px', '22px']);
+  const heroBottomScale = useTransform(scrollYProgress, [0.08, 0.35], [1, 0.96]);
 
   return (
     <div className="relative w-full bg-canvas">
       {/* ===================================================================
           HERO STAGE RUNWAY
-          Comfortable 175vh-190vh runway ensures generous, smooth motion
          =================================================================== */}
       <section
         id="hero-runway"
         ref={heroRunwayRef}
-        className="relative w-full h-[175vh] sm:h-[190vh]"
+        className="relative w-full h-[145dvh] sm:h-[160dvh]"
       >
-        {/* Sticky Pinned Hero Viewport with Responsive 100dvh on mobile */}
+        {/* Sticky Pinned Hero Viewport */}
         <div
-          className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden select-none z-10 bg-canvas flex items-center justify-center"
+          ref={viewportRef}
+          className="sticky top-0 h-[100dvh] w-full overflow-hidden select-none z-10 bg-canvas flex items-center justify-center"
         >
-          {/* Card Outer Stage Frame: Concentric Inset (12px desktop / 8px mobile) */}
+          {/* Fixed-size Fullscreen Stage clipped via single GPU clip-path (Zero layout reflow, Zero shadow, Zero flicker) */}
           <motion.div
             style={{
-              opacity: heroStageOpacity,
+              clipPath: unifiedClipPath,
+              opacity: apertureOpacity,
+              willChange: 'clip-path, opacity',
             }}
-            className={`absolute inset-2 sm:inset-2.5 md:inset-3 overflow-hidden pointer-events-none will-change-transform [isolation:isolate] transition-shadow duration-1000 ${
-              phase === 'open' ? 'shadow-[0_25px_80px_-15px_rgba(0,0,0,0.5)]' : 'shadow-none'
-            }`}
+            className="absolute inset-0 w-full h-full overflow-hidden bg-obsidian [isolation:isolate] transform-gpu"
           >
-            {/* Animated Visual Canvas with hardware-accelerated aperture opening */}
+            {/* Subtle Inner Frame Bezel (fades away before edge merge) */}
             <motion.div
-              key={replayKey}
-              style={{
-                willChange: 'transform, clip-path',
-              }}
-              initial={
-                isDirectOpen
-                  ? false
-                  : {
-                      clipPath:
-                        'inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)',
-                      opacity: 0,
-                    }
-              }
-              animate={
-                phase === 'blank'
-                  ? {
-                      clipPath:
-                        'inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)',
-                      opacity: 0,
-                    }
-                  : phase === 'pill'
-                    ? {
-                        clipPath:
-                          'inset(calc(50% - 44px) calc(50% - 95px) calc(50% - 44px) calc(50% - 95px) round 200px)',
-                        opacity: 1,
-                      }
-                    : {
-                        clipPath:
-                          'inset(calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) calc(0% - 0px) round 20px)',
-                        opacity: 1,
-                      }
-              }
-              transition={
-                isDirectOpen
-                  ? { duration: 0 }
-                  : phase === 'pill'
-                    ? {
-                        opacity: { duration: 0.35, ease: 'easeOut' },
-                      }
-                    : phase === 'open'
-                      ? {
-                          clipPath: { duration: 1.4, ease: [0.76, 0, 0.24, 1] },
-                        }
-                      : { duration: 0 }
-              }
-              className="relative w-full h-full overflow-hidden rounded-card bg-obsidian [isolation:isolate] pointer-events-auto will-change-transform"
-            >
-              {/* Outer Card Bezel Border (Concentric 20px docked radius) */}
-              <div
-                className={`absolute inset-0 pointer-events-none rounded-card border border-white/10 z-30 transition-opacity duration-700 ${
-                  phase === 'open' ? 'opacity-100' : 'opacity-0'
-                }`}
+              style={{ opacity: cardBorderOpacity }}
+              aria-hidden="true"
+              className={`absolute inset-2 lg:inset-3 pointer-events-none rounded-card border border-white/10 z-30 transition-opacity duration-300 ${
+                isOpenState ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+
+            {/* Native WebGL Lightbeam Gradient (Scroll-reactive, Zero Iframe Flicker) */}
+            <div className="absolute inset-0 w-full h-full pointer-events-none">
+              <LightbeamBackground
+                scrollProgress={scrollYProgress}
+                className="w-full h-full"
               />
+            </div>
 
-              {/* BASE / RESTING LIGHTBEAM BACKGROUND (Active during opening and reading) */}
-              <div className="absolute inset-0 will-change-transform origin-center overflow-hidden pointer-events-none rounded-[inherit]">
-                <LightbeamBackground className="w-full h-full rounded-[inherit]" />
-              </div>
-
-              {/* =============================================================
-                  KINETIC CORNER FRACTURE SHARDS
-                  4 Quadrants separate toward screen corners as user scrolls,
-                  revealing the clean off-white canvas through the center
-                 ============================================================= */}
-              <motion.div
-                style={{ opacity: centerApertureOpacity }}
-                className="absolute inset-0 pointer-events-none overflow-hidden z-10"
-              >
-                {/* Central Canvas Unmasking Aperture (Reveals clean #F7F7F5 canvas smoothly) */}
-                <div className="absolute inset-0 bg-canvas" />
-
-                {/* Top-Left Corner Shard */}
+            {/* Hero Editorial Content & Kinetic Dissolution Typography */}
+            <AnimatePresence>
+              {showContent && isOpenState && (
                 <motion.div
-                  style={{
-                    x: tlX,
-                    y: tlY,
-                    scale: cornerShardScale,
-                    borderBottomRightRadius: innerSepRadius,
-                  }}
-                  className="absolute top-0 left-0 w-[52%] h-[52%] overflow-hidden rounded-tl-card border-t border-l border-brand/30 shadow-[0_0_20px_rgba(135,63,255,0.2)] bg-obsidian will-change-transform"
+                  initial={isDirectOpen ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.65, ease: EASE_SMOOTH_OUT }}
+                  className="absolute inset-0 z-20 w-full h-full p-6 sm:p-10 md:p-14 lg:p-16 flex flex-col justify-between pointer-events-none"
                 >
-                  <LightbeamBackground className="w-[200%] h-[200%]" />
+                  {/* Main Editorial Headline */}
                   <motion.div
-                    style={{ opacity: cornerGlowOpacity }}
-                    className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(135,63,255,0.4),transparent_70%)]"
-                  />
-                </motion.div>
-
-                {/* Top-Right Corner Shard */}
-                <motion.div
-                  style={{
-                    x: trX,
-                    y: trY,
-                    scale: cornerShardScale,
-                    borderBottomLeftRadius: innerSepRadius,
-                  }}
-                  className="absolute top-0 right-0 w-[52%] h-[52%] overflow-hidden rounded-tr-card border-t border-r border-brand/30 shadow-[0_0_20px_rgba(135,63,255,0.2)] bg-obsidian will-change-transform"
-                >
-                  <div className="absolute -left-full top-0 w-[200%] h-[200%]">
-                    <LightbeamBackground className="w-full h-full" />
-                  </div>
-                  <motion.div
-                    style={{ opacity: cornerGlowOpacity }}
-                    className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(135,63,255,0.4),transparent_70%)]"
-                  />
-                </motion.div>
-
-                {/* Bottom-Left Corner Shard */}
-                <motion.div
-                  style={{
-                    x: blX,
-                    y: blY,
-                    scale: cornerShardScale,
-                    borderTopRightRadius: innerSepRadius,
-                  }}
-                  className="absolute bottom-0 left-0 w-[52%] h-[52%] overflow-hidden rounded-bl-card border-b border-l border-brand/30 shadow-[0_0_20px_rgba(135,63,255,0.2)] bg-obsidian will-change-transform"
-                >
-                  <div className="absolute left-0 -top-full w-[200%] h-[200%]">
-                    <LightbeamBackground className="w-full h-full" />
-                  </div>
-                  <motion.div
-                    style={{ opacity: cornerGlowOpacity }}
-                    className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(135,63,255,0.4),transparent_70%)]"
-                  />
-                </motion.div>
-
-                {/* Bottom-Right Corner Shard */}
-                <motion.div
-                  style={{
-                    x: brX,
-                    y: brY,
-                    scale: cornerShardScale,
-                    borderTopLeftRadius: innerSepRadius,
-                  }}
-                  className="absolute bottom-0 right-0 w-[52%] h-[52%] overflow-hidden rounded-br-card border-b border-r border-brand/30 shadow-[0_0_20px_rgba(135,63,255,0.2)] bg-obsidian will-change-transform"
-                >
-                  <div className="absolute -left-full -top-full w-[200%] h-[200%]">
-                    <LightbeamBackground className="w-full h-full" />
-                  </div>
-                  <motion.div
-                    style={{ opacity: cornerGlowOpacity }}
-                    className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(135,63,255,0.4),transparent_70%)]"
-                  />
-                </motion.div>
-              </motion.div>
-
-              {/* Hero Editorial Content & Kinetic Dissolution Typography */}
-              <AnimatePresence>
-                {showContent && phase === 'open' && (
-                  <motion.div
-                    initial={isDirectOpen ? false : { opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.65, ease: EASE_SMOOTH_OUT }}
-                    className="absolute inset-0 z-20 w-full h-full p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col justify-between pointer-events-none [perspective:1200px]"
+                    style={{
+                      opacity: headlineOpacity,
+                      y: headlineY,
+                      scale: headlineScale,
+                    }}
+                    className="my-auto text-center mx-auto will-change-transform max-w-5xl pt-4 sm:pt-8"
                   >
-                    {/* Main Editorial Headline (3D Perspective Lift & Smooth Dissolution) */}
-                    <motion.div
-                      style={{
-                        opacity: headlineOpacity,
-                        y: headlineY,
-                        scale: headlineScale,
-                        rotateX: headlineRotateX,
-                        filter: headlineFilter,
-                        transformStyle: 'preserve-3d',
-                      }}
-                      className="my-auto text-center mx-auto will-change-transform max-w-5xl pt-4 sm:pt-8"
-                    >
-                      <motion.h1
-                        style={{ letterSpacing: headlineLetterSpacing }}
-                        className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-display-hero leading-[1.04] text-white drop-shadow-md [text-wrap:balance] flex flex-col items-center"
+                    <h1 className="font-heading font-normal text-4xl sm:text-6xl md:text-7xl lg:text-display-hero leading-[1.04] tracking-[-0.035em] text-white [text-wrap:balance] flex flex-col items-center">
+                      <motion.span
+                        initial={isDirectOpen ? false : { y: 18, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        transition={{ duration: 0.7, delay: 0.08, ease: EASE_SMOOTH_OUT }}
+                        className="inline-block"
                       >
-                        <motion.span
-                          initial={isDirectOpen ? false : { y: 20, opacity: 0 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-                          className="inline-block"
-                        >
-                          One mind for your
-                        </motion.span>
-                        <motion.span
-                          initial={isDirectOpen ? false : { y: 20, opacity: 0 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          transition={{ duration: 0.7, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                          className="font-normal opacity-90 inline-block mt-0.5 sm:mt-1.5"
-                        >
-                          digital life.
-                        </motion.span>
-                      </motion.h1>
-                    </motion.div>
-
-                    {/* Bottom Row in Hero: Subtext on Left + Concentric 12px Squircle Buttons on Right */}
-                    <motion.div
-                      style={{
-                        opacity: heroBottomOpacity,
-                        y: heroBottomY,
-                        scale: heroBottomScale,
-                        filter: heroBottomFilter,
-                      }}
-                      className="w-full flex flex-col md:flex-row items-start md:items-end justify-between gap-4 sm:gap-6 pt-2 pointer-events-auto will-change-transform"
-                    >
-                      {/* Left: Editorial Subtext */}
-                      <div className="max-w-xl">
-                        <p className="font-body text-white/90 text-sm sm:text-base leading-relaxed tracking-normal font-normal drop-shadow">
-                          Multimodal intelligence datasets and AI-driven local runtime for personal operating systems.
-                        </p>
-                      </div>
-
-                      {/* Right: Concentric 12px Squircle Interactive Buttons (Outer 20px - Padding 8px = 12px) */}
-                      <div className="self-start md:self-auto flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={onExploreClick}
-                          className="h-11 px-6 rounded-xl bg-brand text-white font-mono text-xs uppercase tracking-wider font-medium flex items-center gap-2.5 shadow-[0_10px_24px_rgba(135,63,255,0.35)] hover:bg-brand-hover active:scale-[0.97] transition-all duration-200 cursor-pointer"
-                        >
-                          <span>Discover Amethyst</span>
-                          <ArrowRight className="w-4 h-4 text-white" />
-                        </button>
-
-                        <a
-                          href="https://github.com/Wayn-Git/Amethyst"
-                          target="_blank"
-                          rel="noreferrer"
-                          className="h-11 px-5 rounded-xl bg-surface text-white font-mono text-xs uppercase tracking-wider font-medium flex items-center gap-2 hover:bg-surface-hover active:scale-[0.97] border border-white/10 transition-all duration-200 cursor-pointer"
-                        >
-                          <GitHubIcon className="w-4 h-4 text-white" />
-                          <span>GitHub</span>
-                        </a>
-                      </div>
-                    </motion.div>
+                        One mind for your
+                      </motion.span>
+                      <motion.span
+                        initial={isDirectOpen ? false : { y: 18, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        transition={{ duration: 0.7, delay: 0.16, ease: EASE_SMOOTH_OUT }}
+                        className="font-normal opacity-90 inline-block mt-0.5 sm:mt-1.5"
+                      >
+                        digital life.
+                      </motion.span>
+                    </h1>
                   </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
+
+                  {/* Bottom Row in Hero: Subtext on Left + Dual Action Buttons on Right */}
+                  <motion.div
+                    style={{
+                      opacity: heroBottomOpacity,
+                      y: heroBottomY,
+                      scale: heroBottomScale,
+                    }}
+                    className="w-full flex flex-col md:flex-row items-start md:items-end justify-between gap-4 sm:gap-6 pt-2 pointer-events-auto will-change-transform"
+                  >
+                    {/* Left: Editorial Subtext */}
+                    <div className="max-w-xl">
+                      <p className="font-body text-white/90 text-sm sm:text-base leading-relaxed tracking-normal font-normal">
+                        Multimodal intelligence datasets and AI-driven local runtime for personal operating systems.
+                      </p>
+                    </div>
+
+                    {/* Right: Unified 12px Squircle Interactive Buttons */}
+                    <div className="self-start md:self-auto flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={onExploreClick}
+                        className="h-11 px-6 rounded-xl bg-brand text-white font-mono text-xs uppercase tracking-wider font-medium flex items-center gap-2.5 hover:bg-brand-hover active:scale-[0.97] transition-[background-color,transform] duration-200 cursor-pointer whitespace-nowrap"
+                      >
+                        <span>Discover Amethyst</span>
+                        <ArrowRight className="w-4 h-4 text-white" aria-hidden="true" />
+                      </button>
+
+                      <a
+                        href="https://github.com/Wayn-Git/Amethyst"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="h-11 px-5 rounded-xl bg-surface text-white font-mono text-xs uppercase tracking-wider font-medium flex items-center gap-2 hover:bg-surface-hover active:scale-[0.97] border border-white/10 transition-[background-color,transform] duration-200 cursor-pointer whitespace-nowrap"
+                      >
+                        <GitHubIcon className="w-4 h-4 text-white" />
+                        <span>GitHub</span>
+                      </a>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         </div>
       </section>
 
       {/* ===================================================================
-          KINETIC BRIDGING TRANSITION (Guillaume Zhu Inspired)
-          Smoothly bridges the Hero canvas into the dark About experience:
-          "Today" -> "We bridge" -> "the two." (dual pills -> full bloom)
+          KINETIC BRIDGING TRANSITION
          =================================================================== */}
       <BridgingTransition />
 
       {/* ===================================================================
           HIFI KINETIC ABOUT EXPERIENCE
-          Flows seamlessly from the textured dark gradient into deep obsidian,
-          then bridges smoothly into Product Story.
          =================================================================== */}
       <div
         id="about"
         className="relative z-20 w-full bg-black"
       >
-        {/* HIFI-Style Kinetic About Section */}
         <HifiAboutSection />
-
-        {/* Transform9-Style Kinetic Pixel Matrix Transition into Features */}
         <PixelMatrixTransition />
       </div>
     </div>

@@ -11,17 +11,17 @@ const organicButtonVariants = cva("flex w-fit flex-col select-none", {
   variants: {
     variantColor: {
       amethyst:
-        "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#873FFF] [--organic-left-surface:#873FFF] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#873FFF] hover:[--organic-right-surface:#873FFF] drop-shadow-[0_10px_24px_rgba(135,63,255,0.4)]",
+        "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#873FFF] [--organic-left-surface:#873FFF] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#752fe6] hover:[--organic-right-surface:#752fe6]",
       amethystLight:
-        "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#873FFF] [--organic-left-surface:#873FFF] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#873FFF] hover:[--organic-right-surface:#873FFF] drop-shadow-[0_10px_24px_rgba(155,86,255,0.45)]",
+        "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#873FFF] [--organic-left-surface:#873FFF] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#752fe6] hover:[--organic-right-surface:#752fe6]",
       amethystDark:
-        "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#873FFF] [--organic-left-surface:#873FFF] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#873FFF] hover:[--organic-right-surface:#873FFF] drop-shadow-[0_10px_24px_rgba(124,58,237,0.4)]",
+        "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#873FFF] [--organic-left-surface:#873FFF] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#752fe6] hover:[--organic-right-surface:#752fe6]",
       primary:
         "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#181F2F] [--organic-left-surface:#181F2F] [--organic-left-fg:#ffffff] [--organic-right-surface:#121622] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#121622] hover:[--organic-right-surface:#181F2F]",
       secondary:
         "text-[var(--organic-fg)] [--organic-fg:#181F2F] [--organic-surface:#ECEEEA] [--organic-left-surface:#ECEEEA] [--organic-left-fg:#181F2F] [--organic-right-surface:#DFE2DC] [--organic-right-fg:#181F2F] hover:[--organic-left-surface:#DFE2DC] hover:[--organic-right-surface:#ECEEEA]",
       lime:
-        "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#873FFF] [--organic-left-surface:#873FFF] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#873FFF] hover:[--organic-right-surface:#873FFF] drop-shadow-[0_10px_24px_rgba(135,63,255,0.3)]",
+        "text-[var(--organic-fg)] [--organic-fg:#ffffff] [--organic-surface:#873FFF] [--organic-left-surface:#873FFF] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#752fe6] hover:[--organic-right-surface:#752fe6]",
       integrated:
         "[--organic-surface:#181F2F] [--organic-fg:#ffffff] [--organic-left-surface:#181F2F] [--organic-left-fg:#ffffff] [--organic-right-surface:#873FFF] [--organic-right-fg:#ffffff] hover:[--organic-left-surface:#873FFF] hover:[--organic-left-fg:#ffffff] hover:[--organic-right-surface:#181F2F] hover:[--organic-right-fg:#ffffff]",
     },
@@ -101,7 +101,7 @@ export const OrganicButton = forwardRef(
       >
         <Comp
           className={cn(
-            "group/organic inline-flex h-full min-h-0 w-full min-w-0 max-w-full focus:outline-none active:scale-[0.97] transition-all duration-200 cursor-pointer",
+            "group/organic inline-flex h-full min-h-0 w-full min-w-0 max-w-full rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-[0.97] transition-transform duration-200 cursor-pointer",
             minW,
             className
           )}
